@@ -1969,9 +1969,18 @@ function getEventSeatingTables(event, data, maxSeats = 9) {
   const playerBySlug = new Map(
     confirmedPlayers.map(player => [String(player.slug || "").toLowerCase(), player])
   );
-  const configuredTables = Array.isArray(event?.seatAssignments)
+  const previewTables = Array.isArray(event?.seatAssignments)
     ? event.seatAssignments
     : [];
+  // The RSVP editor initializes every chair with "". Until a player is
+  // explicitly placed, that empty grid is an automatic preview, not a block
+  // of held-open chairs. Named manual layouts still retain their gaps/order.
+  const hasManualPlayer = previewTables.slice(0, tableCount).some(seats =>
+    Array.isArray(seats) && seats.slice(0, maxSeats).some(slug =>
+      typeof slug === "string" && slug.trim() !== ""
+    )
+  );
+  const configuredTables = hasManualPlayer ? previewTables : [];
   const tables = Array.from({ length: tableCount }, () => []);
   const assignedSlugs = new Set();
 

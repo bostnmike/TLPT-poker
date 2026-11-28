@@ -69,7 +69,10 @@ export function auditRsvpEvent(event, data, app, maxSeats = 9) {
   check(JSON.stringify(app.get("getConfirmedRsvpPlayers")(event, data).map(p => p.slug)) === JSON.stringify(confirmed.map(p => p.slug)), "confirmed roster must match normalized answers");
   const expected = Array.from({ length: tableCount }, () => []);
   const placed = new Set();
-  assignments.slice(0, tableCount).forEach((table, ti) => {
+  // A blank editor grid contains no manual placement. Treat its empty chairs
+  // like omitted assignments; explicit layouts keep their reserved gaps.
+  const assignedChairs = assignments.slice(0, tableCount).flatMap(table => table.slice(0, maxSeats)).filter(Boolean);
+  (assignedChairs.length ? assignments : []).slice(0, tableCount).forEach((table, ti) => {
     for (const rawId of table.slice(0, maxSeats)) {
       if (rawId === "") { expected[ti].push(null); continue; }
       const id = rawId.toLowerCase();
