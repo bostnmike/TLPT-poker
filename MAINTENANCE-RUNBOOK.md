@@ -683,6 +683,15 @@ manually selected posters. The original filenames remain valid for shared links.
 Legacy manifests without versions continue to work. Rebuild the gallery manifest
 after changing poster bytes and verify the versioned image URLs on the live site.
 
+A Few Good Bluffs was postponed from November 28, 2026 to Friday,
+January 29, 2027. Its date-free poster contains no Saturday, 500K or blinds copy;
+keep its approved artwork and matching thumbnail byte-for-byte, renamed to
+`fw27-01-29.jpg` under `images/fw/` and `images/fw/thumbs/`. Rebuild the catalog
+so the gallery plate and automatic app selection use January 29 once, with no
+November 28 duplicate. RSVP owns the same event ID and the Friday 40K settings,
+50/100 blinds, closed responses and retained host seat. This poster publication
+does not edit event state, pricing or any old-date Cashier payment/history.
+
 Stealers of the Big Pot was postponed from November 27, 2026 to Saturday,
 January 23, 2027. Its already date-free full-size artwork and matching thumbnail
 are moved byte-for-byte to `fw27-01-23.jpg` in `images/fw/` and its `thumbs/`
