@@ -23,6 +23,9 @@ Keep the registered Marchand redirect rules and all unrelated DNS records.
    visual gates. Never retry assertions or regenerate references to clear a failure.
    Hosting-only recovery of unchanged content may retain the successful exact-source
    Linux visual evidence, alongside fresh local artifact/browser verification.
+   The [local Linux runner](local-linux-checks.md) can execute the same required
+   browser/screenshot gates independently of GitHub. Its report must match the
+   exact artifact digest being uploaded; keep its input frozen throughout testing.
 3. Build the registration package with
    `node registration-domain/build-cloudflare.mjs .registration-release`.
    Run its existing tests. This preserves the approved form and adds only the

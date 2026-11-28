@@ -172,6 +172,11 @@ required.
 
 CI browser runs use `scripts/browser-ci.py` and the immutable official Playwright
 image in `tests/visual/environment.json`. The image matches the locked package and
+can also run on the [dedicated local Linux runner](docs/local-linux-checks.md)
+without GitHub access. This uses the same tests, references, fonts and thresholds;
+offline checks mount a frozen source/artifact copy read-only and have no network.
+Use the matching successful local report as a release gate, not a screenshot waiver.
+The immutable image
 contains its browsers/fonts/OS libraries; no per-run Ubuntu installation is needed.
 Only image downloads receive bounded retries. Failed assertions are never retried
 automatically, screenshot references never self-update, and both environment and
