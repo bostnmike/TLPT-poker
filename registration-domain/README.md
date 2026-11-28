@@ -1,12 +1,13 @@
 # Registration address
 
-GitHub Pages project https://github.com/bostnmike/tlpt-registration serves the
-unlisted form at https://register.tlpt.org/. Porkbun DNS has CNAME `register`
-pointing to `bostnmike.github.io`, TTL 600. The main `tlpt.org` and cashier
-configuration must not change.
+Cloudflare Pages project `tlpt-registration` serves the unlisted form at
+https://register.tlpt.org/. Its Cloudflare DNS CNAME points to
+`tlpt-registration.pages.dev`. The main site uses the separate `tlpt-site`
+project; existing Cashier and RSVP services must not change.
+See [the current hosting/release procedure](../docs/cloudflare-hosting.md).
 
 The form's source of truth is still this repository's `register.html`.
-`build.mjs` generates static registration HTML for GitHub Pages: main-site
+`build.mjs` generates the approved static registration HTML: main-site
 assets/navigation, local skip link, and a branded FormSubmit success URL.
 Shared navigation and script/style versions are rendered through
 `scripts/build-site-shell.py --page register.html` (Python 3, standard library).
@@ -16,25 +17,30 @@ Template, renderer and shared CSS/JS changes also trigger registration checks.
 The shared `style.css` hash is derived from `site-src/` when needed, so a
 source-only stylesheet edit does not leave this domain using a stale cache key.
 Source-section/manifest changes also trigger the normal registration publisher.
-No Worker, proxy, runtime database or Cloudflare deployment is needed.
+`build-cloudflare.mjs` wraps that same build with a source-revision marker and
+the existing branded 404 page. Upload only its output directory to Cloudflare.
+No registration Worker or runtime database is needed.
 
-After registration changes reach `main`, **TLPT Registration Quality Gate** runs
-the tests and automatically starts **Publish registration** in `tlpt-registration`.
-The publisher reads the exact source commit recorded in `source-revision.txt`,
-validates it again, and deploys it. The main workflow waits until both public
-registration addresses and the shared form CSS/JS match the source. A failed or
-stale publication fails the workflow; a successful push alone is not completion.
+The existing registration tests and dual-domain verification remain mandatory.
+Publish the exact checked source to Cloudflare and verify both public registration
+addresses plus the shared CSS/JS. A successful source push alone is not completion.
+The old GitHub publisher is not the current host; CI reconnection is pending
+GitHub account reinstatement. Until then, use the checked local release procedure.
 The displayed contact address uses Cloudflare's documented per-address
 `<!--email_off-->` exemption so the root domain does not inject an email link
 and decoder script. Verification accepts the exact canonical root HTML or that
-same HTML with only the exemption's two comments consumed by Cloudflare.
+same HTML with only the exemption's two comments consumed by Cloudflare on either host.
 Every other byte, the contact address, form action and shared assets remain
-compared exactly. The registration subdomain and revision marker keep their
-original byte-exact checks. Never expand this into general HTML normalization
+compared exactly. The revision marker retains its exact/verified-ancestry check.
+Never expand this into general HTML normalization
 or disable the zone-wide security setting.
 See https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/.
 
-Publication starts automatically after checks and normally takes a few minutes.
+## Previous GitHub publisher — recovery reference only
+
+Do not use the old publisher or its hourly schedule as evidence of a Cloudflare
+release. Site Maintenance owns replacing/retiring that transport after account
+reinstatement while retaining all checks.
 
 The main repository's `REGISTRATION_PUBLISH_SSH_KEY` Actions secret holds a
 dedicated write deploy key restricted to `tlpt-registration`. The matching public
@@ -45,11 +51,11 @@ To rotate it, replace that deploy key and Actions secret together.
 GitHub also removes keys created through GitHub CLI if its authorizing token is
 revoked; recreate this dedicated key and secret if that happens.
 
-Manual **Publish registration** and the hourly schedule remain recovery paths
-and read the latest canonical `main`. GitHub can delay scheduled runs or disable
-them after 60 days of repository inactivity. To rerun the full publish and
-two-address verification, manually run **TLPT Registration Quality Gate** on
-`main`. Shared assets load directly from the main site and need no separate copy.
+The old manual **Publish registration** and hourly schedule read canonical
+`main` but publish only the former GitHub host. Do not point DNS back there.
+Shared assets still load directly from the main site and need no separate copy.
+
+## Intake and checks
 
 Submissions, JSON and photos still go directly to FormSubmit and the same Gmail
 inbox. No registration details are stored in either GitHub repository. The legacy
@@ -63,7 +69,7 @@ Checks:
 
 Build into an empty output directory:
 
-    node registration-domain/build.mjs /tmp/tlpt-register-static
+    node registration-domain/build-cloudflare.mjs /tmp/tlpt-register-static
 
 The retired Cloudflare registration gateway is recoverable in Git history
 (commit `de6a4eca`); never remove or edit the separate cashier projects.
