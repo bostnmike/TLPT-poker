@@ -149,7 +149,8 @@ correct and commit them on the topic branch so the PR and main agree.
 There is no competing gallery writer or standalone site-quality push trigger.
 The manual gallery workflow is a read-only diagnostic that fails if the
 manifest is stale. PR/manual Site Quality runs build, validate, package and
-browser-test without publishing. Generated-only commits do not cause loops.
+browser-test without publishing. A PR for a generated-file correction uses the
+same checks and release path. The publisher cannot create write-triggered loops.
 `generatedAt` records the last content change, so no-op rebuilds do not create
 timestamp-only commits. The single release concurrency group preserves order.
 

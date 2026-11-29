@@ -25,8 +25,11 @@ def coordination_errors(pipeline, quality):
     require(paths(pipeline) == paths(quality), "main and PR path coverage must match")
     for path in ["images/**", "media/**", "audio/**", "fonts/**", "data/events.json", "data/coffee-consumption.json", "pnpm-lock.yaml", "templates/site/**", "site-src/**"]:
         require(path in paths(pipeline), f"missing release input: {path}")
-    require('!images/fw/gallery-manifest.json' in paths(pipeline),
-            "generated manifest must not trigger a publication loop")
+    for path in ["data/parsed/events/**", "data/generated/**", "knockouts.json",
+                 "knockout-events-full.json", "knockout-name-map-full.json"]:
+        require(path in paths(pipeline), f"checked-in generated corrections must trigger release checks: {path}")
+    require('!images/fw/gallery-manifest.json' not in paths(pipeline),
+            "approved gallery manifest corrections must trigger checks and publication")
     for text in (pipeline, quality):
         require("ref: ${{ github.sha }}" in text, "checkout must pin source, never moving main")
         for command in ["bash scripts/run-data-build.sh", "bash scripts/run-quality-gates.sh",
@@ -185,6 +188,7 @@ class ReleaseTests(unittest.TestCase):
             ("cancel-in-progress: false", "cancel-in-progress: true"),
             ("cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0", "echo skipped"),
             ('      - "media/**"\n', ""),
+            ('      - "data/generated/**"\n', ""),
             ('echo "ready=true"', 'git push origin HEAD:main\n          echo "ready=true"'),
             ("EXPECTED_SHA: ${{ github.sha }}", "EXPECTED_SHA: main"),
         ]:

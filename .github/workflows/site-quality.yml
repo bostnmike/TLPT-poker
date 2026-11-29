@@ -34,6 +34,11 @@ on:
       - "data/event-formats.json"
       - "data/marchand-*.json"
       - "data/raw/events/**"
+      - "data/parsed/events/**"
+      - "data/generated/**"
+      - "knockouts.json"
+      - "knockout-events-full.json"
+      - "knockout-name-map-full.json"
       - ".github/workflows/site-quality.yml"
       - ".github/workflows/tlpt-update.yml"
       - ".github/workflows/quality-routing.yml"
@@ -50,7 +55,6 @@ on:
       - "templates/site/**"
       - "site-src/**"
       - "tests/visual/**"
-      - "!images/fw/gallery-manifest.json"
   workflow_dispatch:
     inputs:
       visual_repeats:
