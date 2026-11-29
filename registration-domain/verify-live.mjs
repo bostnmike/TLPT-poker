@@ -11,8 +11,10 @@ if (!/^[a-f0-9]{40}$/.test(revision ?? '')) {
 const source = canonicalSource();
 const checks = [
   ['https://register.tlpt.org/source-revision.txt', `${revision}\n`, false, true],
-  ['https://register.tlpt.org/', registrationPage(source)],
-  ['https://register.tlpt.org/register.html', registrationPage(source)],
+  // Both public hosts now pass through Cloudflare, which may consume only the
+  // documented non-rendering email_off wrapper. Form/script bytes stay exact.
+  ['https://register.tlpt.org/', registrationPage(source), true],
+  ['https://register.tlpt.org/register.html', registrationPage(source), true],
   ['https://tlpt.org/register.html', source, true],
   ...await Promise.all(['register.css', 'register.js'].map(async name => [
     `https://tlpt.org/${name}`, await readFile(new URL(`../${name}`, import.meta.url), 'utf8'),

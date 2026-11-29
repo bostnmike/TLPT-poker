@@ -2,6 +2,7 @@
 /.wrangler/
 /node_modules/
 /.site-release/
+/.registration-release/
 /browser-results/
 # Disposable local metadata; keep design-assets visible and untouched.
 .DS_Store
