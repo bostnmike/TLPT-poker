@@ -111,6 +111,16 @@ class LocalLinuxChecksTests(unittest.TestCase):
                     local.run_logged(['test'], Path(temp) / 'visual.log', {})
             self.assertEqual(run.call_count, 1)
 
+    def test_overlapping_run_records_blocked_without_touching_running_vm(self):
+        with tempfile.TemporaryDirectory() as temp:
+            report = {'status': 'RUNNING', 'gates': {}}
+            path = Path(temp) / 'result.json'
+            with patch.object(local.fcntl, 'flock', side_effect=BlockingIOError), patch.object(local.subprocess, 'run') as run:
+                self.assertFalse(local.acquire_run_lock(Mock(), report, path))
+            self.assertEqual(json.loads(path.read_text())['status'], 'BLOCKED')
+            self.assertEqual(report['gates'], {})
+            run.assert_not_called()
+
     def test_ci_entrypoint_changes_are_used_without_a_second_gate_implementation(self):
         config = ci.environment()
         planned = ['docker', 'run', config['image'], 'node', 'authoritative-new-suite.cjs', '--strict']

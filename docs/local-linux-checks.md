@@ -60,6 +60,8 @@ Test containers mount that input and the dependency cache read-only, with only
 their report directory writable. The checked source and screenshot references
 therefore cannot be rewritten by a test. A lock prevents overlapping runs from
 modifying the shared cache. The temporary input is removed after results are saved.
+An overlapping invocation exits with a `BLOCKED` receipt and leaves the existing
+run and VM untouched. Wait for that run to finish before starting another.
 
 Browser checks use `--network none`; they cannot reach GitHub, production APIs,
 registration or payment endpoints. The tests use the same frozen public fixtures

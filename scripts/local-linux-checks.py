@@ -122,6 +122,19 @@ def run_logged(command, log, env):
         raise RuntimeError(f'{log.name} failed (exit {code}); publishing remains blocked. No assertion retry.')
 
 
+def acquire_run_lock(lock, report, report_file):
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        message = 'Another local Linux check owns the workspace; do not overlap runs'
+        report.update(status='BLOCKED', error=message,
+                      finishedUTC=datetime.now(timezone.utc).isoformat())
+        report_file.write_text(json.dumps(report, indent=2) + '\n')
+        print(message, file=sys.stderr)
+        return False
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=['prepare', 'visual', 'functional', 'all'])
@@ -156,10 +169,8 @@ def main():
     job = workspace / ('run-' + uuid.uuid4().hex[:12])
     snapshot, results = job / 'input', job / 'reports'
     with (args.runtime.parent / 'run.lock').open('a') as lock:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            raise RuntimeError('Another local Linux check owns the workspace; do not overlap runs')
+        if not acquire_run_lock(lock, report, report_file):
+            return 1
         try:
             status = subprocess.run(['colima', 'status', 'tlpt-visual'], env=env, capture_output=True, check=False)
             if status.returncode:
