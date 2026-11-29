@@ -28,8 +28,21 @@ export function validatePr(pr,number,approvedHead){
  if(pr.base?.ref!=='main'||pr.base?.repo?.full_name!==repo||pr.head?.repo?.full_name!==repo)throw Error('Only same-repository main PRs can use approved publication');
  if(pr.mergeable===false)throw Error('Resolve merge conflicts before queuing publication');
 }
+export async function requireWebsiteScope(api,number){
+ for(let page=1;page<=30;page++){
+  const files=await api(`pulls/${number}/files?per_page=100&page=${page}`);
+  for(const file of files){
+   for(const name of [file.filename,file.previous_filename].filter(Boolean)){
+    if(/^(?:rsvp|cashier)\//.test(name)||/^\.github\/workflows\/(?:rsvp|cashier|app-compatibility)/.test(name))throw Error('RSVP/Cashier changes belong to their app owners and publishers, not the website queue');
+   }
+  }
+  if(files.length<100)return;
+ }
+ throw Error('PR file inventory exceeds the bounded website approval review');
+}
 export async function ready(api,number,approvedHead){
  const pr=await api(`pulls/${number}`);validatePr(pr,number,approvedHead);
+ await requireWebsiteScope(api,number);
  const main=(await api('commits/main')).sha;
  const comparison=await api(`compare/${main}...${approvedHead}`);
  if(!['ahead','identical'].includes(comparison.status))throw Error('Approved branch must include current main; refresh and check the branch before queuing');

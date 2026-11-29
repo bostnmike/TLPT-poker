@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {inspectChecks,validatePr,ready,mergeAndDispatch} from './publish-approved-pr.mjs';
+import {inspectChecks,validatePr,ready,mergeAndDispatch,requireWebsiteScope} from './publish-approved-pr.mjs';
 const sha='a'.repeat(40),base='b'.repeat(40),repo={full_name:'bostnmike/TLPT-poker'};
 const pr={number:1,state:'open',draft:false,merged:false,mergeable:true,head:{sha,repo},base:{ref:'main',repo}};
 const checks=['audit','Quality gate routing and release safety','registration'].map((name,id)=>({id,name,app:{slug:'github-actions'},status:'completed',conclusion:'success'}));
@@ -23,6 +23,7 @@ function fakeApi({comparison='ahead',changedBase=false,failed=false}={}){
  return {writes,api:async(path,method='GET',body)=>{
   if(method!=='GET'){writes.push({path,method,body});return path.endsWith('/merge')?{merged:true,sha:'c'.repeat(40)}:null;}
   if(path==='pulls/1')return pr;
+  if(path.startsWith('pulls/1/files?'))return [{filename:'marchand.js'}];
   if(path==='commits/main')return {sha:changedBase&&mains++>0?'d'.repeat(40):base};
   if(path.startsWith('compare/'))return {status:comparison};
   if(path.includes('/check-runs'))return {total_count:checks.length,check_runs:failed?checks.map(c=>({...c,conclusion:'failure'})):checks};
@@ -31,6 +32,10 @@ function fakeApi({comparison='ahead',changedBase=false,failed=false}={}){
 }
 test('a branch missing current main is held before any write',async()=>{
  const f=fakeApi({comparison:'diverged'});await assert.rejects(()=>ready(f.api,1,sha),/include current main/);assert.deepEqual(f.writes,[]);
+});
+test('app source, app workflows and renamed app files stay with their separate publishers',async()=>{
+ for(const file of [{filename:'rsvp/src/index.ts'},{filename:'cashier/lib/players.mjs'},{filename:'.github/workflows/rsvp-checks.yml'},{filename:'.github/workflows/cashier-checks.yml'},{filename:'.github/workflows/app-compatibility.yml'},{filename:'scripts/moved.mjs',previous_filename:'rsvp/old.mjs'}])await assert.rejects(()=>requireWebsiteScope(async()=>[file],1),/app owners/);
+ await requireWebsiteScope(async()=>[{filename:'registration-domain/index.html'},{filename:'data/marchand-photos.json'}],1);
 });
 test('fresh checks authorize only the exact head; bot merge explicitly dispatches real publisher',async()=>{
  const f=fakeApi();assert.equal(await mergeAndDispatch(f.api,1,sha,base),'c'.repeat(40));

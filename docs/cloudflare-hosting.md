@@ -121,7 +121,11 @@ approval and explicitly separate access permissions remain required.
 `publish-approved.yml` removes manual check-watching/merging after that approval.
 Dispatch it on main with the PR number and its exact approved head hash. Only
 same-repository, open non-draft PRs targeting main qualify. The branch must already
-include current main. The queue waits at most 30 minutes for required site/routing
+include current main. RSVP/Cashier source or app workflow changes (including renamed
+files) are refused by this queue; their owners retain their separate Worker release
+procedures. This avoids a bot merge silently suppressing an app's push-triggered
+publisher. Static registration-domain content belongs to the shared site pipeline.
+The queue waits at most 30 minutes for required site/routing
 checks and every other reported check, stops on any failure, and rechecks content,
 checks and base before merging with the exact-head constraint. A changed head or
 advanced main holds the request for a checked refresh; it does not silently approve
