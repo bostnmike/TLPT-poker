@@ -12,6 +12,7 @@ const panels=Object.fromEntries(['artifact-authentication','artifact-authenticat
 let copied='';
 const context={document:{getElementById:id=>panels[id],createElement:element},navigator:{clipboard:{async writeText(value){copied=value}}}};
 vm.createContext(context);
+vm.runInContext(script.slice(script.indexOf('  function canonicalMediaUrl'),script.indexOf('  const state =')),context);
 vm.runInContext(script.slice(script.indexOf('  function renderAuthentication(record) {'),script.indexOf('  function renderSourceRecord(record) {')),context);
 let links=0;
 for(const record of records){
@@ -27,7 +28,7 @@ for(const record of records){
  for(const [i,row] of rows.entries()){
   const link=row.children[1];
   assert.equal(link.textContent,'Look Up Authentication Record');
-  assert.equal(link.href,expected.entries[i].url);assert.equal(link.target,'_blank');
+  assert.equal(link.href,expected.entries[i].url.replace('https://bostnmike.github.io/marchand-puck-images/','https://media.tlpt.org/'));assert.equal(link.target,'_blank');
   assert.equal(link.rel,'noopener noreferrer');links++;
   if(expected.entries[i].serial){await row.children[2].listeners.click();assert.equal(copied,expected.entries[i].serial)}else assert.equal(row.children.length,2);
  }

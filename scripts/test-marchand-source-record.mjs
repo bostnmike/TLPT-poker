@@ -20,6 +20,7 @@ const context = {
   SWEDEN_CREST: "images/site/team-sweden-three-crowns.png",
 };
 vm.createContext(context);
+vm.runInContext(script.slice(script.indexOf('  function canonicalMediaUrl'), script.indexOf('  const state =')), context);
 vm.runInContext(script.slice(script.indexOf('  const OPPONENT_CODES'), script.indexOf('  const ARENA_LOCATIONS')), context);
 vm.runInContext(script.slice(script.indexOf('  function opponentLogo(record) {'), script.indexOf('  function opponentCell(record) {')), context);
 vm.runInContext(script.slice(script.indexOf('  function opponentIdentity(record) {'), script.indexOf('  function addOpponentFact(record) {')), context);

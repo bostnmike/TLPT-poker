@@ -29,7 +29,7 @@ for (const record of records) {
     assert.equal(url.protocol, "https:");
     const rescheduledHfcSource = record.inventoryId === 705 && source.url === "https://www.boston.com/things-to-do/events/bruins-bringing-the-fight-to-cancer-and-the-carolina-hurricanes/";
     const bloodyNoseReport = record.inventoryId === 31 && source.url === "https://www.sportsnet.ca/nhl/article/marchand-bloodied-scores-twice-bruins-win-capitals/";
-    assert.ok(/(^|\.)nhle?\.com$/.test(url.hostname) || bloodyNoseReport || rescheduledHfcSource || (record.inventoryId === 50 && ["https://bostnmike.github.io/marchand-puck-images/images/pucks/50/coa.webp","https://www.espn.com/nhl/game/_/gameId/310502015/bruins-flyers"].includes(source.url)), "Source must be NHL or the verified artifact-specific evidence");
+    assert.ok(/(^|\.)nhle?\.com$/.test(url.hostname) || bloodyNoseReport || rescheduledHfcSource || (record.inventoryId === 50 && ["https://media.tlpt.org/images/pucks/50/coa.webp","https://www.espn.com/nhl/game/_/gameId/310502015/bruins-flyers"].includes(source.url)), "Source must be NHL or the verified artifact-specific evidence");
     assert.ok(source.label.length > 5);
   }
   if (!story.gameId) {

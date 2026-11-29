@@ -1,6 +1,15 @@
 (() => {
   "use strict";
 
+  // Preserve historical source values while resolving active evidence links on R2.
+  function canonicalMediaUrl(value) {
+    const url = String(value || "");
+    const legacy = "https://bostnmike.github.io/marchand-puck-images/";
+    return url.startsWith(legacy + "images/pucks/")
+      ? "https://media.tlpt.org/" + url.slice(legacy.length)
+      : url;
+  }
+
   const state = {
     records: [],
     filtered: [],
@@ -760,7 +769,7 @@
       const identity = document.createElement("strong");
       identity.textContent = [issuer || "Authentication hologram", serial].filter(Boolean).join(" · ");
       const link = document.createElement("a");
-      link.href = url;
+      link.href = canonicalMediaUrl(url);
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = "Look Up Authentication Record";
@@ -801,7 +810,7 @@
         value = opponentIdentity({ ...record, opponent: sourceValue });
       } else if (field.url && !playerField) {
         value = document.createElement("a");
-        value.href = field.url === record.videoUrl ? sourceVideoUrl(record) : field.url;
+        value.href = field.url === record.videoUrl ? sourceVideoUrl(record) : canonicalMediaUrl(field.url);
         value.target = "_blank";
         value.rel = "noopener noreferrer";
         value.textContent = /Authentication Record URL$/.test(field.label) ? "Look Up Authentication Record" : `${field.value || "Open video"} ↗`;
@@ -1029,7 +1038,7 @@
     }
     for (const source of story?.sources || []) {
       const approvedArtifactEvidence = record.inventoryId === 50 && [
-        "https://bostnmike.github.io/marchand-puck-images/images/pucks/50/coa.webp",
+        "https://media.tlpt.org/images/pucks/50/coa.webp",
         "https://www.espn.com/nhl/game/_/gameId/310502015/bruins-flyers"
       ].includes(source.url);
       const approvedRescheduleSource = record.inventoryId === 705 && source.url === "https://www.boston.com/things-to-do/events/bruins-bringing-the-fight-to-cancer-and-the-carolina-hurricanes/";
