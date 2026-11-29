@@ -68,6 +68,7 @@ assert.doesNotMatch(filmRoom, /WnWQ9UaJ4LY/, 'Superseded Elusive RSVP upload mus
 assert.doesNotMatch(filmRoom, /9Cmli_tTMSg/, 'Superseded Roadshow upload must not return');
 assert.doesNotMatch(read('data/gallery-norm.json'), /9Cmli_tTMSg/, 'Gallery must reference the revised Roadshow upload');
 for (const [file, expected] of Object.entries({
+  'donk-fish-redux-thumbnail.jpg':'905818817aa91f0047d14e1cc02730705da99fdb77ebee5df5bae45753604990',
   'membership-drive-thumbnail.jpg':'58a2481112b679f49923f1f24f5e03d795f03ccc82b9da114957ca2cce62d55b',
   'norm-the-magnificent-thumbnail.jpg':'3e5405ef22c372d133e1e702b5d6f6439c00de86a22c5b2d62f3775495cdba01',
   'date-derby-thumbnail.jpg':'57d7917ad11b43fe2e356fe3e18e76f2f015951bf207dc5fdb1500fc4b506eac',
@@ -192,6 +193,7 @@ for (const [slug, duration] of [['the-games-afoot',36],['bad-beat-hotline',30],[
   }
 }
 const youtubeFilms = [
+  ['donk-fish-redux','9YHUDUVFt0k'],
   ['membership-drive','ixy9t1rWkuU'],
   ['norm-the-magnificent','Lhgxmhda6tA'],
   ['date-derby','6d7UOcH82S0'],
@@ -263,7 +265,7 @@ for (const match of notificationTimes) {
   assert.ok(start >= previous && end > start && end <= 40);
   previous = end;
 }
-assert.equal((filmRoom.match(/<iframe\b/g) || []).length, youtubeFilms.length + 8, 'All approved RSVP films plus all eight original YouTube embeds');
+assert.equal((filmRoom.match(/<iframe\b/g) || []).length, youtubeFilms.length + 8, 'All approved films plus all eight original YouTube embeds');
 for (const id of ['gnI9KnFmrgE','hVs41qBEIHo','RPCM5CLNBjk','F_UJsj1uC5s','4pB0mVtyt7Q','OB-hhe60nKs','KA3Nq_AMuY4','A5LBbTMEYCY'])
   assert.ok(filmRoom.includes('https://www.youtube.com/embed/'+id), 'Retain original film: '+id);
 assert.ok(filmRoom.includes('https://x.com/i/status/2011230641132835019'));
