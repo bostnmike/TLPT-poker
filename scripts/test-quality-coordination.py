@@ -30,12 +30,14 @@ def coordination_errors(pipeline, quality):
     for text in (pipeline, quality):
         require("ref: ${{ github.sha }}" in text, "checkout must pin source, never moving main")
         for command in ["bash scripts/run-data-build.sh", "bash scripts/run-quality-gates.sh",
-                        "node scripts/build-gallery-manifest.mjs", "python scripts/package-site.py",
+                        "node scripts/build-gallery-manifest.mjs", "bash scripts/check-built-site-source.sh",
+                        "python scripts/package-site.py",
                         "python scripts/browser-ci.py functional"]:
             require(text.count(command) == 1, f"exactly one canonical step required: {command}")
         require(text.find("bash scripts/run-data-build.sh") < text.find("bash scripts/run-quality-gates.sh") <
-                text.find("python scripts/package-site.py") < text.find("python scripts/browser-ci.py functional"),
-                "build, validation, packaging and browser checks must stay ordered")
+                text.find("bash scripts/check-built-site-source.sh") < text.find("python scripts/package-site.py") <
+                text.find("python scripts/browser-ci.py functional"),
+                "build, validation, generated-source verification, packaging and browser checks must stay ordered")
         require("pnpm install --frozen-lockfile --ignore-scripts" in text and
                 "python scripts/browser-ci.py prepare" in text,
                 "browser dependencies must be locked and available")
@@ -72,17 +74,25 @@ def coordination_errors(pipeline, quality):
                 'node scripts/cloudflare-release.mjs seal --root . --source' in text and
                 'node scripts/cloudflare-release.mjs verify --root . --source' in text,
                 "both static packages must be checked before and after browser tests")
-    require(pipeline.find("python scripts/browser-ci.py functional") < pipeline.find("git push origin HEAD:main") <
-            pipeline.find("uses: actions/upload-artifact@cf430"), "never commit/upload before tests")
-    require(pipeline.find("python scripts/browser-ci.py visual") < pipeline.find("git push origin HEAD:main"),
-            "visual failures must block publishing")
+    require(pipeline.find("python scripts/browser-ci.py functional") <
+            pipeline.find("python scripts/browser-ci.py visual") <
+            pipeline.find('git ls-remote --exit-code origin refs/heads/main | cut -f1') <
+            pipeline.find("uses: actions/upload-artifact@cf430"),
+            "only browser-tested artifacts from current main may upload")
+    require("contents: write" not in pipeline + quality and
+            "git push" not in pipeline + quality and "git commit" not in pipeline + quality and
+            pipeline.count("persist-credentials: false") == 2 and
+            quality.count("persist-credentials: false") == 1,
+            "the release publisher must not be able to write source or generated files to GitHub")
     require(pipeline.count('node scripts/cloudflare-release.mjs head --expected-head "$EXPECTED_SHA"') == 3 and
             'git ls-remote --exit-code origin refs/heads/main | cut -f1' in pipeline and
             'if [ "$CURRENT_SHA" != "$SOURCE_SHA" ]; then' in pipeline,
-            "stale revisions must be checked at commit and deployment")
+            "stale revisions must be checked before upload and deployment")
     require('fetch-depth: 1' in pipeline and 'fetch-depth: 0' not in pipeline and
             'git fetch' not in pipeline, "release checkout must not download full history")
-    require("needs.build.outputs.built_sha" in pipeline, "deployment head guard must use tested generated commit")
+    require(pipeline.count("ref: ${{ github.sha }}") == 2 and
+            pipeline.count("EXPECTED_SHA: ${{ github.sha }}") == 3,
+            "both checkouts and all deployment head guards must use the same tested source")
     require('node scripts/cloudflare-release.mjs live --root checked-release --source "$SOURCE_SHA"' in pipeline,
             "production release must be verified")
     require(not any(x in pipeline.split("\n  replace_superseded:")[0] + quality for x in
@@ -170,16 +180,18 @@ class ReleaseTests(unittest.TestCase):
             ("python scripts/browser-ci.py prepare", "echo skipped-setup"),
             ("runs-on: ubuntu-24.04", "runs-on: ubuntu-latest"),
             ("bash scripts/run-quality-gates.sh", "echo skipped"),
+            ("bash scripts/check-built-site-source.sh", "echo unchecked-source"),
             ('node scripts/cloudflare-release.mjs head --expected-head "$EXPECTED_SHA"', 'echo unchecked'),
             ("cancel-in-progress: false", "cancel-in-progress: true"),
             ("cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0", "echo skipped"),
             ('      - "media/**"\n', ""),
-            ("git push origin HEAD:main", "git push --force origin HEAD:main"),
+            ('echo "ready=true"', 'git push origin HEAD:main\n          echo "ready=true"'),
+            ("EXPECTED_SHA: ${{ github.sha }}", "EXPECTED_SHA: main"),
         ]:
             with self.subTest(regression=before):
                 self.assertTrue(coordination_errors(self.pipeline.replace(before, after), self.quality))
 
-    def test_shallow_publication_preserves_head_and_push_guards(self):
+    def test_shallow_publication_requires_committed_outputs_and_current_source(self):
         # Exercise real Git against disposable local repos, never GitHub/main.
         with tempfile.TemporaryDirectory(prefix='tlpt-shallow-release-') as directory:
             root = Path(directory)
@@ -193,6 +205,12 @@ class ReleaseTests(unittest.TestCase):
             git(root, 'init', '--bare', str(remote))
             git(root, 'init', '-b', 'main', str(author))
             git(author, 'remote', 'add', 'origin', remote.as_uri())
+            (author / 'scripts').mkdir()
+            source_check = 'scripts/check-built-site-source.sh'
+            (author / source_check).write_bytes((ROOT / source_check).read_bytes())
+            (author / 'generated.txt').write_text('checked-in output')
+            (author / '.gitignore').write_text('/.site-release/\n')
+            git(author, 'add', 'scripts', 'generated.txt', '.gitignore')
             for version in range(3):
                 (author / 'source.txt').write_text(str(version))
                 git(author, 'add', 'source.txt')
@@ -210,26 +228,32 @@ class ReleaseTests(unittest.TestCase):
                 return git(release, 'ls-remote', '--exit-code', 'origin', 'refs/heads/main').stdout.split()[0]
 
             self.assertEqual(remote_head(), source_sha)
-            (release / 'generated.txt').write_text('tested output')
-            git(release, 'add', 'generated.txt')
-            git(release, 'commit', '-m', 'Tested generated output')
-            git(release, 'push', 'origin', 'HEAD:main')
-            tested_sha = git(release, 'rev-parse', 'HEAD').stdout.strip()
-            self.assertEqual(remote_head(), tested_sha)
-            self.assertNotEqual(remote_head(), source_sha, 'An obsolete source must not publish')
+            (release / '.site-release').mkdir()
+            (release / '.site-release/index.html').write_text('<p>Checked package</p>')
 
-            # A writer arriving after the head check must still defeat our push.
-            self.assertEqual(remote_head(), tested_sha)
-            git(author, 'pull', '--ff-only', 'origin', 'main')
+            def check_source():
+                return subprocess.run(['bash', source_check], cwd=release, text=True, capture_output=True)
+
+            self.assertEqual(check_source().returncode, 0, 'Ignored package files may be built')
+            (release / 'generated.txt').write_text('stale tracked output')
+            self.assertNotEqual(check_source().returncode, 0)
+            git(release, 'add', 'generated.txt')
+            self.assertNotEqual(check_source().returncode, 0, 'Staged changes still differ from the checked commit')
+            git(release, 'restore', '--source=HEAD', '--staged', '--worktree', 'generated.txt')
+            (release / 'new-parsed-event.json').write_text('{}')
+            missing_output = check_source()
+            self.assertNotEqual(missing_output.returncode, 0)
+            self.assertIn('new-parsed-event.json', missing_output.stderr)
+            self.assertIn('commit the generated updates in the same PR', missing_output.stderr)
+            (release / 'new-parsed-event.json').unlink()
+            self.assertEqual(check_source().returncode, 0)
+
+            # A newer source after the build must still block the stale release.
             (author / 'source.txt').write_text('newer source')
             git(author, 'commit', '-am', 'Concurrent update')
             git(author, 'push', 'origin', 'HEAD:main')
-            concurrent_sha = remote_head()
-            self.assertNotEqual(concurrent_sha, tested_sha)
-            (release / 'generated.txt').write_text('stale output')
-            git(release, 'commit', '-am', 'Stale generated output')
-            self.assertNotEqual(git(release, 'push', 'origin', 'HEAD:main', check=False).returncode, 0)
-            self.assertEqual(remote_head(), concurrent_sha, 'Concurrent work must remain untouched')
+            self.assertNotEqual(remote_head(), source_sha, 'An obsolete source must not publish')
+            self.assertEqual(git(release, 'rev-parse', 'HEAD').stdout.strip(), source_sha)
 
     def test_single_manifest_writer(self):
         diagnostic = (ROOT / ".github/workflows/build-gallery-manifest.yml").read_text()
@@ -271,8 +295,8 @@ class ReleaseTests(unittest.TestCase):
     def test_generated_shell_uses_single_guarded_publisher(self):
         runner = (ROOT / 'scripts/run-data-build.sh').read_text()
         self.assertEqual(runner.count('scripts/build-site-shell.py'), 1)
-        self.assertIn('from scripts.site_components import PAGES', self.pipeline)
-        self.assertIn('git add app.js style.css', self.pipeline)
+        for workflow in (self.pipeline, self.quality):
+            self.assertEqual(workflow.count('bash scripts/check-built-site-source.sh'), 1)
         self.assertIn('synchronize(check=True)', (ROOT / 'scripts/package-site.py').read_text())
         diagnostic = (ROOT / '.github/workflows/rotate-shared-css-cache.yml').read_text()
         self.assertNotIn('git push', diagnostic)

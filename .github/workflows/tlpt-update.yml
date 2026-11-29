@@ -56,7 +56,7 @@ on:
       - "!images/fw/gallery-manifest.json"
   workflow_dispatch:
 
-# One generated-data/manifest writer and one ordered production publisher.
+# One ordered production publisher for checked source.
 concurrency:
   group: tlpt-data-pipeline-main
   cancel-in-progress: false
@@ -66,12 +66,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    permissions:
-      contents: write
     outputs:
-      built_sha: ${{ steps.publish.outputs.built_sha }}
-      ready: ${{ steps.publish.outputs.ready }}
-      superseded: ${{ steps.publish.outputs.superseded }}
+      ready: ${{ steps.release.outputs.ready }}
+      superseded: ${{ steps.release.outputs.superseded }}
     steps:
       - name: Checkout exact source revision
         uses: actions/checkout@v7
@@ -79,6 +76,7 @@ jobs:
           ref: ${{ github.sha }}
           # The release uses this snapshot, never historical branches or tags.
           fetch-depth: 1
+          persist-credentials: false
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
@@ -121,6 +119,8 @@ jobs:
       - name: Run complete TLPT quality gates
         id: quality
         run: bash scripts/run-quality-gates.sh
+      - name: Verify generated files were committed in the approved change
+        run: bash scripts/check-built-site-source.sh
       - name: Package public files only
         run: python scripts/package-site.py
       - name: Build and seal the approved registration package
@@ -161,8 +161,9 @@ jobs:
         run: node scripts/cloudflare-release.mjs verify --root . --source "$SOURCE_SHA"
         env:
           SOURCE_SHA: ${{ github.sha }}
-      - name: Commit tested generated outputs without rebasing or rebuilding
-        id: publish
+      - name: Check current main before retaining the tested packages
+        id: release
+        shell: bash
         env:
           SOURCE_SHA: ${{ github.sha }}
         run: |
@@ -173,35 +174,9 @@ jobs:
             echo "superseded=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/parsed/events/
-          git add data/generated/event-history.json
-          git add data/generated/stat-events.json data/generated/site-data.json
-          git add data/generated/validation-report.json data/generated/integrity-report.json
-          git add data/generated/knockouts-generated.json data/generated/knockouts.json
-          git add knockouts.json knockout-events-full.json knockout-name-map-full.json
-          git add images/fw/gallery-manifest.json
-          git add app.js style.css
-          # These regions/versions were generated and tested with this artifact.
-          python -c 'import subprocess; from scripts.site_components import PAGES; subprocess.run(["git", "add", "--", *PAGES], check=True)'
-          if ! git diff --cached --quiet; then
-            git commit -m "Rebuild tested TLPT data and gallery"
-            if ! git push origin HEAD:main; then
-              CURRENT_SHA=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
-              if [ "$CURRENT_SHA" != "$SOURCE_SHA" ]; then
-                echo "A concurrent update defeated the fast-forward push; checked output is retained locally and not deployed." >> "$GITHUB_STEP_SUMMARY"
-                echo "ready=false" >> "$GITHUB_OUTPUT"
-                echo "superseded=true" >> "$GITHUB_OUTPUT"
-                exit 0
-              fi
-              exit 1
-            fi
-          fi
-          echo "built_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "ready=true" >> "$GITHUB_OUTPUT"
       - name: Retain only the checked static packages and their sealed manifest
-        if: steps.publish.outputs.ready == 'true'
+        if: steps.release.outputs.ready == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tlpt-cloudflare-${{ github.sha }}
@@ -228,10 +203,10 @@ jobs:
       name: cloudflare-pages-production
       url: https://tlpt.org
     steps:
-      - name: Checkout the exact tested generated commit
+      - name: Checkout the exact tested source commit
         uses: actions/checkout@v7
         with:
-          ref: ${{ needs.build.outputs.built_sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 1
           persist-credentials: false
       - uses: actions/setup-node@v7
@@ -254,7 +229,7 @@ jobs:
         run: node scripts/cloudflare-release.mjs head --expected-head "$EXPECTED_SHA"
         env:
           GH_TOKEN: ${{ github.token }}
-          EXPECTED_SHA: ${{ needs.build.outputs.built_sha }}
+          EXPECTED_SHA: ${{ github.sha }}
       - name: Verify existing Cloudflare projects and domain bindings
         if: steps.head.outputs.current == 'true'
         run: node scripts/cloudflare-release.mjs preflight --root checked-release --source "$SOURCE_SHA"
@@ -277,7 +252,7 @@ jobs:
         run: node scripts/cloudflare-release.mjs head --expected-head "$EXPECTED_SHA"
         env:
           GH_TOKEN: ${{ github.token }}
-          EXPECTED_SHA: ${{ needs.build.outputs.built_sha }}
+          EXPECTED_SHA: ${{ github.sha }}
       - name: Publish the checked registration package
         id: registration_site
         if: steps.registration_head.outputs.current == 'true'
@@ -294,7 +269,7 @@ jobs:
         run: node scripts/cloudflare-release.mjs head --expected-head "$EXPECTED_SHA"
         env:
           GH_TOKEN: ${{ github.token }}
-          EXPECTED_SHA: ${{ needs.build.outputs.built_sha }}
+          EXPECTED_SHA: ${{ github.sha }}
       - name: Verify live receipts, runtime assets and both registration forms
         if: steps.final_head.outputs.current == 'true'
         env:

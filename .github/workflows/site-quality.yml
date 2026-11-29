@@ -75,8 +75,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
-          # Never move to a newer main commit while checking a completed rebuild.
+          # Check the PR merge snapshot or the explicitly dispatched revision.
           ref: ${{ github.sha }}
+          persist-credentials: false
 
       - name: Setup Python
         uses: actions/setup-python@v7
@@ -124,6 +125,8 @@ jobs:
       - name: Run complete TLPT quality gates
         id: quality
         run: bash scripts/run-quality-gates.sh
+      - name: Verify generated files were committed in the approved change
+        run: bash scripts/check-built-site-source.sh
 
       - name: Package and test the publishable artifact
         id: browser_checks

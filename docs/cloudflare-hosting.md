@@ -76,9 +76,13 @@ and Wrangler itself is version-pinned.
 
 Fresh GitHub main checks precede each of the two uploads and live verification.
 A superseded run skips the remaining publication and queues current main through
-all gates. A normal fast-forward-only bot commit may retain tested generated
-outputs; the manifest still identifies the exact input source, not an untested
-rebuild. Accepted upload alone is insufficient: main/www receipts and runtime
+all gates. Generated data, reports, gallery manifest and site bundles are included
+in the approved PR. Prepare them on the topic branch with
+`bash scripts/run-data-build.sh`, `node scripts/build-gallery-manifest.mjs` and
+`bash scripts/run-quality-gates.sh`. Both PR and main checks rebuild and require
+the checkout to match the committed source, including new generated files.
+The site publisher has read-only GitHub access. Accepted upload alone is
+insufficient: main/www receipts and runtime
 asset hashes plus both registration forms/shared assets must verify. Delivery
 propagation is polled at most six times, ten seconds apart; this does not retry
 quality assertions, builds or uploads. Save the workflow's verified release receipt.
@@ -133,7 +137,8 @@ new content. The bot explicitly dispatches the existing main publisher because a
 GITHUB_TOKEN merge does not itself trigger push workflows. The queue has no
 Cloudflare credential, bypass route or direct production deploy. Its success means
 the checked publisher was queued, not that the live deployment finished; require
-the ordinary verified release receipt. No repository protection settings change.
+the ordinary verified release receipt. The bot merges through GitHub's ordinary PR
+merge API and needs no branch-protection exception.
 
 `stage-approved-media.yml` provides the missing external-media step. After content
 approval, dispatch it on `main` with full immutable site and image-library commit

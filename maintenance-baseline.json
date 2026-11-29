@@ -23,6 +23,7 @@
     "cacheRotationWorkflow": ".github/workflows/rotate-shared-css-cache.yml",
     "cloudflarePagesConfig": "cloudflare-pages.json",
     "cloudflareReleaseVerifier": "scripts/cloudflare-release.mjs",
+    "builtSourceCheck": "scripts/check-built-site-source.sh",
     "cloudflareHostingProcedure": "docs/cloudflare-hosting.md",
     "approvedMediaWorkflow": ".github/workflows/stage-approved-media.yml",
     "approvedPublicationQueue": ".github/workflows/publish-approved.yml"
@@ -55,6 +56,7 @@
     "python scripts/browser-ci.py visual",
     "python -m pip install --requirement requirements-quality.txt",
     "bash scripts/run-quality-gates.sh",
+    "bash scripts/check-built-site-source.sh",
     "node --test registration-domain/tests/*.test.mjs",
     "node registration-domain/build-cloudflare.mjs .registration-release",
     "node scripts/cloudflare-release.mjs seal --root . --source",
@@ -67,6 +69,7 @@
     "python scripts/browser-ci.py visual": 1,
     "python -m pip install --requirement requirements-quality.txt": 1,
     "bash scripts/run-quality-gates.sh": 1,
+    "bash scripts/check-built-site-source.sh": 1,
     "node --test registration-domain/tests/*.test.mjs": 1,
     "node registration-domain/build-cloudflare.mjs .registration-release": 1,
     "node scripts/cloudflare-release.mjs seal --root . --source": 1,
