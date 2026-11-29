@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="images/site/apple-touch-icon.png">
 
   <link rel="stylesheet" href="style.css?v=c987e0ecc25ddcb2" />
-  <link rel="stylesheet" href="register.css?v=da33935f98b8d16d" />
+  <link rel="stylesheet" href="register.css?v=126a68c905ef05e8" />
   <link rel="stylesheet" href="site-tail.css?v=f8719564073af1ab" />
   <link rel="stylesheet" href="ux-convergence.css?v=6638a46c06139cb3" />
 </head>
@@ -296,12 +296,33 @@
     </form>
 
     <section class="register-confirmation" id="register-confirmation" aria-labelledby="register-confirmation-title" hidden>
-      <span class="register-confirmation-icon" aria-hidden="true">✓</span>
-      <span class="page-kicker">Registration received</span>
-      <h2 id="register-confirmation-title">The books are being reviewed.</h2>
-      <p>Your file is on The Boss’s desk. BostnMike (aka The Commish) will review your details and confirm whether you’re officially “A Friend of Ours.” Until then, consider yourself a promising associate.</p>
-      <p>Once you get the nod, he’ll create your player identity, prepare your avatar, and add you to the roster before your first official appearance.</p>
-      <p class="register-confirmation-joke">No ring-kissing, blood oaths or saint burning required.<br />A timely RSVP wouldn’t hurt.</p>
+      <div class="register-confirmation-main">
+        <figure class="register-confirmation-norm">
+          <img src="images/site/norm-registration-red-tracksuit.webp" width="512" height="768" loading="lazy" decoding="async" alt="Cartoon Norm in a red tracksuit, white sneakers, and gold pinky rings" />
+          <figcaption>Norm’s keeping an eye on the books.</figcaption>
+        </figure>
+        <div class="register-confirmation-copy">
+          <span class="register-confirmation-icon" aria-hidden="true">✓</span>
+          <span class="page-kicker">Registration received</span>
+          <h2 id="register-confirmation-title">The books are being reviewed.</h2>
+          <p>Your file is on The Boss’s desk. BostnMike (aka The Commish) will review your details and confirm whether you’re officially “A Friend of Ours.” Until then, consider yourself a promising associate.</p>
+          <p>Once you get the nod, he’ll create your player identity, prepare your avatar, and add you to the roster before your first official appearance.</p>
+          <p class="register-confirmation-joke">No ring-kissing, blood oaths or saint burning required.<br />A timely RSVP wouldn’t hurt.</p>
+        </div>
+      </div>
+      <section class="register-app-download" aria-labelledby="register-app-title">
+        <a class="register-app-qr" href="https://tlpt-rsvp.tlpt-bostnmike.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open the public TLPT RSVP app">
+          <img src="images/site/tlpt-rsvp-qr.png" width="240" height="240" loading="lazy" decoding="async" alt="Scan with your phone to open TLPT RSVP" />
+        </a>
+        <div class="register-app-copy">
+          <span class="page-kicker">Your next move</span>
+          <h3 id="register-app-title">Put the Yellow Chip on Your Phone.</h3>
+          <p>Get the TLPT RSVP app for game invitations and your In, Maybe, or Out. The pinky rings are optional.</p>
+          <a class="btn btn-primary register-app-link" href="https://tlpt-rsvp.tlpt-bostnmike.workers.dev/" target="_blank" rel="noopener noreferrer">Get the RSVP App <span aria-hidden="true">↗</span></a>
+          <p class="register-app-install">On your phone? Open the app, then tap <strong>Add to Home Screen</strong>. <a href="rsvp-app.html" target="_blank" rel="noopener noreferrer">See the installation guide<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+          <p class="register-app-pending">You can install it now. Your name will appear after The Commish approves your file and adds you to the roster. No borrowing somebody else’s identity.</p>
+        </div>
+      </section>
       <a class="btn" href="index.html">Return to TLPT Home</a>
     </section>
   </section>

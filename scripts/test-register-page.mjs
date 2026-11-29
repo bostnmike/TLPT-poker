@@ -88,6 +88,18 @@ assert.match(page, /BostnMike \(aka The Commish\) will review your details and c
 assert.match(page, /Until then, consider yourself a promising associate\./);
 assert.match(page, /Once you get the nod, he’ll create your player identity, prepare your avatar, and add you to the roster before your first official appearance\./);
 assert.match(page, /No ring-kissing, blood oaths or saint burning required\.<br \/>A timely RSVP wouldn’t hurt\./);
+const confirmationMarkup = page.match(/<section class="register-confirmation"[\s\S]*?<\/main>/)?.[0] || "";
+assert.match(confirmationMarkup, /id="register-confirmation"[^>]*hidden/);
+assert.match(confirmationMarkup, /src="images\/site\/norm-registration-red-tracksuit\.webp"[^>]+alt="Cartoon Norm in a red tracksuit, white sneakers, and gold pinky rings"/);
+assert.match(confirmationMarkup, /src="images\/site\/tlpt-rsvp-qr\.png"/);
+assert.match(confirmationMarkup, /href="https:\/\/tlpt-rsvp\.tlpt-bostnmike\.workers\.dev\/"/);
+assert.match(confirmationMarkup, /Get the RSVP App/);
+assert.match(confirmationMarkup, /Add to Home Screen/);
+assert.match(confirmationMarkup, /href="rsvp-app\.html" target="_blank" rel="noopener noreferrer"/);
+assert.match(confirmationMarkup, /Your name will appear after The Commish approves your file and adds you to the roster\./);
+assert.doesNotMatch(confirmationMarkup, /autoplay|<iframe|<video|<audio|commish=|private.*key/i);
+assert.ok(fs.existsSync(path.join(root, 'images/site/norm-registration-red-tracksuit.webp')));
+assert.ok(fs.existsSync(path.join(root, 'images/site/tlpt-rsvp-qr.png')));
 assert.match(style, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
 
 const nav = page.match(/<nav class="nav">([\s\S]*?)<\/nav>/)?.[1] || "";
