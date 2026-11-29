@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "accountId": "4d5ea071300fa71b8fa947c06d8ba314",
+  "branch": "main",
+  "wranglerVersion": "4.158.0",
+  "projects": {
+    "main": {"name": "tlpt-site", "directory": ".site-release", "hosts": ["tlpt.org", "www.tlpt.org"]},
+    "registration": {"name": "tlpt-registration", "directory": ".registration-release", "hosts": ["register.tlpt.org"]}
+  }
+}

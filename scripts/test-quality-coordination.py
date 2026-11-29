@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression guards: only a checked, immutable artifact may reach Pages."""
+"""Regression guards: only checked immutable packages may reach Cloudflare."""
 import re
 import json
 import unittest
@@ -53,20 +53,38 @@ def coordination_errors(pipeline, quality):
         require('python scripts/report-release-failure.py' in text, 'failures must distinguish setup from site checks')
     require("needs: build" in pipeline.split("\n  deploy:")[-1], "deployment must wait for all checks")
     require("if: needs.build.outputs.ready == 'true'" in pipeline, "obsolete builds must not publish")
-    require("uses: actions/upload-pages-artifact@v5" in pipeline and
-            "uses: actions/deploy-pages@v5" in pipeline, "Pages must use the checked artifact")
+    require("actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9" in pipeline and
+            "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333" in pipeline,
+            "Cloudflare must receive this run's immutable checked artifact")
+    require(pipeline.count("cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0") == 2,
+            "both static projects must use the pinned official publisher")
+    require('pages deploy checked-release/.site-release --project-name tlpt-site --branch main' in pipeline and
+            'pages deploy checked-release/.registration-release --project-name tlpt-registration --branch main' in pipeline,
+            "only the two packaged existing Cloudflare projects may publish")
+    require('name: cloudflare-pages-production' in pipeline and
+            'secrets.CF_PAGES_API_TOKEN' in pipeline and
+            'pages: write' not in pipeline and 'id-token: write' not in pipeline and
+            'deploy-pages' not in pipeline and 'upload-pages-artifact' not in pipeline,
+            "obsolete GitHub Pages publication must be retired")
+    for text in (pipeline, quality):
+        require('node registration-domain/build-cloudflare.mjs .registration-release' in text and
+                'node --test registration-domain/tests/*.test.mjs' in text and
+                'node scripts/cloudflare-release.mjs seal --root . --source' in text and
+                'node scripts/cloudflare-release.mjs verify --root . --source' in text,
+                "both static packages must be checked before and after browser tests")
     require(pipeline.find("python scripts/browser-ci.py functional") < pipeline.find("git push origin HEAD:main") <
-            pipeline.find("uses: actions/upload-pages-artifact"), "never commit/upload before tests")
+            pipeline.find("uses: actions/upload-artifact@cf430"), "never commit/upload before tests")
     require(pipeline.find("python scripts/browser-ci.py visual") < pipeline.find("git push origin HEAD:main"),
             "visual failures must block publishing")
-    require('test "$CURRENT_SHA" = "$EXPECTED_SHA"' in pipeline and
+    require(pipeline.count('node scripts/cloudflare-release.mjs head --expected-head "$EXPECTED_SHA"') == 3 and
             'git ls-remote --exit-code origin refs/heads/main | cut -f1' in pipeline and
             'if [ "$CURRENT_SHA" != "$SOURCE_SHA" ]; then' in pipeline,
             "stale revisions must be checked at commit and deployment")
     require('fetch-depth: 1' in pipeline and 'fetch-depth: 0' not in pipeline and
             'git fetch' not in pipeline, "release checkout must not download full history")
     require("needs.build.outputs.built_sha" in pipeline, "deployment head guard must use tested generated commit")
-    require("release.json?revision=$SOURCE_SHA" in pipeline, "production release must be verified")
+    require('node scripts/cloudflare-release.mjs live --root checked-release --source "$SOURCE_SHA"' in pipeline,
+            "production release must be verified")
     require(not any(x in pipeline.split("\n  replace_superseded:")[0] + quality for x in
                     ["continue-on-error:", "always()", "|| true", "git reset --hard", "--force", "git rebase"]),
             "failures cannot be hidden and checked content cannot be rebased/replaced")
@@ -75,8 +93,15 @@ def coordination_errors(pipeline, quality):
             "replacement requires an explicit superseded result, never a failed test")
     require('gh workflow run tlpt-update.yml --repo "$GITHUB_REPOSITORY" --ref main' in pipeline,
             "superseded releases must queue current main through all original gates")
-    require("if: steps.head.outputs.current == 'true'" in pipeline,
-            "head check must explicitly authorize both deployment and verification")
+    require("if: steps.head.outputs.current == 'true'" in pipeline and
+            "if: steps.registration_head.outputs.current == 'true'" in pipeline and
+            "if: steps.final_head.outputs.current == 'true'" in pipeline,
+            "fresh main checks must authorize each publication and live verification")
+    require('node scripts/cloudflare-release.mjs preflight --root checked-release' in pipeline and
+            'node scripts/cloudflare-release.mjs verify --root checked-release' in pipeline and
+            'node scripts/cloudflare-release.mjs live --root checked-release' in pipeline and
+            'node registration-domain/verify-live.mjs "$SOURCE_SHA"' in pipeline,
+            "existing project bindings, privacy, content and registration must be verified")
     require('".github/workflows/**"' not in pipeline + quality,
             "app workflow changes must not invoke the full public visual gate")
     return errors
@@ -97,6 +122,19 @@ class ReleaseTests(unittest.TestCase):
         runner = (ROOT / 'scripts/run-browser-gates.cjs').read_text()
         self.assertIn("'test-sunday-games-browser.cjs'", runner,
                       'Optional Sunday lifecycle must remain a required public-artifact check')
+
+    def test_cloudflare_transport_and_registration_owner(self):
+        registration = (ROOT / '.github/workflows/registration-checks.yml').read_text()
+        self.assertNotIn('\n  publish:', registration)
+        self.assertNotIn('git -C publisher push', registration)
+        self.assertNotIn('REGISTRATION_PUBLISH_SSH_KEY', registration)
+        config = json.loads((ROOT / 'cloudflare-pages.json').read_text())
+        self.assertEqual(config['accountId'], '4d5ea071300fa71b8fa947c06d8ba314')
+        self.assertEqual(config['projects']['main']['name'], 'tlpt-site')
+        self.assertEqual(config['projects']['registration']['name'], 'tlpt-registration')
+        self.assertEqual(config['branch'], 'main')
+        self.assertIn('node --test scripts/test-cloudflare-release.mjs',
+                      (ROOT / 'scripts/run-quality-gates.sh').read_text())
 
     def test_visual_gate_keeps_review_and_coverage_contract(self):
         config = (ROOT / 'tests/visual/playwright.config.cjs').read_text()
@@ -132,9 +170,9 @@ class ReleaseTests(unittest.TestCase):
             ("python scripts/browser-ci.py prepare", "echo skipped-setup"),
             ("runs-on: ubuntu-24.04", "runs-on: ubuntu-latest"),
             ("bash scripts/run-quality-gates.sh", "echo skipped"),
-            ('test "$CURRENT_SHA" = "$EXPECTED_SHA"', 'echo unchecked'),
+            ('node scripts/cloudflare-release.mjs head --expected-head "$EXPECTED_SHA"', 'echo unchecked'),
             ("cancel-in-progress: false", "cancel-in-progress: true"),
-            ("actions/deploy-pages@v5", "echo skipped"),
+            ("cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0", "echo skipped"),
             ('      - "media/**"\n', ""),
             ("git push origin HEAD:main", "git push --force origin HEAD:main"),
         ]:

@@ -3,6 +3,8 @@
 /node_modules/
 /.site-release/
 /.registration-release/
+/.cloudflare-release.json
+/checked-release/
 /browser-results/
 # Disposable local metadata; keep design-assets visible and untouched.
 .DS_Store

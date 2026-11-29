@@ -40,6 +40,10 @@ on:
       - ".github/workflows/site-quality.yml"
       - ".github/workflows/tlpt-update.yml"
       - ".github/workflows/quality-routing.yml"
+      - "registration-domain/**"
+      - "cloudflare-pages.json"
+      - "docs/cloudflare-hosting.md"
+      - ".github/workflows/registration-checks.yml"
       - "requirements-quality.txt"
       - "package.json"
       - "pnpm-lock.yaml"
@@ -117,6 +121,13 @@ jobs:
         run: bash scripts/run-quality-gates.sh
       - name: Package public files only
         run: python scripts/package-site.py
+      - name: Build and seal the approved registration package
+        run: |
+          node --test registration-domain/tests/*.test.mjs
+          node registration-domain/build-cloudflare.mjs .registration-release
+          node scripts/cloudflare-release.mjs seal --root . --source "$SOURCE_SHA"
+        env:
+          SOURCE_SHA: ${{ github.sha }}
       - name: Test the actual publishable artifact on desktop, tablet and mobile
         id: browser_checks
         timeout-minutes: 12
@@ -141,6 +152,10 @@ jobs:
           path: browser-results/
           retention-days: 14
           if-no-files-found: ignore
+      - name: Reject changed packages after all browser checks
+        run: node scripts/cloudflare-release.mjs verify --root . --source "$SOURCE_SHA"
+        env:
+          SOURCE_SHA: ${{ github.sha }}
       - name: Commit tested generated outputs without rebasing or rebuilding
         id: publish
         env:
@@ -180,60 +195,119 @@ jobs:
           fi
           echo "built_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "ready=true" >> "$GITHUB_OUTPUT"
-      - name: Retain tested public artifact
+      - name: Retain only the checked static packages and their sealed manifest
         if: steps.publish.outputs.ready == 'true'
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: .site-release
+          name: tlpt-cloudflare-${{ github.sha }}
+          path: |
+            .site-release/
+            .registration-release/
+            .cloudflare-release.json
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 0
           retention-days: 7
 
   deploy:
-    name: Publish tested website
+    name: Publish checked artifacts to Cloudflare
     needs: build
     if: needs.build.outputs.ready == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     permissions:
       contents: read
-      pages: write
-      id-token: write
     outputs:
-      superseded: ${{ steps.head.outputs.superseded }}
+      superseded: ${{ steps.head.outputs.superseded == 'true' || steps.registration_head.outputs.superseded == 'true' || steps.final_head.outputs.superseded == 'true' }}
     environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      name: cloudflare-pages-production
+      url: https://tlpt.org
     steps:
-      - name: Reject an obsolete release before deployment
+      - name: Checkout the exact tested generated commit
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.build.outputs.built_sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Download this run's checked packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tlpt-cloudflare-${{ github.sha }}
+          path: checked-release
+      - name: Verify package provenance, privacy and exact bytes
+        run: node scripts/cloudflare-release.mjs verify --root checked-release --source "$SOURCE_SHA"
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+      - name: Reject an obsolete release before main-site publication
         id: head
+        run: node scripts/cloudflare-release.mjs head --expected-head "$EXPECTED_SHA"
         env:
           GH_TOKEN: ${{ github.token }}
           EXPECTED_SHA: ${{ needs.build.outputs.built_sha }}
-        run: |
-          CURRENT_SHA=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
-          if [ "$CURRENT_SHA" != "$EXPECTED_SHA" ]; then
-            echo "A newer commit superseded this checked artifact; it will not deploy." >> "$GITHUB_STEP_SUMMARY"
-            echo "superseded=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          test "$CURRENT_SHA" = "$EXPECTED_SHA"
-          echo "current=true" >> "$GITHUB_OUTPUT"
-      - name: Deploy only the checked artifact
-        id: deployment
+      - name: Verify existing Cloudflare projects and domain bindings
         if: steps.head.outputs.current == 'true'
-        uses: actions/deploy-pages@v5
-      - name: Verify public release receipt
+        run: node scripts/cloudflare-release.mjs preflight --root checked-release --source "$SOURCE_SHA"
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PAGES_API_TOKEN }}
+      - name: Publish the checked main-site package
+        id: main_site
         if: steps.head.outputs.current == 'true'
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4
+        with:
+          apiToken: ${{ secrets.CF_PAGES_API_TOKEN }}
+          accountId: '4d5ea071300fa71b8fa947c06d8ba314'
+          wranglerVersion: '4.158.0'
+          packageManager: npm
+          command: pages deploy checked-release/.site-release --project-name tlpt-site --branch main --commit-hash ${{ github.sha }}
+      - name: Recheck main before registration publication
+        id: registration_head
+        if: steps.head.outputs.current == 'true'
+        run: node scripts/cloudflare-release.mjs head --expected-head "$EXPECTED_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ needs.build.outputs.built_sha }}
+      - name: Publish the checked registration package
+        id: registration_site
+        if: steps.registration_head.outputs.current == 'true'
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4
+        with:
+          apiToken: ${{ secrets.CF_PAGES_API_TOKEN }}
+          accountId: '4d5ea071300fa71b8fa947c06d8ba314'
+          wranglerVersion: '4.158.0'
+          packageManager: npm
+          command: pages deploy checked-release/.registration-release --project-name tlpt-registration --branch main --commit-hash ${{ github.sha }}
+      - name: Recheck the current source before live verification
+        id: final_head
+        if: steps.registration_head.outputs.current == 'true'
+        run: node scripts/cloudflare-release.mjs head --expected-head "$EXPECTED_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ needs.build.outputs.built_sha }}
+      - name: Verify live receipts, runtime assets and both registration forms
+        if: steps.final_head.outputs.current == 'true'
         env:
           SOURCE_SHA: ${{ github.sha }}
         run: |
-          for attempt in 1 2 3 4 5 6; do
-            if curl --fail --silent --show-error "https://tlpt.org/release.json?revision=$SOURCE_SHA" | python -c 'import json,os,sys; assert json.load(sys.stdin)["sourceRevision"] == os.environ["SOURCE_SHA"]'; then
-              echo "Verified https://tlpt.org at $SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
-            sleep 10
-          done
-          echo "Public release verification failed" >&2
-          exit 1
+          node scripts/cloudflare-release.mjs live --root checked-release --source "$SOURCE_SHA"
+          node registration-domain/verify-live.mjs "$SOURCE_SHA"
+      - name: Save the verified release receipt
+        if: steps.final_head.outputs.current == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cloudflare-publication-${{ github.sha }}
+          path: |
+            checked-release/publication-verification.json
+            checked-release/.cloudflare-release.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
 
   replace_superseded:
     name: Queue current main after a superseded release

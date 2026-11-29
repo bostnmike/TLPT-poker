@@ -16,7 +16,7 @@ and content hashes even before the main publisher commits generated HTML.
 Template, renderer and shared CSS/JS changes also trigger registration checks.
 The shared `style.css` hash is derived from `site-src/` when needed, so a
 source-only stylesheet edit does not leave this domain using a stale cache key.
-Source-section/manifest changes also trigger the normal registration publisher.
+Source-section/manifest changes also trigger the main gated publisher.
 `build-cloudflare.mjs` wraps that same build with a source-revision marker and
 the existing branded 404 page. Upload only its output directory to Cloudflare.
 No registration Worker or runtime database is needed.
@@ -24,8 +24,11 @@ No registration Worker or runtime database is needed.
 The existing registration tests and dual-domain verification remain mandatory.
 Publish the exact checked source to Cloudflare and verify both public registration
 addresses plus the shared CSS/JS. A successful source push alone is not completion.
-The old GitHub publisher is not the current host; CI reconnection is pending
-GitHub account reinstatement. Until then, use the checked local release procedure.
+The main TLPT pipeline builds, seals, tests and publishes both Cloudflare packages
+together. Activation requires its separate Pages-only environment credential and
+a verified complete main run. Registration checks are validation-only; the old
+GitHub satellite publisher is retired. The checked local procedure remains the
+fallback. See the hosting procedure for the exact credential and activation proof.
 The displayed contact address uses Cloudflare's documented per-address
 `<!--email_off-->` exemption so the root domain does not inject an email link
 and decoder script. Verification accepts the exact canonical root HTML or that
@@ -38,22 +41,11 @@ See https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfu
 
 ## Previous GitHub publisher — recovery reference only
 
-Do not use the old publisher or its hourly schedule as evidence of a Cloudflare
-release. Site Maintenance owns replacing/retiring that transport after account
-reinstatement while retaining all checks.
-
-The main repository's `REGISTRATION_PUBLISH_SSH_KEY` Actions secret holds a
-dedicated write deploy key restricted to `tlpt-registration`. The matching public
-key is registered there as **TLPT registration auto-publisher**. It cannot write
-to the main site, cashier, or other repositories. The key advances only the
-publisher's source-revision file; private key material never belongs in Git.
-To rotate it, replace that deploy key and Actions secret together.
-GitHub also removes keys created through GitHub CLI if its authorizing token is
-revoked; recreate this dedicated key and secret if that happens.
-
-The old manual **Publish registration** and hourly schedule read canonical
-`main` but publish only the former GitHub host. Do not point DNS back there.
-Shared assets still load directly from the main site and need no separate copy.
+Do not reactivate the old manual/hourly GitHub publisher or use it as evidence of
+a Cloudflare release. Main no longer writes a satellite source marker or reads
+`REGISTRATION_PUBLISH_SSH_KEY`; the historical repository/key is not part of the
+Cloudflare publication path. Do not rotate or reuse that legacy key for Pages.
+No DNS change is needed. Shared assets still load directly from the main site and need no separate copy.
 
 ## Intake and checks
 

@@ -25,6 +25,7 @@ echo "🧭 Verifying maintenance baseline..."
 echo "🔗 Testing rebuild and quality-gate coordination..."
 "$PYTHON_BIN" scripts/test-quality-coordination.py
 "$PYTHON_BIN" scripts/test-release-tools.py
+node --test scripts/test-cloudflare-release.mjs
 
 echo "💵 Testing event currency precision..."
 "$PYTHON_BIN" scripts/test-event-currency.py
