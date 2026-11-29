@@ -1,0 +1,40 @@
+name: Publish approved site change
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Content-approved same-repository pull request number
+        type: string
+        required: true
+      approved_head:
+        description: Exact approved head commit (40 lowercase characters)
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: tlpt-approved-publication-queue
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Wait for all checks, merge the approved head and queue the gated publisher
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVED_PR: ${{ inputs.pr_number }}
+          APPROVED_HEAD: ${{ inputs.approved_head }}
+        run: node scripts/publish-approved-pr.mjs "$APPROVED_PR" "$APPROVED_HEAD"
