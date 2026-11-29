@@ -392,6 +392,9 @@ EXPECTED_WORKFLOW_ACTIONS = {
         "actions/checkout@v7",
         "actions/setup-python@v7",
         "actions/setup-node@v7",
+        "actions/checkout@v7",
+        "actions/setup-node@v7",
+        "actions/setup-python@v7",
     ],
     "rotate-shared-css-cache.yml": [
         "actions/checkout@v7",
@@ -402,7 +405,7 @@ EXPECTED_WORKFLOW_ACTIONS = {
 EXPECTED_WORKFLOW_NODE_VERSIONS = {
     "build-gallery-manifest.yml": ["24"],
     "site-quality.yml": ["22"],
-    "tlpt-update.yml": ["22"],
+    "tlpt-update.yml": ["22", "22"],
     "rotate-shared-css-cache.yml": ["22"],
 }
 EXPECTED_PLAYER_STYLESHEET = asset_reference("player.css")

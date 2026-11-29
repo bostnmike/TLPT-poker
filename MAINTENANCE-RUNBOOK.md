@@ -15,12 +15,14 @@ GitHub's signed-in comparison with latest main merge
 `289947f452302ac65d5dfa83a9468c07a011f41a` showed zero changed files.
 Public content, shared player metadata and app endpoints remain unchanged.
 
-**Transition:** existing GitHub workflow files still contain the old GitHub
-Pages publishers. While the account is restricted, use checked local Cloudflare
-releases. Reconnect CI to the same Cloudflare projects with a separately approved,
-scoped CI credential after reinstatement; verify a complete release before
-calling that automation active. Do not restore DNS to GitHub Pages, reuse an
-interactive OAuth token as an Actions secret, or change app credentials.
+**Publishing automation:** the coordinated migration replaces GitHub Pages
+transport with the main gated Cloudflare Direct Upload workflow for both projects.
+It retains all existing quality gates and checked-artifact/stale-source guards;
+registration's old satellite publisher is retired. Activation requires the
+separate Pages-only environment secret and a complete successful main run with
+live receipts/forms/assets verified. See the hosting procedure for the exact
+contract and local fallback. Never restore DNS to GitHub Pages, copy interactive
+OAuth into Actions, or change app credentials.
 
 ## Marchand puck photo intake
 
@@ -113,27 +115,27 @@ The weekly runner and GitHub data pipeline already call both authoritative runne
 ### Rebuild coordination
 
 The **TLPT Data Pipeline** owns the site/data/media quality checks. Its existing
-GitHub Pages transport is historical and must be replaced before CI publication
-resumes. The current publication path is:
+GitHub Pages transport is historical. The Cloudflare publication path is:
 
 1. Shallow-check out the exact source commit (`fetch-depth: 1`); build data and the gallery manifest once.
 2. Run the complete static/data quality suite once.
 3. Package only public files and test that exact package in the browser.
 4. Preserve the exact checked artifact and source revision. When GitHub is
    available, commit generated outputs only with a normal fast-forward push.
-5. Upload that package to Cloudflare `tlpt-site`, build/upload the matching
-   registration satellite, and verify the public receipts and both form URLs.
+5. Seal both packages before browser checks, verify their immutability afterwards,
+   upload only the checked artifacts to Cloudflare `tlpt-site` and
+   `tlpt-registration`, and verify the public receipts, runtime assets and forms.
 
 Cloudflare production is a checked Direct Upload, never a raw source-directory
-upload. A source push is not a deployment. Any future CI deployment job requires the successful build job;
+upload. A source push is not a deployment. The CI deployment job requires the successful build job;
 failed data, browser, push or artifact steps cannot publish. The previous good
 site remains live. A new commit arriving during the build makes that build
-obsolete; it is explicitly not published. A second head check protects the
-deployment step. Do not force-push/rebase generated outputs or reset a checked
+obsolete; it is explicitly not published. Fresh head checks protect each upload and the final live verification. Do not force-push/rebase generated outputs or reset a checked
 release onto a moving branch. If a newer commit supersedes a run, the narrow
 replacement job dispatches current main through the complete original gates.
 It cannot rerun a failed assertion or deploy an obsolete artifact. Only that
-job has Actions-write permission; the publisher retains its existing permissions.
+job has Actions-write permission; the publisher has contents-read only and a
+main-only Pages environment credential, with no Pages/id-token GitHub permissions.
 
 The publisher does not need historical branches or tags. Before committing tested
 outputs, `git ls-remote` reads only main's current commit ID, without downloading
@@ -172,6 +174,11 @@ required.
 
 CI browser runs use `scripts/browser-ci.py` and the immutable official Playwright
 image in `tests/visual/environment.json`. The image matches the locked package and
+can also run on the [dedicated local Linux runner](docs/local-linux-checks.md)
+without GitHub access. This uses the same tests, references, fonts and thresholds;
+offline checks mount a frozen source/artifact copy read-only and have no network.
+Use the matching successful local report as a release gate, not a screenshot waiver.
+The immutable image
 contains its browsers/fonts/OS libraries; no per-run Ubuntu installation is needed.
 Only image downloads receive bounded retries. Failed assertions are never retried
 automatically, screenshot references never self-update, and both environment and
@@ -246,7 +253,8 @@ CI Chromium; screenshot references and comparison limits remain unchanged.
 Registration is now published to Cloudflare project `tlpt-registration` after
 validation, using `registration-domain/build-cloudflare.mjs`. The former
 GitHub satellite publisher/deploy key must not be mistaken for the live host.
-CI reconnection is pending GitHub reinstatement. A registration release
+The main workflow owns both checked static packages; registration checks no
+longer invoke the legacy marker/SSH publisher. A registration release
 is complete only when the expected content is verified at both
 `tlpt.org/register.html` and `register.tlpt.org`, including shared form CSS/JS.
 See `registration-domain/README.md` for recovery and key rotation. Cashier's
@@ -1207,7 +1215,7 @@ Cashier/RSVP feature behavior. An older isolated coffee503 lacks enough retained
 response/runtime evidence to assign a product root cause; strict assertions stay,
 with bounded diagnostics added by the app owner.
 
-Registration's satellite hourly recovery can publish a descendant of a pending
+The historical registration marker verifier can accept a descendant of a pending
 request after an unrelated app commit. Verification accepts that marker only if
 GitHub proves the expected SHA is its merge base with zero commits behind. Both
 registration pages, the root form and both shared form assets still match the
