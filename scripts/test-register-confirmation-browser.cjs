@@ -25,6 +25,15 @@ const output = process.env.TLPT_CONFIRMATION_SCREENSHOTS;
       await norm.scrollIntoViewIfNeeded();
       await norm.evaluate(img => img.decode());
       assert.deepEqual(await norm.evaluate(img => [img.naturalWidth,img.naturalHeight]), [512,768]);
+      const transparency = await norm.evaluate(img => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+        const context = canvas.getContext('2d');
+        context.drawImage(img,0,0);
+        return [[.15,.2],[.85,.2],[.05,.1],[.95,.95]].map(([x,y]) =>
+          context.getImageData(Math.floor(x*canvas.width),Math.floor(y*canvas.height),1,1).data[3]);
+      });
+      assert.deepEqual(transparency,[0,0,0,0], 'Norm cutout must have no dark painted or translucent backdrop');
       const qr = confirmation.locator('.register-app-qr img');
       if (width > 600) {
         await qr.scrollIntoViewIfNeeded();
