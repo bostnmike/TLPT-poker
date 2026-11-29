@@ -144,6 +144,9 @@ jobs:
         run: node scripts/cloudflare-release.mjs verify --root . --source "$SOURCE_SHA"
         env:
           SOURCE_SHA: ${{ github.sha }}
+      - name: Verify all registered Cloudflare media before publication
+        timeout-minutes: 5
+        run: node scripts/marchand-media-host.mjs
       - name: Explain release failure category
         if: failure()
         env:

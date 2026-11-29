@@ -91,14 +91,23 @@ fallback when GitHub is unavailable.
 
 ### External media boundary
 
-`media.tlpt.org` is the existing R2 custom domain, not a Pages project. Registered
-local-path redirects and their verified inventory remain intact. The separately
-hosted Marchand photo library still has working absolute GitHub image URLs; its
-477 objects were not part of the original 871-object R2 inventory. Do not rewrite
-those origins until every destination is uploaded and verified against the
-approved library hashes through the media owner's separate release. A Pages CI
-credential must never be reused for that repair. Neither Pages publication nor
-this migration changes R2 billing or grants bucket access.
+`media.tlpt.org` is the custom domain of the existing R2 Standard bucket
+`tlpt-marchand-public-media`, not a Pages project. Original `tlpt.org` image-path
+redirects remain intact. The November 28 completion verified all 1,348 objects:
+871 originally registered files plus 477 separately hosted library images.
+
+Both `scripts/marchand-external-media.json` and
+`data/marchand-photo-library.json` are required; neither inventory alone covers
+the collection. Current photograph, COA and evidence links use the canonical
+Cloudflare media origin. Historical sourceData remains unchanged; archived
+GitHub URLs are preserved as source evidence, not current delivery dependencies.
+`node scripts/marchand-media-host.mjs` verifies the union's public byte counts
+and hashes before PR acceptance and production publication.
+
+Upload approved objects and verify every destination before publishing new
+associations. Preserve existing objects and revoke temporary upload credentials
+after verification. Bucket upload access is separate from the Pages-only CI
+credential; Pages publication does not grant R2 access or change R2 billing.
 
 Registration still sends submissions/photos directly to the existing FormSubmit
 endpoint and Gmail inbox. No test application or RSVP write is needed for hosting

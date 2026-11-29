@@ -62,6 +62,7 @@ node scripts/test-marchand-source-record.mjs
 node scripts/test-marchand-database-schema.mjs
 node scripts/test-marchand-authentication-links.mjs
 node scripts/test-marchand-photo-manifest.mjs
+node --test scripts/test-marchand-media-host.mjs
 node scripts/audit-marchand-media.mjs
 node scripts/test-marchand-game-photos.mjs
 node scripts/test-marchand-stories.mjs

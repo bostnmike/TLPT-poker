@@ -343,6 +343,14 @@ for (const row of rows()) {
   const record = payload.records.find((r) => r.inventoryId === Number(row.children[0].textContent));
   row.children[1].children[0].click();
   const story = storyManifest.artifacts[record.key];
+  // Real historical evidence URLs must render as current R2 links without rewriting sourceData.
+  if (record.authenticationRecordUrl?.startsWith('https://bostnmike.github.io/marchand-puck-images/')) {
+    const link = element('artifact-authentication-links').children[0].children[1];
+    assert.ok(link.href.startsWith('https://media.tlpt.org/images/pucks/'));
+    assert.equal(link.href.split('images/pucks/')[1], record.authenticationRecordUrl.split('images/pucks/')[1]);
+    assert.ok(record.sourceData.some(field => String(field.url || '').startsWith('https://bostnmike.github.io/marchand-puck-images/')), 'Historical source evidence stays unchanged');
+  }
+
   if (record.inventoryId === 300) {
     assert.equal(cellValue("artifact-dialog-facts", "Career points"), "#988");
     assert.equal(cellValue("artifact-dialog-facts", "Season assists"), "#5");
@@ -395,7 +403,8 @@ for (const row of rows()) {
       if (field.children[1].tag === "a") {
         assert.equal(field.children[1].target, "_blank");
         const authenticationUrl = record.sourceData.find(source => source.label === field.children[0].textContent && /Authentication Record URL$/.test(source.label))?.url;
-        assert.equal(field.children[1].href, authenticationUrl || sourceUrl);
+        const canonicalAuthenticationUrl = authenticationUrl?.replace('https://bostnmike.github.io/marchand-puck-images/', 'https://media.tlpt.org/');
+        assert.equal(field.children[1].href, canonicalAuthenticationUrl || sourceUrl);
         if (authenticationUrl) assert.equal(field.children[1].textContent, "Look Up Authentication Record");
       }
     }

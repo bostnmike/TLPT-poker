@@ -7,8 +7,11 @@ const records = JSON.parse(read('data/marchand-pucks.json')).records;
 const photoData = JSON.parse(read('data/marchand-photos.json'));
 const manifest = photoData.artifacts;
 const library = JSON.parse(read('data/marchand-photo-library.json'));
-const libraryBase = 'https://bostnmike.github.io/marchand-puck-images/';
+const libraryBase = 'https://media.tlpt.org/';
 assert.equal(library.baseUrl, libraryBase, 'Unexpected photo-library host');
+for (const file of ['data/marchand-photos.json','data/marchand-stories.json']) {
+  assert.ok(!read(file).toString().includes('https://bostnmike.github.io/marchand-puck-images/'), `Current media association regressed to GitHub: ${file}`);
+}
 const remoteChecks = new Map();
 const ids = new Set(records.map((record) => String(record.inventoryId)));
 const palmieri = records.find((record) => record.inventoryId === 324);
