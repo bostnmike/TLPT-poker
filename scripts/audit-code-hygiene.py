@@ -5211,9 +5211,10 @@ def audit_phase_3h7_data_build_runner() -> list[str]:
         errors.append(
             "scripts/generate-event-index.js: consolidated event-history output is missing"
         )
-    if pipeline_text.count("git add data/generated/event-history.json") != 1:
+    package_text = (ROOT / "scripts" / "package-site.py").read_text(encoding="utf-8")
+    if '"data/generated/event-history.json"' not in package_text:
         errors.append(
-            ".github/workflows/tlpt-update.yml: event-history bundle must be staged exactly once"
+            "scripts/package-site.py: the public package must require the generated event-history bundle"
         )
     if "data/generated/event-history.json" not in weekly_text:
         errors.append(

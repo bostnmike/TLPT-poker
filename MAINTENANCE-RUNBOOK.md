@@ -117,36 +117,40 @@ The weekly runner and GitHub data pipeline already call both authoritative runne
 The **TLPT Data Pipeline** owns the site/data/media quality checks. Its existing
 GitHub Pages transport is historical. The Cloudflare publication path is:
 
-1. Shallow-check out the exact source commit (`fetch-depth: 1`); build data and the gallery manifest once.
-2. Run the complete static/data quality suite once.
-3. Package only public files and test that exact package in the browser.
-4. Preserve the exact checked artifact and source revision. When GitHub is
-   available, commit generated outputs only with a normal fast-forward push.
-5. Seal both packages before browser checks, verify their immutability afterwards,
-   upload only the checked artifacts to Cloudflare `tlpt-site` and
-   `tlpt-registration`, and verify the public receipts, runtime assets and forms.
+1. On the topic branch, run `bash scripts/run-data-build.sh`,
+   `node scripts/build-gallery-manifest.mjs` and `bash scripts/run-quality-gates.sh`.
+   Review and commit the generated files with the approved change.
+2. For the PR and production checks, check out the exact source revision, rebuild
+   data and the gallery, and run the complete static/data quality suite. Require
+   a clean checkout afterwards, including any newly generated files.
+3. Package only public files, seal both packages and test them in the browser.
+4. Verify their seals after the browser checks and confirm GitHub main still
+   matches the tested revision.
+5. Upload the checked artifacts to Cloudflare `tlpt-site` and `tlpt-registration`,
+   then verify the public receipts, runtime assets and forms.
 
 Cloudflare production is a checked Direct Upload, never a raw source-directory
-upload. A source push is not a deployment. The CI deployment job requires the successful build job;
-failed data, browser, push or artifact steps cannot publish. The previous good
+upload. A merge is not a deployment. The CI deployment job requires the successful
+build job. Failed data, browser or artifact checks cannot publish. The previous good
 site remains live. A new commit arriving during the build makes that build
-obsolete; it is explicitly not published. Fresh head checks protect each upload and the final live verification. Do not force-push/rebase generated outputs or reset a checked
-release onto a moving branch. If a newer commit supersedes a run, the narrow
+obsolete; it is explicitly not published. Fresh head checks protect each upload
+and the final live verification. If a newer commit supersedes a run, the narrow
 replacement job dispatches current main through the complete original gates.
 It cannot rerun a failed assertion or deploy an obsolete artifact. Only that
 job has Actions-write permission; the publisher has contents-read only and a
 main-only Pages environment credential, with no Pages/id-token GitHub permissions.
 
-The publisher does not need historical branches or tags. Before committing tested
-outputs, `git ls-remote` reads only main's current commit ID, without downloading
-history again. A mismatch skips publication. Normal fast-forward push protection
-still rejects a concurrent update, and the deployment job independently checks
-the tested head. Checkout size changes do not alter any data, browser or visual gate.
+The publisher's GitHub access is read-only. Its shallow checkout does not need
+historical branches or tags. Before uploading the checked packages, `git ls-remote`
+reads main's current commit ID. A mismatch skips publication, and the deployment
+job independently checks the tested head. If the rebuild changes generated files,
+correct and commit them on the topic branch so the PR and main agree.
 
 There is no competing gallery writer or standalone site-quality push trigger.
 The manual gallery workflow is a read-only diagnostic that fails if the
 manifest is stale. PR/manual Site Quality runs build, validate, package and
-browser-test without publishing. Generated-only commits do not cause loops.
+browser-test without publishing. A PR for a generated-file correction uses the
+same checks and release path. The publisher cannot create write-triggered loops.
 `generatedAt` records the last content change, so no-op rebuilds do not create
 timestamp-only commits. The single release concurrency group preserves order.
 
@@ -937,8 +941,8 @@ Other query parameters and fragments survive. Missing assets fail the build.
 
 `python3 scripts/build-site-shell.py --check` detects stale generated regions or
 versions without writing. Quality gates and packaging require it to pass. The
-single main publisher commits the exact tested generated HTML alongside data;
-there is no second cache-rotation writer. The old rotation script delegates to
+approved PR includes the generated HTML alongside its source and data.
+The old rotation script delegates to
 this build; its manual `--version` option is retired. The old workflow is now
 a read-only **Verify Automatic Asset Versions** diagnostic.
 
@@ -1223,12 +1227,10 @@ expected bytes (only the previously reviewed root email-marker variant allowed).
 Older, divergent, malformed or unproven markers fail closed; changed content
 cannot pass by advancing the marker. Publication remains serialized.
 
-Main has a tested generated-output writer. Do not enable path-filtered required
-checks or a generic PR-only rule that strands unrelated PRs or blocks this writer.
-Repository branch-protection enforcement needs stable always-reported product
-readiness contexts and a tested, narrowly scoped bot exception before activation.
-Current production workflows independently enforce all deployment prerequisites;
-this assessment does not claim that repository-wide PR enforcement is enabled.
+This assessment predated the read-only site publisher. Generated outputs now go
+through the approved PR. Confirm active protection in GitHub. Any required
+repository-wide check must report on every PR, including app-only changes. The
+site and app workflows retain their own deployment prerequisites.
 
 Backup policy: weekly Monday 05:00 America/New_York. Private tooling/state and
 ciphertext remain outside Git/public packages. App Wrangler updates must retain

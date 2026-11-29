@@ -88,7 +88,8 @@ def main():
         digest.update(name.encode() + b"\0" + hashlib.sha256(source.read_bytes()).digest())
     for required in ("index.html", "ecosystem.html", "ecosystem.css", "ecosystem.js", "register.html", "lily-site/index.html",
                      "marchand.html", "marchand-vault/index.html", "cashier.html",
-                     "data/generated/site-data.json", "images/fw/gallery-manifest.json"):
+                     "data/generated/site-data.json", "data/generated/event-history.json",
+                     "images/fw/gallery-manifest.json"):
         if not (DEST / required).is_file():
             raise RuntimeError(f"Required public route or data omitted: {required}")
     receipt = {
