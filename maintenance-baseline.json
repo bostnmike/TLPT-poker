@@ -54,7 +54,8 @@
     "node --test registration-domain/tests/*.test.mjs",
     "node registration-domain/build-cloudflare.mjs .registration-release",
     "node scripts/cloudflare-release.mjs seal --root . --source",
-    "node scripts/cloudflare-release.mjs verify --root . --source"
+    "node scripts/cloudflare-release.mjs verify --root . --source",
+    "node scripts/marchand-media-host.mjs"
   ],
   "requiredDataPipelineCommands": {
     "python scripts/browser-ci.py prepare": 1,
@@ -69,7 +70,8 @@
     "node scripts/cloudflare-release.mjs head --expected-head": 3,
     "node scripts/cloudflare-release.mjs preflight": 1,
     "node scripts/cloudflare-release.mjs live": 1,
-    "node registration-domain/verify-live.mjs": 1
+    "node registration-domain/verify-live.mjs": 1,
+    "node scripts/marchand-media-host.mjs": 1
   },
   "requiredQualityGates": [
     "scripts/build-site-assets.py --check",
@@ -107,7 +109,8 @@
     "scripts/audit-page-calculations.mjs",
     "lily-site/check_site.py",
     "scripts/test-app-feed-contract.mjs",
-    "scripts/test-ecosystem.mjs"
+    "scripts/test-ecosystem.mjs",
+    "node --test scripts/test-marchand-media-host.mjs"
   ],
   "satelliteQualityGates": {
     "registration": {

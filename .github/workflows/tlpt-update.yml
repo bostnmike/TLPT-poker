@@ -136,6 +136,9 @@ jobs:
         id: visual_checks
         timeout-minutes: 10
         run: python scripts/browser-ci.py visual
+      - name: Verify all registered Cloudflare media before publication
+        timeout-minutes: 5
+        run: node scripts/marchand-media-host.mjs
       - name: Explain release failure category
         if: failure()
         env:

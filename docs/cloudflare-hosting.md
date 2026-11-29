@@ -104,3 +104,7 @@ Registration still sends submissions/photos directly to the existing FormSubmit
 endpoint and Gmail inbox. No test application or RSVP write is needed for hosting
 verification. Keep per-player identity/avatar approval and all financial/history
 boundaries intact.
+
+## Marchand production media
+
+The existing R2 Standard bucket `tlpt-marchand-public-media` serves `https://media.tlpt.org/`. Both the tracked-file inventory in `scripts/marchand-external-media.json` and separate photo-library inventory in `data/marchand-photo-library.json` are required; neither alone covers the collection. Upload approved objects before publishing associations, verify every public size/hash, preserve existing objects and revoke temporary upload credentials after verification. `node scripts/marchand-media-host.mjs` verifies the union before PR approval and production publication. Historical sourceData remains unchanged; active evidence links resolve through the canonical media origin. GitHub image-host URLs are archival references, not current delivery dependencies.
