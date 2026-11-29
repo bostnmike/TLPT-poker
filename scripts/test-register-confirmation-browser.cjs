@@ -54,6 +54,23 @@ const output = process.env.TLPT_CONFIRMATION_SCREENSHOTS;
       assert.equal(await cta.evaluate(el => el === document.activeElement), true);
       assert.equal(await confirmation.getByRole('link', {name:/See the installation guide/}).getAttribute('href'), 'rsvp-app.html');
       assert.ok((await confirmation.innerText()).includes('Your name will appear after The Commish approves your file'));
+      const cards = confirmation.locator('.register-video-card');
+      assert.equal(await cards.count(),3);
+      const videoIds = ['KUArnlk48KQ','WFy0mP9u0Bw','0ioNSdNGmME'];
+      for (let index=0;index<videoIds.length;index++) {
+        const card = cards.nth(index);
+        assert.equal(await card.getAttribute('href'),'https://www.youtube.com/watch?v='+videoIds[index]);
+        assert.equal(await card.getAttribute('target'),'_blank');
+        assert.equal(await card.getAttribute('rel'),'noopener noreferrer');
+        await card.scrollIntoViewIfNeeded();
+        await card.locator('img').evaluate(img => img.decode());
+        assert.ok(await card.locator('img').evaluate(img => img.naturalWidth > 0));
+        const box = await card.boundingBox();
+        assert.ok(box.height>=44 && box.x>=0 && box.x+box.width<=width+1,'Video card stays inside the screen with a usable touch target');
+        await card.focus();
+        assert.equal(await card.evaluate(el => el === document.activeElement),true);
+        await card.evaluate(el => el.blur());
+      }
       assert.equal(await confirmation.locator('video, audio, iframe').count(), 0);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
       for (const selector of ['.register-confirmation-main','.register-app-download','.register-app-link',...(width > 600 ? ['.register-app-qr'] : [])]) {

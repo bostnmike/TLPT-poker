@@ -862,6 +862,120 @@
   color:#aebdcb;
 }
 
+.register-helpful-videos{
+  margin-top:32px;
+  padding-top:28px;
+  border-top:1px solid var(--register-border);
+  text-align:left;
+}
+
+.register-helpful-videos h3{
+  margin:5px 0 8px;
+  font-size:1.4rem;
+  line-height:1.25;
+}
+
+.register-helpful-videos > p{
+  max-width:none;
+  margin:0;
+  font-size:.92rem;
+}
+
+.register-video-list{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin:20px 0 0;
+  padding:0;
+  list-style:none;
+}
+
+.register-video-list li{
+  display:grid;
+  min-width:0;
+}
+
+.register-video-card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  overflow:hidden;
+  border:1px solid rgba(244,208,111,.23);
+  border-radius:12px;
+  background:rgba(18,27,35,.72);
+  color:#e9eff5;
+  text-decoration:none;
+}
+
+.register-video-card:hover{
+  border-color:rgba(244,208,111,.65);
+  background:rgba(25,36,46,.92);
+  color:#fff;
+}
+
+.register-video-card:focus-visible{
+  outline:3px solid #f4d06f;
+  outline-offset:4px;
+}
+
+.register-video-poster{
+  position:relative;
+  display:block;
+  flex-shrink:0;
+  aspect-ratio:16/9;
+  background:#0a1016;
+}
+
+.register-video-poster img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.register-video-play{
+  position:absolute;
+  top:50%;
+  left:50%;
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  padding-left:3px;
+  border:1px solid rgba(255,255,255,.65);
+  border-radius:50%;
+  background:rgba(7,13,18,.85);
+  color:#fff;
+  transform:translate(-50%,-50%);
+}
+
+.register-video-content{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  gap:8px;
+  padding:16px;
+}
+
+.register-video-content > strong{
+  font-size:1.02rem;
+  line-height:1.3;
+}
+
+.register-video-description{
+  color:#b9c6d3;
+  font-size:.9rem;
+  line-height:1.45;
+}
+
+.register-video-watch{
+  margin-top:auto;
+  padding-top:4px;
+  color:#f4d06f;
+  font-size:.82rem;
+  font-weight:800;
+}
+
 @media (max-width:600px){
   .register-page:has(#register-confirmation:not([hidden])) .register-shell{
     padding:12px;
@@ -909,6 +1023,45 @@
 
   .register-app-copy .register-app-link{
     width:100%;
+  }
+
+  .register-video-list{
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+  }
+
+  .register-video-card{
+    display:grid;
+    grid-template-columns:72px minmax(0,1fr);
+    align-items:start;
+    gap:12px;
+    padding:12px;
+  }
+
+  .register-video-poster{
+    width:72px;
+    margin-top:3px;
+    overflow:hidden;
+    border-radius:6px;
+  }
+
+  .register-video-play{
+    width:28px;
+    height:28px;
+    font-size:.72rem;
+  }
+
+  .register-video-content{
+    gap:6px;
+    padding:0;
+  }
+
+  .register-video-content > strong{
+    font-size:.96rem;
+  }
+
+  .register-video-description{
+    font-size:.84rem;
   }
 }
 
