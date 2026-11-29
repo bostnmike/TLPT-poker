@@ -281,6 +281,28 @@ check(!resetPreviewHtml.includes('data-player-name=') && (resetPreviewHtml.match
 check(resetPreviewHtml.includes("0 / 3 RSVPs shown"), "Reset previews must report zero confirmed players");
 const autoPreviewEvent = { ...previewEvent, seatAssignments: [[], []] };
 check(previewSlugs(app.get("getEventSeatingTables")(autoPreviewEvent, previewData, 3)) === JSON.stringify([["bostnmike", "hiro"], ["ahmed", "kishan"]]), "Empty assignment arrays must retain the ordinary balanced fallback");
+// The RSVP editor's default grid has eighteen blank strings, not two empty
+// arrays. A default grid must display real confirmations as they arrive.
+const defaultGridRoster = [data.players.find(p => p.slug === "bostnmike"),
+  ...data.players.filter(p => p.slug !== "bostnmike")].slice(0, 18);
+for (const count of [0, 1, 4, 18]) {
+  const event = {slot:"mtt", tables:2, capacity:18,
+    seatAssignments:[Array(9).fill(""), Array(9).fill("")],
+    rsvps:Object.fromEntries(defaultGridRoster.map((p, i) => [p.slug, i < count ? "yes" : "tbd"]))};
+  const before = JSON.stringify(event);
+  const tables = app.get("getEventSeatingTables")(event, {players:defaultGridRoster});
+  const shown = tables.flat().filter(Boolean).map(p => p.slug);
+  check(shown.length === count && new Set(shown).size === count,
+    `Default empty MTT grid must show all ${count} confirmed players exactly once`);
+  check(defaultGridRoster.slice(0, count).every(p => shown.includes(p.slug)),
+    `Default MTT preview must contain the same ${count} players as the confirmed answers`);
+  check(tables[0].filter(Boolean).length === Math.ceil(count / 2) && tables[1].filter(Boolean).length === Math.floor(count / 2),
+    "Default MTT confirmations must balance across the two tables");
+  const markup = app.get("eventRsvpAvatarMarkup")(event, {players:defaultGridRoster});
+  check((markup.match(/class="event-rsvp-seat-player"/g) || []).length === count,
+    `Default MTT grid must render ${count} confirmed avatars`);
+  check(JSON.stringify(event) === before, "Default preview rendering must not alter RSVP answers or seating metadata");
+}
 check(JSON.stringify(previewEvent) === previewSnapshot, "Preview rendering must never rewrite manual overrides or RSVP answers");
 const expectedRosterNames = eventRosterOrder(data.players).map(app.get("displayPlayerNamePlain"));
 check(JSON.stringify(app.get("getRsvpPlayersByStatus")(shuffledRosterEvent, data, "yes")) === JSON.stringify(expectedRosterNames), "Every RSVP status list must sort independently of input order");

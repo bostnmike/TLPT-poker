@@ -20,7 +20,10 @@
     "dataPipelineWorkflow": ".github/workflows/tlpt-update.yml",
     "siteQualityWorkflow": ".github/workflows/site-quality.yml",
     "qualityRequirements": "requirements-quality.txt",
-    "cacheRotationWorkflow": ".github/workflows/rotate-shared-css-cache.yml"
+    "cacheRotationWorkflow": ".github/workflows/rotate-shared-css-cache.yml",
+    "cloudflarePagesConfig": "cloudflare-pages.json",
+    "cloudflareReleaseVerifier": "scripts/cloudflare-release.mjs",
+    "cloudflareHostingProcedure": "docs/cloudflare-hosting.md"
   },
   "qualityTriggerPaths": [
     "tests/visual/**",
@@ -36,21 +39,37 @@
     "audio/**",
     "fonts/**",
     "package.json",
-    "pnpm-lock.yaml"
+    "pnpm-lock.yaml",
+    "registration-domain/**",
+    "cloudflare-pages.json",
+    "docs/cloudflare-hosting.md",
+    ".github/workflows/registration-checks.yml"
   ],
   "requiredQualityWorkflowCommands": [
     "python scripts/browser-ci.py prepare",
     "python scripts/browser-ci.py functional",
     "python scripts/browser-ci.py visual",
     "python -m pip install --requirement requirements-quality.txt",
-    "bash scripts/run-quality-gates.sh"
+    "bash scripts/run-quality-gates.sh",
+    "node --test registration-domain/tests/*.test.mjs",
+    "node registration-domain/build-cloudflare.mjs .registration-release",
+    "node scripts/cloudflare-release.mjs seal --root . --source",
+    "node scripts/cloudflare-release.mjs verify --root . --source"
   ],
   "requiredDataPipelineCommands": {
     "python scripts/browser-ci.py prepare": 1,
     "python scripts/browser-ci.py functional": 1,
     "python scripts/browser-ci.py visual": 1,
     "python -m pip install --requirement requirements-quality.txt": 1,
-    "bash scripts/run-quality-gates.sh": 1
+    "bash scripts/run-quality-gates.sh": 1,
+    "node --test registration-domain/tests/*.test.mjs": 1,
+    "node registration-domain/build-cloudflare.mjs .registration-release": 1,
+    "node scripts/cloudflare-release.mjs seal --root . --source": 1,
+    "node scripts/cloudflare-release.mjs verify": 2,
+    "node scripts/cloudflare-release.mjs head --expected-head": 3,
+    "node scripts/cloudflare-release.mjs preflight": 1,
+    "node scripts/cloudflare-release.mjs live": 1,
+    "node registration-domain/verify-live.mjs": 1
   },
   "requiredQualityGates": [
     "scripts/build-site-assets.py --check",
@@ -60,6 +79,7 @@
     "scripts/verify-maintenance-baseline.py",
     "scripts/test-quality-coordination.py",
     "scripts/test-release-tools.py",
+    "node --test scripts/test-cloudflare-release.mjs",
     "scripts/test-event-currency.py",
     "scripts/test-optional-bounties.py",
     "scripts/audit-code-hygiene.py",
@@ -112,9 +132,7 @@
       "requiredCommands": [
         "python scripts/build-site-shell.py",
         "node --test registration-domain/tests/*.test.mjs",
-        "node scripts/test-register-page.mjs",
-        "git -C publisher push origin HEAD:main",
-        "node registration-domain/verify-live.mjs \"$REGISTRATION_REVISION\""
+        "node scripts/test-register-page.mjs"
       ]
     },
     "cashier": {

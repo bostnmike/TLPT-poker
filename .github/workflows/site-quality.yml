@@ -37,6 +37,10 @@ on:
       - ".github/workflows/site-quality.yml"
       - ".github/workflows/tlpt-update.yml"
       - ".github/workflows/quality-routing.yml"
+      - "registration-domain/**"
+      - "cloudflare-pages.json"
+      - "docs/cloudflare-hosting.md"
+      - ".github/workflows/registration-checks.yml"
       - "requirements-quality.txt"
       - "package.json"
       - "pnpm-lock.yaml"
@@ -121,9 +125,14 @@ jobs:
 
       - name: Package and test the publishable artifact
         id: browser_checks
+        env:
+          SOURCE_SHA: ${{ github.sha }}
         timeout-minutes: 12
         run: |
           python scripts/package-site.py
+          node --test registration-domain/tests/*.test.mjs
+          node registration-domain/build-cloudflare.mjs .registration-release
+          node scripts/cloudflare-release.mjs seal --root . --source "$SOURCE_SHA"
           python scripts/browser-ci.py functional
       - name: Compare approved visual baselines
         id: visual_checks
@@ -131,6 +140,10 @@ jobs:
         env:
           VISUAL_REPEATS: ${{ inputs.visual_repeats || '1' }}
         run: python scripts/browser-ci.py visual --repeat-each "$VISUAL_REPEATS"
+      - name: Verify both packages stayed immutable during browser checks
+        run: node scripts/cloudflare-release.mjs verify --root . --source "$SOURCE_SHA"
+        env:
+          SOURCE_SHA: ${{ github.sha }}
       - name: Explain release failure category
         if: failure()
         env:
