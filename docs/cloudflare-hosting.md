@@ -51,16 +51,54 @@ app connection unchanged. Its token is private; do not copy it into the reposito
 chat messages, CI secrets or receipts. The approved scope is Pages publishing plus
 basic account lookup. Existing app/D1 permissions are not part of this connection.
 
-## Automation transition
+## Gated GitHub publishing
 
-The repository's old GitHub Pages jobs and registration satellite workflow have
-not been reconnected to Cloudflare while GitHub is restricted. They are not the
-production publishers. Local checked Cloudflare deployment is the current path.
-After reinstatement, Site Maintenance must replace their transport with these
-same projects, using a separately approved scoped CI credential and retaining
-every build/data/browser/visual/privacy/staleness check. Retire the old satellite
-publication trigger as part of that coordinated change. A passing old workflow
-does not establish that Cloudflare was updated. Do not point domains back to GitHub.
+The transport migration in `.github/workflows/tlpt-update.yml` replaces the
+GitHub Pages publisher with Direct Upload to the two existing projects pinned in
+`cloudflare-pages.json`. Do not call the connection active until the environment
+credential is installed and a complete main run passes live verification.
+
+The one main pipeline retains the complete data/static, functional and pinned
+Linux screenshot gates. It builds both public packages before browser checks,
+seals their exact source/inventory/hashes, and rejects changes afterwards. Only
+those packages and the sealed manifest enter the deployment artifact. The
+publisher revalidates the public-path policy, approved registration form, source,
+symlink/Functions exclusions and exact bytes after downloading that same-run
+artifact. It never uploads the checkout.
+
+Production uses environment `cloudflare-pages-production`, restricted to `main`,
+with a separate account-scoped **Cloudflare Pages Edit only** token in environment
+secret `CF_PAGES_API_TOKEN`. Never store the Mac's interactive OAuth connection in
+Actions. The publisher needs no DNS, R2, Workers, D1 or billing permissions. It
+preflights the existing project/domain/branch bindings; it cannot silently switch
+projects, hosts or accounts. Official Wrangler and artifact actions are pinned,
+and Wrangler itself is version-pinned.
+
+Fresh GitHub main checks precede each of the two uploads and live verification.
+A superseded run skips the remaining publication and queues current main through
+all gates. A normal fast-forward-only bot commit may retain tested generated
+outputs; the manifest still identifies the exact input source, not an untested
+rebuild. Accepted upload alone is insufficient: main/www receipts and runtime
+asset hashes plus both registration forms/shared assets must verify. Delivery
+propagation is polled at most six times, ten seconds apart; this does not retry
+quality assertions, builds or uploads. Save the workflow's verified release receipt.
+
+`registration-checks.yml` is validation-only. The former satellite marker-push,
+hourly GitHub publisher and GitHub Pages deployment transport are retired; do not
+reactivate them or restore DNS to GitHub. Keep historical repositories and records.
+The checked local release procedure above and independent Linux runner remain the
+fallback when GitHub is unavailable.
+
+### External media boundary
+
+`media.tlpt.org` is the existing R2 custom domain, not a Pages project. Registered
+local-path redirects and their verified inventory remain intact. The separately
+hosted Marchand photo library still has working absolute GitHub image URLs; its
+477 objects were not part of the original 871-object R2 inventory. Do not rewrite
+those origins until every destination is uploaded and verified against the
+approved library hashes through the media owner's separate release. A Pages CI
+credential must never be reused for that repair. Neither Pages publication nor
+this migration changes R2 billing or grants bucket access.
 
 Registration still sends submissions/photos directly to the existing FormSubmit
 endpoint and Gmail inbox. No test application or RSVP write is needed for hosting
