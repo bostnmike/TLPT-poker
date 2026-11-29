@@ -23,7 +23,9 @@
     "cacheRotationWorkflow": ".github/workflows/rotate-shared-css-cache.yml",
     "cloudflarePagesConfig": "cloudflare-pages.json",
     "cloudflareReleaseVerifier": "scripts/cloudflare-release.mjs",
-    "cloudflareHostingProcedure": "docs/cloudflare-hosting.md"
+    "cloudflareHostingProcedure": "docs/cloudflare-hosting.md",
+    "approvedMediaWorkflow": ".github/workflows/stage-approved-media.yml",
+    "approvedPublicationQueue": ".github/workflows/publish-approved.yml"
   },
   "qualityTriggerPaths": [
     "tests/visual/**",
@@ -43,7 +45,9 @@
     "registration-domain/**",
     "cloudflare-pages.json",
     "docs/cloudflare-hosting.md",
-    ".github/workflows/registration-checks.yml"
+    ".github/workflows/registration-checks.yml",
+    ".github/workflows/stage-approved-media.yml",
+    ".github/workflows/publish-approved.yml"
   ],
   "requiredQualityWorkflowCommands": [
     "python scripts/browser-ci.py prepare",
@@ -110,7 +114,9 @@
     "lily-site/check_site.py",
     "scripts/test-app-feed-contract.mjs",
     "scripts/test-ecosystem.mjs",
-    "node --test scripts/test-marchand-media-host.mjs"
+    "node --test scripts/test-marchand-media-host.mjs",
+    "node --test scripts/test-stage-marchand-media.mjs",
+    "node --test scripts/test-publish-approved-pr.mjs"
   ],
   "satelliteQualityGates": {
     "registration": {

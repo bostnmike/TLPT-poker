@@ -41,6 +41,8 @@ on:
       - "cloudflare-pages.json"
       - "docs/cloudflare-hosting.md"
       - ".github/workflows/registration-checks.yml"
+      - ".github/workflows/stage-approved-media.yml"
+      - ".github/workflows/publish-approved.yml"
       - "requirements-quality.txt"
       - "package.json"
       - "pnpm-lock.yaml"

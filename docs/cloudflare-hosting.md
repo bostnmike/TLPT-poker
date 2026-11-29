@@ -109,6 +109,89 @@ associations. Preserve existing objects and revoke temporary upload credentials
 after verification. Bucket upload access is separate from the Pages-only CI
 credential; Pages publication does not grant R2 access or change R2 billing.
 
+### Automated approved-media staging
+
+The publishing chat owns the complete approved handoff: prepare an isolated
+source change, stage any new external media, run PR checks, merge the approved
+exact revision once green, and follow the automatic main release to its verified
+live receipt. Routine tests, merges and publication within an existing content
+approval do not need another content-approval question. New player identity/avatar
+approval and explicitly separate access permissions remain required.
+
+`publish-approved.yml` removes manual check-watching/merging after that approval.
+Dispatch it on main with the PR number and its exact approved head hash. Only
+same-repository, open non-draft PRs targeting main qualify. The branch must already
+include current main. RSVP/Cashier source or app workflow changes (including renamed
+files) are refused by this queue; their owners retain their separate Worker release
+procedures. This avoids a bot merge silently suppressing an app's push-triggered
+publisher. Static registration-domain content belongs to the shared site pipeline.
+The queue waits at most 30 minutes for required site/routing
+checks and every other reported check, stops on any failure, and rechecks content,
+checks and base before merging with the exact-head constraint. A changed head or
+advanced main holds the request for a checked refresh; it does not silently approve
+new content. The bot explicitly dispatches the existing main publisher because a
+GITHUB_TOKEN merge does not itself trigger push workflows. The queue has no
+Cloudflare credential, bypass route or direct production deploy. Its success means
+the checked publisher was queued, not that the live deployment finished; require
+the ordinary verified release receipt. No repository protection settings change.
+
+`stage-approved-media.yml` provides the missing external-media step. After content
+approval, dispatch it on `main` with full immutable site and image-library commit
+hashes. Its trusted main script reads only registered public images from those
+pinned revisions. It never executes candidate code or uploads raw/master files.
+The two library inventories must agree exactly; the existing 871-file external
+inventory remains part of the same union. `plan` mode requires no credential.
+
+`stage` mode requires a separately approved Object Read & Write connection limited
+to existing bucket `tlpt-marchand-public-media`, stored as `R2_ACCESS_KEY_ID` and
+`R2_SECRET_ACCESS_KEY` in a **main-branch-only** environment named
+`cloudflare-media-staging`. This persistent connection is an activation prerequisite,
+not granted by the earlier 24-hour repair. Do not broaden the Pages token or reuse
+the revoked temporary token. Keep all credentials out of source and local receipts.
+
+The uploader verifies all existing public hashes, validates the full missing-file
+batch against pinned source bytes before any write, authenticates the bucket
+connection, rechecks trusted main immediately before each PUT, and uses atomic
+`If-None-Match: *` creation. Approved content and trusted uploader revisions remain
+separate. The Object Read & Write credential is bucket-wide; create-only behavior
+is enforced by this reviewed uploader, not by a put-only credential scope.
+It never overwrites or
+deletes. Conflicting replacements require a separately reviewed/versioned path;
+do not silently relax this rule. Each batch is bounded to 100 new images / 256 MiB.
+Signed readback, fresh public full-union verification, and all actual bare/versioned
+R2 and original TLPT URLs from the approved manifests are mandatory on every stage,
+even when zero objects are missing. The existing Cloudflare zone Dynamic Redirect
+rule already routes `/images/pucks/` and `/images/marchand-games/` to the same R2
+path with status 307 and the query preserved. Staging requires the exact redirect
+Location and then verifies the destination bytes before site publication.
+A cached visitor URL failure blocks the handoff; a random cache-busting success
+cannot clear it, including on a subsequent zero-missing run. Attempts are recorded before PUT, acceptance
+after a response, and verified readback separately. Ambiguous or partial uploads
+are preserved for authenticated reconciliation; a failed check blocks the handoff. The ordinary
+PR/main media gate remains unchanged and still runs after Linux screenshots.
+
+After the original content approval, dispatch with the actual pinned hashes:
+
+```sh
+gh workflow run stage-approved-media.yml --ref main \
+  -f source_sha=APPROVED_SITE_COMMIT -f library_sha=APPROVED_LIBRARY_COMMIT -f mode=stage
+```
+
+Wait for its receipt before creating/refreshing the site PR checks. A staging
+success is not a site release: the normal full PR/main gates and live Cloudflare
+verification still follow. Failures remain visible in GitHub Actions; no assertion
+retries, screenshot approvals or new backup/intake schedules are introduced.
+
+Verification before activation: run the full repository quality suite and PR
+Linux/browser gates, `node --test scripts/test-media-staging-http.mjs` with the
+existing local rclone binary, the read-only live plan, and
+`node scripts/verify-marchand-delivery.mjs`. The disposable integration uses dummy
+keys and actual loopback HTTP/S3, covers create/readback/public URLs, wrong signature,
+existing protection, unknown outcomes, failed readback/reconciliation, stale cache
+with zero missing and superseded source. It stops its server and removes its own
+temporary directory. This is not a real credentialed Cloudflare write test; that
+remains explicitly pending while production staging access is off.
+
 Registration still sends submissions/photos directly to the existing FormSubmit
 endpoint and Gmail inbox. No test application or RSVP write is needed for hosting
 verification. Keep per-player identity/avatar approval and all financial/history
