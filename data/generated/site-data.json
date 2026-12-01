@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T00:03:49.791645Z",
+  "generatedAt": "2026-12-01T18:47:48.264992Z",
   "sourceMode": "event_reports",
   "events": [
     {
@@ -15539,7 +15539,7 @@
     {
       "name": "Wild Bill",
       "slug": "wild-bill",
-      "image": "images/players/wild-bill.jpg",
+      "image": "images/players/wild-bill-14018957d2e36dbe.png",
       "notes": "Tournament Poker, Yee-Haw. Yep, it's a skill game.",
       "entries": 9,
       "buyIns": 8,
@@ -15590,7 +15590,7 @@
           "metrics": {
             "name": "Wild Bill",
             "slug": "wild-bill",
-            "image": "images/players/wild-bill.jpg",
+            "image": "images/players/wild-bill-14018957d2e36dbe.png",
             "notes": "Tournament Poker, Yee-Haw. Yep, it's a skill game.",
             "entries": 5,
             "buyIns": 5,
@@ -15751,7 +15751,7 @@
           "metrics": {
             "name": "Wild Bill",
             "slug": "wild-bill",
-            "image": "images/players/wild-bill.jpg",
+            "image": "images/players/wild-bill-14018957d2e36dbe.png",
             "notes": "Tournament Poker, Yee-Haw. Yep, it's a skill game.",
             "entries": 4,
             "buyIns": 3,
@@ -17162,7 +17162,7 @@
       {
         "player": "Wild Bill",
         "slug": "wild-bill",
-        "image": "images/players/wild-bill.jpg",
+        "image": "images/players/wild-bill-14018957d2e36dbe.png",
         "type": "drought",
         "length": 4,
         "startDate": "2025-05-24",
@@ -17766,7 +17766,7 @@
       {
         "player": "Wild Bill",
         "slug": "wild-bill",
-        "image": "images/players/wild-bill.jpg",
+        "image": "images/players/wild-bill-14018957d2e36dbe.png",
         "type": "drought",
         "length": 3,
         "startDate": "2026-04-17",
@@ -18181,7 +18181,7 @@
       {
         "name": "Wild Bill",
         "slug": "wild-bill",
-        "image": "images/players/wild-bill.jpg",
+        "image": "images/players/wild-bill-14018957d2e36dbe.png",
         "playedEvents": 8
       }
     ],
@@ -20184,7 +20184,7 @@
         "bestDroughtStreak": {
           "player": "Wild Bill",
           "slug": "wild-bill",
-          "image": "images/players/wild-bill.jpg",
+          "image": "images/players/wild-bill-14018957d2e36dbe.png",
           "type": "drought",
           "length": 4,
           "startDate": "2025-05-24",
@@ -20218,7 +20218,7 @@
         "currentDroughtStreak": {
           "player": "Wild Bill",
           "slug": "wild-bill",
-          "image": "images/players/wild-bill.jpg",
+          "image": "images/players/wild-bill-14018957d2e36dbe.png",
           "type": "drought",
           "length": 3,
           "startDate": "2026-04-17",
