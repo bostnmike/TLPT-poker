@@ -68,6 +68,7 @@ assert.doesNotMatch(filmRoom, /WnWQ9UaJ4LY/, 'Superseded Elusive RSVP upload mus
 assert.doesNotMatch(filmRoom, /9Cmli_tTMSg/, 'Superseded Roadshow upload must not return');
 assert.doesNotMatch(read('data/gallery-norm.json'), /9Cmli_tTMSg/, 'Gallery must reference the revised Roadshow upload');
 for (const [file, expected] of Object.entries({
+  'rail-birds-thumbnail.jpg':'42ac6083b2cf692b51a5f9d2580da2cc9e71d3d4d7aea2a22a9114e8aa90075a',
   'donk-fish-redux-thumbnail.jpg':'905818817aa91f0047d14e1cc02730705da99fdb77ebee5df5bae45753604990',
   'membership-drive-thumbnail.jpg':'58a2481112b679f49923f1f24f5e03d795f03ccc82b9da114957ca2cce62d55b',
   'norm-the-magnificent-thumbnail.jpg':'3e5405ef22c372d133e1e702b5d6f6439c00de86a22c5b2d62f3775495cdba01',
@@ -193,6 +194,7 @@ for (const [slug, duration] of [['the-games-afoot',36],['bad-beat-hotline',30],[
   }
 }
 const youtubeFilms = [
+  ['rail-birds','7_cFKjExOpQ'],
   ['donk-fish-redux','9YHUDUVFt0k'],
   ['membership-drive','ixy9t1rWkuU'],
   ['norm-the-magnificent','Lhgxmhda6tA'],

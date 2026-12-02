@@ -1,6 +1,15 @@
 {
-  "note": "Paths relative to the TLPT Site Design workspace. Approved production artwork copied byte-for-byte; no image edits.",
+  "note": "Paths relative to the TLPT Site Design workspace. Supplied production stills are copied byte-for-byte. Entries with frameSeconds identify uncropped frames extracted from approved video masters.",
   "assets": [
+    {
+      "id": "rail-birds",
+      "source": "output/video/tlpt-norm-game-week-2026-12-04/Rail Birds - Norm Game Week Dec 4-5 - Jazz Trio Cut.mp4",
+      "frameSeconds": 0.3,
+      "src": "images/norm-gallery/rail-birds.jpg",
+      "sha256": "9b6b58a451bddcfc8cc00b7cca398a1aaa0453f8a4b0d05b90400e7e0cc75688",
+      "width": 1080,
+      "height": 1920
+    },
     {
       "id": "membership-drive",
       "source": "output/video/tlpt-membership-drive/production-v1/thumbnails/thumbnail-portrait.jpg",
