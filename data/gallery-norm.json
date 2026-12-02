@@ -10,6 +10,16 @@
   },
   "posters": [
     {
+      "id": "rail-birds",
+      "src": "images/norm-gallery/rail-birds.jpg",
+      "sha256": "9b6b58a451bddcfc8cc00b7cca398a1aaa0453f8a4b0d05b90400e7e0cc75688",
+      "width": 1080,
+      "height": 1920,
+      "title": "Rail Birds | TLPT Game Week, Dec. 4–5",
+      "filmHref": "media.html#rail-birds",
+      "youtubeId": "7_cFKjExOpQ"
+    },
+    {
       "id": "membership-drive",
       "src": "images/norm-gallery/membership-drive.jpg",
       "sha256": "a06ffdfb0939eff50f6345490e806dbb7e53ce5cd537c8859f6b390ef0bb0648",
