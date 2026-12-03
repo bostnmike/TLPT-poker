@@ -280,6 +280,12 @@
       "venmoUsername": "Liam-Ohanlon-2"
     },
     {
+      "name": "MKnight",
+      "slug": "mknight",
+      "image": "images/players/mknight-c86c6a9694265640.png",
+      "rosterStatus": "active"
+    },
+    {
       "name": "NASA Al",
       "slug": "nasa-al",
       "image": "images/players/nasa-al-415effa3f03e46f5.png",

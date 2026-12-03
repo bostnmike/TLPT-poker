@@ -472,6 +472,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 0,
@@ -1178,6 +1191,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 0,
@@ -1835,6 +1861,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -2562,6 +2601,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 1,
@@ -3204,6 +3256,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 1,
@@ -3821,6 +3886,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -4532,6 +4610,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 1,
@@ -5189,6 +5280,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -5874,6 +5978,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 1,
@@ -6515,6 +6632,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -7276,6 +7406,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 0,
@@ -7949,6 +8092,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -8714,6 +8870,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 0,
@@ -9399,6 +9568,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -10130,6 +10312,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -10905,6 +11100,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 0,
@@ -11623,6 +11831,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 0,
@@ -12230,6 +12451,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -12934,6 +13168,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 0,
@@ -13622,6 +13869,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -14381,6 +14641,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 1,
@@ -15072,6 +15345,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -15814,6 +16100,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 0,
@@ -16483,6 +16782,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -17199,6 +17511,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -17964,6 +18289,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 0,
@@ -18669,6 +19007,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -19396,6 +19747,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 1,
@@ -20069,6 +20433,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -20759,6 +21136,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -21526,6 +21916,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -22313,6 +22716,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 0,
@@ -22980,6 +23396,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -23673,6 +24102,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -24428,6 +24870,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 0,
@@ -25137,6 +25592,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -25928,6 +26396,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 1,
@@ -26656,6 +27137,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 0,
@@ -27344,6 +27838,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -28074,6 +28581,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 0,
@@ -28759,6 +29279,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -29543,6 +30076,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 0,
@@ -30173,6 +30719,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -30849,6 +31408,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -31542,6 +32114,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -32272,6 +32857,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 1,
@@ -32903,6 +33501,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -33576,6 +34187,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -34281,6 +34905,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 1,
@@ -34973,6 +35610,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -35748,6 +36398,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 1,
@@ -36453,6 +37116,19 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -37202,6 +37878,19 @@
           "profit": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 0,
@@ -37899,6 +38588,19 @@
           "totalCost": 60,
           "totalWinnings": 0,
           "profit": -60
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0
         },
         {
           "name": "NASA Al",
@@ -38800,6 +39502,28 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0,
+          "bountiesWon": 0,
+          "bountyPaid": 0,
+          "bountyCollected": 0,
+          "bountyRetained": 0,
+          "bountyWinnings": 0,
+          "bountyNet": 0,
+          "tournamentCost": 0,
+          "tournamentWinnings": 0,
+          "tournamentProfit": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,
@@ -40538,6 +41262,30 @@
           "rolloverPrize": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0,
+          "bountiesWon": 0,
+          "bountyPaid": 0,
+          "bountyCollected": 0,
+          "bountyRetained": 0,
+          "bountyWinnings": 0,
+          "bountyNet": 0,
+          "tournamentCost": 0,
+          "tournamentWinnings": 0,
+          "tournamentProfit": 0,
+          "regularPrize": 0,
+          "rolloverPrize": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 1,
@@ -42122,6 +42870,30 @@
           "rolloverPrize": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0,
+          "bountiesWon": 0,
+          "bountyPaid": 0,
+          "bountyCollected": 0,
+          "bountyRetained": 0,
+          "bountyWinnings": 0,
+          "bountyNet": 0,
+          "tournamentCost": 0,
+          "tournamentWinnings": 0,
+          "tournamentProfit": 0,
+          "regularPrize": 0,
+          "rolloverPrize": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 1,
@@ -43614,6 +44386,30 @@
           "rolloverPrize": 0
         },
         {
+          "name": "MKnight",
+          "slug": "mknight",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0,
+          "bountiesWon": 0,
+          "bountyPaid": 0,
+          "bountyCollected": 0,
+          "bountyRetained": 0,
+          "bountyWinnings": 0,
+          "bountyNet": 0,
+          "tournamentCost": 0,
+          "tournamentWinnings": 0,
+          "tournamentProfit": 0,
+          "regularPrize": 0,
+          "rolloverPrize": 0
+        },
+        {
           "name": "NASA Al",
           "slug": "nasa-al",
           "buyIns": 0,
@@ -44973,6 +45769,30 @@
         {
           "name": "Liam O",
           "slug": "liam-o",
+          "buyIns": 0,
+          "rebuys": 0,
+          "entries": 0,
+          "hits": 0,
+          "timesPlaced": 0,
+          "bubbles": 0,
+          "totalCost": 0,
+          "totalWinnings": 0,
+          "profit": 0,
+          "bountiesWon": 0,
+          "bountyPaid": 0,
+          "bountyCollected": 0,
+          "bountyRetained": 0,
+          "bountyWinnings": 0,
+          "bountyNet": 0,
+          "tournamentCost": 0,
+          "tournamentWinnings": 0,
+          "tournamentProfit": 0,
+          "regularPrize": 0,
+          "rolloverPrize": 0
+        },
+        {
+          "name": "MKnight",
+          "slug": "mknight",
           "buyIns": 0,
           "rebuys": 0,
           "entries": 0,

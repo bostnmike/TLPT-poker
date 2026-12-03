@@ -532,6 +532,19 @@
       "profit": 0
     },
     {
+      "name": "MKnight",
+      "slug": "mknight",
+      "buyIns": 0,
+      "rebuys": 0,
+      "entries": 0,
+      "hits": 0,
+      "timesPlaced": 0,
+      "bubbles": 0,
+      "totalCost": 0,
+      "totalWinnings": 0,
+      "profit": 0
+    },
+    {
       "name": "NASA Al",
       "slug": "nasa-al",
       "buyIns": 0,
