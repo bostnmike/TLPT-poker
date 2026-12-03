@@ -56,8 +56,7 @@
     anchor.after(section);
     const toolbar = document.createElement('div');
     toolbar.className = 'norm-narration-toolbar';
-    if (anchor === opener) opener.before(toolbar);
-    else anchor.append(toolbar);
+    opener.before(toolbar);
     const toggle = add(toolbar, 'button', '', 'norm-narration-switch');
     toggle.type = 'button';
     toggle.setAttribute('role', 'switch');
