@@ -285,3 +285,15 @@ references, fixtures, masks, thresholds and zero-retry settings are unchanged.
 The suite now contains 60 scenarios; the focused browser gate covers all
 33 journey steps, direct step selection, keyboard use, play/pause, reset and
 large-text/card fallbacks.
+
+On 2026-12-03 the owner approved the default-off Norm Narrates switch.
+Nineteen pinned Linux references were reviewed and updated. Dashboard,
+Crew, Form Lab entrance and the expanded Norm panel change at all four
+widths. The Form Lab axis dropdown also changes at 1440, 820 and 390px
+because the shorter page moves the menu within the viewport. The remaining
+41 references, fixtures, masks and tolerances stay unchanged.
+The 320px Dashboard label polish changes only the Read-me link, keeping its
+arrow with the word “guide”. Entrance captures show the red off chip and the
+written guide. The Norm inline test opens the switch before capturing the
+portrait and player. Functional checks cover both chip images, hidden state,
+keyboard access and playback across all eight pages.
