@@ -4,6 +4,8 @@
   // cached image for the original cast; keep it independent of homepage edits.
   // Hockey uses its separately approved 512px transparent headshot.
   const portrait = 'images/site/norm-many-faces.jpg';
+  const redChip = 'images/site/chip-T-25000.png';
+  const greenChip = 'images/site/chip-T-25.png';
   const portraits = {
     referee: [390, 90, 240],
     weather: [662, 82, 250],
@@ -26,7 +28,6 @@
     const frame = add(parent, 'span', '', 'norm-headshot');
     frame.setAttribute('aria-hidden', 'true');
     const img = add(frame, 'img');
-    img.src = portrait;
     img.alt = '';
     img.width = 1983;
     img.height = 793;
@@ -49,8 +50,27 @@
   function mount(opener, currentView) {
     const section = document.createElement('section');
     section.className = 'norm-page-guide';
+    section.id = 'norm-narrates-panel';
+    section.hidden = true;
     const anchor = opener.closest('.control-deck-heading, .dashboard-summary-row') || opener;
     anchor.after(section);
+    const toolbar = document.createElement('div');
+    toolbar.className = 'norm-narration-toolbar';
+    if (anchor === opener) opener.before(toolbar);
+    else anchor.append(toolbar);
+    const toggle = add(toolbar, 'button', '', 'norm-narration-switch');
+    toggle.type = 'button';
+    toggle.setAttribute('role', 'switch');
+    toggle.setAttribute('aria-label', 'Norm Narrates');
+    toggle.setAttribute('aria-controls', section.id);
+    add(toggle, 'span', 'Norm Narrates');
+    const track = add(toggle, 'span', '', 'norm-switch-track');
+    const chip = add(track, 'img', '', 'norm-switch-chip');
+    chip.alt = '';
+    chip.width = chip.height = 24;
+    chip.decoding = 'async';
+    const switchState = add(toggle, 'span', '', 'norm-switch-state');
+    switchState.setAttribute('aria-hidden', 'true');
     const syncPortrait = headshot(section);
     const intro = add(section, 'div', '', 'norm-page-intro');
     add(intro, 'h3', 'Norm Narrates');
@@ -65,7 +85,7 @@
     opener.textContent = 'Read-me guide ↗';
     opener.title = 'If Norm’s not enough, open the written guide.';
     opener.classList.add('norm-read-guide');
-    controls.append(opener);
+    toolbar.append(opener);
     opener.addEventListener('click', () => audio.pause());
     audio.addEventListener('error', () => {
       if (!audio.getAttribute('src')) return;
@@ -74,21 +94,33 @@
     });
     const sync = () => {
       const view = currentView();
-      syncPortrait(view.portrait);
+      if (!section.hidden) syncPortrait(view.portrait);
       section.setAttribute('aria-label', 'Norm Narrates: ' + view.title);
       description.textContent = view.description ?? (view.audio ? 'Norm’s take on ' + view.title + '.' : 'The recording is on the way. Open the Read-me guide.');
       audio.setAttribute('aria-label', 'Listen to Norm explain ' + view.title);
       opener.setAttribute('aria-label', 'Read-me guide: ' + view.title);
       audio.hidden = !view.audio;
       if ((audio.getAttribute('src') || '') === (view.audio || '')) return;
-      audio.pause();
-      audio.removeAttribute('src');
-      audio.load();
-      status.hidden = true;
-      if (view.audio) audio.src = view.audio;
+      if (audio.hasAttribute('src')) {
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+        status.hidden = true;
+      }
+      if (!section.hidden && view.audio) audio.src = view.audio;
     };
+    const setOpen = open => {
+      section.hidden = !open;
+      toggle.setAttribute('aria-checked', String(open));
+      switchState.textContent = open ? 'On' : 'Off';
+      chip.src = open ? greenChip : redChip;
+      if (open) sync();
+      else audio.pause();
+    };
+    setOpen(false);
     sync();
-    window.addEventListener('pagehide', () => audio.pause());
+    toggle.addEventListener('click', () => setOpen(section.hidden));
+    window.addEventListener('pagehide', () => setOpen(false));
     return sync;
   }
   window.TLPTGuide = { mount };

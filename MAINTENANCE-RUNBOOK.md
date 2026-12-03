@@ -1039,7 +1039,10 @@ Do not load this stylesheet in Lily, Marchand, registration, Cashier, or the RSV
   containment/return, backdrop dismissal, and narrow screens.
   “Norm Narrates” uses the user-supplied MP3s in `media/norm-narrates/`, one per
   Dashboard view. Keep recordings unchanged, use `preload="none"`, never autoplay,
-  and keep the player on the actual page, not inside the written guide. Switching
+  and keep the player on the actual page. Every page with narration starts with
+  the portrait and player hidden. The Norm Narrates switch uses the red TLPT chip
+  for Off and the green TLPT chip for On. Turning it off pauses the recording.
+  Opening it again keeps playback paused. Switching
   views stops/resets the old recording; opening the read-me pauses playback without
   losing position, and closing it never auto-resumes. Written help remains available
   when audio fails. Run `scripts/test-norm-narration-browser.cjs` to check playback,
@@ -1048,8 +1051,8 @@ Do not load this stylesheet in Lily, Marchand, registration, Cashier, or the RSV
   write-ups or user direction; spread them around and do not force the joke.
   The supplied Player DNA recording includes the user's Cougar/loud-raises jab.
   Shared inline players and read-me links live in `stats-help.js/css`. Portraits
-  are 96px on desktop/tablet and 80px on phones, with the read-me link immediately
-  beside the audio player on the same row. Do not add a separate help footer.
+  are 96px on desktop/tablet and 80px on phones. The written guide remains beside
+  the switch in both states.
   Narration portraits use CSS-framed characters from the approved 1983×793
   `images/site/norm-many-faces.jpg`; the original photographic headshot remains
   available for unrelated uses. Crop coordinates live in `stats-help.js` and

@@ -4,6 +4,63 @@ const assert=require('node:assert/strict');
 const dashboard=[['results',40.91],['bankroll',41.95],['rates',43.55],['player-dna',47.96],['coffee',19.15]];
 const guides={standings:['standings',50.83],'form-lab':['form-lab',53.24],'player-movement':['heater-meter',52.85],streaks:['streaks',51.80],knockouts:['knockouts',50.44],bounties:['bounty-hunters',60.53],players:['meet-the-crew',52.35],player:['player-profile',58.51]};
 const characters={results:'referee',bankroll:'hotline',rates:'classic','player-dna':'detective',coffee:'classic',standings:'classic','form-lab':'detective','player-movement':'weather',streaks:'clock',knockouts:'hockey',bounties:'explorer',players:'explorer',player:'host'};
+
+async function assertSwitch(page,card,opener,on,width){
+ const toggle=page.getByRole('switch',{name:'Norm Narrates',exact:true});
+ const toolbar=page.locator('.norm-narration-toolbar');
+ assert.equal(await toggle.evaluate(el=>el instanceof HTMLButtonElement),true,'The narration switch uses native keyboard controls');
+ assert.equal(await toggle.getAttribute('aria-checked'),String(on));
+ const panelId=await card.getAttribute('id');
+ assert.ok(panelId,'The narration panel has an ID');
+ assert.equal(await toggle.getAttribute('aria-controls'),panelId);
+ assert.equal(await card.evaluate(el=>el.hidden),!on);
+ assert.equal(await card.isVisible(),on);
+ const chip=toggle.locator('img.norm-switch-chip');
+ assert.equal(await toggle.locator('img').count(),1,'The switch uses one poker chip');
+ assert.equal(await chip.getAttribute('alt'),'','The chip is decorative');
+ assert.equal(await chip.getAttribute('src'),on?'images/site/chip-T-25.png':'images/site/chip-T-25000.png');
+ await chip.evaluate(el=>el.decode());
+ const state=toggle.locator('.norm-switch-state');
+ assert.equal(await state.isVisible(),true);
+ assert.equal((await state.textContent()).trim(),on?'On':'Off');
+ assert.equal(await opener.isVisible(),true,'The written guide stays visible in either state');
+ assert.match(await opener.getAttribute('aria-label'),/^Read-me guide: .+/);
+ assert.equal(await toolbar.locator('button[role="switch"]').count(),1);
+ assert.equal(await toolbar.locator('[data-dashboard-help-open], [data-stats-help-open]').count(),1);
+ // Measure both controls in the same frame to avoid scroll or font races.
+ await page.evaluate(()=>document.fonts.ready);
+ const {switchBox,guideBox,overflows}=await toolbar.evaluate(el=>({
+  switchBox:el.querySelector('button[role="switch"]').getBoundingClientRect().toJSON(),
+  guideBox:el.querySelector('[data-dashboard-help-open], [data-stats-help-open]').getBoundingClientRect().toJSON(),
+  overflows:el.scrollWidth>el.clientWidth+1
+ }));
+ assert.equal(overflows,false,'The narration toolbar fits the current viewport');
+ assert.ok(switchBox.x>=0&&guideBox.right<=width+1);
+ assert.ok(switchBox.height>=44&&guideBox.height>=44,'Both actions have usable touch targets');
+ assert.ok(guideBox.left>=switchBox.right-1,'The written guide sits to the right of the switch');
+ assert.ok(Math.abs(guideBox.top+guideBox.height/2-switchBox.top-switchBox.height/2)<2,'The switch and guide share a row');
+ return toggle;
+}
+
+async function checkWrittenGuide(page,opener,dialog,width,height,index){
+ await opener.click();
+ await dialog.waitFor({state:'visible'});
+ assert.equal(await dialog.locator('audio').count(),0);
+ assert.ok(await dialog.locator('h3').count()>=3);
+ assert.equal(await dialog.evaluate(e=>e.scrollWidth>e.clientWidth+1),false);
+ const bounds=await dialog.boundingBox();
+ assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width+1&&bounds.y+bounds.height<=height+1);
+ assert.equal(await dialog.locator('button').first().evaluate(e=>e===document.activeElement),true);
+ await page.keyboard.press('Shift+Tab');
+ await page.keyboard.press('Tab');
+ assert.equal(await dialog.evaluate(e=>document.activeElement===document.body||e.contains(document.activeElement)),true);
+ if(index%3===1)await dialog.locator('button').first().click();
+ else if(index%3===2)await page.mouse.click(2,2);
+ else await page.keyboard.press('Escape');
+ assert.equal(await dialog.isVisible(),false);
+ await page.waitForFunction(selector=>document.activeElement===document.querySelector(selector),await opener.evaluate(el=>el.matches('[data-dashboard-help-open]')?'[data-dashboard-help-open]':'[data-stats-help-open]'));
+}
+
 module.exports=async function run(kind,base){
  const browser=await chromium.launch({...(process.env.CI?{}:{channel:'chrome'}),headless:true});
  const isDashboard=kind==='dashboard',pages=isDashboard?['dashboard']:Object.keys(guides).filter(k=>k!=='bounties');
@@ -25,15 +82,27 @@ module.exports=async function run(kind,base){
     }
     if(name==='knockouts')await page.locator('#knockouts-summary-grid > *').first().waitFor();
     const card=page.locator('.norm-page-guide'),audio=card.locator('audio'),opener=page.locator(openSelector),dialog=page.locator(dialogSelector);
-    await audio.waitFor();assert.equal(requests.length,0,'Page load never fetches narration');
+    await card.waitFor({state:'attached'});
+    const toggle=await assertSwitch(page,card,opener,false,width);
+    assert.equal(await audio.getAttribute('src'),null,'Page load does not attach a recording');
+    assert.equal(requests.length,0,'Page load never fetches narration');
+    await checkWrittenGuide(page,opener,dialog,width,height,0);
+    assert.equal(await toggle.getAttribute('aria-checked'),'false','Using the written guide leaves narration off');
+    assert.equal(await audio.getAttribute('src'),null);
     const views=isDashboard?dashboard.map(x=>x[0]):name==='knockouts'?['knockouts','bounties','knockouts']:[name];
-    for(const [index,view] of views.entries()){
+    const selectView=async view=>{
      if(isDashboard)await page.locator('[data-dashboard-category="'+view+'"]').click();
      if(name==='knockouts')await page.locator('[data-knockouts-view="'+view+'"]').click();
+    };
+    await toggle.press('Space');
+    for(const [index,view] of views.entries()){
+     await selectView(view);
      const [file,duration]=isDashboard?['dashboard-'+view,dashboard.find(x=>x[0]===view)[1]]:guides[view];
      const src='media/norm-narrates/norm-'+file+'.mp3';
      await page.waitForFunction(src=>document.querySelector('.norm-page-guide audio').getAttribute('src')===src,src);
+     await assertSwitch(page,card,opener,true,width);
      assert.equal(await audio.evaluate(e=>e.paused),true,'Changing view stops the previous audio');
+     assert.equal(await audio.evaluate(e=>e.currentTime),0,'New recordings start at the beginning');
      assert.equal(await audio.getAttribute('preload'),'none');assert.equal(await audio.getAttribute('autoplay'),null);
      assert.equal(await page.locator('dialog audio').count(),0,'Audio belongs on the actual page');
      const portrait=card.locator('.norm-headshot'),portraitImage=portrait.locator('img');
@@ -49,32 +118,48 @@ module.exports=async function run(kind,base){
      await page.waitForFunction(size=>Math.round(document.querySelector('.norm-page-guide .norm-headshot').getBoundingClientRect().width)===size,width<=600?80:96);
      assert.equal(Math.round((await portrait.boundingBox()).width),width<=600?80:96);
      const bounds=await card.boundingBox();assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width+1);assert.equal(await card.evaluate(e=>e.scrollWidth>e.clientWidth+1),false);
-     // Measure both controls in one browser frame: separate round trips can
-     // straddle scroll anchoring or a font/layout update on a busy CI runner.
-     await page.evaluate(()=>document.fonts.ready);
-     const {playerBounds,link}=await page.evaluate(selector=>({
-      playerBounds:document.querySelector('.norm-page-guide audio').getBoundingClientRect().toJSON(),
-      link:document.querySelector(selector).getBoundingClientRect().toJSON()
-     }),openSelector);
-     assert.ok(link.x>=playerBounds.x+playerBounds.width-1,'Read-me remains beside the audio');assert.ok(Math.abs(link.y+link.height/2-playerBounds.y-playerBounds.height/2)<2,'Read-me shares the player row');assert.ok(link.height>=44);
      assert.equal(await card.locator('.norm-page-footer').count(),0,'No separate footer row');
      assert.ok(bounds.height<(width<=600?200:170),'Narration stays compact');
      const before=requests.length;await page.waitForTimeout(100);assert.equal(requests.length,before,'View switch does not prefetch');
      await audio.evaluate(async e=>{e.muted=true;await e.play();});await page.waitForFunction(()=>document.querySelector('.norm-page-guide audio').currentTime>.15);
      assert.ok(Math.abs(await audio.evaluate(e=>e.duration)-duration)<1,'Correct recording duration');
+     if(index===0){
+      const playingAt=await audio.evaluate(e=>e.currentTime);
+      await toggle.click();
+      await assertSwitch(page,card,opener,false,width);
+      const pausedAt=await audio.evaluate(e=>e.currentTime);
+      assert.equal(await audio.evaluate(e=>e.paused),true,'Turning the switch off pauses playback');
+      assert.ok(pausedAt>=playingAt,'Closing keeps the playback position');
+      await toggle.press('Space');
+      await assertSwitch(page,card,opener,true,width);
+      assert.equal(await audio.evaluate(e=>e.paused),true,'Reopening never resumes playback automatically');
+      assert.ok(Math.abs(await audio.evaluate(e=>e.currentTime)-pausedAt)<0.05,'Reopening preserves the paused position');
+      await audio.evaluate(e=>e.play());
+     }
      const position=await audio.evaluate(e=>e.currentTime);
-     await opener.click();await dialog.waitFor({state:'visible'});assert.equal(await audio.evaluate(e=>e.paused),true,'Written guide pauses narration');assert.ok(await audio.evaluate(e=>e.currentTime)>=position);
-     assert.equal(await dialog.locator('audio').count(),0);assert.ok(await dialog.locator('h3').count()>=3);
-     assert.equal(await dialog.evaluate(e=>e.scrollWidth>e.clientWidth+1),false);
-     const d=await dialog.boundingBox();assert.ok(d.x>=0&&d.x+d.width<=width+1&&d.y+d.height<=height+1);
-     assert.equal(await dialog.locator('button').first().evaluate(e=>e===document.activeElement),true);
-     await page.keyboard.press('Shift+Tab');await page.keyboard.press('Tab');assert.equal(await dialog.evaluate(e=>document.activeElement===document.body||e.contains(document.activeElement)),true);
-     if(index%3===1)await dialog.locator('button').first().click();else if(index%3===2)await page.mouse.click(2,2);else await page.keyboard.press('Escape');
-     assert.equal(await dialog.isVisible(),false);assert.equal(await opener.evaluate(e=>e===document.activeElement),true);assert.equal(await audio.evaluate(e=>e.paused),true,'Closing does not auto-resume');assert.equal(await audio.getAttribute('src'),src);
+     await checkWrittenGuide(page,opener,dialog,width,height,index);
+     assert.equal(await audio.evaluate(e=>e.paused),true,'Written guide pauses narration, and closing never auto-resumes');
+     assert.ok(await audio.evaluate(e=>e.currentTime)>=position);
+     assert.equal(await audio.getAttribute('src'),src);
      await card.scrollIntoViewIfNeeded();if(width===390||width===1440){await page.screenshot({path:'/tmp/norm-inline-'+view+'-'+width+'.png'});await card.screenshot({path:'/tmp/norm-character-'+view+'-'+width+'.png'});}
      // Leave audio playing before the next view so its stop/reset behavior is exercised.
      await audio.evaluate(async e=>{e.muted=true;await e.play();});
-     console.log(`PASS ${view} ${width}: inline player, larger portrait, read-me on right, mapping/playback/pause and layout`);
+     console.log(`PASS ${view} ${width}: narration switch, written guide, portrait, playback and layout`);
+    }
+    if(views.length>1){
+     const nextView=views.find(view=>view!==views.at(-1));
+     const nextFile=isDashboard?'dashboard-'+nextView:guides[nextView][0];
+     const nextSrc='media/norm-narrates/norm-'+nextFile+'.mp3';
+     await toggle.click();
+     await selectView(nextView);
+     await assertSwitch(page,card,opener,false,width);
+     assert.notEqual(await audio.getAttribute('src'),nextSrc,'While off, changing views does not attach the next recording');
+     assert.equal(await audio.evaluate(e=>e.paused),true);
+     await toggle.click();
+     assert.equal(await audio.getAttribute('src'),nextSrc);
+     assert.equal(await card.locator('.norm-headshot').getAttribute('data-norm-character'),characters[nextView]);
+     assert.equal(await audio.evaluate(e=>e.paused),true);
+     assert.equal(await audio.evaluate(e=>e.currentTime),0,'The reopened panel starts the new recording at zero');
     }
     assert.deepEqual(errors,[]);page.off('request',onRequest);page.off('pageerror',onError);
    }
@@ -83,7 +168,9 @@ module.exports=async function run(kind,base){
   const page=await browser.newPage();
   await mockRsvpFeed(page);
   await page.route('**/media/norm-narrates/**',r=>r.abort());
-  await page.goto(base+'/'+(isDashboard?'dashboard':'standings')+'.html');await page.locator('.norm-page-guide audio').waitFor();
+  await page.goto(base+'/'+(isDashboard?'dashboard':'standings')+'.html');
+  await page.getByRole('switch',{name:'Norm Narrates',exact:true}).click();
+  await page.locator('.norm-page-guide audio').waitFor();
   await page.locator('.norm-page-guide audio').evaluate(async e=>{e.muted=true;try{await e.play();}catch{}});
   await page.locator('.norm-narration-status').waitFor();assert.match(await page.locator('.norm-narration-status').textContent(),/written guide/);
   await page.locator(openSelector).click();await page.locator(dialogSelector).waitFor({state:'visible'});assert.ok(await page.locator(dialogSelector+' h3').count()>=3);await page.close();

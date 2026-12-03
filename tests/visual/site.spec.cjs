@@ -38,7 +38,7 @@ async function snapshot(target, name, page) {
   }
   // Native Chromium audio chrome changes its own compact control selection
   // nondeterministically. Mask only that browser-owned rectangle, never TLPT's
-  // headshot, caption, read-me or container. Functional gates verify playback,
+  // headshot, caption, switch, written guide or container. Functional gates verify playback,
   // dimensions and wrapping separately; all site-owned pixels stay compared.
   await page.waitForLoadState('networkidle');
   await page.evaluate(async () => {
@@ -108,7 +108,18 @@ test('dashboard help dialog', async ({page}) => {
 });
 test('Norm inline player and read-me', async ({page}) => {
   await ready(page, 'dashboard');
-  await snapshot(page.locator('.norm-page-guide'), 'norm-inline.png', page);
+  const toggle = page.getByRole('switch', {name:'Norm Narrates', exact:true});
+  const guide = page.locator('.norm-page-guide');
+  const writtenGuide = page.locator('.norm-narration-toolbar [data-dashboard-help-open]');
+  await expect(toggle).toHaveAttribute('aria-checked', 'false');
+  await expect(guide).toBeHidden();
+  await expect(writtenGuide).toBeVisible();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-checked', 'true');
+  await expect(guide).toBeVisible();
+  await expect(writtenGuide).toBeVisible();
+  await page.mouse.move(1, 1);
+  await snapshot(guide, 'norm-inline.png', page);
 });
 test('shared navigation expanded and footer', async ({page}) => {
   await ready(page, 'rules');
