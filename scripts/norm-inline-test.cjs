@@ -18,8 +18,15 @@ async function assertSwitch(page,card,opener,on,width){
  const chip=toggle.locator('img.norm-switch-chip');
  assert.equal(await toggle.locator('img').count(),1,'The switch uses one poker chip');
  assert.equal(await chip.getAttribute('alt'),'','The chip is decorative');
- assert.equal(await chip.getAttribute('src'),on?'images/site/chip-T-25.png':'images/site/chip-T-25000.png');
- await chip.evaluate(el=>el.decode());
+ const chipPath=on?'images/site/chip-T-25.png':'images/site/chip-T-25000.png';
+ assert.equal(await chip.getAttribute('src'),chipPath);
+ assert.equal(await chip.isVisible(),true);
+ // Chromium briefly keeps the old currentSrc when the chip changes. Verify
+ // the selected image loaded instead of decoding a request mid-transition.
+ await page.waitForFunction(path=>{
+  const image=document.querySelector('.norm-switch-chip');
+  return image.complete&&image.naturalWidth>0&&image.currentSrc===new URL(path,document.baseURI).href;
+ },chipPath);
  const state=toggle.locator('.norm-switch-state');
  assert.equal(await state.isVisible(),true);
  assert.equal((await state.textContent()).trim(),on?'On':'Off');
