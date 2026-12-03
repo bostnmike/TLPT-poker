@@ -32,7 +32,10 @@ body .norm-narration-toolbar .norm-read-guide:hover { color:#fff0c2; background:
 @media(max-width:600px) {
   .norm-page-guide { grid-template-columns:80px minmax(0,1fr); grid-template-areas:"portrait intro" "controls controls"; padding:14px; gap:12px; }
   .norm-page-guide .norm-headshot { width:80px; height:80px; }
-  .norm-narration-toolbar { column-gap:6px; }
+  .norm-narration-toolbar { flex-wrap:nowrap; column-gap:6px; }
+  body .norm-narration-toolbar .norm-narration-switch { gap:4px; min-width:0; padding-inline:6px; white-space:normal; }
+  .norm-switch-track { flex-basis:40px; }
+  body .norm-narration-toolbar .norm-read-guide { flex:0 1 auto; min-width:0; padding-inline:2px; text-align:center; white-space:normal; }
   .stats-help-dialog { padding:0 16px 16px; }
   .stats-help-header h2 { font-size:1.1rem; }
 }
