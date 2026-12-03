@@ -167,6 +167,23 @@ const pages = ['dashboard','standings','form-lab','knockouts','streaks','player-
           assert.equal(await page.locator('#dashboard-help').isVisible(),false);
           assert.equal(await page.locator('#dashboard-metric-select-trigger').textContent(), 'Knockouts (Hits)');
           assert.match(await page.locator('#dashboard-studio-strip').textContent(), /Ranking \d+ players? by knockouts \(hits\) across \d+ events?\./);
+          const {controlsFirst, rowLeft, toolbar, summary} = await page.locator('.dashboard-summary-row').evaluate(row => {
+            const controls = row.querySelector('.norm-narration-toolbar');
+            const count = row.querySelector('#dashboard-studio-strip');
+            return {
+              controlsFirst: row.firstElementChild === controls && controls.nextElementSibling === count,
+              rowLeft: row.getBoundingClientRect().left,
+              toolbar: controls.getBoundingClientRect().toJSON(),
+              summary: count.getBoundingClientRect().toJSON()
+            };
+          });
+          assert.ok(controlsFirst, 'The narration controls precede the count in reading order');
+          assert.ok(Math.abs(toolbar.left - rowLeft) < 1, 'The switch and guide align to the left');
+          if (width <= 700) {
+            assert.ok(summary.top >= toolbar.bottom, 'The count follows below the controls on phones');
+          } else {
+            assert.ok(summary.left >= toolbar.right && summary.top < toolbar.bottom, 'The count follows to the right on wide screens');
+          }
           await page.locator('#stat-format').selectOption('mtt', {force:true});
           await page.locator('[data-dashboard-category="player-dna"]').click();
           assert.equal(await page.locator('#dashboard-career-note').isVisible(),true);
