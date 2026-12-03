@@ -82,7 +82,7 @@
     const status = add(section, 'p', '', 'norm-narration-status');
     status.hidden = true;
     status.setAttribute('role', 'status');
-    opener.textContent = 'Read-me guide ↗';
+    opener.textContent = 'Read-me guide\u00a0↗';
     opener.title = 'If Norm’s not enough, open the written guide.';
     opener.classList.add('norm-read-guide');
     toolbar.append(opener);
