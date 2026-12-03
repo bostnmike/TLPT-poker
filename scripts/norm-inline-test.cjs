@@ -42,9 +42,10 @@ async function assertSwitch(page,card,opener,on,width){
  return toggle;
 }
 
-async function checkWrittenGuide(page,opener,dialog,width,height,index){
+async function checkWrittenGuide(page,opener,dialog,width,height,index,onOpen=async()=>{}){
  await opener.click();
  await dialog.waitFor({state:'visible'});
+ await onOpen();
  assert.equal(await dialog.locator('audio').count(),0);
  assert.ok(await dialog.locator('h3').count()>=3);
  assert.equal(await dialog.evaluate(e=>e.scrollWidth>e.clientWidth+1),false);
@@ -54,11 +55,19 @@ async function checkWrittenGuide(page,opener,dialog,width,height,index){
  await page.keyboard.press('Shift+Tab');
  await page.keyboard.press('Tab');
  assert.equal(await dialog.evaluate(e=>document.activeElement===document.body||e.contains(document.activeElement)),true);
+ // The browser can restore focus before the application's close handler runs.
+ // Wait for that event before sending keys to the narration switch again.
+ await dialog.evaluate(el=>{
+  delete el.dataset.normTestClosed;
+  el.addEventListener('close',()=>{el.dataset.normTestClosed='true';},{once:true});
+ });
  if(index%3===1)await dialog.locator('button').first().click();
  else if(index%3===2)await page.mouse.click(2,2);
  else await page.keyboard.press('Escape');
  assert.equal(await dialog.isVisible(),false);
- await page.waitForFunction(selector=>document.activeElement===document.querySelector(selector),await opener.evaluate(el=>el.matches('[data-dashboard-help-open]')?'[data-dashboard-help-open]':'[data-stats-help-open]'));
+ const id=await dialog.getAttribute('id');
+ await page.waitForFunction(id=>document.getElementById(id).dataset.normTestClosed==='true',id);
+ assert.equal(await opener.evaluate(el=>el===document.activeElement),true);
 }
 
 module.exports=async function run(kind,base){
@@ -137,8 +146,10 @@ module.exports=async function run(kind,base){
       await audio.evaluate(e=>e.play());
      }
      const position=await audio.evaluate(e=>e.currentTime);
-     await checkWrittenGuide(page,opener,dialog,width,height,index);
-     assert.equal(await audio.evaluate(e=>e.paused),true,'Written guide pauses narration, and closing never auto-resumes');
+     await checkWrittenGuide(page,opener,dialog,width,height,index,async()=>{
+      assert.equal(await audio.evaluate(e=>e.paused),true,'Opening the written guide pauses narration');
+     });
+     assert.equal(await audio.evaluate(e=>e.paused),true,'Closing the written guide never auto-resumes');
      assert.ok(await audio.evaluate(e=>e.currentTime)>=position);
      assert.equal(await audio.getAttribute('src'),src);
      await card.scrollIntoViewIfNeeded();if(width===390||width===1440){await page.screenshot({path:'/tmp/norm-inline-'+view+'-'+width+'.png'});await card.screenshot({path:'/tmp/norm-character-'+view+'-'+width+'.png'});}
