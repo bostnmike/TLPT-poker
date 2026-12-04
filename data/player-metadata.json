@@ -394,6 +394,12 @@
       "venmoUsername": "Andrew-Grace-10"
     },
     {
+      "name": "RumpleSmoothSkin",
+      "slug": "rumplesmoothskin",
+      "image": "images/players/rumplesmoothskin-514176339840ef5f.png",
+      "rosterStatus": "active"
+    },
+    {
       "name": "The Architect",
       "slug": "the-architect",
       "image": "images/players/the-architect.jpg",
