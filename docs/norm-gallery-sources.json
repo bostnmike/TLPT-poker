@@ -2,6 +2,14 @@
   "note": "Paths relative to the TLPT Site Design workspace. Supplied production stills are copied byte-for-byte. Entries with frameSeconds identify uncropped frames extracted from approved video masters.",
   "assets": [
     {
+      "id": "the-call-up",
+      "source": "output/video/tlpt-the-call-up-2026-12-04/thumbnails/The Call-Up - Portrait.jpg",
+      "src": "images/norm-gallery/the-call-up.jpg",
+      "sha256": "fea0f7d65b3ab88b54e0966473b6caf78cbd7081c5590834f80e650d51714b03",
+      "width": 1080,
+      "height": 1920
+    },
+    {
       "id": "rail-birds",
       "source": "output/video/tlpt-norm-game-week-2026-12-04/Rail Birds - Norm Game Week Dec 4-5 - Jazz Trio Cut.mp4",
       "frameSeconds": 0.3,
