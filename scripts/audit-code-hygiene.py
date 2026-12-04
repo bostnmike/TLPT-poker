@@ -3178,9 +3178,9 @@ def main() -> int:
                     "https://www.youtube.com/embed/"
                 )
             ]
-            if len(film_embeds) != 60:
+            if len(film_embeds) != 61:
                 parser.errors.append(
-                    "Film Room must contain the 60 approved YouTube embeds"
+                    "Film Room must contain the 61 approved YouTube embeds"
                 )
             elif any(
                 record["attrs"].get("loading", "").lower() != "lazy"

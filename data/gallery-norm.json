@@ -10,6 +10,16 @@
   },
   "posters": [
     {
+      "id": "the-call-up",
+      "src": "images/norm-gallery/the-call-up.jpg",
+      "sha256": "fea0f7d65b3ab88b54e0966473b6caf78cbd7081c5590834f80e650d51714b03",
+      "width": 1080,
+      "height": 1920,
+      "title": "The Call-Up | TLPT Game Week, Dec. 4–5",
+      "filmHref": "media.html#the-call-up",
+      "youtubeId": "LEBihEuJ4l8"
+    },
+    {
       "id": "rail-birds",
       "src": "images/norm-gallery/rail-birds.jpg",
       "sha256": "9b6b58a451bddcfc8cc00b7cca398a1aaa0453f8a4b0d05b90400e7e0cc75688",
