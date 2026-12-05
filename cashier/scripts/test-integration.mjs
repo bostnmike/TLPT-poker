@@ -41,11 +41,10 @@ try{
  { // RSVP owns prices for the scheduled event.
   const friday=first.data.events.find(e=>e.slot==='friday');
   const saturday=first.data.events.find(e=>e.slot==='saturday');
-  assert.equal(friday.rules.entry,3000);
+  assert.equal(friday.rules.entry,4000);
   assert.deepEqual(saturday.rules,{entry:4200,rebuy:4100,food:1500,entryPrize:3200,bounty:1000,rebuyBounty:1000});
   const eventId=saturday.id;
-  const rejected=await post({action:'format',eventId,mode:'standard',bountyCents:500},409);
-  assert.match(rejected.error,/Commish RSVP/);
+  await post({action:'format',eventId,mode:'standard',bountyCents:1000},400);
   const id='RSVP_REBUY_'+crypto.randomUUID().replaceAll('-','');
   await intake([{id,from:'Venmo <venmo@venmo.com>',authenticationResults:'mx.google.com; dkim=pass header.i=@venmo.com',subject:'Fixture Payer paid you $41.00',body:'TLPT saturday 2026-11-14 rebuy',internalDate:String(Date.parse('2026-11-15T00:00:00Z'))}]);
   const imported=(await get(eventId)).data.payments.find(p=>p.source_id==='gmail:'+id);
@@ -58,7 +57,85 @@ try{
   assert.equal(confirmed.bounty_cents,1000);
   assert.deepEqual(JSON.parse(confirmed.item_cents),{rebuy:4100});
   assert.deepEqual(ledger.events.find(e=>e.id===friday.id).rules,friday.rules);
-  console.log('PASS: RSVP-owned buy-in and rebuy prices, rebuy receipt allocation, event isolation, and Cashier edit denial.');
+  console.log('PASS: RSVP-owned buy-in and rebuy prices, rebuy receipt allocation, event isolation, and custom-price protection.');
+ }
+ { // Normal Cashier format API against RSVP-owned default prices.
+  const chosen=first.data.events.find(e=>e.slot==='friday');
+  const eventId=chosen.id,otherId=first.data.events.find(e=>e.slot==='saturday').id;
+  const before=(await get(eventId)).data,other=(await get(otherId)).data;
+  const format=mode=>post({action:'format',eventId,mode,bountyCents:1000});
+  await format('standard');
+  let state=(await get(eventId)).data;
+  assert.equal(state.events.find(e=>e.id===eventId).rules.entry,3000);
+  assert.equal(state.events.find(e=>e.id===eventId).rules.rebuy,3000);
+  assert.equal(state.events.find(e=>e.id===eventId).formatOverride,true);
+  const stale={action:'manual',eventId,requestId:crypto.randomUUID(),player:'Override Test',items:['entry'],cents:4000,method:'cash',checked:true};
+  await post(stale,409);
+  await format('bounty');
+  state=(await get(eventId)).data;
+  assert.equal(state.events.find(e=>e.id===eventId).rules.entry,4000);
+  assert.equal(state.events.find(e=>e.id===eventId).rules.rebuy,3000);
+  const requestId=crypto.randomUUID();
+  await post({...stale,requestId,items:['entry','rebuy'],cents:7000});
+  const recorded=(await get(eventId)).data.payments.find(p=>p.source_id==='manual:'+requestId);
+  assert.equal(recorded.prize_cents,6000);
+  assert.equal(recorded.bounty_cents,1000);
+  await format('standard');
+  const lower=(await get(eventId)).data;
+  assert.deepEqual(lower.payments.find(p=>p.id===recorded.id),recorded);
+  for(const original of before.payments)assert.deepEqual(lower.payments.find(p=>p.id===original.id),original);
+  assert.deepEqual((await get(otherId)).data.payments,other.payments);
+  assert.deepEqual(lower.events.find(e=>e.id===otherId).rules,other.events.find(e=>e.id===otherId).rules);
+  await format('scheduled');
+  state=(await get(eventId)).data;
+  assert.equal(state.events.find(e=>e.id===eventId).formatOverride,false);
+  assert.equal(state.events.find(e=>e.id===eventId).rules.entry,4000);
+  console.log('PASS: explicit $30/$40 Cashier overrides over RSVP defaults, $30 rebuy, stale amount denial, frozen allocations, other-event isolation and default reset.');
+ }
+ { // Explicit overrides use only this disposable local database.
+  const eventId=first.data.events.find(e=>e.slot==='friday').id;
+  const otherId=first.data.events.find(e=>e.slot==='saturday').id,other=(await get(otherId)).data.payments;
+  const custom={action:'correct',eventId,requestId:crypto.randomUUID(),player:'Custom Player',method:'venmo',reason:'Special agreed payment',checked:true,allocations:[{kind:'entry',cents:3500,bountyCents:500},{kind:'food',cents:1000,bountyCents:0}]};
+  await Promise.all([post(custom),post(custom)]);
+  let state=(await get(eventId)).data,p=state.payments.find(p=>p.source_id==='manual:'+custom.requestId);
+  assert.equal(state.payments.filter(p=>p.source_id==='manual:'+custom.requestId).length,1);
+  assert.equal(p.cents,4500);assert.equal(p.prize_cents,3000);assert.equal(p.bounty_cents,500);assert.equal(p.food_cents,1000);assert.deepEqual(JSON.parse(p.item_cents),{entry:3500,food:1000});
+  await post({...custom,reason:'Different replay'},409);
+  const change={...custom,id:p.id,expectedUpdatedAt:p.updated_at,requestId:crypto.randomUUID(),player:'Corrected Player',reason:'Changed to a regular buy-in',allocations:[{kind:'entry',cents:3000,bountyCents:0}]};
+  await post({...change,eventId:otherId},409);await post({...change,checked:false},409);
+  await Promise.all([post(change),post(change)]);
+  state=(await get(eventId)).data;const corrected=state.payments.find(row=>row.id===p.id);
+  assert.equal(corrected.cents,3000);assert.equal(corrected.player,'Corrected Player');assert.equal(corrected.source_id,p.source_id);
+  assert.equal(corrected.note,p.note);assert.equal(corrected.received_at,p.received_at);
+  const history=state.corrections.filter(row=>row.payment_id===p.id).map(row=>JSON.parse(row.details));
+  assert.equal(history.length,2);assert.ok(history.some(row=>row.before?.cents===4500&&row.after.cents===3000));
+  await post({...change,requestId:crypto.randomUUID()},409);
+  const id='OVERRIDE_'+crypto.randomUUID().replaceAll('-','');
+  await intake([{id,from:'Venmo <venmo@venmo.com>',authenticationResults:'mx.google.com; dkim=pass header.i=@venmo.com',subject:'Override Payer paid you $35.00',body:'TLPT friday 2026-11-13 entry',internalDate:String(Date.parse('2026-11-14T00:00:00Z'))}]);
+  let receipt=(await get(eventId)).data.payments.find(row=>row.source_id==='gmail:'+id);
+  const approve={...custom,id:receipt.id,expectedUpdatedAt:receipt.updated_at,requestId:crypto.randomUUID(),reason:'Verified custom amount in Venmo',allocations:[{kind:'entry',cents:3500,bountyCents:500}]};
+  await post(approve);await intake([{id,from:'Venmo <venmo@venmo.com>',authenticationResults:'mx.google.com; dkim=pass header.i=@venmo.com',subject:'Override Payer paid you $35.00',body:'TLPT friday 2026-11-13 entry',internalDate:String(Date.parse('2026-11-14T00:00:00Z'))}]);
+  state=(await get(eventId)).data;receipt=state.payments.find(row=>row.id===receipt.id);
+  assert.equal(receipt.status,'confirmed');assert.equal(receipt.cents,3500);assert.equal(state.payments.filter(row=>row.source_id==='gmail:'+id).length,1);
+  await post({...approve,expectedUpdatedAt:receipt.updated_at,requestId:crypto.randomUUID(),allocations:[{kind:'entry',cents:3000,bountyCents:0}]});
+  state=(await get(eventId)).data;
+  assert.ok(state.corrections.some(row=>{const history=JSON.parse(row.details);return row.payment_id===receipt.id&&history.before?.cents===3500&&history.after.cents===3000;}));
+  const matchId='CORRECTION_MATCH_'+crypto.randomUUID().replaceAll('-','');
+  await intake([{id:matchId,from:'Venmo <venmo@venmo.com>',authenticationResults:'mx.google.com; dkim=pass header.i=@venmo.com',subject:'Custom Player paid you $30.00',body:'TLPT friday 2026-11-13 entry',internalDate:String(Date.parse('2026-11-14T00:00:00Z'))}]);
+  const match=(await get(eventId)).data.payments.find(row=>row.source_id==='gmail:'+matchId);
+  await post({action:'link',eventId,id:match.id,linkId:corrected.id,player:corrected.player,checked:true,requestId:crypto.randomUUID()});
+  state=(await get(eventId)).data;p=state.payments.find(row=>row.id===corrected.id);
+  const linkedChange={...change,expectedUpdatedAt:p.updated_at,requestId:crypto.randomUUID(),allocations:[{kind:'entry',cents:2500,bountyCents:0}]};
+  await post(linkedChange,409);await post({...linkedChange,method:'cash',allocations:[{kind:'entry',cents:3500,bountyCents:0}]},409);
+  await post({...linkedChange,allocations:[{kind:'entry',cents:3500,bountyCents:500}]});
+  const linkedState=(await get(eventId)).data;
+  assert.deepEqual(linkedState.receiptLinks,state.receiptLinks);
+  p=linkedState.payments.find(row=>row.id===p.id);
+  const race={...change,expectedUpdatedAt:p.updated_at,allocations:[{kind:'entry',cents:4000,bountyCents:1000}]};
+  const raceResults=await Promise.all([1,2].map(()=>fetch(base+'/api/register',{method:'POST',headers:{'Content-Type':'application/json',Origin:base},body:JSON.stringify({...race,requestId:crypto.randomUUID()})})));
+  assert.deepEqual(raceResults.map(r=>r.status).sort(),[200,409]);
+  assert.deepEqual((await get(otherId)).data.payments,other);
+  console.log('PASS: custom manual payments, amount/item corrections, explicit receipt approval, original snapshots, concurrent idempotent retries, stale/cross-event denial and duplicate import preservation.');
  }
  { // Batch processing uses only this disposable local database.
  const batchEvent=first.data.events.find(e=>e.slot==='mtt')||event;
@@ -164,6 +241,7 @@ try{
  await hpost(entry('saturday:2099-01-03'),409);
  const canceledMail={...mail,id:'CANCELED_'+crypto.randomUUID().replaceAll('-',''),subject:'Test Payer paid you $30.00',body:'TLPT saturday 2099-01-03 entry'};
  assert.equal((await hintake([canceledMail])).ignoredIds.length,1);
+ await post({action:'correct',eventId:mttId,requestId:crypto.randomUUID(),player:'No resurrection',method:'cash',reason:'Closed event test',checked:true,allocations:[{kind:'entry',cents:3000,bountyCents:0}]},409);
  console.log('PASS: isolated Worker/D1 history clearing — finished MTT only, exact-date confirmation, stale-ledger rollback, receipt cleanup, zero totals, other events preserved, reader exclusion and no stale manual/batch or email resurrection.');
  }
  const config=structuredClone(template);config.name='tlpt-cashier-locked-test';config.vars={...config.vars,CASHIER_ENV:'staging',CF_ACCESS_TEAM_DOMAIN:'https://tlpt-test.cloudflareaccess.com',CF_ACCESS_AUD:'test-audience'};
