@@ -115,7 +115,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
           const dnaTab = page.getByRole('tab', {name:'Player DNA'});
           await dnaTab.click();
           await dnaTab.press('ArrowRight');
-          const coffee = page.getByRole('tab', {name:'Coffee Consumed'});
+          const coffee = page.getByRole('tab', {name:'Caffeination'});
           assert.equal(await coffee.getAttribute('aria-selected'), 'true');
           const placement = await coffee.evaluate(tab => {
             const dna = tab.previousElementSibling;

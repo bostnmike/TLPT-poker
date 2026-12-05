@@ -145,7 +145,7 @@ const DASHBOARD_METRICS_BY_CATEGORY = Object.freeze({
     { key: "survivorIndex", icon: "🛟", label: "Survivor" },
     { key: "tiltIndex", icon: "🧊", label: "Composure" }
   ]),
-  coffee: Object.freeze([{ key: "coffeeConsumed", label: "Coffee Consumed" }])
+  coffee: Object.freeze([{ key: "coffeeConsumed", label: "Caffeination" }])
 });
 const DASHBOARD_BOUNTY_SORTS = new Set(["bountiesWon", "bountyNet"]);
 const DASHBOARD_BOUNTY_DATA_KEYS = [
@@ -3400,7 +3400,7 @@ function renderLeagueSnapshot(data) {
     },
     {
       icon:coffeeIconMarkup(),
-      label:"Coffee Consumed",
+      label:"Caffeination",
       value:totalCoffeeConsumed(data),
       className:"snapshot-blue",
       href:"dashboard.html?view=coffee"
@@ -6058,7 +6058,7 @@ function playerProfileSnapshotMarkup(player, data, primaryArchetype, secondaryAr
     { label: "Knockouts", value: String(player?.hits ?? 0) },
     { label: "Bounties Won", value: String(player?.bountiesWon ?? 0) },
     { label: "Bounty Net", value: fmtMoney(player?.bountyNet), className: statValueClass(player, "bountyNet") },
-    { label: "Coffee Consumed", icon: coffeeIconMarkup(), value: String(data?.coffeeConsumption?.[player?.slug] ?? 0) }
+    { label: "Caffeination", icon: coffeeIconMarkup(), value: String(data?.coffeeConsumption?.[player?.slug] ?? 0) }
   ];
 
   return `

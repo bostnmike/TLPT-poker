@@ -50,7 +50,7 @@
       }
     },
     coffee: {
-      title: 'Coffee Consumed', portrait: 'classic', description: 'How the coffee tally works.',
+      title: 'Caffeination', portrait: 'classic', description: 'How the coffee tally works.',
       intro: 'See how many confirmed cups each player has had.',
       tip: 'Select a player card to open their career snapshot.',
       metrics: { coffeeConsumed: 'Cups served from the league’s dated coffee tallies.' }
