@@ -38,6 +38,9 @@ test('new Cashier choices override RSVP defaults while old ignored overrides sta
  assert.deepEqual(allocation(plain,'rebuy'),{prize:3000,bounty:0,food:0});
  assert.equal(bounty.rules.entry,4000);
  assert.equal(bounty.rules.rebuy,3000);
+ assert.equal(applyPaymentFormat({...scheduled,rsvpRebuyCents:3500},{mode:'cashier-bounty',bounty_cents:1000}).rules.rebuy,3000);
+ const changedBase=applyPaymentFormat({...scheduled,rsvpBuyInCents:3200},{mode:'cashier-bounty',bounty_cents:1000});
+ assert.equal(changedBase.formatOverride,false);assert.equal(changedBase.rules.entry,4200);assert.equal(changedBase.rules.rebuy,4000);
  assert.deepEqual(allocation(bounty,'rebuy'),{prize:3000,bounty:0,food:0});
  assert.equal(applyPaymentFormat(scheduled).rules.entry,4000);
  assert.equal(applyPaymentFormat(scheduled).formatOverride,false);

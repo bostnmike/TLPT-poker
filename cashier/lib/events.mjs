@@ -60,13 +60,15 @@ export function applyPaymentFormat(event,override){
  // Older rows were intentionally ignored once RSVP became the price source.
  // Only a newly selected Cashier override can supersede those RSVP defaults.
  const explicitCashierOverride=override?.mode?.startsWith('cashier-');
- const localOverride=fromRsvp&&!explicitCashierOverride?null:override;
+ const eligible=event.tables===1&&event.slot!=='mtt'&&(event.rsvpBuyInCents??event.rules.entryPrize)===3000;
+ const localOverride=explicitCashierOverride?(eligible?override:null):fromRsvp?null:override;
  const mode=localOverride?.mode.replace(/^cashier-/,'');
  if(localOverride&&(!['standard','bounty'].includes(mode)||!Number.isSafeInteger(localOverride.bounty_cents)||localOverride.bounty_cents<1||localOverride.bounty_cents>100000))throw Error('Invalid bounty settings');
  const bounty=localOverride?(mode==='bounty'?localOverride.bounty_cents:0):scheduledBounty;
  const entryPrize=event.rsvpBuyInCents??event.rules.entryPrize;
- const rebuyBounty=fromRsvp&&!explicitCashierOverride&&event.rsvpBountyOnRebuy?bounty:0;
- const rules={...event.rules,entryPrize,entry:entryPrize+bounty,bounty,rebuy:(event.rsvpRebuyCents??event.rules.rebuy)+rebuyBounty};
+ const cashierPreset=explicitCashierOverride&&!!localOverride;
+ const rebuyBounty=fromRsvp&&!cashierPreset&&event.rsvpBountyOnRebuy?bounty:0;
+ const rules={...event.rules,entryPrize,entry:entryPrize+bounty,bounty,rebuy:(cashierPreset?3000:event.rsvpRebuyCents??event.rules.rebuy)+rebuyBounty};
  if(fromRsvp)rules.rebuyBounty=rebuyBounty;
  return {...event,rules,paymentFormat:bounty?'bounty':'standard',formatOverride:!!localOverride,scheduledBounty,...(localOverride?{bountyOption:localOverride.bounty_cents}:{})};
 }
