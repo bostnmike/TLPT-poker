@@ -14,11 +14,166 @@
   },
   "weeks": [
 {
+  "id": "week-12-04-2026",
+  "date": "12/04/2026",
+  "eventName": "There Will Be Bluffs | 9-Max",
+  "title": "There Will Be Bluffs | 9-Max",
+  "featured": true,
+  "dek": "WWCD? We May Need a Different Role Model.",
+  "summaryCards": [
+    {
+      "tone": "green",
+      "label": "🏆 The Big Winner",
+      "player": "Hiro / BostnMike / ProvidenceMike",
+      "value": "Shared first",
+      "copy": "Three-way ICM chop; Hiro had the largest take-home.",
+      "avatars": [
+        {
+          "src": "images/players/hiro-99e824230355a648.png",
+          "slug": "hiro",
+          "alt": "Hiro",
+          "fallback": "HI"
+        },
+        {
+          "src": "images/players/bostnmike.jpg",
+          "slug": "bostnmike",
+          "alt": "BostnMike",
+          "fallback": "BM"
+        },
+        {
+          "src": "images/players/providencemike.jpg",
+          "slug": "providencemike",
+          "alt": "ProvidenceMike",
+          "fallback": "PM"
+        }
+      ]
+    },
+    {
+      "tone": "purple",
+      "label": "🃏 River Delivery",
+      "player": "BostnMike",
+      "value": "Full house and quads",
+      "copy": "K-5 beat Nitro’s K-10; a fourth king arrived against Alex.",
+      "avatars": [
+        {
+          "src": "images/players/bostnmike.jpg",
+          "slug": "bostnmike",
+          "alt": "BostnMike",
+          "fallback": "BM"
+        }
+      ]
+    },
+    {
+      "tone": "blue",
+      "label": "☕ Coffee Report",
+      "player": "A.I. Dave",
+      "value": "Two triple-ups",
+      "copy": "Down to dust, with the coffee getting the credit.",
+      "avatars": [
+        {
+          "src": "images/players/ai-dave.jpg",
+          "slug": "ai-dave",
+          "alt": "A.I. Dave",
+          "fallback": "AD"
+        }
+      ]
+    },
+    {
+      "tone": "red",
+      "label": "🤔 Table Philosophy",
+      "player": "Nitro",
+      "value": "WWCD?",
+      "copy": "What Would Cougar Do?",
+      "avatars": [
+        {
+          "src": "images/players/nitro.jpg",
+          "slug": "nitro",
+          "alt": "Nitro",
+          "fallback": "NI"
+        }
+      ]
+    }
+  ],
+  "statPills": [
+    {
+      "icon": "🎟️",
+      "label": "Total Entries",
+      "value": "13"
+    },
+    {
+      "icon": "♻️",
+      "label": "Rebuys",
+      "value": "5"
+    },
+    {
+      "icon": "💰",
+      "label": "Prize Pool",
+      "value": "$390"
+    },
+    {
+      "icon": "⏱️",
+      "label": "Play Time",
+      "value": "4h 41m"
+    }
+  ],
+  "summary": {
+    "startTime": "7:12:23 pm 12/04/2026",
+    "endTime": "11:53:34 pm 12/04/2026",
+    "durationLabel": "4h 41m",
+    "buyIns": 8,
+    "rebuys": 5,
+    "entries": 13,
+    "totalPot": 390,
+    "paidSpots": 3,
+    "winner": "Hiro, BostnMike, ProvidenceMike",
+    "firstOut": "Alex C",
+    "firstPermanentOut": "Nitro"
+  },
+  "mainStoryHtml": "<div class=\"news-story-poster-wrap\"><img src=\"images/fw/fw26-12-04.jpg\" alt=\"Poster for the 12/04/2026 game\" class=\"news-story-poster\" loading=\"lazy\" decoding=\"async\"></div><p><em>There Will Be Bluffs. There Will Also Be Drug Testing.</em></p><p>Nitro introduced the evening’s guiding philosophy: <strong>“What Would Cougar Do?”</strong> Apparently Cougar now has disciples. We’ll give him a moment to recover from the responsibility. BostnMike supplied the practical exam, taking K-5 against Nitro’s K-10, flopping two pair and rivering a full house. <strong>The Nitro beat Nitro.</strong> The man who brought the table a new poker philosophy became its first permanent exit. Whatever Cougar would do, Nitro now had plenty of time to ask him.</p><p>The Commissioner wasn’t finished making a mockery of the event title. Against Alex, Mike flopped a set of kings and rivered quads. <em>There Will Be Bluffs</em> apparently applied to the other seven players. Alex accounted for three of the night’s five rebuys, which is a substantial financial commitment to discovering whether things might improve. They did—for the prize pool.</p><p>Dave, meanwhile, was down to dust and tripled up twice, crediting the coffee as a <strong>performance-enhancing drug</strong>. This raises serious questions for a league whose Commissioner supplies the substance, tracks consumption and operates the rebuy desk. Hiro knocked Dave out on both entries, delivering an inconvenient finding for the research team: the coffee can prolong your evening without improving your payout. Ahmed brought samosas, completing the table’s sports-nutrition program, then finished on the bubble for a league-leading eleventh time. The food remains considerably more dependable than the delivery man’s finishing position.</p><p>Starbucks may be coming after the Commissioner following a record night of coffee “sales.” Yes, the coffee is free. Mike has built a business with customers, inventory and absolutely no revenue. Fortunately, the rebuy desk operates on a different model.</p><p>While everyone else contributed philosophy, pharmacology and catering, Hiro collected four knockouts. He joined BostnMike and ProvidenceMike in a three-way chop and took home the largest total: <strong>$202.49</strong>. There were three names sharing first, but Hiro had done enough of the demolition to submit a separate invoice.</p><p>The ICM chop calculator remains undefeated: the table has used it every time since the Commish added the functionality. He finally built something that gets unanimous agreement at a poker table. Apparently the secret is helping everyone stop playing.</p>",
+  "spotlight": {
+    "player": "Hiro / BostnMike / ProvidenceMike",
+    "fallback": "HBP",
+    "pills": [
+      "Hiro: Four knockouts and the largest take-home",
+      "BostnMike: Full house against Nitro; quads against Alex",
+      "ProvidenceMike: One rebuy, recovered to cash",
+      "Finish: Three-way chop"
+    ],
+    "avatars": [
+      {
+        "src": "images/players/hiro-99e824230355a648.png",
+        "slug": "hiro",
+        "alt": "Hiro",
+        "fallback": "HI"
+      },
+      {
+        "src": "images/players/bostnmike.jpg",
+        "slug": "bostnmike",
+        "alt": "BostnMike",
+        "fallback": "BM"
+      },
+      {
+        "src": "images/players/providencemike.jpg",
+        "slug": "providencemike",
+        "alt": "ProvidenceMike",
+        "fallback": "PM"
+      }
+    ]
+  },
+  "numbersThatMatter": [
+    "8 players, 5 rebuys, 13 total entries. Play ran from 7:12 to 11:53 p.m., about 4 hours 41 minutes.",
+    "$390 tournament prize pool and $100 in bounties. Seven knockout bounties paid $70; the three finalists retained their own $10 bounties.",
+    "Final take-home: Hiro $202.49, ProvidenceMike $144.39, BostnMike $133.12.",
+    "Hiro earned his Bounty Hunter Ultimate Player Card, reaching nine career bounty wins and tying ButtonMan for the league lead."
+  ],
+  "roastHtml": "<p>The Commissioner supplies the coffee, records the results and controls the newsletter. It’s a remarkably thorough system for ensuring that when Mike wins with K-5, nobody ever hears the end of it. Sorry, Nitro :(</p>"
+},
+{
       "id": "week-11-21-2026",
       "date": "11/21/2026",
       "eventName": "The CallFather | 9-Max",
       "title": "The CallFather | 9-Max",
-      "featured": true,
+      "featured": false,
       "dek": "The CallFather Part VIII: Tony Refuses to Stay Dead",
       "summaryCards": [
         {
