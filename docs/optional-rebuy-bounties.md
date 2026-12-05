@@ -120,6 +120,54 @@ knockout with killer/victim entry ordinals and disposition. The public knockout
 archive carries those ordinals so repeated claims involving the same pair are
 not collapsed into one. Only collected claims appear in Bounty Hunters.
 
+## December 4, 2026: There Will Be Bluffs
+
+The verified Windows intake contains the original HTML and complete detailed
+history for **There Will Be Bluffs | 9-Max**, a single-table 40K event.
+Eight players made thirteen $30 purchases, including five recorded rebuys.
+The confirmed settlement identifies three live-stack reloads: ProvidenceMike at
+19:37:53 and Alex C at 19:54:08 and 21:27:26. Those purchases preserve the active
+bounty and create no knockout. Alex C's 20:08:49 rebuy and A.I. Dave's
+21:37:05 rebuy each post a new $10 bounty.
+
+Play ran 19:12:23–23:53:34 Eastern (4h 41m 11s). The final three chopped first:
+BostnMike, Hiro and ProvidenceMike. The recorded final receipts and confirmed
+settlement establish the exact $390 tournament split; no chip stacks or original
+ICM prize ladder were supplied or inferred. Seven actual knockouts pay $70,
+and the three finalists retain $10 each. The $100 bounty pool has no forfeiture
+or rollover, and no source receipt correction or settlement adjustment is needed.
+
+| Player | Tournament prize | Bounty wins | Retained | Take-home | Cost | Net | Hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hiro | $152.49 | $40 | $10 | $202.49 | $40 | +$162.49 | 4 |
+| ProvidenceMike | $124.39 | $10 | $10 | $144.39 | $70 | +$74.39 | 1 |
+| BostnMike | $113.12 | $10 | $10 | $133.12 | $40 | +$93.12 | 1 |
+| Ahmed | $0 | $10 | $0 | $10 | $40 | -$30 | 1 |
+| A.I. Dave | $0 | $0 | $0 | $0 | $80 | -$80 | 0 |
+| Alex C | $0 | $0 | $0 | $0 | $140 | -$140 | 0 |
+| Piercen | $0 | $0 | $0 | $0 | $40 | -$40 | 0 |
+| Nitro | $0 | $0 | $0 | $0 | $40 | -$40 | 0 |
+
+Collected and paid both total $490. Ahmed is fourth and on the bubble; his $10
+is bounty income, not a tournament cash. A.I. Dave is fifth, Alex C sixth,
+Piercen seventh and Nitro eighth/first permanently out. Alex C suffers the first
+knockout but does not cash; no Lazarus credit is added. The three uncredited
+terminal summary bustouts are chop markers and are excluded.
+
+All previous parsed events and every previously earned card snapshot remain
+unchanged. Hiro earns the Bounty Leader card on reaching nine career collected
+bounties. BostnMike reaches 60 appearances and 74 career hits. Actual coffees
+add exactly one nine-cup batch: BostnMike 2, and Hiro, Nitro, Ahmed, Alex C,
+A.I. Dave, Piercen and ProvidenceMike 1 each.
+
+Original HTML SHA-256:
+`97081a38685299c4a73bd261e110df3d61435b7165d21ae26c8365a94ec1c15f`.
+Complete history SHA-256:
+`bd10d00ac2839e0e14a4265406395690bb689baa1c39916522cc235f51eceeb4`.
+Both histories in the intake are byte-identical; preserve the supplied CRLF
+bytes in canonical raw storage. The native TD snapshot and private transfer
+metadata stay outside the public repository.
+
 ## November 21, 2026: The CallFather
 
 The original HTML and 59-paragraph full history agree: seven players purchased
