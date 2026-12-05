@@ -115,7 +115,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
           const dnaTab = page.getByRole('tab', {name:'Player DNA'});
           await dnaTab.click();
           await dnaTab.press('ArrowRight');
-          const coffee = page.getByRole('tab', {name:'Coffee Consumed'});
+          const coffee = page.getByRole('tab', {name:'Caffeination'});
           assert.equal(await coffee.getAttribute('aria-selected'), 'true');
           const placement = await coffee.evaluate(tab => {
             const dna = tab.previousElementSibling;
@@ -126,6 +126,14 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
             };
           });
           assert.deepEqual(placement, {afterDNA:true,toRight:true,sameRow:true}, 'Coffee sits to the right of Player DNA');
+          const contentsFit = await coffee.evaluate(tab => {
+            const bounds = tab.getBoundingClientRect();
+            return [tab.lastElementChild, tab.querySelector('.coffee-icon')].every(child => {
+              const content = child.getBoundingClientRect();
+              return content.left >= bounds.left + 4 && content.right <= bounds.right - 4;
+            });
+          });
+          assert.ok(contentsFit, 'Caffeination text and cup have room inside the tab');
           assert.equal(await page.locator('.dashboard-event-filters').isVisible(), false);
           assert.equal(await page.locator('#dashboard-metric-select-trigger').isVisible(), false, 'Coffee opens the ranking directly');
           const cards = page.locator('#dashboard-grid .dashboard-card');

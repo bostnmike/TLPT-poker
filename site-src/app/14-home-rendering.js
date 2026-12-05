@@ -496,7 +496,7 @@ function renderLeagueSnapshot(data) {
     },
     {
       icon:coffeeIconMarkup(),
-      label:"Coffee Consumed",
+      label:"Caffeination",
       value:totalCoffeeConsumed(data),
       className:"snapshot-blue",
       href:"dashboard.html?view=coffee"

@@ -3729,7 +3729,7 @@ def main() -> int:
             if [attrs.get("data-dashboard-category") for attrs in category_tabs] != [
                 "results", "bankroll", "rates", "player-dna", "coffee"
             ]:
-                parser.errors.append("Dashboard categories must end with Coffee Consumed after Player DNA")
+                parser.errors.append("Dashboard categories must end with Caffeination after Player DNA")
             elif any(attrs.get("aria-controls") != "dashboard-metric-panel" for attrs in category_tabs):
                 parser.errors.append("Dashboard categories must control the contextual metric panel")
             elif [attrs.get("aria-selected") for attrs in category_tabs] != [

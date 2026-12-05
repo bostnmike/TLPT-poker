@@ -800,7 +800,7 @@ the superseded `WnWQ9UaJ4LY` ID. YouTube uses the matching approved portrait cov
 `youtube-cover-1080x1920.jpg` from that production folder; the site retains its
 separate 16:9 landscape cover. Changing the upload must preserve both treatments.
 
-## Coffee Consumed on player profiles
+## Caffeination on player profiles
 
 Append confirmed cups served to `data/coffee-consumption.json` using canonical
 slugs from `data/player-metadata.json`. Use one owner tally per reporting week,
