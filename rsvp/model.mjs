@@ -3,7 +3,7 @@ import {coffeeDrinks, coffeeCaffeine, steviaPacketCount, espressoShotCount} from
 import {eventPoster,validPosterFile} from './posters.mjs';
 export {eventPoster} from './posters.mjs';
 import {noGameDays} from './schedule-notices.mjs';
-// RSVP may publish a scheduled bounty amount. Cashier owns payment records.
+// RSVP publishes the offered bounty. Cashier owns purchases and eligibility.
 export class Rejected extends Error { constructor(message,status=400){super(message);this.status=status;} }
 export function requireValue(ok,message,status=400){if(!ok)throw new Rejected(message,status);}
 export const HOST='bostnmike';
@@ -25,7 +25,7 @@ export function publicFeed(state, now = new Date(), posters=[]){
   const queue=Object.entries(responses).filter(([,r])=>r.answer==='yes').sort((a,b)=>a[0]===HOST?-1:b[0]===HOST?1:a[1].order-b[1].order||a[0].localeCompare(b[0]));
   const confirmed=new Set(queue.slice(0,e.capacity).map(([s])=>s));
   const waitlist=queue.slice(e.capacity).map(([slug],i)=>({slug,position:i+1}));
-  return {...e.metadata,poster:eventPoster(e.metadata,posters),id:e.id,capacity:e.capacity,rsvpOpen:e.open,hostLocked:state.players.some(p=>p.slug===HOST),rsvp_url:`https://tlpt-rsvp.tlpt-bostnmike.workers.dev/?event=${encodeURIComponent(e.id)}`,rsvps:Object.fromEntries(players.map(p=>[p.slug,responses[p.slug]?.answer==='yes'?(confirmed.has(p.slug)?'yes':'maybe'):(responses[p.slug]?.answer||'tbd')])),waitlist,requestedIn:queue.map(([slug])=>slug),rsvpUpdatedAt:state.updatedAt};
+  return {...e.metadata,rsvpBountyOptional:e.metadata.rsvpBountyCents>0,poster:eventPoster(e.metadata,posters),id:e.id,capacity:e.capacity,rsvpOpen:e.open,hostLocked:state.players.some(p=>p.slug===HOST),rsvp_url:`https://tlpt-rsvp.tlpt-bostnmike.workers.dev/?event=${encodeURIComponent(e.id)}`,rsvps:Object.fromEntries(players.map(p=>[p.slug,responses[p.slug]?.answer==='yes'?(confirmed.has(p.slug)?'yes':'maybe'):(responses[p.slug]?.answer||'tbd')])),waitlist,requestedIn:queue.map(([slug])=>slug),rsvpUpdatedAt:state.updatedAt};
  })};
 }
 export function playerView(state,slug,posters=[]){return {player:state.players.find(p=>p.slug===slug)&&publicPlayer(state.players.find(p=>p.slug===slug)),...publicFeed(state,new Date(),posters),responses:Object.fromEntries(state.events.filter(liveEvent).map(e=>[e.id,eventResponses(state,e)[slug]?.answer||'tbd']))};}

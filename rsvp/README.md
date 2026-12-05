@@ -208,8 +208,11 @@ and has its own placeholder ID. Once its date is known, set its date and deliber
 
 Cashier selects the next/current qualifying open Friday and Saturday from the
 live RSVP feed; dated open Sunday and MTT games are included when scheduled.
-Prices and bounty policy use its financial configuration and event-specific
-choices. Saved payment events keep their original slot + date identities,
+RSVP publishes the base buy-in, rebuy and offered bounty. A positive configured
+bounty publishes `rsvpBountyOptional: true` for new and existing events.
+Players can pay the base buy-in and must purchase a bounty to collect bounties.
+`rsvpBountyOnRebuy` controls whether the add-on is offered on rebuys. Cashier
+records each player's choice. Saved payment events keep their original slot + date identities,
 amounts, allocations and receipt windows when a live game closes or rolls over.
 The separate `live_rsvp_state` cache overlays lineup data for exact slot + date
 matches. RSVP changes do not invoke payment deletion or move financial records.
@@ -655,7 +658,10 @@ Malmuth–Harville enumeration of at most 120 finishing orders. Currency input i
 parsed into integer cents. Largest fractional remainders allocate sub-cent
 residue, with deterministic ties by stack and selection order; displayed payouts
 sum to the full entered prize pool. No whole-dollar rounding or held-back prize
-option is included. Bounties and money already paid out are excluded.
+option is included. Enter collected bounty money rolled into the prize pool on
+its own optional line. It is added in the original payout proportions and shown
+separately in the result and copied summary. Leave already-paid money and
+bounties that are still separate out of the calculation.
 
 Calculation inputs and results remain in the tab’s memory. There is no write API,
 new database table, payment action, automatic notification, or change to RSVP,
