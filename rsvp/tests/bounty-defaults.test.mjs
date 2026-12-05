@@ -14,23 +14,53 @@ const metadata = slot => ({
 });
 const state = () => ({revision:1, sequence:0, players:[], events:[], audit:[]});
 
-test('new games default to $30+$10 or MTT $40+$10 on entries and rebuys', () => {
-  for (const slot of slots) {
+test('new 9-max games default to $40 entry and $30 rebuy in Cashier', () => {
+  for (const slot of ['friday', 'saturday', 'sunday']) {
     const saved = state();
     applyOperation(saved, {role:'admin'}, {
-      type:'event', newId:slot, metadata:metadata(slot), capacity:slot==='mtt'?18:9, open:true
+      type:'event', newId:slot, metadata:metadata(slot), capacity:9, open:true
     });
     const event = saved.events[0];
     assert.equal(event.metadata.rsvpBountyCents,1000);
-    assert.equal(event.metadata.rsvpBountyOnRebuy,true);
+    assert.equal(event.metadata.rsvpBountyOnRebuy,false);
+    const feed = publicFeed(saved, new Date('2030-01-01'));
+    const priced = applyPaymentFormat(livePaymentSchedule(feed,{events:{}},[],[],Date.parse('2030-01-01'))[0]);
+    const entry = paymentSelection(priced,['entry']);
+    const rebuy = paymentSelection(priced,['rebuy']);
+    assert.deepEqual([entry.cents,entry.prize,entry.bounty],[4000,3000,1000]);
+    assert.deepEqual([rebuy.cents,rebuy.prize,rebuy.bounty],[3000,3000,0]);
+  }
+});
+
+test('new MTTs and other multi-table games keep the bounty on both transactions', () => {
+  for (const [slot, base] of [['mtt',4000], ['saturday',3000]]) {
+    const saved = state();
+    applyOperation(saved, {role:'admin'}, {
+      type:'event', newId:slot, metadata:metadata(slot), capacity:18, open:true
+    });
+    assert.equal(saved.events[0].metadata.rsvpBountyOnRebuy,true);
     const feed = publicFeed(saved, new Date('2030-01-01'));
     const priced = applyPaymentFormat(livePaymentSchedule(feed,{events:{}},[],[],Date.parse('2030-01-01'))[0]);
     for (const kind of ['entry','rebuy']) {
       const total = paymentSelection(priced,[kind]);
-      const base = slot==='mtt'?4000:3000;
       assert.deepEqual([total.cents,total.prize,total.bounty],[base+1000,base,1000]);
     }
   }
+});
+
+test('a 9-max event can explicitly include the bounty on rebuys and preserve it on edit', () => {
+  const saved = state();
+  const game = {type:'event', capacity:9, open:false};
+  applyOperation(saved,{role:'admin'},{
+    ...game, newId:'friday', metadata:{
+      ...metadata('friday'), rsvpBountyCents:1000, rsvpBountyOnRebuy:true
+    }
+  });
+  assert.equal(saved.events[0].metadata.rsvpBountyOnRebuy,true);
+  applyOperation(saved,{role:'admin'},{
+    ...game, eventId:'friday', metadata:{...metadata('friday'), title:'Updated title'}
+  });
+  assert.equal(saved.events[0].metadata.rsvpBountyOnRebuy,true);
 });
 
 test('an explicit event exception remains editable after default creation', () => {

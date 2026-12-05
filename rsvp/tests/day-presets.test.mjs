@@ -4,7 +4,9 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source=readFileSync(new URL('../public/app.js',import.meta.url),'utf8');
 const presetSource=source.match(/^function dayPreset\(slot\)\{[^\n]+/m)[0];
+const applySource=source.match(/^function applyDayPreset\(\)\{[\s\S]*?^\}/m)[0];
 function preset(slot,allEvents=[]){const ctx={me:{allEvents}};vm.createContext(ctx);return vm.runInContext(presetSource+`;dayPreset(${JSON.stringify(slot)})`,ctx);}
+function applyPreset(controls){return vm.runInNewContext(presetSource+';'+applySource+';applyDayPreset()', {me:{allEvents:[]},$:()=>({elements:controls})});}
 test('Friday defaults start at 50/100, matching the canonical 40K first level',()=>{
  const config=readFileSync(new URL('../../site-src/app/03-blind-format-configuration.js',import.meta.url),'utf8');
  const levels=vm.runInNewContext(config+';RULES_FORMATS["40k"].levels');
@@ -31,7 +33,19 @@ test('Sunday uses 50K with Friday blinds and nine seats even if a saved Sunday h
 test('switching to Sunday resets its open switch without changing title, date or poster',()=>{
  const controls=Object.fromEntries(['format','structure','time','endTime','capacity','location','address','day'].map(k=>[k,{value:''}]));
  Object.assign(controls,{slot:{value:'sunday'},open:{checked:true},title:{value:'Keep my title'},date:{value:'2030-11-03'},poster:{value:'none'}});
- const form={elements:controls},ctx={me:{allEvents:[]},$:()=>form};vm.createContext(ctx);
- const apply=source.match(/^function applyDayPreset\(\)\{[^\n]+/m)[0];vm.runInContext(presetSource+';'+apply+';applyDayPreset()',ctx);
+ applyPreset(controls);
  assert.equal(controls.open.checked,false);assert.equal(controls.day.value,'Sunday');assert.equal(controls.capacity.value,9);assert.equal(controls.title.value,'Keep my title');assert.equal(controls.date.value,'2030-11-03');assert.equal(controls.poster.value,'none');
+});
+test('the event form selects first-entry-only bounty for 9-max and keeps MTT pricing',()=>{
+ const controls=Object.fromEntries(['format','structure','time','endTime','capacity','location','address','day','buyInAmount','rebuyAmount','bountyMode','bountyAmount','rebuyBounty'].map(key=>[key,{value:''}]));
+ controls.open={checked:true};
+ controls.slot={value:'friday'};
+ for(const [slot,base,rebuyBounty] of [['friday','30','off'],['saturday','30','off'],['sunday','30','off'],['mtt','40','on']]){
+  controls.slot.value=slot;
+  applyPreset(controls);
+  assert.deepEqual(
+   ['buyInAmount','rebuyAmount','bountyMode','bountyAmount','rebuyBounty'].map(key=>controls[key].value),
+   [base,base,'on','10',rebuyBounty]
+  );
+ }
 });
