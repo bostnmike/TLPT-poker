@@ -51,6 +51,21 @@
         "bostnmike": 1,
         "ahmed": 1
       }
+    },
+    {
+      "id": "weekly-tally-2026-12-04",
+      "date": "2026-12-04",
+      "source": "owner-tally",
+      "counts": {
+        "hiro": 1,
+        "bostnmike": 2,
+        "nitro": 1,
+        "ahmed": 1,
+        "alex-c": 1,
+        "ai-dave": 1,
+        "p": 1,
+        "providencemike": 1
+      }
     }
   ]
 }
