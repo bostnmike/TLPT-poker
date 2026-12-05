@@ -1,4 +1,5 @@
 import {env} from 'cloudflare:workers';
+import {paymentCorrectionPlan} from '@/lib/payment-corrections.mjs';
 import {processBatch} from '@/lib/process-batch';
 import {db,json,browserAuth,body} from '@/lib/api';
 import {totals} from '@/lib/receipt.mjs';
@@ -24,12 +25,12 @@ export async function GET(req:Request){const denied=browserAuth(req);if(denied)r
  const rows=selected?(await db().prepare('SELECT * FROM payments WHERE event_id=? OR event_id IS NULL ORDER BY received_at DESC,created_at DESC LIMIT 2000').bind(selected.id).all()).results:[];
  const venmoAliases=(await db().prepare('SELECT payer_key,payer_name,player_slug,player_name,updated_at FROM venmo_player_aliases ORDER BY payer_name').all()).results;
  const receiptLinks=(await db().prepare('SELECT l.* FROM receipt_links l JOIN payments p ON p.id=l.payment_id WHERE p.event_id=?').bind(selected?.id||'').all()).results;
+ const corrections=selected?(await db().prepare("SELECT a.payment_id,a.details,a.at FROM audit a JOIN payments p ON p.id=a.payment_id WHERE a.action='corrected' AND p.event_id=? ORDER BY a.at DESC").bind(selected.id).all()).results:[];
  const historyCount:any=selected?await db().prepare(`SELECT COUNT(*) AS records FROM payments WHERE ${HISTORY_SCOPE}`).bind(selected.id,selected.id).first():null;
- const result=json({environment:env.CASHIER_ENV,receiptLinks,venmoAliases,events:schedule.events,selectedEventId:selected?.id||null,payments:rows,totals:totals(rows.filter((p:any)=>p.event_id===selected?.id)),clearHistory:{eligible:canClearEventHistory(selected),revision:revision?.history_revision||0,records:historyCount?.records||0},sync:state,scheduleCheckedAt:schedule.checkedAt,scheduleError:schedule.error,serverAt:new Date().toISOString()});result.headers.set('ETag',etag);return result;
+ const result=json({corrections,environment:env.CASHIER_ENV,receiptLinks,venmoAliases,events:schedule.events,selectedEventId:selected?.id||null,payments:rows,totals:totals(rows.filter((p:any)=>p.event_id===selected?.id)),clearHistory:{eligible:canClearEventHistory(selected),revision:revision?.history_revision||0,records:historyCount?.records||0},sync:state,scheduleCheckedAt:schedule.checkedAt,scheduleError:schedule.error,serverAt:new Date().toISOString()});result.headers.set('ETag',etag);return result;
  }catch{return json({error:'Could not load the register or live schedule. Saved records remain intact.'},503);}}
 export async function POST(req:Request){const denied=browserAuth(req,true);if(denied)return denied;try{
  const input=await body(req),now=new Date().toISOString(),actor=req.headers.get('x-tlpt-authenticated-user-id')!,schedule=await getSchedule();
- if(input.action==='format')return json({error:'Set payment prices in the Commish RSVP event editor.'},409);
  const event=schedule.events.find((e:any)=>e.id===input.eventId);if(!event)return json({error:'This event has been replaced in the schedule. Reopen the current tab.'},409);
  if(input.action==='clear-history'){
   let plan;try{plan=eventHistoryClearPlan({event,expectedRevision:input.expectedRevision,confirmationDate:input.confirmationDate,checked:input.checked,requestId:crypto.randomUUID()});}catch(error){return json({error:error instanceof Error?error.message:'Confirm the past MTT to clear.'},400);}
@@ -37,7 +38,38 @@ export async function POST(req:Request){const denied=browserAuth(req,true);if(de
   return json({ok:true,eventId:event.id,historyCleared:true});
  }
  if(event.historyClearedAt&& !['select','forget-alias'].includes(input.action))return json({error:'History for this event has been cleared and the event is closed. Use a newly dated event for new payments.'},409);
- if(event.savedOnly&&(input.action==='manual'||(input.action==='batch'&&input.groups?.some((g:any)=>g.action==='manual'))))return json({error:'This is saved payment history, not an active game. Choose a current game to record new payments.'},409);
+ if(event.savedOnly&&(input.action==='manual'||input.action==='format'||(input.action==='batch'&&input.groups?.some((g:any)=>g.action==='manual'))))return json({error:'This is saved payment history, not an active game. Choose a current game to record new payments.'},409);
+ if(input.action==='format'){
+  if(!['standard','bounty','scheduled'].includes(input.mode))return json({error:'Choose $30 or $30 + $10.'},400);
+  if(input.mode==='scheduled'){
+   await db().prepare('DELETE FROM event_payment_formats WHERE event_id=?').bind(event.id).run();
+  }else{
+   if(event.tables!==1||event.slot==='mtt'||event.rules.entryPrize!==3000)return json({error:'These price choices apply to single-table games with a $30 buy-in.'},400);
+   if(input.bountyCents!==1000)return json({error:'Choose $30 or $30 + $10.'},400);
+   await db().prepare('INSERT INTO event_payment_formats(event_id,mode,bounty_cents,updated_at,actor) VALUES(?,?,?,?,?) ON CONFLICT(event_id) DO UPDATE SET mode=excluded.mode,bounty_cents=excluded.bounty_cents,updated_at=excluded.updated_at,actor=excluded.actor')
+    .bind(event.id,'cashier-'+input.mode,1000,now,actor).run();
+  }
+  return json({ok:true,eventId:event.id});
+ }
+ if(input.action==='correct'){
+  if(!/^[\w-]{20,80}$/.test(input.requestId||''))return json({error:'Reopen the payment form.'},400);
+  const auditId='correction:'+input.requestId;
+  const replay=async()=>{
+   const saved:any=await db().prepare('SELECT details FROM audit WHERE id=?').bind(auditId).first();
+   if(!saved)return null;
+   return JSON.stringify(JSON.parse(saved.details).input)===JSON.stringify(input)?json({ok:true,eventId:event.id,corrected:true,replayed:true}):json({error:'This override was saved with different values. Reopen the payment to make another correction.'},409);
+  };
+  const saved=await replay();if(saved)return saved;
+  const payment:any=input.id?await db().prepare('SELECT * FROM payments WHERE id=?').bind(String(input.id)).first():null;
+  if(input.id&&!payment)return json({error:'This payment is no longer active.'},409);
+  const matched:any=payment?await db().prepare('SELECT COALESCE(SUM(cents),0) AS cents FROM receipt_links WHERE payment_id=?').bind(payment.id).first():null;
+  let plan;try{plan=paymentCorrectionPlan({input,event,payment,matchedCents:matched?.cents||0,actor,now});}catch(error){return json({error:error instanceof Error?error.message:'Review this override.'},409);}
+  try{
+   const results=await db().batch(plan.steps.map((s:any)=>db().prepare(s.sql).bind(...s.values)));
+   if(!results[0].meta.changes)return json({error:'The payment or receipt match changed. Reopen the latest record.'},409);
+  }catch{const completed=await replay();if(completed)return completed;return json({error:'The override could not be confirmed. Retry this same form safely.'},503);}
+  return json(plan.result);
+ }
  if(input.action==='batch')return processBatch(input,event,actor,now);
  if(input.action==='forget-alias'){
   if(typeof input.payerKey!=='string'||!input.payerKey||input.payerKey.length>200)return json({error:'Choose a remembered Venmo name.'},400);

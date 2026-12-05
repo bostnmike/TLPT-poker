@@ -27,10 +27,25 @@ cannot remain current tabs. The old static `data/events.json` no longer selects
 payment events. The feed and financial settings refresh once per minute.
 
 Payment IDs remain slot + calendar date. A Commish date correction never moves
-old payments to the new date. Published `event-financials.json` still supplies
-prices; new regular dates default to $30 without a bounty, and MTT dates default
-to $40 + $10 first-entry bounty. Existing event format overrides remain scoped to
-their own date. Confirmed allocations never change when prices change.
+old payments to the new date. Commish RSVP payment settings supply the default
+prices; published `event-financials.json` and scheduled amounts remain the
+fallback for games without those settings. In **Event settings → Payment format**,
+a $30 single-table game can use **Buy-in only ($30)** or **$30 + $10 bounty ($40)**.
+The choice affects new payments for this date only; both choices use a $30
+rebuy without another bounty. **Use Commish prices** removes the local override. Older
+overrides previously ignored under RSVP pricing stay ignored until a new choice
+is made. Confirmed allocations never change when prices change.
+
+For an individual exception, **Record payment → Override amount or items**
+accepts custom item amounts. **Review → Override amount or items** can approve a
+receipt that differs from the current game prices; **Correct** on a confirmed
+payment opens the same editor. Each selected item has its own amount; buy-in and
+rebuy amounts include the separately entered bounty portion. The sum becomes the
+recorded total. A reason and verified-payment check are required. The original
+record, reason and changes remain in **Correction history** and the event export.
+Changes update the ledger only; no transfer or refund is sent. A correction cannot
+reduce a payment below its already matched receipts, change an email to Cash,
+restore cleared history, or overwrite another cashier's newer change.
 
 A schedule edit never deletes ledger data. Prior events with records appear under
 **Saved payment history** for receipt review, matching, export and explicit

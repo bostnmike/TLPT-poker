@@ -25,3 +25,26 @@ test('payments collected before and after toggling retain the correct money spli
  assert.equal(applyPaymentFormat(base[0],{mode:'bounty',bounty_cents:750}).rules.entry,3750);
  for(const o of [{mode:'other',bounty_cents:500},{mode:'bounty',bounty_cents:0},{mode:'bounty',bounty_cents:501.5},{mode:'bounty',bounty_cents:100001}])assert.throws(()=>applyPaymentFormat(base[0],o));
 });
+
+test('new Cashier choices override RSVP defaults while old ignored overrides stay ignored',()=>{
+ const scheduled={...base[0],rsvpBuyInCents:3000,rsvpRebuyCents:3000,rsvpBountyCents:1000,rsvpBountyOnRebuy:true};
+ const old={mode:'standard',bounty_cents:500};
+ assert.equal(applyPaymentFormat(scheduled,old).rules.entry,4000);
+ const plain=applyPaymentFormat(scheduled,{mode:'cashier-standard',bounty_cents:1000});
+ const bounty=applyPaymentFormat(scheduled,{mode:'cashier-bounty',bounty_cents:1000});
+ assert.equal(plain.formatOverride,true);
+ assert.equal(plain.rules.entry,3000);
+ assert.equal(plain.rules.rebuy,3000);
+ assert.deepEqual(allocation(plain,'rebuy'),{prize:3000,bounty:0,food:0});
+ assert.equal(bounty.rules.entry,4000);
+ assert.equal(bounty.rules.rebuy,3000);
+ assert.deepEqual(allocation(bounty,'rebuy'),{prize:3000,bounty:0,food:0});
+ assert.equal(applyPaymentFormat(scheduled).rules.entry,4000);
+ assert.equal(applyPaymentFormat(scheduled).formatOverride,false);
+ const firstEntryOnly=applyPaymentFormat({...scheduled,rsvpBountyOnRebuy:false},{mode:'cashier-bounty',bounty_cents:1000});
+ assert.equal(firstEntryOnly.rules.rebuy,3000);
+ const scheduledPlain={...scheduled,rsvpBountyCents:0};
+ assert.equal(applyPaymentFormat(scheduledPlain).rules.entry,3000);
+ assert.equal(applyPaymentFormat(scheduledPlain,{mode:'cashier-bounty',bounty_cents:1000}).rules.entry,4000);
+ assert.throws(()=>applyPaymentFormat(scheduled,{mode:'cashier-bounty',bounty_cents:1000.5}));
+});

@@ -55,17 +55,20 @@ export function paymentSelection(event,items){
  return result;
 }
 export function applyPaymentFormat(event,override){
- const scheduledBounty=event.rules.bounty;
  const fromRsvp=event.rsvpBountyCents!=null;
- const legacyOverride=fromRsvp?null:override;
- if(legacyOverride&&(!['standard','bounty'].includes(legacyOverride.mode)||!Number.isSafeInteger(legacyOverride.bounty_cents)||legacyOverride.bounty_cents<1||legacyOverride.bounty_cents>100000))throw Error('Invalid bounty settings');
- const legacyBounty=legacyOverride?(legacyOverride.mode==='bounty'?legacyOverride.bounty_cents:0):scheduledBounty;
- const bounty=event.rsvpBountyCents??legacyBounty;
+ const scheduledBounty=event.rsvpBountyCents??event.rules.bounty;
+ // Older rows were intentionally ignored once RSVP became the price source.
+ // Only a newly selected Cashier override can supersede those RSVP defaults.
+ const explicitCashierOverride=override?.mode?.startsWith('cashier-');
+ const localOverride=fromRsvp&&!explicitCashierOverride?null:override;
+ const mode=localOverride?.mode.replace(/^cashier-/,'');
+ if(localOverride&&(!['standard','bounty'].includes(mode)||!Number.isSafeInteger(localOverride.bounty_cents)||localOverride.bounty_cents<1||localOverride.bounty_cents>100000))throw Error('Invalid bounty settings');
+ const bounty=localOverride?(mode==='bounty'?localOverride.bounty_cents:0):scheduledBounty;
  const entryPrize=event.rsvpBuyInCents??event.rules.entryPrize;
- const rebuyBounty=fromRsvp&&event.rsvpBountyOnRebuy?bounty:0;
+ const rebuyBounty=fromRsvp&&!explicitCashierOverride&&event.rsvpBountyOnRebuy?bounty:0;
  const rules={...event.rules,entryPrize,entry:entryPrize+bounty,bounty,rebuy:(event.rsvpRebuyCents??event.rules.rebuy)+rebuyBounty};
  if(fromRsvp)rules.rebuyBounty=rebuyBounty;
- return {...event,rules,paymentFormat:bounty?'bounty':'standard',formatOverride:!!legacyOverride,scheduledBounty,...(legacyOverride?{bountyOption:legacyOverride.bounty_cents}:{})};
+ return {...event,rules,paymentFormat:bounty?'bounty':'standard',formatOverride:!!localOverride,scheduledBounty,...(localOverride?{bountyOption:localOverride.bounty_cents}:{})};
 }
 export function checkoutNote(event,kind){return `TLPT ${event.slot} ${event.date} ${kind}`;}
 export function checkoutUrl(event,kind){return 'https://venmo.com/BostnMike?'+new URLSearchParams({txn:'pay',amount:(event.rules[kind]/100).toFixed(2),note:checkoutNote(event,kind)});}
