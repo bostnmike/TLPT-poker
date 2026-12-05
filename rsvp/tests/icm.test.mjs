@@ -22,6 +22,20 @@ test('equal stacks, flat payouts and unpaid places retain the exact pool down to
   assert.ok(result.equities.every(cents => cents > 0));
 });
 
+test('rolled-over bounties increase the pool in the original payout proportions', () => {
+  const result = calculateIcm([75, 25], [7000, 3000], 2000);
+  assert.deepEqual([result.basePrizeCents,result.bountyRolloverCents,result.totalCents],[10000,2000,12000]);
+  assert.deepEqual(result.equities,[7200,4800]);
+  assert.deepEqual(calculateIcm([1,1,1],[100,0,0],1).equities,[34,34,33]);
+  assert.deepEqual(calculateIcm([75,25],[7000,3000],0),calculateIcm([75,25],[7000,3000]));
+});
+
+test('rollover uses integer cents and counts against the combined pool limit', () => {
+  for (const invalid of [1.5,-1,NaN,Infinity,'500']) assert.throws(() => calculateIcm([2,1],[100,0],invalid));
+  assert.throws(() => calculateIcm([2,1],[MAX_POOL_CENTS,0],1),/including bounties/);
+  assert.throws(() => calculateIcm([2,1],[0,0],2000),/positive original payout/);
+});
+
 test('2–5 player calculations conserve the pool, respect prize bounds, and are invariant to chip-unit scaling', () => {
   let seed = 73419;
   const random = () => (seed = (seed * 48271) % 2147483647);
