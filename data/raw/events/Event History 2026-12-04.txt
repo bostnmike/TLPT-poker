@@ -1,0 +1,64 @@
+05:49:57 pm 12/04/2026: Ahmed bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+05:49:57 pm 12/04/2026: Ai-Dave bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+05:49:57 pm 12/04/2026: Alex C bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+05:49:57 pm 12/04/2026: Bostnmike bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+05:49:57 pm 12/04/2026: Hiro bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+05:49:57 pm 12/04/2026: Nitro bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+05:49:57 pm 12/04/2026: Piercen bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+05:49:57 pm 12/04/2026: Providencemike bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+06:28:16 pm 12/04/2026: Start of pre-tournament countdown
+07:12:19 pm 12/04/2026: End of pre-tournament countdown
+07:12:23 pm 12/04/2026: Featured, Seat 1: Ahmed
+07:12:23 pm 12/04/2026: Tournament started
+07:12:23 pm 12/04/2026: Featured, Seat 2: Alex C
+07:12:23 pm 12/04/2026: Featured, Seat 3: Piercen
+07:12:23 pm 12/04/2026: Featured, Seat 4: Hiro
+07:12:23 pm 12/04/2026: Start of round 1
+07:12:23 pm 12/04/2026: Featured, Seat 5: Bostnmike
+07:12:23 pm 12/04/2026: Featured, Seat 6: Providencemike
+07:12:23 pm 12/04/2026: Featured, Seat 7: Nitro
+07:12:23 pm 12/04/2026: Featured, Seat 8: Ai-Dave
+07:32:23 pm 12/04/2026: End of round 1
+07:32:27 pm 12/04/2026: Start of round 2
+07:37:53 pm 12/04/2026: Providencemike rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Profile: TLPT FINAL REBUY)
+07:52:27 pm 12/04/2026: End of round 2
+07:52:31 pm 12/04/2026: Start of round 3
+07:54:08 pm 12/04/2026: Alex C rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Profile: TLPT FINAL REBUY)
+08:08:45 pm 12/04/2026: Alex C busted out of the tournament (Featured, Seat 2) by Providencemike (Featured, Seat 6)
+08:08:49 pm 12/04/2026: Alex C rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL REBUY)
+08:15:13 pm 12/04/2026: End of round 3
+08:15:17 pm 12/04/2026: Start of round 4
+08:35:17 pm 12/04/2026: End of round 4
+08:35:21 pm 12/04/2026: Start of break 1
+08:45:21 pm 12/04/2026: End of break 1
+08:45:25 pm 12/04/2026: Start of round 5
+09:10:39 pm 12/04/2026: End of round 5
+09:10:43 pm 12/04/2026: Start of round 6
+09:26:22 pm 12/04/2026: Nitro busted out of the tournament (Featured, Seat 7) by Bostnmike (Featured, Seat 5)
+09:27:26 pm 12/04/2026: Alex C rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Profile: TLPT FINAL REBUY)
+09:33:18 pm 12/04/2026: End of round 6
+09:33:22 pm 12/04/2026: Start of round 7
+09:36:43 pm 12/04/2026: Ai-Dave busted out of the tournament (Featured, Seat 8) by Hiro (Featured, Seat 4)
+09:37:05 pm 12/04/2026: Ai-Dave rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL REBUY)
+09:53:22 pm 12/04/2026: End of round 7
+09:53:26 pm 12/04/2026: Start of break 2
+10:03:26 pm 12/04/2026: End of break 2
+10:03:30 pm 12/04/2026: Start of round 8
+10:16:57 pm 12/04/2026: Piercen busted out of the tournament (Featured, Seat 3) by Hiro (Featured, Seat 4)
+10:25:13 pm 12/04/2026: End of round 8
+10:25:17 pm 12/04/2026: Start of round 9
+10:31:41 pm 12/04/2026: Alex C busted out of the tournament (Featured, Seat 2) by Ahmed (Featured, Seat 1)
+10:46:24 pm 12/04/2026: End of round 9
+10:46:28 pm 12/04/2026: Start of round 10
+11:07:27 pm 12/04/2026: End of round 10
+11:07:31 pm 12/04/2026: Start of break 3
+11:17:31 pm 12/04/2026: End of break 3
+11:17:35 pm 12/04/2026: Start of round 11
+11:38:11 pm 12/04/2026: End of round 11
+11:38:15 pm 12/04/2026: Start of round 12
+11:43:54 pm 12/04/2026: Ai-Dave busted out of the tournament (Featured, Seat 8) by Hiro (Featured, Seat 4)
+11:49:42 pm 12/04/2026: Ahmed busted out of the tournament (Featured, Seat 1) by Hiro (Featured, Seat 4)
+11:53:34 pm 12/04/2026: Bostnmike chopped for 1st place
+11:53:34 pm 12/04/2026: Hiro chopped for 1st place
+11:53:34 pm 12/04/2026: Providencemike chopped for 1st place
+11:53:34 pm 12/04/2026: Tournament ended
