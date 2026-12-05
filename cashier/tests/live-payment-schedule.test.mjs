@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {livePaymentSchedule,receiptSchedule} from '../lib/live-payment-schedule.mjs';
-import {applyPaymentFormat,normalizeSchedule,paymentSelection} from '../lib/events.mjs';
+import {applyPaymentFormat,normalizeSchedule,paymentSelection,receiptPaymentItems} from '../lib/events.mjs';
 import {applyOperation,publicFeed} from '../../rsvp/model.mjs';
 import {routeReceipt} from '../lib/receipt.mjs';
 import {paymentItemAmounts,paymentPortion} from '../lib/payment-portions.mjs';
@@ -55,7 +55,7 @@ test('Commish bounty controls first entry for this event, including zero and ret
  assert.equal(paymentPortion({kind:combo.kind,cents:combo.cents,item_cents:JSON.stringify(paymentItemAmounts(bountyEvent,combo.items))},'rebuy'),4000);
  const receipt={note:'TLPT saturday 2026-11-07 rebuy',receivedAt:'2026-11-08T01:00:00Z',cents:4000};
  assert.equal(routeReceipt(receipt,[bountyEvent]).kind,'rebuy');
- assert.equal(routeReceipt({...receipt,cents:3000},[bountyEvent]).kind,'unknown');
+ assert.equal(routeReceipt({...receipt,cents:3000},[bountyEvent]).kind,bountyEvent.rules.bountyOptional?'rebuy':'unknown');
  assert.equal(priced().id,'saturday:2026-11-07');
  assert.equal(state.events[0].responses.red.answer,'yes');
  const active=getEvent();
@@ -68,4 +68,31 @@ test('Commish bounty controls first entry for this event, including zero and ret
  assert.equal(applyPaymentFormat(retained,oldOverride).rules.rebuy,4000);
  edit(null);
  assert.equal(priced().rules.entry,3500);
+});
+
+
+test('optional bounty is an item-level choice and tagged receipts recognize either price',()=>{
+ const live=game('optional','friday','2026-11-06',{rsvpBuyInCents:3000,rsvpRebuyCents:3000,rsvpBountyCents:1000,rsvpBountyOnRebuy:false,rsvpBountyOptional:true});
+ const [event]=livePaymentSchedule({...feed,events:[live]},financials,[],[],now);
+ const priced=applyPaymentFormat(event);
+ assert.equal(priced.rules.bountyOptional,true);
+ assert.equal(paymentSelection(priced,['entry']).cents,4000);
+ assert.deepEqual(paymentSelection(priced,['entry','rebuy','food'],{entry:false}),{items:['entry','rebuy','food'],kind:'entry+rebuy+food',cents:7500,prize:6000,bounty:0,food:1500});
+ assert.deepEqual(paymentItemAmounts(priced,['entry','food'],{entry:false}),{entry:3000,food:1500});
+ const tagged={note:'TLPT friday entry',receivedAt:'2026-11-07T01:00:00Z'};
+ for(const cents of [3000,4000]){
+  const receipt=routeReceipt({...tagged,cents},[priced]);
+  assert.equal(receipt.kind,'entry');
+  const choice=receiptPaymentItems(priced,receipt);
+  assert.equal(paymentSelection(priced,choice.items,choice.bountyChoices).cents,cents);
+ }
+ const combined=receiptPaymentItems(priced,{kind:'unknown',cents:4500});
+ assert.deepEqual(combined,{items:['entry','food'],bountyChoices:{entry:false}});
+ const rebuyBounty=applyPaymentFormat({...event,rsvpBountyOnRebuy:true});
+ assert.equal(paymentSelection(rebuyBounty,['entry','rebuy'],{rebuy:false}).bounty,1000);
+ const plainRebuy=routeReceipt({...tagged,note:'TLPT friday rebuy',cents:3000},[rebuyBounty]);
+ assert.deepEqual(receiptPaymentItems(rebuyBounty,plainRebuy),{items:['rebuy'],bountyChoices:{rebuy:false}});
+ assert.throws(()=>paymentSelection(applyPaymentFormat({...event,rsvpBountyOptional:undefined}),['entry'],{entry:false}),/bounty option/);
+ assert.throws(()=>paymentSelection(priced,['entry'],{entry:'false'}),/bounty option/);
+ assert.throws(()=>livePaymentSchedule({...feed,events:[{...live,rsvpBountyOptional:'true'}]},financials,[],[],now),/optional RSVP bounty/);
 });

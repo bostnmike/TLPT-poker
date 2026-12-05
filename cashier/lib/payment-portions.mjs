@@ -1,7 +1,7 @@
-import {paymentKinds,paymentSelection} from './events.mjs';
-export function paymentItemAmounts(event,items){
- const selection=paymentSelection(event,items);
- return Object.fromEntries(selection.items.map(kind=>[kind,event.rules[kind]]));
+import {paymentItemPrice,paymentKinds,paymentSelection} from './events.mjs';
+export function paymentItemAmounts(event,items,bountyChoices={}){
+ const selection=paymentSelection(event,items,bountyChoices);
+ return Object.fromEntries(selection.items.map(kind=>[kind,paymentItemPrice(event,kind,bountyChoices)]));
 }
 export function paymentPortion(payment,kind){
  if(kind==='all')return payment.cents;

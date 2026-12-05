@@ -30,7 +30,7 @@ export function buildRsvpChecklist(event,payments,players,aliases=[]){
  const rows=[...members.values()].map(member=>{
   const entries=member.confirmed.filter(p=>paymentKinds(p.kind).includes('entry'));
   const entryPending=member.pending.some(p=>!paymentKinds(p.kind).length||paymentKinds(p.kind).includes('entry'));
-  return {...member,entryPaid:entries.length>0,status:entries.length?'paid':entryPending?'review':'unpaid',entryCents:entries.reduce((sum,p)=>sum+(paymentPortion(p,'entry')||0),0),foodCents:member.confirmed.reduce((sum,p)=>sum+(paymentPortion(p,'food')||0),0),rebuys:member.confirmed.filter(p=>paymentKinds(p.kind).includes('rebuy')).length};
+  return {...member,entryPaid:entries.length>0,bountyCents:member.confirmed.reduce((sum,p)=>sum+(p.bounty_cents||0),0),status:entries.length?'paid':entryPending?'review':'unpaid',entryCents:entries.reduce((sum,p)=>sum+(paymentPortion(p,'entry')||0),0),foodCents:member.confirmed.reduce((sum,p)=>sum+(paymentPortion(p,'food')||0),0),rebuys:member.confirmed.filter(p=>paymentKinds(p.kind).includes('rebuy')).length};
  }).sort((a,b)=>({review:0,unpaid:1,paid:2}[a.status]-{review:0,unpaid:1,paid:2}[b.status])||a.name.localeCompare(b.name));
  return {rows,unmatched,pending:eligible.filter(p=>p.status==='review'),expected:rows.length,paid:rows.filter(p=>p.entryPaid).length};
 }

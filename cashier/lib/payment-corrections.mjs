@@ -1,16 +1,17 @@
-import {PAYMENT_KINDS} from './events.mjs';
+import {CUSTOM_PAYMENT_KINDS} from './events.mjs';
 export function correctionAllocation(rows){
- if(!Array.isArray(rows)||!rows.length||rows.length>3)throw Error('Select at least one payment item.');
+ if(!Array.isArray(rows)||!rows.length||rows.length>CUSTOM_PAYMENT_KINDS.length)throw Error('Select at least one payment item.');
  const seen=new Set(),result={cents:0,prize:0,bounty:0,food:0,itemCents:{},items:[]};
  for(const row of rows){
-  if(!row||!PAYMENT_KINDS.includes(row.kind)||seen.has(row.kind))throw Error('Choose each payment item once.');
+  if(!row||!CUSTOM_PAYMENT_KINDS.includes(row.kind)||seen.has(row.kind))throw Error('Choose each payment item once.');
   seen.add(row.kind);
-  if(!Number.isSafeInteger(row.cents)||row.cents<1||row.cents>1000000||!Number.isSafeInteger(row.bountyCents)||row.bountyCents<0||row.bountyCents>row.cents||row.kind==='food'&&row.bountyCents!==0)throw Error('Enter valid item amounts and a bounty no larger than its item amount.');
+  if(!Number.isSafeInteger(row.cents)||row.cents<1||row.cents>1000000||!Number.isSafeInteger(row.bountyCents)||row.bountyCents<0||row.bountyCents>row.cents||['food','other'].includes(row.kind)&&row.bountyCents!==0)throw Error('Enter valid item amounts and a bounty no larger than its item amount.');
   result.cents+=row.cents;result.bounty+=row.bountyCents;
-  if(row.kind==='food')result.food+=row.cents;else result.prize+=row.cents-row.bountyCents;
+  if(row.kind==='food')result.food+=row.cents;
+  if(row.kind==='entry'||row.kind==='rebuy')result.prize+=row.cents-row.bountyCents;
   result.itemCents[row.kind]=row.cents;
  }
- result.items=PAYMENT_KINDS.filter(kind=>seen.has(kind));
+ result.items=CUSTOM_PAYMENT_KINDS.filter(kind=>seen.has(kind));
  return {...result,kind:result.items.join('+')};
 }
 export function paymentCorrectionPlan({input,event,payment,matchedCents=0,actor,now}){

@@ -28,9 +28,9 @@ export function batchPlan({input,event,payments,links,players,actor,now,uuid=()=
   return group.allocations.map(row=>{
    if(!idPattern.test(row.id||'')||used.has('row:'+row.id))fail('A player row was repeated. Reopen the batch.');used.add('row:'+row.id);
    const player=String(row.player||'').trim();if(!player||player.length>100)fail('Choose a player for every allocation.');
-   let a;try{a=paymentSelection(event,row.items);}catch{fail('Choose available payment items for every player.');}
+   let a;try{a=paymentSelection(event,row.items,row.bountyChoices);}catch{fail('Choose available payment items for every player.');}
    if(row.cents!==a.cents)fail('An event price changed. Refresh and review the batch.');
-   return {...a,id:row.id,player,method:row.method,itemCents:JSON.stringify(paymentItemAmounts(event,a.items))};
+   return {...a,id:row.id,player,method:row.method,itemCents:JSON.stringify(paymentItemAmounts(event,a.items,row.bountyChoices))};
   });
  }
  function addPayment(a,method,payer,receivedAt,note){

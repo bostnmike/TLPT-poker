@@ -350,6 +350,8 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
 .payment-items legend { width: 100%; margin-bottom: 10px; font-size: 13px; font-weight: 700; }
 .payment-items legend span { float: right; color: var(--muted); font-size: 12px; font-weight: 400; }
 .payment-items>div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.custom-payment-items>div { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.bounty-choice small { color:var(--muted); }
 .payment-items button { flex-direction: column; align-items: flex-start; text-align: left; min-height: 78px; padding: 12px; color: var(--text); border-color: var(--line); }
 .payment-items button b { font-size: 24px; }
 .payment-items button[aria-pressed=true] { background: linear-gradient(180deg,var(--gold-soft),var(--gold)); color: #111; border-color: var(--gold); }
@@ -442,6 +444,9 @@ html:-webkit-full-screen { background: var(--bg); overflow-y: auto; }
 .batch-player-row .player-picker-trigger>span { overflow-wrap:anywhere; }
 .batch-player-row .player-picker-field>span { display:none; }
 .batch-player-row>strong { text-align:right; font-size:20px; }
+.batch-bounty-choices { grid-column:1 / -1; }
+.batch-bounty-choices:empty { display:none; }
+.batch-bounty-choices .check { margin:0; min-height:44px; }
 .batch-item-buttons { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
 .batch-item-buttons button { flex-direction:column; padding:8px 5px; min-height:56px; font-size:11px; gap:3px; }
 .batch-item-buttons button[aria-pressed=true],.batch-roster-tools button[aria-pressed=true] { border-color:var(--gold); background:rgba(255,184,28,.13); color:var(--gold); }

@@ -47,12 +47,44 @@ export function allocation(event,kind){
  throw Error('Unknown payment type');
 }
 export const PAYMENT_KINDS=['entry','rebuy','food'];
-export function paymentKinds(kind){const items=String(kind||'').split('+');return items.length<=3&&new Set(items).size===items.length&&items.every(k=>PAYMENT_KINDS.includes(k))?PAYMENT_KINDS.filter(k=>items.includes(k)):[];}
-export function paymentSelection(event,items){
+export const CUSTOM_PAYMENT_KINDS=[...PAYMENT_KINDS,'other'];
+export function paymentKinds(kind){const items=String(kind||'').split('+');return items.length<=CUSTOM_PAYMENT_KINDS.length&&new Set(items).size===items.length&&items.every(k=>CUSTOM_PAYMENT_KINDS.includes(k))?CUSTOM_PAYMENT_KINDS.filter(k=>items.includes(k)):[];}
+export function itemBounty(event,kind,choices={}){
+ const bounty=kind==='entry'?event.rules.bounty:kind==='rebuy'?event.rules.rebuyBounty||0:0;
+ return event.rules.bountyOptional&&choices[kind]===false?0:bounty;
+}
+export function paymentItemPrice(event,kind,choices={}){
+ const listedPrice=event.rules[kind];
+ return listedPrice-itemBounty(event,kind)+itemBounty(event,kind,choices);
+}
+export function paymentSelection(event,items,choices={}){
  if(!Array.isArray(items)||!items.length||items.length>3||new Set(items).size!==items.length||items.some(k=>!PAYMENT_KINDS.includes(k)))throw Error('Select at least one payment item.');
+ if(!choices||typeof choices!=='object'||Array.isArray(choices)||Object.entries(choices).some(([kind,include])=>!['entry','rebuy'].includes(kind)||typeof include!=='boolean'))throw Error('Choose an available bounty option.');
  const selected=PAYMENT_KINDS.filter(k=>items.includes(k)),result={items:selected,kind:selected.join('+'),cents:0,prize:0,bounty:0,food:0};
- for(const kind of selected){const cents=event.rules[kind],a=allocation(event,kind);if(!Number.isSafeInteger(cents)||cents<=0||Object.values(a).some(v=>!Number.isSafeInteger(v)||v<0)||a.prize+a.bounty+a.food!==cents)throw Error('This payment item is unavailable.');result.cents+=cents;result.prize+=a.prize;result.bounty+=a.bounty;result.food+=a.food;}
+ for(const kind of selected){
+  const cents=paymentItemPrice(event,kind,choices),a=allocation(event,kind);
+  if(choices[kind]===false&&!event.rules.bountyOptional&&a.bounty>0)throw Error('Choose an available bounty option.');
+  a.bounty=itemBounty(event,kind,choices);
+  if(!Number.isSafeInteger(cents)||cents<=0||Object.values(a).some(v=>!Number.isSafeInteger(v)||v<0)||a.prize+a.bounty+a.food!==cents)throw Error('This payment item is unavailable.');
+  result.cents+=cents;result.prize+=a.prize;result.bounty+=a.bounty;result.food+=a.food;
+ }
  return result;
+}
+// Use the receipt's tagged item when available. Suggest a split only when
+// its exact amount identifies a single choice, and keep the receipt in review.
+export function receiptPaymentItems(event,payment){
+ const tagged=paymentKinds(payment.kind);
+ const items=tagged.length?tagged:['entry'];
+ const fallback={items,bountyChoices:{}};
+ if(!event.rules.bountyOptional)return fallback;
+ const combos=tagged.length?[items]:[['entry'],['entry','food'],['entry','rebuy'],['entry','rebuy','food']];
+ const matches=combos.flatMap(items=>{
+  const options=items.filter(kind=>itemBounty(event,kind)>0).reduce((choices,kind)=>[...choices,...choices.map(choice=>({...choice,[kind]:false}))],[{}]);
+  return options.map(bountyChoices=>({items,bountyChoices})).filter(choice=>{
+   try{return paymentSelection(event,items,choice.bountyChoices).cents===payment.cents;}catch{return false;}
+  });
+ });
+ return matches.length===1?matches[0]:fallback;
 }
 export function applyPaymentFormat(event,override){
  const fromRsvp=event.rsvpBountyCents!=null;
@@ -70,6 +102,7 @@ export function applyPaymentFormat(event,override){
  const rebuyBounty=fromRsvp&&!cashierPreset&&event.rsvpBountyOnRebuy?bounty:0;
  const rules={...event.rules,entryPrize,entry:entryPrize+bounty,bounty,rebuy:(cashierPreset?3000:event.rsvpRebuyCents??event.rules.rebuy)+rebuyBounty};
  if(fromRsvp)rules.rebuyBounty=rebuyBounty;
+ if(event.rsvpBountyOptional===true&&bounty>0)rules.bountyOptional=true;
  return {...event,rules,paymentFormat:bounty?'bounty':'standard',formatOverride:!!localOverride,scheduledBounty,...(localOverride?{bountyOption:localOverride.bounty_cents}:{})};
 }
 export function checkoutNote(event,kind){return `TLPT ${event.slot} ${event.date} ${kind}`;}
