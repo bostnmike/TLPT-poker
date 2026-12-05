@@ -304,3 +304,11 @@ The pinned Linux review updates the four Dashboard entrance references.
 The 390px expanded-player crop changes only along its bottom pixel row
 after the layout shift. The other expanded-player and written-guide
 references still match.
+
+On 2026-12-05 the owner renamed the coffee label to “Caffeination”.
+The pinned Linux review of source `2d89632d` updates the four Dashboard
+entrance references for the new tab label and its compact fit. The one-line
+mobile label lifts the controls below the tab row. The 390px and 320px
+expanded Norm panel crops retain their size and content with a one-pixel
+shift at the audio boundary. The other 54 reference scenes passed without
+edits. Fixtures, masks and comparison tolerances are unchanged.
