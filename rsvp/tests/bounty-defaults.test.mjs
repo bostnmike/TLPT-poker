@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
 import {applyOperation} from '../model.mjs';
 import {database} from './sqlite.mjs';
 import {livePaymentSchedule} from '../../cashier/lib/live-payment-schedule.mjs';
@@ -71,6 +72,35 @@ test('an explicit event exception remains editable after default creation', () =
   });
   const event = saved.events[0];
   assert.deepEqual([event.metadata.rsvpBuyInCents,event.metadata.rsvpRebuyCents,event.metadata.rsvpBountyCents,event.metadata.rsvpBountyOnRebuy],[3500,2500,0,false]);
+});
+
+test('existing and new bounty offers expose opt-in pricing without rewriting stored events', () => {
+  const saved = state();
+  const topStack = {
+    id:'top-stack', capacity:9, open:true, responses:{red:{answer:'yes',order:1}},
+    metadata:{...metadata('saturday'),rsvpBuyInCents:3000,rsvpRebuyCents:3000,rsvpBountyCents:1000,rsvpBountyOnRebuy:false}
+  };
+  saved.events.push(topStack);
+  applyOperation(saved, {role:'admin'}, {type:'event',newId:'mtt',metadata:metadata('mtt'),capacity:18,open:true});
+  applyOperation(saved, {role:'admin'}, {
+    type:'event',newId:'standard',metadata:{...metadata('friday'),rsvpBountyCents:0},capacity:9,open:true
+  });
+  const before = structuredClone(saved);
+  const feed = publicFeed(saved, new Date('2030-01-01'));
+  assert.deepEqual(saved,before);
+  const top = feed.events.find(event => event.id==='top-stack');
+  assert.deepEqual([top.rsvpBuyInCents,top.rsvpBountyCents,top.rsvpBountyOptional,top.rsvpRebuyCents,top.rsvpBountyOnRebuy],[3000,1000,true,3000,false]);
+  const mtt = feed.events.find(event => event.id==='mtt');
+  assert.equal(mtt.rsvpBountyOptional,true);
+  assert.equal(mtt.rsvpBountyOnRebuy,true);
+  assert.equal(feed.events.find(event => event.id==='standard').rsvpBountyOptional,false);
+  const app = readFileSync(new URL('../public/app.js',import.meta.url),'utf8');
+  const source = app.match(/^function paymentDetails\(event\) \{[\s\S]*?^\}/m)[0];
+  const details = runInNewContext(source+';paymentDetails',{money:cents=>'$'+cents/100});
+  assert.match(details(top),/Buy-in \$30 \+ optional \$10 bounty · Rebuy \$30<\/strong>/);
+  assert.match(details(top),/Only players who buy a bounty can collect one/);
+  assert.match(details(mtt),/Rebuy \$40 \+ optional \$10 bounty/);
+  assert.doesNotMatch(details(feed.events.find(event => event.id==='standard')),/optional|collect/);
 });
 
 test('existing-event migration preserves everything except payment defaults and state audit revision', () => {

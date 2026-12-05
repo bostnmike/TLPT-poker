@@ -20,7 +20,7 @@ export function prizeCents(value) {
   return cents;
 }
 
-export function calculateIcm(stacks, payouts) {
+export function calculateIcm(stacks, payouts, bountyRolloverCents = 0) {
   requireValue(Array.isArray(stacks) && stacks.length >= 2 && stacks.length <= 5, 'Choose 2 to 5 remaining players.');
   requireValue(Array.isArray(payouts) && payouts.length === stacks.length, 'Enter one original prize for each remaining place.');
   requireValue(stacks.every(stack => Number.isSafeInteger(stack) && stack > 0), 'Every chip count must be a positive whole number.');
@@ -28,8 +28,11 @@ export function calculateIcm(stacks, payouts) {
   requireValue(Number.isSafeInteger(totalChips), 'The combined chip count is too large.');
   requireValue(payouts.every(cents => Number.isSafeInteger(cents) && cents >= 0), 'Prizes must be nonnegative amounts in cents.');
   requireValue(payouts.every((cents, place) => place === 0 || cents <= payouts[place - 1]), 'Original prizes must run from highest to lowest.');
-  const totalCents = payouts.reduce((sum, cents) => sum + cents, 0);
-  requireValue(Number.isSafeInteger(totalCents) && totalCents > 0 && totalCents <= MAX_POOL_CENTS, 'Enter a positive remaining prize pool of no more than $1,000,000,000.');
+  requireValue(Number.isSafeInteger(bountyRolloverCents) && bountyRolloverCents >= 0, 'Bounties added to the prize pool must be a nonnegative amount in cents.');
+  const basePrizeCents = payouts.reduce((sum, cents) => sum + cents, 0);
+  requireValue(basePrizeCents > 0, 'Enter at least one positive original payout.');
+  const totalCents = basePrizeCents + bountyRolloverCents;
+  requireValue(Number.isSafeInteger(totalCents) && totalCents <= MAX_POOL_CENTS, 'The remaining prize pool, including bounties, must be no more than $1,000,000,000.');
   const raw = stacks.map(() => 0);
   function visit(remaining, chips, probability, place) {
     for (const player of remaining) {
@@ -39,8 +42,8 @@ export function calculateIcm(stacks, payouts) {
     }
   }
   visit(stacks.map((_, index) => index), totalChips, 1, 0);
-  // Absorb floating-point drift, then allocate fractional pennies by largest
-  // remainder. Displayed payouts always equal the entered pool exactly.
+  // Scale the original equities to include any rollover in the same payout
+  // proportions. Normalize drift and allocate fractional pennies once.
   const expectedTotal = raw.reduce((sum, value) => sum + value, 0);
   const exact = raw.map(value => value * totalCents / expectedTotal);
   const cents = exact.map(Math.floor);
@@ -51,5 +54,5 @@ export function calculateIcm(stacks, payouts) {
     return Math.abs(difference) > 1e-7 ? difference : stacks[b] - stacks[a] || a - b;
   });
   for (let index = 0; index < pennies; index++) cents[order[index]]++;
-  return {totalChips, totalCents, equities: cents, exactCents: exact};
+  return {totalChips, basePrizeCents, bountyRolloverCents, totalCents, equities: cents, exactCents: exact};
 }

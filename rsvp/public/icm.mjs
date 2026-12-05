@@ -1,4 +1,4 @@
-import {chipCount, prizeCents, calculateIcm} from './icm-math.mjs?v=20261108-1';
+import {chipCount, prizeCents, calculateIcm, MAX_POOL_CENTS} from './icm-math.mjs?v=20261205-1';
 import {createIcmSound} from './icm-sound.mjs?v=20261108-1';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -25,7 +25,7 @@ export function initIcmWizard(doc, win) {
   const $ = selector => doc.querySelector(selector);
   const params = new URLSearchParams(win.location.search);
   let feed, games = [], event, roster = [], admin = false, loading = false;
-  let step = 0, count = 0, entries = [], prizes = [], result = null;
+  let step = 0, count = 0, entries = [], prizes = [], bountyRollover = '', result = null;
   const sound = createIcmSound({createContext:() => {
     const Context = win.AudioContext || win.webkitAudioContext;
     if (!Context) throw Error('Audio unavailable');
@@ -35,7 +35,7 @@ export function initIcmWizard(doc, win) {
   function problem(message, field) {
     const error = Error(message); error.field = field; throw error;
   }
-  function reset() { step = 0; count = 0; entries = []; prizes = []; result = null; }
+  function reset() { step = 0; count = 0; entries = []; prizes = []; bountyRollover = ''; result = null; }
   function players() { return entries.slice(0, count).map(entry => roster.find(player => player.slug === entry?.slug)); }
   function errorMessage(error) {
     $('#icm-error').textContent = error.message;
@@ -56,11 +56,16 @@ export function initIcmWizard(doc, win) {
       return cents;
     });
   }
+  function enteredBountyRollover() {
+    if (!bountyRollover.trim()) return 0;
+    try { return prizeCents(bountyRollover); }
+    catch { problem('Enter the bounty rollover in dollars with up to two decimal places.', 'bounty-rollover'); }
+  }
   function totalPreview() {
     try {
       const values = step === 2 ? enteredChips() : enteredPrizes();
-      const total = values.reduce((sum, value) => sum + value, 0);
-      if (!Number.isSafeInteger(total)) throw Error('Too large');
+      const total = values.reduce((sum, value) => sum + value, 0) + (step === 3 ? enteredBountyRollover() : 0);
+      if (!Number.isSafeInteger(total) || (step === 3 && total > MAX_POOL_CENTS)) throw Error('Too large');
       $('#icm-total-value').textContent = step === 2 ? number(total) : money(total);
     } catch { $('#icm-total-value').textContent = '—'; }
   }
@@ -95,11 +100,23 @@ export function initIcmWizard(doc, win) {
       totalPreview();
     } else if (step === 3) {
       const chips = enteredChips();
-      fields.innerHTML = `<p class="icm-recap">${count} players · ${number(chips.reduce((sum, value) => sum + value, 0))} chips in play. Enter only prizes still to be paid.</p><div class="icm-inputs">${Array.from({length:count}, (_, index) => `<label>${places[index]} place · original payout ($)<input id="prize-${index}" data-prize="${index}" type="text" inputmode="decimal" autocomplete="off" maxlength="24" placeholder="0.00" value="${esc(prizes[index] || '')}"></label>`).join('')}</div><div class="icm-total"><span>Remaining prize pool</span><strong id="icm-total-value" aria-live="polite">—</strong></div>`;
+      fields.innerHTML = `<p class="icm-recap">${count} players · ${number(chips.reduce((sum, value) => sum + value, 0))} chips in play. Enter only prizes still to be paid.</p>
+        <div class="icm-inputs">
+          ${Array.from({length:count}, (_, index) => `<label>${places[index]} place · original payout ($)<input id="prize-${index}" data-prize="${index}" type="text" inputmode="decimal" autocomplete="off" maxlength="24" placeholder="0.00" value="${esc(prizes[index] || '')}"></label>`).join('')}
+          <div><label for="bounty-rollover">Bounties added to the prize pool ($)</label>
+            <input id="bounty-rollover" type="text" inputmode="decimal" autocomplete="off" maxlength="24" placeholder="0.00" value="${esc(bountyRollover)}" aria-describedby="bounty-rollover-help">
+            <p class="icm-recap" id="bounty-rollover-help">Optional. Enter only collected bounty money that has rolled into the pool. The chop adds it in the same proportions as the original payouts.</p>
+          </div>
+        </div>
+        <div class="icm-total"><span>Remaining prize pool</span><strong id="icm-total-value" aria-live="polite">—</strong></div>`;
       totalPreview();
     } else {
       const chips = enteredChips();
-      fields.innerHTML = `<ul class="icm-results">${players().map((player, index) => `<li><h3>${esc(player.name)}</h3><strong>${money(result.equities[index])}</strong><p>${number(chips[index])} chips · ${(100 * chips[index] / result.totalChips).toFixed(2)}% of chips</p></li>`).join('')}</ul><div class="icm-total"><span>Total ICM payouts</span><strong>${money(result.totalCents)}</strong></div><p class="icm-recap">The full remaining prize pool, accounted for to the cent.</p>`;
+      const breakdown = result.bountyRolloverCents > 0 ? `<dl class="icm-pool-breakdown">
+        <div><dt>Original prize pool</dt><dd>${money(result.basePrizeCents)}</dd></div>
+        <div><dt>Bounty rollover</dt><dd>${money(result.bountyRolloverCents)}</dd></div>
+      </dl>` : '';
+      fields.innerHTML = `<ul class="icm-results">${players().map((player, index) => `<li><h3>${esc(player.name)}</h3><strong>${money(result.equities[index])}</strong><p>${number(chips[index])} chips · ${(100 * chips[index] / result.totalChips).toFixed(2)}% of chips</p></li>`).join('')}</ul>${breakdown}<div class="icm-total"><span>Total ICM payouts</span><strong>${money(result.totalCents)}</strong></div><p class="icm-recap">The full remaining prize pool, accounted for to the cent.</p>`;
     }
     if (focus) $('#icm-step-title').focus();
   }
@@ -155,7 +172,7 @@ export function initIcmWizard(doc, win) {
       } else if (step === 2) {
         const total = enteredChips().reduce((sum, chips) => sum + chips, 0);
         if (!Number.isSafeInteger(total)) problem('The combined chip count is too large. Check the stacks.', 'chips-0');
-      } else if (step === 3) result = calculateIcm(enteredChips(), enteredPrizes());
+      } else if (step === 3) result = calculateIcm(enteredChips(), enteredPrizes(), enteredBountyRollover());
       else return;
       sound.prepare(); step++; render();
       if (step === 4) void sound.play();
@@ -174,6 +191,7 @@ export function initIcmWizard(doc, win) {
     const input = action.target;
     if (input.dataset.chips !== undefined) { entries[Number(input.dataset.chips)].chips = input.value; totalPreview(); }
     if (input.dataset.prize !== undefined) { prizes[Number(input.dataset.prize)] = input.value; totalPreview(); }
+    if (input.id === 'bounty-rollover') { bountyRollover = input.value; totalPreview(); }
   });
   $('#icm-back').addEventListener('click', () => { if (step > 0) { step--; render(); } });
   $('#icm-start-over').addEventListener('click', () => { reset(); render(); });
@@ -185,7 +203,11 @@ export function initIcmWizard(doc, win) {
   $('#icm-copy').addEventListener('click', async () => {
     if (!result || step !== 4) return;
     const chips = enteredChips();
-    const text = ['TLPT ICM Chop', event.title + ' · ' + event.date, ...players().map((player, index) => `${player.name}: ${money(result.equities[index])} (${number(chips[index])} chips)`), 'Total: ' + money(result.totalCents), 'Proposed ICM payouts.'].join('\n');
+    const breakdown = result.bountyRolloverCents > 0 ? [
+      'Original prize pool: ' + money(result.basePrizeCents),
+      'Bounty rollover: ' + money(result.bountyRolloverCents)
+    ] : [];
+    const text = ['TLPT ICM Chop', event.title + ' · ' + event.date, ...players().map((player, index) => `${player.name}: ${money(result.equities[index])} (${number(chips[index])} chips)`), ...breakdown, 'Total: ' + money(result.totalCents), 'Proposed ICM payouts.'].join('\n');
     try { await win.navigator.clipboard.writeText(text); $('#icm-copy-status').textContent = 'Copied. Let the table argue with the math.'; }
     catch { $('#icm-copy-fallback').hidden = false; $('#icm-copy-text').value = text; $('#icm-copy-text').focus(); $('#icm-copy-text').select(); $('#icm-copy-status').textContent = 'Copy the selected results below.'; }
   });

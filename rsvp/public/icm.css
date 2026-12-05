@@ -34,6 +34,9 @@
 .icm-results h3 { margin:0; font-size:18px; overflow-wrap:anywhere; }
 .icm-results strong { color:var(--gold); font-size:22px; font-variant-numeric:tabular-nums; }
 .icm-results p { grid-column:1/-1; margin:0; font-size:14px; color:var(--muted); }
+.icm-pool-breakdown { display:grid; gap:8px; margin:22px 0 0; color:var(--muted); }
+.icm-pool-breakdown div { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px 12px; }
+.icm-pool-breakdown dd { margin:0; font-variant-numeric:tabular-nums; }
 .icm-about { margin-top:28px; border-top:1px solid var(--line); padding-top:12px; font-size:14px; line-height:1.6; color:var(--muted); }
 .icm-about summary { cursor:pointer; min-height:44px; display:flex; align-items:center; color:var(--gold); }
 #icm-copy-fallback textarea { width:100%; margin-top:10px; }
