@@ -312,3 +312,6 @@ mobile label lifts the controls below the tab row. The 390px and 320px
 expanded Norm panel crops retain their size and content with a one-pixel
 shift at the audio boundary. The other 54 reference scenes passed without
 edits. Fixtures, masks and comparison tolerances are unchanged.
+The 820px follow-up (`038343e9`) restores the original 24px cup and adjusts
+label spacing. The reviewed difference is confined to that tab. The other
+59 scenes passed against the preceding references.
