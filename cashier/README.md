@@ -36,16 +36,18 @@ rebuy without another bounty. **Use Commish prices** removes the local override.
 overrides previously ignored under RSVP pricing stay ignored until a new choice
 is made. Confirmed allocations never change when prices change.
 
-For an individual exception, **Record payment → Override amount or items**
-accepts custom item amounts. **Review → Override amount or items** can approve a
-receipt that differs from the current game prices; **Correct** on a confirmed
-payment opens the same editor. Each selected item has its own amount; buy-in and
-rebuy amounts include the separately entered bounty portion. The sum becomes the
-recorded total. A reason and verified-payment check are required. The original
-record, reason and changes remain in **Correction history** and the event export.
-Changes update the ledger only; no transfer or refund is sent. A correction cannot
-reduce a payment below its already matched receipts, change an email to Cash,
-restore cleared history, or overwrite another cashier's newer change.
+For events with an optional bounty, buy-ins start with the bounty selected.
+Uncheck **Include bounty** for that player to record the base price. Rebuys get
+an independent bounty choice only if the event offers one. This works in single
+payments, batch check-in and receipt review. Confirmed payments determine bounty
+status. Bounties that were declined never enter collections or the prize pool.
+
+Use **Record payment → Custom amount** to enter any supported item amount for
+Buy-in, Rebuy, Food or Other. Other counts toward collections and appears as a
+separate category in the ledger and export. Describe what the payment was for.
+**Review → Override amount or items** can approve a receipt that differs from the
+game prices. **Correct** changes a confirmed record. The reason and previous
+record appear in Correction history and the event export.
 
 A schedule edit never deletes ledger data. Prior events with records appear under
 **Saved payment history** for receipt review, matching, export and explicit

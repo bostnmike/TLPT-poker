@@ -14,6 +14,7 @@ export function validateLiveRsvps(feed){
   }
   if(e.rsvpBountyCents!=null&&(!Number.isSafeInteger(e.rsvpBountyCents)||e.rsvpBountyCents<0||e.rsvpBountyCents>100000))throw Error('Invalid RSVP bounty');
   if(e.rsvpBountyOnRebuy!==undefined&&(typeof e.rsvpBountyOnRebuy!=='boolean'||(e.rsvpBountyOnRebuy&&!(e.rsvpBountyCents>0))))throw Error('Invalid RSVP rebuy bounty');
+  if(e.rsvpBountyOptional!==undefined&&typeof e.rsvpBountyOptional!=='boolean')throw Error('Invalid optional RSVP bounty setting');
   identities.add(identity);
  }
  return feed;

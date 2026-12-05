@@ -137,6 +137,40 @@ try{
   assert.deepEqual((await get(otherId)).data.payments,other);
   console.log('PASS: custom manual payments, amount/item corrections, explicit receipt approval, original snapshots, concurrent idempotent retries, stale/cross-event denial and duplicate import preservation.');
  }
+ { // Mixed bounty choices and miscellaneous amounts use only disposable D1.
+  const eventId=first.data.events.find(e=>e.slot==='friday').id;
+  const before=(await get(eventId)).data;
+  assert.equal(before.events.find(e=>e.id===eventId).rules.bountyOptional,true);
+  const a=crypto.randomUUID(),b=crypto.randomUUID(),c=crypto.randomUUID();
+  const requestId=crypto.randomUUID();
+  await post({action:'batch',eventId,requestId,checked:true,groups:[{id:crypto.randomUUID(),action:'manual',method:'cash',allocations:[
+   {id:a,player:'Bounty Purchased',items:['entry'],cents:4000},
+   {id:b,player:'Entry Only',items:['entry','food'],bountyChoices:{entry:false},cents:4500},
+   {id:c,player:'Rebuy Only',items:['rebuy'],bountyChoices:{rebuy:false},cents:3000}
+  ]}]});
+  const receiptId='OPTIONAL_'+crypto.randomUUID().replaceAll('-','');
+  await intake([{id:receiptId,from:'Venmo <venmo@venmo.com>',authenticationResults:'mx.google.com; dkim=pass header.i=@venmo.com',subject:'No Bounty paid you $30.00',body:'TLPT friday entry',internalDate:String(Date.parse('2026-11-14T00:00:00Z'))}]);
+  const receipt=(await get(eventId)).data.payments.find(p=>p.source_id==='gmail:'+receiptId);
+  assert.equal(receipt.kind,'entry');
+  const approve={action:'confirm',id:receipt.id,eventId,requestId:crypto.randomUUID(),player:'No Bounty',items:['entry'],cents:3000,checked:true};
+  await post(approve,400);
+  await post({...approve,bountyChoices:{entry:false}});
+  const custom=crypto.randomUUID();
+  await post({action:'correct',eventId,requestId:custom,player:'Custom Other',method:'cash',reason:'Extra game supplies',checked:true,allocations:[{kind:'other',cents:725,bountyCents:0}]});
+  const after=(await get(eventId)).data;
+  const plain=after.payments.find(p=>p.id===b),other=after.payments.find(p=>p.source_id==='manual:'+custom);
+  assert.deepEqual(JSON.parse(plain.item_cents),{entry:3000,food:1500});
+  assert.equal(plain.bounty_cents,0);
+  assert.equal(after.payments.find(p=>p.id===receipt.id).bounty_cents,0);
+  assert.deepEqual([other.kind,other.cents,other.prize_cents,other.bounty_cents,other.food_cents],['other',725,0,0,0]);
+  assert.deepEqual(JSON.parse(other.item_cents),{other:725});
+  assert.equal(after.totals.other-before.totals.other,725);
+  assert.equal(after.totals.prizePool-before.totals.prizePool,12000);
+  assert.equal(after.totals.bounty-before.totals.bounty,1000);
+  assert.equal(after.totals.food-before.totals.food,1500);
+  for(const saved of before.payments)assert.deepEqual(after.payments.find(p=>p.id===saved.id),saved);
+  console.log('PASS: mixed optional bounties, exact matching of $30 tagged entry, custom Other, separate totals and unchanged prior records.');
+ }
  { // Batch processing uses only this disposable local database.
  const batchEvent=first.data.events.find(e=>e.slot==='mtt')||event;
  const allocation=(player,items=['entry'],method='venmo')=>({id:crypto.randomUUID(),player,items,method,cents:items.reduce((n,k)=>n+batchEvent.rules[k],0)});

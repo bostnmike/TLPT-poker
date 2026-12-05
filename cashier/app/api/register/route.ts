@@ -92,7 +92,7 @@ export async function POST(req:Request){const denied=browserAuth(req,true);if(de
  if(!player||player.length>100||!/^[\w-]{20,80}$/.test(input.requestId||''))return json({error:'Choose a player and reopen the payment form.'},400);
  let selection:ReturnType<typeof paymentSelection>|null=null;
  if(['manual','confirm'].includes(input.action)){
-  try{selection=paymentSelection(event,input.items===undefined?paymentKinds(input.kind):input.items);}catch{return json({error:'Select one or more available payment items.'},400);}
+  try{selection=paymentSelection(event,input.items===undefined?paymentKinds(input.kind):input.items,input.bountyChoices);}catch{return json({error:'Select one or more available payment items.'},400);}
  }
  if(input.action==='manual'){
   const a=selection!;
@@ -101,7 +101,7 @@ export async function POST(req:Request){const denied=browserAuth(req,true);if(de
   const id=crypto.randomUUID(),sourceId=`manual:${input.requestId}`;
   if(await db().prepare('SELECT source_id FROM deleted_payment_sources WHERE source_id=?').bind(sourceId).first())return json({error:'This transaction was deleted. Open a new payment form to record a new payment.'},409);
   await db().batch([
-   db().prepare('INSERT OR IGNORE INTO payments (id,source_id,event_id,candidate_event_ids,payer,player,cents,kind,status,method,note,received_at,created_at,updated_at,prize_cents,bounty_cents,food_cents,item_cents) SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM deleted_payment_sources WHERE source_id=?)').bind(id,sourceId,event.id,'[]',player,player,a.cents,a.kind,'confirmed',input.method,'Cashier verified',now,now,now,a.prize,a.bounty,a.food,JSON.stringify(paymentItemAmounts(event,a.items)),sourceId),
+   db().prepare('INSERT OR IGNORE INTO payments (id,source_id,event_id,candidate_event_ids,payer,player,cents,kind,status,method,note,received_at,created_at,updated_at,prize_cents,bounty_cents,food_cents,item_cents) SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM deleted_payment_sources WHERE source_id=?)').bind(id,sourceId,event.id,'[]',player,player,a.cents,a.kind,'confirmed',input.method,'Cashier verified',now,now,now,a.prize,a.bounty,a.food,JSON.stringify(paymentItemAmounts(event,a.items,input.bountyChoices)),sourceId),
    db().prepare('INSERT INTO audit (id,payment_id,action,actor,details,at) SELECT ?,id,?,?,?,? FROM payments WHERE id=?').bind(crypto.randomUUID(),'manual',actor,JSON.stringify({eventId:event.id,player,items:a.items,kind:a.kind,cents:a.cents,method:input.method}),now,id)
   ]);return json({ok:true,eventId:event.id});
  }
@@ -131,7 +131,7 @@ export async function POST(req:Request){const denied=browserAuth(req,true);if(de
   const results=await db().batch([
    ...(remembered?[db().prepare(remembered.sql).bind(...remembered.values)]:[]),
    db().prepare('INSERT INTO audit (id,payment_id,action,actor,details,at) SELECT ?,id,?,?,?,? FROM payments WHERE id=? AND status=?').bind(auditId,status,actor,JSON.stringify({eventId:event.id,player,kind,items:paymentKinds(kind),cents,previous:p.status}),now,p.id,expected),
-   db().prepare('UPDATE payments SET event_id=?,player=?,kind=?,status=?,updated_at=?,prize_cents=?,bounty_cents=?,food_cents=?,item_cents=? WHERE id=? AND status=?').bind(event.id,player,kind,status,now,a?a.prize:p.prize_cents,a?a.bounty:p.bounty_cents,a?a.food:p.food_cents,a?JSON.stringify(paymentItemAmounts(event,a.items)):p.item_cents,p.id,expected)
+   db().prepare('UPDATE payments SET event_id=?,player=?,kind=?,status=?,updated_at=?,prize_cents=?,bounty_cents=?,food_cents=?,item_cents=? WHERE id=? AND status=?').bind(event.id,player,kind,status,now,a?a.prize:p.prize_cents,a?a.bounty:p.bounty_cents,a?a.food:p.food_cents,a?JSON.stringify(paymentItemAmounts(event,a.items,input.bountyChoices)):p.item_cents,p.id,expected)
   ]);if(!results.at(-1)?.meta.changes)return json({error:'This payment changed. Reopen it before saving.'},409);return json({ok:true,eventId:event.id,remembered:!!remembered});
  }
  return json({error:'Unknown action'},400);
