@@ -91,3 +91,24 @@ test('an unavailable proof identifies its resource and status without leaking it
  const db=database(t);const result=await previewEventCloseout(db,input,async()=>new Response('private debug response',{status:403}),now);
  assert.equal(result.code,'results-unavailable');assert.match(result.error,/canonical revision \(HTTP 403\)/);assert.ok(!JSON.stringify(result).includes('private debug'));
 });
+
+test('GitHub branch advertisement recovers a denied API without skipping exact published results proof',async()=>{
+ const event={date:'2020-01-01',title:'Close-out test'};
+ const packet=value=>(Buffer.byteLength(value)+4).toString(16).padStart(4,'0')+value;
+ const shared=(refs)=>packet('# service=git-upload-pack\n')+'0000'+refs.map(packet).join('')+'0000';
+ const fetchUsing=(fixture,advertisement)=>async(url,init)=>{
+  if(url.startsWith('https://api.github.com/'))return new Response('denied',{status:403});
+  if(url==='https://github.com/bostnmike/TLPT-poker.git/info/refs?service=git-upload-pack'){
+   assert.equal(init.redirect,'manual');
+   return new Response(advertisement,{headers:{'Content-Type':'application/x-git-upload-pack-advertisement'}});
+  }
+  return fixture.fetch(url);
+ };
+ const fixture=closeoutEvidence(),main=fixture.revision+' refs/heads/main\n';
+ const valid=shared(['b'.repeat(40)+' HEAD\0symref=HEAD:refs/heads/main\n',main]);
+ assert.equal((await verifyCloseoutResults(event,fetchUsing(fixture,valid),now)).revision,fixture.revision);
+ for(const bad of [shared(['a'.repeat(40)+' refs/heads/a-main\n']),shared([main,main]),valid.slice(0,-4)]){
+  await assert.rejects(()=>verifyCloseoutResults(event,fetchUsing(fixture,bad),now),/canonical revision \(HTTP 403\)/);
+ }
+ await assert.rejects(()=>verifyCloseoutResults(event,fetchUsing(closeoutEvidence({publishedMismatch:true}),valid),now),/not yet published/);
+});
