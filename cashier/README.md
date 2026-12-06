@@ -500,3 +500,24 @@ Recovery of a previous game's missed messages is a separate reconciliation task.
 Do not blindly replay messages into a newly selected event, untrash emails, clear
 processed IDs, or reconstruct a closed event's ledger. An explicit close-out may
 already have cleared its working data and permanently blocked further imports.
+
+## Check Venmo Now
+
+**Check Venmo Now** asks the existing Gmail reader to run
+immediately. The receipt must already be in Gmail. The regular one-minute timer
+continues, and overlapping checks share the same lock and duplicate protection.
+The button reports newly imported receipts and refreshes the register.
+
+Publish the Cashier Worker first. In the existing Apps Script project, save the
+matching `bridge/Code.gs` and keep its manifest, existing properties and timer.
+Deploy that version as a web app that executes as the owner. Use the **Anyone**
+setting so Cloudflare can reach the endpoint. Each request still needs a fresh
+signature made with the existing private import key before it can read Gmail.
+Run `connectManualVenmoCheck` once from the editor. It checks the deployed reader
+before registering its `/exec` URL privately in Cashier. The handshake does not
+read Gmail or create transactions. Reconnect after changing the web app URL or
+restoring the database. No credentials need to be copied into a browser or chat.
+
+For rollback, archive the web app deployment in Apps Script. The timer and
+normal import continue independently. A release rollback also removes the button
+while retaining the deployment record and existing receipt IDs.
