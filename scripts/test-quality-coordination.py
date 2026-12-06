@@ -137,6 +137,7 @@ class ReleaseTests(unittest.TestCase):
     def test_browser_environment_guards(self):
         subprocess.run([sys.executable, str(ROOT/'scripts/test-browser-ci.py')], check=True)
         subprocess.run([sys.executable, str(ROOT/'scripts/test-local-linux-checks.py')], check=True)
+        subprocess.run(['node', '--test', str(ROOT/'scripts/test-run-browser-gates.cjs')], check=True)
         runner = (ROOT / 'scripts/run-browser-gates.cjs').read_text()
         self.assertIn("'test-sunday-games-browser.cjs'", runner,
                       'Optional Sunday lifecycle must remain a required public-artifact check')

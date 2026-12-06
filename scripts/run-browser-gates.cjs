@@ -32,17 +32,75 @@ const server = http.createServer((req,res) => {
   } catch {res.writeHead(400);res.end('Bad request');}
 });
 const run=(script,base)=>new Promise((resolve,reject)=>{
+  const start = performance.now();
   const child=spawn(process.execPath,[path.join(__dirname,script),base],{stdio:'inherit',env:process.env});
   child.on('error',reject);
-  child.on('exit',code=>code===0?resolve():reject(Error(script+' failed: '+code)));
+  child.on('exit', (code, signal) => {
+    console.log(script + ' finished in ' + ((performance.now() - start) / 1000).toFixed(1) + 's.');
+    if (code === 0) resolve();
+    else reject(Error(script + ' failed: ' + (signal || code)));
+  });
 });
-(async()=>{
-  if(!fs.existsSync(path.join(root,'release.json')))throw Error('Run package-site.py first');
-  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-  const base='http://127.0.0.1:'+server.address().port;
+const filmRoom = 'test-rsvp-guide-browser.cjs';
+const scripts = [
+  'test-shared-shell-browser.cjs',
+  'test-register-confirmation-browser.cjs',
+  'test-ecosystem-browser.cjs',
+  'test-player-rename-browser.cjs',
+  'test-control-deck-browser.cjs',
+  'test-mobile-density-browser.cjs',
+  'test-empty-rsvp-preview-browser.cjs',
+  'test-norm-narration-browser.cjs',
+  'test-stats-guides-browser.cjs',
+  'test-sunday-games-browser.cjs',
+  'test-norm-gallery-browser.cjs',
+  'test-stat-scope-browser.cjs',
+  'test-crew-browser.cjs',
+  filmRoom,
+];
+
+async function runChecks(checks, check, workers) {
+  if (workers === 1) {
+    for (const script of checks) await check(script);
+    return;
+  }
+  let next = 0;
+  const failures = [];
+  async function worker() {
+    while (next < checks.length) {
+      const script = checks[next++];
+      try {
+        await check(script);
+      } catch (error) {
+        failures.push(error);
+      }
+    }
+  }
+  await Promise.all([worker(), worker()]);
+  if (failures.length) throw new AggregateError(failures, 'Functional browser checks failed');
+}
+
+async function main(args) {
+  const parallel = args.length === 2 && args[0] === '--workers' && args[1] === '2';
+  if (args.length && !parallel) throw Error('Usage: run-browser-gates.cjs [--workers 2]');
+  if (!fs.existsSync(path.join(root, 'release.json'))) throw Error('Run package-site.py first');
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const workers = parallel ? 2 : 1;
   try {
-    for(const script of ['test-shared-shell-browser.cjs','test-register-confirmation-browser.cjs','test-ecosystem-browser.cjs','test-player-rename-browser.cjs','test-control-deck-browser.cjs','test-mobile-density-browser.cjs','test-empty-rsvp-preview-browser.cjs',
-      'test-norm-narration-browser.cjs','test-stats-guides-browser.cjs','test-sunday-games-browser.cjs','test-norm-gallery-browser.cjs','test-stat-scope-browser.cjs','test-crew-browser.cjs','test-rsvp-guide-browser.cjs']) await run(script,base);
+    console.log('Running ' + scripts.length + ' functional browser scripts with ' + workers + ' worker(s).');
+    // Start the longest test first in CI, without changing local test order.
+    const scheduled = parallel ? [filmRoom, ...scripts.filter(script => script !== filmRoom)] : scripts;
+    await runChecks(scheduled, script => run(script, base), workers);
     console.log('PASS: required desktop, tablet, mobile, dropdown, help and audio gates');
-  } finally {server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
-})().catch(error=>{console.error(error);process.exitCode=1;});
+  } finally {
+    server.closeAllConnections();
+    await new Promise(resolve => server.close(resolve));
+  }
+}
+
+module.exports = {runChecks, scripts};
+if (require.main === module) main(process.argv.slice(2)).catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

@@ -205,7 +205,8 @@ pnpm test:visual
 
 The Linux CI wrapper is `python scripts/browser-ci.py prepare`, followed by
 `python scripts/browser-ci.py parallel` on the sealed artifact. Functional and
-visual tests run in separate containers and both must pass. Only environment
+visual tests run in separate containers and both must pass. GitHub runs two
+functional scripts at a time and keeps one visual worker. Only environment
 downloads are retried. A manual Site Quality run can request
 `visual_repeats=3` to repeat all 60 visual test cases three times
 on one unchanged revision. Every repetition must pass, with the existing references
