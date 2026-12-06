@@ -2,6 +2,7 @@
 import importlib.util
 from pathlib import Path
 import subprocess
+from threading import Barrier
 import unittest
 from unittest.mock import Mock, patch
 
@@ -62,6 +63,32 @@ class BrowserCITests(unittest.TestCase):
         self.assertEqual(command[-2:], ['--repeat-each', '3'])
         self.assertNotIn('--update-snapshots', command)
         self.assertNotIn('--retries', command)
+
+    def test_parallel_pass_and_failures_wait_for_both_suites(self):
+        config = ci.environment()
+        for failing_mode in (None, 'functional', 'visual'):
+            with self.subTest(failing_mode=failing_mode):
+                started = Barrier(2, timeout=5)
+                finished = {}
+
+                def check(mode, config, repeats, timeout):
+                    started.wait()
+                    finished[mode] = (repeats, timeout)
+                    return int(mode == failing_mode)
+
+                self.assertEqual(ci.execute_parallel(config, repeats=3, check=check),
+                                 int(failing_mode is not None))
+                self.assertEqual(finished, {'functional': (1, 720), 'visual': (3, 600)})
+
+    def test_timeout_cleans_up_only_its_container_without_retrying_the_test(self):
+        run = Mock(side_effect=[subprocess.TimeoutExpired('docker', 600), Mock(returncode=0)])
+        self.assertEqual(ci.execute('visual', ci.environment(), run, timeout=600), 124)
+        self.assertEqual(run.call_count, 2)
+        start, cleanup = run.call_args_list
+        command = start.args[0]
+        name = command[command.index('--name') + 1]
+        self.assertEqual(start.kwargs['timeout'], 600)
+        self.assertEqual(cleanup.args[0], ['docker', 'rm', '-f', name])
 
     def test_container_receives_no_secrets_or_docker_socket(self):
         command = ci.container_command(ci.environment(), ['node', 'script.cjs'])

@@ -204,9 +204,10 @@ pnpm test:visual
 ```
 
 The Linux CI wrapper is `python scripts/browser-ci.py prepare`, followed by
-`python scripts/browser-ci.py functional` and `python scripts/browser-ci.py visual`.
-Only environment downloads are retried; test retries remain zero. A manual Site
-Quality run can request `visual_repeats=3` to repeat all 56 scenarios three times
+`python scripts/browser-ci.py parallel` on the sealed artifact. Functional and
+visual tests run in separate containers and both must pass. Only environment
+downloads are retried. A manual Site Quality run can request
+`visual_repeats=3` to repeat all 60 visual test cases three times
 on one unchanged revision. Every repetition must pass, with the existing references
 and thresholds. Setup failure is reported separately from a site regression;
 neither can publish. The container image version/digest must be reviewed together

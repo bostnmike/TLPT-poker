@@ -184,6 +184,9 @@ offline checks mount a frozen source/artifact copy read-only and have no network
 Use the matching successful local report as a release gate, not a screenshot waiver.
 The immutable image
 contains its browsers/fonts/OS libraries; no per-run Ubuntu installation is needed.
+The functional browser and visual suites start together in separate pinned
+containers against the same sealed package. Both must pass within their existing
+12-minute and 10-minute bounds before the package can be approved or published.
 Only image downloads receive bounded retries. Failed assertions are never retried
 automatically, screenshot references never self-update, and both environment and
 site failures continue to block publication. Job summaries distinguish those two

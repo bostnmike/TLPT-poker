@@ -35,27 +35,32 @@ def coordination_errors(pipeline, quality):
         for command in ["bash scripts/run-data-build.sh", "bash scripts/run-quality-gates.sh",
                         "node scripts/build-gallery-manifest.mjs", "bash scripts/check-built-site-source.sh",
                         "python scripts/package-site.py",
-                        "python scripts/browser-ci.py functional"]:
+                        "python scripts/browser-ci.py parallel"]:
             require(text.count(command) == 1, f"exactly one canonical step required: {command}")
         require(text.find("bash scripts/run-data-build.sh") < text.find("bash scripts/run-quality-gates.sh") <
                 text.find("bash scripts/check-built-site-source.sh") < text.find("python scripts/package-site.py") <
-                text.find("python scripts/browser-ci.py functional"),
-                "build, validation, generated-source verification, packaging and browser checks must stay ordered")
+                text.find("node scripts/cloudflare-release.mjs seal --root . --source") <
+                text.find("python scripts/browser-ci.py parallel") <
+                text.find("node scripts/cloudflare-release.mjs verify --root . --source"),
+                "build, validation, package sealing, both browser checks and exact-byte verification must stay ordered")
         require("pnpm install --frozen-lockfile --ignore-scripts" in text and
                 "python scripts/browser-ci.py prepare" in text,
                 "browser dependencies must be locked and available")
         require('playwright install --with-deps' not in text, 'browser CI must not reinstall Ubuntu packages per release')
         require("runs-on: ubuntu-24.04" in text, "visual runner OS must remain pinned")
-        require("python scripts/browser-ci.py visual" in text, "visual checks cannot be omitted")
-        require(text.find("python scripts/browser-ci.py functional") < text.find("python scripts/browser-ci.py visual"),
-                "visual checks must run on the packaged, behavior-tested site")
+        require(not any(f"python scripts/browser-ci.py {mode}" in text for mode in ("functional", "visual")),
+                "both required browser suites must run in the combined step")
         require("tests/visual/**" in paths(text), "visual baselines must trigger checks")
         require("--update-snapshots" not in text, "CI must never approve its own screenshots")
         require("cache: pip" in text and "hashFiles('pnpm-lock.yaml')" in text and
                 "--prefer-offline" in text, "dependency caches must stay lock-keyed")
-        require("timeout-minutes: 11" in text and "timeout-minutes: 12" in text,
-                "setup and browser checks must have bounded timeouts")
+        require("timeout-minutes: 11" in text and "timeout-minutes: 13" in text,
+                "setup and the combined browser step must have bounded timeouts")
         require('python scripts/report-release-failure.py' in text, 'failures must distinguish setup from site checks')
+    require('python scripts/browser-ci.py parallel --repeat-each "$VISUAL_REPEATS"' in quality and
+            "VISUAL_REPEATS: ${{ inputs.visual_repeats || '1' }}" in quality and
+            'options: ["1", "3"]' in quality,
+            "manual visual stability rehearsal must repeat on the same checked source")
     require("needs: build" in pipeline.split("\n  deploy:")[-1], "deployment must wait for all checks")
     require("if: needs.build.outputs.ready == 'true'" in pipeline, "obsolete builds must not publish")
     require("actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9" in pipeline and
@@ -77,8 +82,8 @@ def coordination_errors(pipeline, quality):
                 'node scripts/cloudflare-release.mjs seal --root . --source' in text and
                 'node scripts/cloudflare-release.mjs verify --root . --source' in text,
                 "both static packages must be checked before and after browser tests")
-    require(pipeline.find("python scripts/browser-ci.py functional") <
-            pipeline.find("python scripts/browser-ci.py visual") <
+    require(pipeline.find("python scripts/browser-ci.py parallel") <
+            pipeline.find("node scripts/cloudflare-release.mjs verify --root . --source") <
             pipeline.find('git ls-remote --exit-code origin refs/heads/main | cut -f1') <
             pipeline.find("uses: actions/upload-artifact@cf430"),
             "only browser-tested artifacts from current main may upload")
@@ -178,8 +183,10 @@ class ReleaseTests(unittest.TestCase):
             ("fetch-depth: 1", "fetch-depth: 0"),
             ("git ls-remote --exit-code origin refs/heads/main | cut -f1", "git fetch origin main"),
             ('if [ "$CURRENT_SHA" != "$SOURCE_SHA" ]; then', 'if false; then'),
-            ("python scripts/browser-ci.py functional", "echo skipped"),
-            ("python scripts/browser-ci.py visual", "echo skipped-visual"),
+            ("python scripts/browser-ci.py parallel", "echo skipped"),
+            ("python scripts/browser-ci.py parallel", "python scripts/browser-ci.py functional"),
+            ("python scripts/browser-ci.py parallel", "python scripts/browser-ci.py visual"),
+            ("node scripts/cloudflare-release.mjs seal --root . --source", "echo unsealed"),
             ("python scripts/browser-ci.py prepare", "echo skipped-setup"),
             ("runs-on: ubuntu-24.04", "runs-on: ubuntu-latest"),
             ("bash scripts/run-quality-gates.sh", "echo skipped"),
