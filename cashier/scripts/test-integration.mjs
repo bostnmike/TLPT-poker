@@ -48,6 +48,21 @@ try{
  await post({...confirm,action:'void'});assert.equal((await get(event.id)).data.totals.collected,cents);
  stateNow=(await get(event.id)).data;const latest=stateNow.payments.find(p=>p.id===recorded.id);await post({action:'delete',eventId:event.id,id:latest.id,expectedUpdatedAt:latest.updated_at,checked:true});
  await intake([m1]);stateNow=(await get(event.id)).data;assert.equal(stateNow.totals.collected,0);assert.equal(stateNow.payments.some(p=>p.source_id==='gmail:'+m1.id),false,'Deleted receipts must not reappear');
+ const appleCash={...manual,player:'QA Apple Cash',method:'apple-cash',requestId:crypto.randomUUID()};
+ await post({...appleCash,checked:false},400);
+ await Promise.all([post(appleCash),post(appleCash)]);
+ stateNow=(await get(event.id)).data;
+ const appleRows=stateNow.payments.filter(p=>p.source_id==='manual:'+appleCash.requestId);
+ assert.equal(appleRows.length,1);
+ assert.equal(appleRows[0].method,'apple-cash');
+ assert.equal(stateNow.totals.collected,cents);
+ await post({action:'correct',eventId:event.id,id:appleRows[0].id,expectedUpdatedAt:appleRows[0].updated_at,requestId:crypto.randomUUID(),player:appleCash.player,method:'apple-cash',reason:'Verified custom amount in Wallet',checked:true,allocations:[{kind:'other',cents:725,bountyCents:0}]});
+ stateNow=(await get(event.id)).data;
+ const correctedApple=stateNow.payments.find(p=>p.id===appleRows[0].id);
+ assert.equal(correctedApple.method,'apple-cash');
+ assert.equal(stateNow.totals.other,725);
+ await post({action:'delete',eventId:event.id,id:correctedApple.id,expectedUpdatedAt:correctedApple.updated_at,checked:true});
+ console.log('PASS: verified Apple Cash entry, idempotent retry, and custom correction preserve the payment method.');
  const players=await (await fetch(base+'/api/players')).json();assert.ok(players.players.some(p=>p.venmoUsername==='dmichaelson'),'Central Venmo identities should survive the migration');
  console.log('PASS: real local Cloudflare Worker/D1 — bound TLPT schedule despite HTTP 403, ETags, origin protection, combined allocations, idempotent manual entry, receipt dry run, duplicate suppression, link, confirm, void, delete, and public player mappings.');
  { // RSVP owns prices for the scheduled event.
@@ -188,12 +203,13 @@ try{
  const allocation=(player,items=['entry'],method='venmo')=>({id:crypto.randomUUID(),player,items,method,cents:items.reduce((n,k)=>n+batchEvent.rules[k],0)});
  const batch=(groups)=>({action:'batch',eventId:batchEvent.id,requestId:crypto.randomUUID(),checked:true,groups});
  const manualGroup=allocations=>({id:crypto.randomUUID(),action:'manual',method:'venmo',allocations});
- const five=Array.from({length:5},(_,i)=>allocation('Batch Player '+i,i<3?['entry','food']:['entry'],i===4?'cash':'venmo'));
+ const five=Array.from({length:5},(_,i)=>allocation('Batch Player '+i,i<3?['entry','food']:['entry'],i===4?'cash':i===3?'apple-cash':'venmo'));
  const mixed=batch([manualGroup(five)]),beforeBatch=(await get(batchEvent.id)).data.totals.collected;
  await Promise.all([post(mixed),post(mixed)]);
  let batchState=(await get(batchEvent.id)).data;
  const full=five.reduce((n,r)=>n+r.cents,0);assert.equal(batchState.totals.collected,beforeBatch+full,'A concurrent retry must not duplicate five players');
  assert.equal(batchState.payments.filter(p=>five.some(r=>p.id===r.id)).length,5);
+ assert.ok(five.every(row=>batchState.payments.find(p=>p.id===row.id)?.method===row.method),'Mixed batches preserve each player’s payment method');
  await post({...mixed,groups:[manualGroup([allocation('Changed contents')])]},409);
  assert.equal((await get(batchEvent.id)).data.totals.collected,beforeBatch+full);
  const makeMail=amount=>({id:'BATCH_'+crypto.randomUUID().replaceAll('-',''),from:'Venmo <venmo@venmo.com>',authenticationResults:'mx.google.com; dkim=pass header.i=@venmo.com',subject:'QA Batch Payer paid you $'+(amount/100).toFixed(2),body:`TLPT ${batchEvent.slot} ${batchEvent.date} entry`,internalDate:String(Date.now())});

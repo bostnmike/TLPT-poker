@@ -4,6 +4,7 @@ import {processBatch} from '@/lib/process-batch';
 import {db,json,browserAuth,body} from '@/lib/api';
 import {totals} from '@/lib/receipt.mjs';
 import {paymentKinds,paymentSelection} from '@/lib/events.mjs';
+import {isPaymentMethod} from '@/lib/payment-methods.mjs';
 import {paymentItemAmounts} from '@/lib/payment-portions.mjs';
 import {paymentDeletionPlan} from '@/lib/deletion.mjs';
 import {canClearEventHistory,eventHistoryClearPlan,HISTORY_SCOPE} from '@/lib/event-history.mjs';
@@ -97,7 +98,7 @@ export async function POST(req:Request){const denied=browserAuth(req,true);if(de
  if(input.action==='manual'){
   const a=selection!;
   if(input.cents!==a.cents)return json({error:'The event price changed. Reopen the payment form.'},409);
-  if(!['cash','venmo'].includes(input.method)||!input.checked)return json({error:'Verify payment and choose a method.'},400);
+  if(!isPaymentMethod(input.method)||!input.checked)return json({error:'Verify payment and choose a method.'},400);
   const id=crypto.randomUUID(),sourceId=`manual:${input.requestId}`;
   if(await db().prepare('SELECT source_id FROM deleted_payment_sources WHERE source_id=?').bind(sourceId).first())return json({error:'This transaction was deleted. Open a new payment form to record a new payment.'},409);
   await db().batch([

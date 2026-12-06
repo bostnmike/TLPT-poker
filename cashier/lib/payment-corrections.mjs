@@ -1,4 +1,5 @@
 import {CUSTOM_PAYMENT_KINDS} from './events.mjs';
+import {isPaymentMethod} from './payment-methods.mjs';
 export function correctionAllocation(rows){
  if(!Array.isArray(rows)||!rows.length||rows.length>CUSTOM_PAYMENT_KINDS.length)throw Error('Select at least one payment item.');
  const seen=new Set(),result={cents:0,prize:0,bounty:0,food:0,itemCents:{},items:[]};
@@ -18,7 +19,7 @@ export function paymentCorrectionPlan({input,event,payment,matchedCents=0,actor,
  if(input.checked!==true||!/^[\w-]{20,80}$/.test(input.requestId||''))throw Error('Verify the payment before saving.');
  const player=String(input.player||'').trim(),reason=String(input.reason||'').trim();
  if(!player||player.length>100||reason.length<3||reason.length>300)throw Error('Choose a player and enter a short reason for this override.');
- if(!['cash','venmo'].includes(input.method))throw Error('Choose Cash or Venmo.');
+ if(!isPaymentMethod(input.method))throw Error('Choose a payment method.');
  const a=correctionAllocation(input.allocations);
  if(payment){
   if(!['confirmed','review'].includes(payment.status)||payment.updated_at!==input.expectedUpdatedAt)throw Error('This payment changed. Reopen its latest record.');

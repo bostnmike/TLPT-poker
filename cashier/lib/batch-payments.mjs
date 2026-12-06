@@ -3,6 +3,7 @@ import {paymentItemAmounts} from './payment-portions.mjs';
 import {paymentDeletionPlan} from './deletion.mjs';
 import {rememberPayerPlan,payerKey} from './venmo-aliases.mjs';
 import {resolvePlayer} from './players.mjs';
+import {isPaymentMethod} from './payment-methods.mjs';
 export const MAX_BATCH_GROUPS=30,MAX_BATCH_PLAYERS=80;
 const idPattern=/^[\w-]{20,80}$/;
 export class BatchError extends Error {}
@@ -50,8 +51,8 @@ export function batchPlan({input,event,payments,links,players,actor,now,uuid=()=
  for(const group of input.groups){
   if(!group||!idPattern.test(group.id||'')||used.has('group:'+group.id))fail('A payment group was repeated.');used.add('group:'+group.id);
   if(group.action==='manual'){
-   if(!['cash','venmo'].includes(group.method))fail('Choose Cash or Venmo for every manual payment.');
-   for(const a of allocations(group)){const method=a.method||group.method;if(!['cash','venmo'].includes(method))fail('Choose Cash or Venmo for every player.');addPayment(a,method,String(group.payer||'').trim().slice(0,100),now,'Cashier batch verified');result.manualRecords++;}continue;
+   if(!isPaymentMethod(group.method))fail('Choose a payment method for every manual payment.');
+   for(const a of allocations(group)){const method=a.method||group.method;if(!isPaymentMethod(method))fail('Choose a payment method for every player.');addPayment(a,method,String(group.payer||'').trim().slice(0,100),now,'Cashier batch verified');result.manualRecords++;}continue;
   }
   if(used.has('payment:'+group.paymentId))fail('The same payment cannot be handled twice in a batch.');used.add('payment:'+group.paymentId);
   const p=snapshot(group.paymentId,group.expectedUpdatedAt);
