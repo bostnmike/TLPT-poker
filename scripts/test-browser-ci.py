@@ -80,6 +80,17 @@ class BrowserCITests(unittest.TestCase):
                                  int(failing_mode is not None))
                 self.assertEqual(finished, {'functional': (1, 720), 'visual': (3, 600)})
 
+    def test_only_combined_ci_invocation_enables_parallel_functional_workers(self):
+        run = Mock(return_value=Mock(returncode=0))
+        config = ci.environment()
+        ci.execute('functional', config, run)
+        self.assertNotIn('--workers', run.call_args.args[0])
+        ci.execute('functional', config, run, timeout=720)
+        self.assertEqual(run.call_args.args[0][-2:], ['--workers', '2'])
+        ci.execute('visual', config, run, repeats=3, timeout=600)
+        self.assertNotIn('--workers', run.call_args.args[0])
+        self.assertEqual(run.call_args.args[0][-2:], ['--repeat-each', '3'])
+
     def test_timeout_cleans_up_only_its_container_without_retrying_the_test(self):
         run = Mock(side_effect=[subprocess.TimeoutExpired('docker', 600), Mock(returncode=0)])
         self.assertEqual(ci.execute('visual', ci.environment(), run, timeout=600), 124)

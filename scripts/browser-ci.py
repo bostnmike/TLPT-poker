@@ -66,6 +66,8 @@ def execute(mode, config, run=subprocess.run, repeats=1, timeout=None):
     command = commands[mode]
     if mode == 'visual' and repeats != 1:
         command = [*command, '--repeat-each', str(repeats)]
+    if mode == 'functional' and timeout is not None:
+        command = [*command, '--workers', '2']
     # No test retries: a failed assertion is a release failure, not infrastructure.
     if timeout is None:
         return run(container_command(config, command), cwd=ROOT, check=False).returncode
