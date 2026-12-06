@@ -65,7 +65,7 @@ function resolvePlayerAvatar(avatar) {
 
 async function renderNewsPage() {
   const pageTitle = document.getElementById('news-page-title');
-  const pageEmoji = document.getElementById('news-page-emoji');
+  const titleAvatar = document.getElementById('news-title-avatar');
   const pageKicker = document.getElementById('news-page-kicker');
   const authorStrip = document.getElementById('news-author-strip');
   const summaryGrid = document.getElementById('news-summary-grid');
@@ -87,8 +87,8 @@ async function renderNewsPage() {
 
     const data = await response.json();
 
-    renderPageMeta(data.page, pageTitle, pageEmoji, pageKicker, introNote);
-    renderAuthor(data.author, authorStrip);
+    renderPageMeta(data.page, pageTitle, pageKicker, introNote);
+    renderAuthor(data.author, authorStrip, titleAvatar);
 
     const weeks = Array.isArray(data.weeks) ? data.weeks : [];
     if (!weeks.length) {
@@ -125,40 +125,39 @@ async function renderNewsPage() {
   }
 }
 
-function renderPageMeta(page, pageTitle, pageEmoji, pageKicker, introNote) {
+function renderPageMeta(page, pageTitle, pageKicker, introNote) {
   const safePage = page || {};
 
   if (pageTitle) pageTitle.textContent = safePage.title || 'Felt Whispers';
-  if (pageEmoji) pageEmoji.textContent = safePage.emoji || '🧑🏻‍💻';
   if (pageKicker) pageKicker.textContent = safePage.kicker || '';
   if (introNote) {
     introNote.innerHTML = safePage.introNote ? `<p>${escapeHtml(safePage.introNote)}</p>` : '';
   }
 }
 
-function renderAuthor(author, container) {
-  if (!container) return;
-
+function renderAuthor(author, container, titleAvatar) {
   const safeAuthor = author || {};
+  const name = safeAuthor.name || 'BostnMike';
 
+  if (titleAvatar) {
+    titleAvatar.innerHTML = renderAvatar({
+      src: safeAuthor.avatar || '',
+      alt: name,
+      fallback: safeAuthor.fallback || getInitials(name)
+    }, {
+      intrinsicSize: 68,
+      loading: 'eager',
+      fetchPriority: 'high'
+    });
+  }
+
+  if (!container) return;
   container.innerHTML = `
     <div class="news-author-strip">
-      <div class="news-author-avatar-wrap">
-        ${renderAvatar({
-          src: safeAuthor.avatar || '',
-          alt: safeAuthor.name || 'BostnMike',
-          fallback: safeAuthor.fallback || getInitials(safeAuthor.name || 'BostnMike')
-        }, {
-          intrinsicSize: 68,
-          loading: 'eager',
-          fetchPriority: 'high'
-        })}
-      </div>
-
       <div class="news-author-copy">
         <div class="news-author-title-stack">
           <p class="news-author-kicker">${escapeHtml(safeAuthor.role || 'Weekly Columnist')}</p>
-          <p class="news-author-name">By ${escapeHtml(safeAuthor.name || 'BostnMike')}</p>
+          <p class="news-author-name">By ${escapeHtml(name)}</p>
         </div>
         <p class="news-author-blurb">${escapeHtml(safeAuthor.blurb || '')}</p>
       </div>

@@ -4698,9 +4698,9 @@ def main() -> int:
         if stylesheet.name == "news.css":
             news_avatar_contracts = (
                 ({
-                    ".news-author-strip .player-avatar.table",
-                    ".news-author-strip .player-avatar-fallback.table",
-                }, 68, "author"),
+                    ".news-title-avatar .player-avatar.table",
+                    ".news-title-avatar .player-avatar-fallback.table",
+                }, 68, "heading author"),
                 ({
                     ".news-summary-head .player-avatar.table",
                     ".news-summary-head .player-avatar-fallback.table",
