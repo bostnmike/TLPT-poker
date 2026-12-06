@@ -19,6 +19,18 @@ try{
  const first=await get();assert.equal(first.r.status,200,JSON.stringify(first.data));assert.equal(first.data.scheduleError,'','The fixture schedule, including Date TBD placeholders, must refresh successfully');const event=first.data.events.find(e=>e.rules.entry>0&&e.rules.food>0);assert.ok(event,'The fixed payable schedule must load');
  assert.equal(first.data.totals.collected,0);const unchanged=await get(first.data.selectedEventId,first.r.headers.get('ETag'));assert.equal(unchanged.r.status,304,'Unchanged polling should avoid rereading the ledger');
  const originFailure=await post({action:'format',eventId:event.id,mode:'standard',bountyCents:500},403,'https://attacker.example');assert.ok(originFailure.error);
+ const manualCheck=(origin=base)=>fetch(base+'/api/venmo-check',{method:'POST',headers:{Origin:origin}});
+ assert.equal((await manualCheck()).status,409);
+ assert.equal((await manualCheck('https://example.test')).status,403);
+ const registerCheck=(readerUrl,key=secret)=>fetch(base+'/api/import',{method:'POST',headers:{'Content-Type':'application/json','X-Register-Token':key},body:JSON.stringify({mode:'manual-check-config',messages:[],readerUrl})});
+ const fixtureReader='https://script.google.com/macros/s/manual-venmo-check-fixture/exec';
+ assert.equal((await registerCheck(fixtureReader,'bad')).status,401);
+ assert.equal((await registerCheck('https://script.google.com.example.test/macros/s/manual-venmo-check-fixture/exec')).status,400);
+ assert.equal((await registerCheck(fixtureReader)).status,200);
+ const nextChecks=await Promise.all([manualCheck(),manualCheck()]);
+ assert.deepEqual(nextChecks.map(r=>r.status).sort(),[200,429]);
+ assert.equal((await nextChecks.find(r=>r.ok).json()).imported,1);
+ console.log('PASS: authenticated Check Venmo Now, signed Google callback and safe redirect, atomic duplicate-tap limit, and blocked unauthorized setup.');
  const cents=event.rules.entry+event.rules.food,requestId=crypto.randomUUID();
  const manual={action:'manual',eventId:event.id,player:'QA Combined Payment',items:['entry','food'],cents,method:'venmo',checked:true,requestId};
  await post(manual);await post(manual);let stateNow=(await get(event.id)).data;assert.equal(stateNow.totals.collected,cents);assert.equal(stateNow.totals.entries,1);assert.equal(stateNow.totals.pizzas,1);
@@ -27,7 +39,7 @@ try{
  const m1=receipt('CFQA_'+crypto.randomUUID().replaceAll('-','')),m2={...receipt('CFQA_'+crypto.randomUUID().replaceAll('-','')),subject:'Test Player paid $'+(cents/100).toFixed(2)+' to your Venmo account. Leave it in Venmo or transfer it to your bank account.'};
  const refused=await intake([{...m2,id:'CFQA_bad_'+crypto.randomUUID().replaceAll('-',''),authenticationResults:'mx.google.com; dkim=fail header.i=@venmo.com'}]);assert.equal(refused.rejectedReasons.authentication,1);assert.equal(refused.acceptedIds.length,0);
  const dry=await intake([m1],'receipt-test');assert.equal(dry.diagnostics[0].accepted,true);assert.equal((await get(event.id)).data.payments.length,1,'Receipt-format test must not create a payment');
- await intake([m1]);await intake([m1]);stateNow=(await get(event.id)).data;assert.equal(stateNow.payments.filter(p=>p.source_id==='gmail:'+m1.id).length,1);assert.equal(stateNow.totals.collected,cents);
+ assert.equal((await intake([m1])).imported,1);assert.equal((await intake([m1])).imported,0);stateNow=(await get(event.id)).data;assert.equal(stateNow.payments.filter(p=>p.source_id==='gmail:'+m1.id).length,1);assert.equal(stateNow.totals.collected,cents);
  const imported=stateNow.payments.find(p=>p.source_id==='gmail:'+m1.id);assert.equal(imported.status,'review');assert.equal(imported.player,'');
  await post({action:'link',eventId:event.id,id:imported.id,linkId:recorded.id,player:'QA Combined Payment',checked:true,requestId:crypto.randomUUID()});assert.equal((await get(event.id)).data.totals.collected,cents,'Linking a receipt must not count twice');
  await intake([m2]);stateNow=(await get(event.id)).data;const second=stateNow.payments.find(p=>p.source_id==='gmail:'+m2.id);
