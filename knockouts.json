@@ -2,7 +2,7 @@
   "byVictim": {
     "ahmed": {
       "ai-dave": 4,
-      "bostnmike": 4,
+      "bostnmike": 5,
       "chris-f": 2,
       "chris-o": 1,
       "cougar": 1,
@@ -128,7 +128,7 @@
       "bostnmike": 10,
       "brad-r": 1,
       "chris-f": 1,
-      "cougar": 2,
+      "cougar": 3,
       "gilmore": 1,
       "li-fo": 8,
       "liam-o": 1,
@@ -158,7 +158,7 @@
       "red": 1
     },
     "li-fo": {
-      "ahmed": 10,
+      "ahmed": 12,
       "ai-dave": 1,
       "big-tim": 1,
       "bostnmike": 11,
@@ -166,7 +166,7 @@
       "chris-o": 4,
       "cougar": 4,
       "griffin": 2,
-      "hiro": 9,
+      "hiro": 10,
       "kishan": 1,
       "liam-o": 1,
       "nasa-al": 2,
@@ -236,7 +236,7 @@
       "red": 1
     },
     "providencemike": {
-      "ahmed": 3,
+      "ahmed": 4,
       "ai-dave": 3,
       "bostnmike": 10,
       "buffalomike": 1,
@@ -245,7 +245,7 @@
       "cougar": 4,
       "gilmore": 1,
       "griffin": 2,
-      "hiro": 1,
+      "hiro": 2,
       "li-fo": 5,
       "nasa-al": 1,
       "nitro": 1,
@@ -335,11 +335,11 @@
       "griffin": 1,
       "hiro": 9,
       "kishan": 1,
-      "li-fo": 10,
+      "li-fo": 12,
       "liam-o": 1,
       "nasa-al": 3,
       "phattedcalf": 1,
-      "providencemike": 3,
+      "providencemike": 4,
       "red": 4,
       "the-architect": 1
     },
@@ -372,7 +372,7 @@
       "li-fo": 1
     },
     "bostnmike": {
-      "ahmed": 4,
+      "ahmed": 5,
       "ai-dave": 5,
       "chris-o": 2,
       "cougar": 3,
@@ -430,7 +430,7 @@
       "bostnmike": 5,
       "chris-f": 1,
       "dan-k": 1,
-      "hiro": 2,
+      "hiro": 3,
       "li-fo": 4,
       "nasa-al": 1,
       "nitro": 1,
@@ -469,12 +469,12 @@
       "cougar": 1,
       "dan-k": 2,
       "jeff-t": 1,
-      "li-fo": 9,
+      "li-fo": 10,
       "liam-o": 1,
       "nasa-al": 3,
       "p": 3,
       "phattedcalf": 2,
-      "providencemike": 1,
+      "providencemike": 2,
       "red": 2,
       "rob-f": 2,
       "the-architect": 3,
@@ -699,7 +699,8 @@
     "2026-11-07",
     "2026-11-14",
     "2026-11-21",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-05"
   ],
   "bounties": {
     "claims": [
@@ -1164,6 +1165,62 @@
         "amount": 10,
         "victimEntry": 1,
         "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-05",
+        "killer": "hiro",
+        "victim": "li-fo",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-05",
+        "killer": "ahmed",
+        "victim": "providencemike",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-05",
+        "killer": "hiro",
+        "victim": "providencemike",
+        "amount": 10,
+        "victimEntry": 2,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-05",
+        "killer": "ahmed",
+        "victim": "li-fo",
+        "amount": 10,
+        "victimEntry": 2,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-05",
+        "killer": "ahmed",
+        "victim": "li-fo",
+        "amount": 10,
+        "victimEntry": 3,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-05",
+        "killer": "cougar",
+        "victim": "hiro",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-05",
+        "killer": "bostnmike",
+        "victim": "ahmed",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
       }
     ],
     "eventsProcessed": [
@@ -1172,7 +1229,8 @@
       "2026-11-07",
       "2026-11-14",
       "2026-11-21",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-05"
     ]
   }
 }

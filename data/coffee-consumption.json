@@ -25,20 +25,30 @@
       "date": "2026-11-07",
       "source": "historical-rsvp-credit",
       "reference": "Full Metal Stack-It, verified November 8 backup from before close-out",
-      "counts": { "hiro": 1 }
+      "counts": {
+        "hiro": 1
+      }
     },
     {
       "id": "rsvp-credit-2026-11-14",
       "date": "2026-11-14",
       "source": "historical-rsvp-credit",
       "reference": "Fatal Action, surviving RSVP record",
-      "counts": { "hiro": 1 }
+      "counts": {
+        "hiro": 1
+      }
     },
     {
       "id": "weekly-tally-2026-11-15",
       "date": "2026-11-15",
       "source": "owner-tally",
-      "counts": { "bostnmike": 4, "hiro": 2, "li-fo": 2, "nasa-al": 1, "ahmed": 1 }
+      "counts": {
+        "bostnmike": 4,
+        "hiro": 2,
+        "li-fo": 2,
+        "nasa-al": 1,
+        "ahmed": 1
+      }
     },
     {
       "id": "weekly-tally-2026-11-21",
@@ -65,6 +75,15 @@
         "ai-dave": 1,
         "p": 1,
         "providencemike": 1
+      }
+    },
+    {
+      "id": "weekly-tally-2026-12-05",
+      "date": "2026-12-05",
+      "source": "owner-tally",
+      "counts": {
+        "hiro": 1,
+        "li-fo": 1
       }
     }
   ]
