@@ -71,13 +71,17 @@ assertImageContract(defaultAvatar, {
 }, 'Default News avatar');
 
 const author = { innerHTML: '' };
+const titleAvatar = { innerHTML: '' };
 sandbox.renderAuthor({
   name: 'Example Author', avatar: 'images/players/author.jpg', fallback: 'EA'
-}, author);
-portraitMarkup.push(author.innerHTML);
-assertImageContract(author.innerHTML, {
+}, author, titleAvatar);
+portraitMarkup.push(titleAvatar.innerHTML);
+assertImageContract(titleAvatar.innerHTML, {
+  src: 'images/players/author.jpg',
   loading: 'eager', decoding: 'async', fetchpriority: 'high', width: 68, height: 68
-}, 'Visible News author');
+}, 'Visible News author in the heading');
+assert.equal(imageTags(author.innerHTML).length, 0, 'The byline no longer repeats the heading portrait');
+assert.match(author.innerHTML, /By Example Author/, 'The columnist name remains in the byline');
 
 const singleSummary = sandbox.renderSummaryCard({
   tone: 'blue', label: 'Single', player: 'Single Player',
