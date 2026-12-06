@@ -40,6 +40,8 @@ def rehearse(product):
             original.execute("""INSERT INTO event_closeouts VALUES(
                 'friday:2026-10-23','synthetic-rsvp','synthetic-request',?,?,?,'2026-10-24')""",
                 ("a" * 40, "b" * 64, "c" * 64))
+            original.execute("INSERT INTO manual_venmo_check VALUES(1,?,?)",
+                             ("https://script.google.com/macros/s/synthetic-reader-fixture/exec", 1000))
             # Exercise every table so an incomplete export cannot pass on empty tables.
             for name, rows in snapshot(original).items():
                 if rows:
