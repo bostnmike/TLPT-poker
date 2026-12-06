@@ -3,6 +3,18 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const {mockRsvpFeed} = require('./browser-rsvp-fixture.cjs');
 const base = process.argv[2] || 'http://127.0.0.1:8767';
+
+const tierChipValues = { S: 250000, A: 100000, B: 25000, C: 10000, D: 5000, PRO: 1000, RKI: 500, UNS: 100 };
+
+async function assertTierChips(page) {
+  const cards = await page.locator('.crew-ultimate-card').evaluateAll(cards => cards.map(card => ({
+    tier: card.querySelector('.crew-ultimate-tier-code').textContent,
+    src: card.querySelector('.crew-ultimate-chip').getAttribute('src'),
+  })));
+  for (const {tier, src} of cards) {
+    assert.equal(src, 'images/site/chip-T-' + tierChipValues[tier] + '.png', 'Chip for tier ' + tier);
+  }
+}
 (async () => {
   const browser = await chromium.launch({ ...(process.env.CI ? {} : {channel:'chrome'}), headless: true });
   try {
@@ -17,10 +29,12 @@ const base = process.argv[2] || 'http://127.0.0.1:8767';
         const active = crewRosterPlayers(window.siteData.players, 'active');
         return { active:active.length, ranked:active.filter(isCrewEstablished).length,
           provisional:active.filter(isCrewProvisional).length,
-          rookie:active.filter(isCrewRookie).length, full:window.siteData.players.length };
+          rookie:active.filter(isCrewRookie).length,
+          unscouted:active.filter(isPlayerUnscouted).length, full:window.siteData.players.length };
       });
       const snapshot = await page.evaluate(() => JSON.stringify(window.siteData.players));
       assert.equal(await page.locator('.crew-ultimate-card').count(), expected.ranked);
+      await assertTierChips(page);
       assert.equal(await page.locator('#crew-tier-summary').evaluate(e => e.open), width >= 760);
       const firstCard = await page.locator('.crew-ultimate-card').first().boundingBox();
       console.log(`${width}px: first player card at ${Math.round(firstCard.y)}px`);
@@ -32,11 +46,12 @@ const base = process.argv[2] || 'http://127.0.0.1:8767';
       }
       if (width < 760) await page.locator('#crew-tier-summary > summary').click();
       assert.equal(Number(await page.locator('[data-crew-tier="all"] strong').innerText()), expected.active);
-      for (const category of ['provisional', 'rookie']) {
+      for (const category of ['provisional', 'rookie', 'unscouted']) {
         assert.equal(Number(await page.locator(`[data-crew-tier="${category}"] strong`).innerText()), expected[category]);
         if (expected[category]) {
           await page.locator(`[data-crew-tier="${category}"]`).click();
           assert.equal(await page.locator('.crew-ultimate-card').count(), expected[category]);
+          await assertTierChips(page);
         }
       }
       await page.locator('[data-crew-tier="all"]').click();

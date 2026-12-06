@@ -3567,10 +3567,22 @@ function renderDashboard(sortKey = DEFAULT_DASHBOARD_SORT) {
   setActiveSortButton("dashboard", sortKey);
 }
 
+const CREW_TIER_CHIP_VALUES = {
+  s: 250000,
+  a: 100000,
+  b: 25000,
+  c: 10000,
+  d: 5000,
+  provisional: 1000,
+  rookie: 500,
+  unscouted: 100
+};
+
 function crewCardMarkup(player, data) {
   const players = data?.players || [];
   const overall = playerCardOverallRating(player, players);
   const tierMeta = playerCardTierMeta(player, players);
+  const chipValue = CREW_TIER_CHIP_VALUES[tierMeta.className] ?? 1000;
   const attributes = playerCardAttributes(player, players);
   const primaryArchetype = getPlayerArchetypes(player).primary;
   const specialEditions = playerCardSpecialEditions(player, data);
@@ -3614,7 +3626,7 @@ function crewCardMarkup(player, data) {
 
           <img
             class="crew-ultimate-chip"
-            src="images/site/chip-T-1000.png"
+            src="images/site/chip-T-${chipValue}.png"
             alt=""
             aria-hidden="true"
             loading="lazy"
