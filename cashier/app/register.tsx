@@ -84,11 +84,15 @@ export default function Register(){
   return()=>{saleSound.current=null;player.dispose();};
  },[]);
  function toggleSound(){const enabled=!soundEnabled;setSoundEnabled(enabled);saleSound.current?.setEnabled(enabled);try{localStorage.setItem('tlpt:confirmation-sound',enabled?'on':'off');}catch{}if(enabled)saleSound.current?.prepare();}
- const requestId=useRef(''),registerETag=useRef(''),viewKey=useRef(''),inFlight=useRef(false),epoch=useRef(0),selection=useRef('');
+ const requestId=useRef(''),registerETag=useRef(''),viewKey=useRef(''),selection=useRef('');
+ const activeRefresh=useRef<AbortController|null>(null);
  async function refresh(chosen?:string,force=false,refreshSchedule=false){
-  if(inFlight.current&&!force)return;
-  inFlight.current=true;
-  const seq=++epoch.current;
+  if(activeRefresh.current&&!force)return;
+  activeRefresh.current?.abort();
+  const controller=new AbortController();
+  activeRefresh.current=controller;
+  let timedOut=false;
+  const timeout=window.setTimeout(()=>{timedOut=true;controller.abort();},12000);
   const id=chosen??selection.current;
   try{
    const q=new URLSearchParams();
@@ -96,14 +100,15 @@ export default function Register(){
    if(refreshSchedule)q.set('refresh','events');
    const response=await fetch('/api/register?'+q,{
     cache:'no-store',
+    signal:controller.signal,
     headers:!force&&registerETag.current?{'If-None-Match':registerETag.current}:{}
    });
+   if(activeRefresh.current!==controller)return;
    if(response.status===401){
     if(batchActive.current)setError('Session expired. Keep this batch open and sign in in another tab.');
     else location.assign('/auth/login');
     return;
    }
-   if(seq!==epoch.current)return;
    if(response.status===304){
     setLoadedAt(Date.now());
     setError('');
@@ -111,7 +116,7 @@ export default function Register(){
    }
    const next=await response.json() as Data & {error?:string};
    if(!response.ok)throw Error(next.error||'Connection lost');
-   if(seq!==epoch.current)return;
+   if(activeRefresh.current!==controller)return;
    registerETag.current=response.headers.get('ETag')||'';
    selection.current=next.selectedEventId||'';
    const nextKey=registerViewKey(next);
@@ -123,15 +128,29 @@ export default function Register(){
    setError('');
    return next;
   }catch(error){
-   if(seq===epoch.current)setError(error instanceof Error?error.message:'Connection lost');
+   if(activeRefresh.current===controller)setError(timedOut?'Register update timed out. Retrying…':error instanceof Error?error.message:'Connection lost');
   }finally{
-   if(seq===epoch.current)inFlight.current=false;
+   window.clearTimeout(timeout);
+   if(activeRefresh.current===controller)activeRefresh.current=null;
   }
  }
  useEffect(()=>{
   const pendingEvent=pendingBatchEvent();
   selection.current=pendingEvent||new URLSearchParams(location.search).get('eventId')||'';
-  void refresh(undefined,true,!pendingEvent);const timer=setInterval(()=>{setClock(Date.now());if(document.visibilityState==='visible')refresh();},3000);const visible=()=>{if(document.visibilityState==='visible')refresh();};document.addEventListener('visibilitychange',visible);return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',visible);};},[]);
+  void refresh(undefined,true,!pendingEvent);
+  const timer=window.setInterval(()=>{setClock(Date.now());if(document.visibilityState==='visible')void refresh();},3000);
+  const resume=()=>{if(document.visibilityState==='visible'){setClock(Date.now());void refresh(undefined,true);}};
+  document.addEventListener('visibilitychange',resume);
+  window.addEventListener('online',resume);
+  return()=>{
+   window.clearInterval(timer);
+   document.removeEventListener('visibilitychange',resume);
+   window.removeEventListener('online',resume);
+   const controller=activeRefresh.current;
+   activeRefresh.current=null;
+   controller?.abort();
+  };
+ },[]);
  async function refreshEvents(){
   if(busy||batchOpen||form||correction||deleting)return;
   setBusy(true);
@@ -244,7 +263,7 @@ export default function Register(){
  {event?.historyClearedAt&&<p className="banner" role="status">This event’s history has been cleared. The event is closed; choose a current game for new payments.</p>}
  {event?.schedulePending&&!event.historyClearedAt&&<p className="banner" role="status">The next {slots[event.slot]} date is TBD. Showing the previous event and its saved payments until a new date is published.</p>}
  {event&&<section className="event-detail"><div><p className="eyebrow">{slots[event.slot]} · {event.dateLabel}</p><h2>{event.title}</h2>{event.slot==='sunday'&&event.format&&<p className="event-format-label">{event.format} · single table</p>}</div><span>{event.time} · {event.capacity}-max</span></section>}
- <section className="statusbar"><span className={importerActive?'connected':''}><i/>{importerActive?'Email reader connected':rolling&&armed?'Default reader armed':armed?'Reader awaiting default-process update':'Email reader not connected'}</span><span>{lastCheck?'Mailbox checked '+time(data!.sync!.last_check):'Waiting for next mailbox check'} · Updates every 3 seconds</span><button type="button" disabled={busy||batchOpen||!!form||!!correction||!!deleting} onClick={()=>void refreshEvents()}><RefreshCw aria-hidden="true"/>{refreshingEvents?'Refreshing events…':'Refresh events'}</button><span className="event-refresh-message" role="status">{eventRefreshMessage}</span></section>
+ <section className="statusbar"><span className={importerActive?'connected':''}><i/>{importerActive?'Email reader connected':rolling&&armed?'Default reader armed':armed?'Reader awaiting default-process update':'Email reader not connected'}</span><span>{lastCheck?'Mailbox checked '+time(data!.sync!.last_check):'Waiting for next mailbox check'} · Gmail checks about every minute · Screen refreshes every 3 seconds</span><button type="button" disabled={busy||batchOpen||!!form||!!correction||!!deleting} onClick={()=>void refreshEvents()}><RefreshCw aria-hidden="true"/>{refreshingEvents?'Refreshing events…':'Refresh events'}</button><span className="event-refresh-message" role="status">{eventRefreshMessage}</span></section>
  <section className="stats"><article className="total"><p>CONFIRMED COLLECTIONS</p><strong>{data?money(data.totals.collected):'—'}</strong><span>{data?.totals.entries||0} entries · {data?.totals.rebuys||0} rebuys · {data?.totals.pizzas||0} food payments{(data?.totals.other||0)>0&&<> · {money(data!.totals.other)} other</>}</span></article><article><p>PRIZE POOL</p><strong>{data?money(data.totals.prizePool):'—'}</strong><span>{event?money(event.rules.entryPrize)+' per entry · '+money(event.rules.rebuy)+' per rebuy':'Choose an event'}</span></article><article><p>BOUNTIES</p><strong>{data?money(data.totals.bounty):'—'}</strong><span>{event?.rules.bounty?money(event.rules.bounty)+(event.rules.bountyOptional?' optional with buy-in':' on initial entry'):'No bounty for this event'}</span></article><article><p>FOOD</p><strong>{data?money(data.totals.food):'—'}</strong><span>{event?money(event.rules.food)+' per payment':'Choose an event'}</span></article></section>
  {!batchOpen&&<><section className="cashier"><div><h2>At the register</h2><p>{pending.length?pending.length+' payment'+(pending.length===1?'':'s')+' waiting for your check.':'Review Venmo receipts or record a payment here.'}</p></div><button className="primary" disabled={!event||!!event.historyClearedAt||!!event.savedOnly} onClick={()=>open('manual')}><Plus aria-hidden="true"/>Record payment</button><button disabled={!event} aria-expanded={settings} aria-controls="event-settings-panel" onClick={()=>setSettings(!settings)}><Settings2 aria-hidden="true"/>Event settings</button><button disabled={!event||!!event.historyClearedAt||!!event.savedOnly} onClick={()=>openBatch()}><Layers aria-hidden="true"/>Batch payments</button></section>
  {settings&&event&&<section className="event-settings" id="event-settings-panel" aria-label="Event settings">{!event.historyClearedAt&&!event.savedOnly&&<PaymentFormat event={event} busy={busy} onSave={saveFormat}/>}<section className="sound-settings" aria-label="Confirmation sound"><div><h2>Confirmation sound</h2><p>“Pay that man his money.” · Rounders</p></div><button aria-pressed={soundEnabled} onClick={toggleSound}>{soundEnabled?<Volume2 aria-hidden="true"/>:<VolumeX aria-hidden="true"/>}{soundEnabled?'Sound on':'Sound off'}</button><button disabled={!soundEnabled} onClick={()=>void saleSound.current?.test()}>Test sound</button><p className="sound-help" role="status">{soundPlaying?'Playing confirmation sound…':soundEnabled?'Plays once after a payment or batch is confirmed. This iPad remembers your sound setting.':'Confirmation sound is muted on this iPad.'}</p>{soundError&&<p role="alert" className="banner error">{soundError}</p>}</section><section className="remembered-names" aria-label="Remembered Venmo names"><h2>Remembered Venmo names</h2><p>{players.filter(p=>p.venmoNames?.length||p.venmoUsername).length} players linked in the <a href="https://github.com/bostnmike/TLPT-poker/blob/main/data/player-metadata.json" target="_blank" rel="noreferrer">TLPT player directory</a>. These matches apply across events.</p><p>Additional private matches appear below. Forgetting a name leaves existing payments intact.</p>{data?.venmoAliases?.length?<div>{data.venmoAliases.map(alias=><div className="remembered-name" key={alias.payer_key}><span><b>{alias.payer_name}</b><small>→ {players.find(p=>p.slug===alias.player_slug)?.name||alias.player_name}</small></span><button disabled={busy} aria-label={'Forget Venmo name '+alias.payer_name} onClick={()=>void forgetAlias(alias)}>Forget</button></div>)}</div>:<p>No additional private matches. New names can be remembered when you confirm a receipt.</p>}</section><div className="settings-tools"><button onClick={download}><Download aria-hidden="true"/>Export this event</button><button aria-expanded={setup} onClick={()=>setSetup(!setup)}>Process details</button><span>Export before replacing the event if you want to keep its records.</span></div>
