@@ -132,8 +132,7 @@ jobs:
       - name: Verify generated files were committed in the approved change
         run: bash scripts/check-built-site-source.sh
 
-      - name: Package and test the publishable artifact
-        id: browser_checks
+      - name: Package and seal both publishable sites
         env:
           SOURCE_SHA: ${{ github.sha }}
         timeout-minutes: 12
@@ -142,13 +141,11 @@ jobs:
           node --test registration-domain/tests/*.test.mjs
           node registration-domain/build-cloudflare.mjs .registration-release
           node scripts/cloudflare-release.mjs seal --root . --source "$SOURCE_SHA"
-          python scripts/browser-ci.py functional
-      - name: Compare approved visual baselines
-        id: visual_checks
-        timeout-minutes: 10
+      - name: Run functional browser and visual checks in parallel
+        timeout-minutes: 13
         env:
           VISUAL_REPEATS: ${{ inputs.visual_repeats || '1' }}
-        run: python scripts/browser-ci.py visual --repeat-each "$VISUAL_REPEATS"
+        run: python scripts/browser-ci.py parallel --repeat-each "$VISUAL_REPEATS"
       - name: Verify both packages stayed immutable during browser checks
         run: node scripts/cloudflare-release.mjs verify --root . --source "$SOURCE_SHA"
         env:

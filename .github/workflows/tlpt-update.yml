@@ -134,14 +134,9 @@ jobs:
           node scripts/cloudflare-release.mjs seal --root . --source "$SOURCE_SHA"
         env:
           SOURCE_SHA: ${{ github.sha }}
-      - name: Test the actual publishable artifact on desktop, tablet and mobile
-        id: browser_checks
-        timeout-minutes: 12
-        run: python scripts/browser-ci.py functional
-      - name: Compare approved visual baselines
-        id: visual_checks
-        timeout-minutes: 10
-        run: python scripts/browser-ci.py visual
+      - name: Run functional browser and visual checks in parallel
+        timeout-minutes: 13
+        run: python scripts/browser-ci.py parallel
       - name: Verify all registered Cloudflare media before publication
         timeout-minutes: 5
         run: node scripts/marchand-media-host.mjs
