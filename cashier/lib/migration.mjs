@@ -1,4 +1,5 @@
 import {totals} from './receipt.mjs';
+import {isPaymentMethod} from './payment-methods.mjs';
 export const TABLE_COLUMNS={
  payments:['id','source_id','payer','player','cents','kind','status','method','note','received_at','created_at','updated_at','linked_to','event_id','candidate_event_ids','prize_cents','bounty_cents','food_cents','item_cents'],
  audit:['id','payment_id','action','actor','details','at'],
@@ -24,7 +25,7 @@ export function validateSnapshot(snapshot){
  for(const p of snapshot.tables.payments){
   if(!Number.isSafeInteger(p.cents)||p.cents<=0||sources.has(p.source_id)||typeof p.source_id!=='string'||!p.source_id)throw Error('Invalid or duplicate payment source');sources.add(p.source_id);
   if(p.linked_to!==null){if(links.has(p.linked_to))throw Error('Duplicate linked payment');links.add(p.linked_to);}
-  if(!['review','confirmed','void','ignored','linked'].includes(p.status)||!['cash','venmo'].includes(p.method))throw Error('Unknown payment status or method');
+  if(!['review','confirmed','void','ignored','linked'].includes(p.status)||!isPaymentMethod(p.method))throw Error('Unknown payment status or method');
  }
  return snapshot;
 }
