@@ -89,7 +89,8 @@ h2 { font-size: 18px; font-weight: 800; letter-spacing: -.3px; }
 .statusbar>span:first-child i { background: var(--amber); }
 .statusbar>span.connected { color: #86efac; }
 .statusbar>span.connected i { background: var(--green); }
-.statusbar button { margin-left: auto; font-size: 12px; }
+.status-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.statusbar button { font-size: 12px; }
 .statusbar .event-refresh-message { flex-basis: 100%; }
 .statusbar .event-refresh-message:empty { display: none; }
 .stats { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 12px; }
@@ -291,7 +292,7 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
   .format-options { width: 100%; }
   .format-options button { min-width: 0; flex: 1 1 110px; }
   .statusbar { gap: 9px; }
-  .statusbar button { margin-left: 0; }
+  .status-actions { margin-left: 0; }
   .stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
   .cashier { flex-wrap: wrap; }
 .cashier>div { flex: 1 1 100%; }

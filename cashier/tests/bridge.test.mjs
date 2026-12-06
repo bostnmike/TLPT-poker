@@ -53,3 +53,28 @@ test('an empty plain-text MIME part falls back to HTML while a real plain-text p
  mime.parts[0].body.data=Buffer.from('TLPT friday rebuy').toString('base64url');assert.equal(s.context.plainText_(mime),'TLPT friday rebuy');
  assert.equal(s.context.plainText_({mimeType:'text/html',body:{data:'%%%'}}),'');
 });
+
+test('the manual reader checks signatures, expiry and replay before reading Gmail',async()=>{
+ const {createHmac}=await import('node:crypto');
+ const {readerCommand}=await import('../lib/manual-venmo-check.mjs');
+ const s=setup(),cache=new Map(),token='test-fixture-import-key-at-least-32-characters';
+ s.props.set('IMPORT_TOKEN',token);
+ s.context.CacheService={getScriptCache:()=>({get:key=>cache.get(key),put:(key,value)=>cache.set(key,value)})};
+ s.context.ContentService={MimeType:{JSON:'json'},createTextOutput:value=>({setMimeType:()=>JSON.parse(value)})};
+ s.context.Utilities={Charset:{UTF_8:'UTF_8'},computeHmacSha256Signature:(value,key)=>Array.from(createHmac('sha256',key).update(value).digest())};
+ let reads=0;
+ s.context.Gmail.Users.Messages.list=()=>{reads++;return {messages:[]};};
+ const submit=command=>s.context.doPost({postData:{contents:JSON.stringify(command)}});
+ const command=await readerCommand('check',token);
+ assert.equal(submit({...command,signature:'a'.repeat(64)}).ok,false);
+ assert.equal(submit(await readerCommand('check',token,Date.now()-60000)).ok,false);
+ assert.equal(submit({...command,action:'probe'}).ok,false);
+ assert.equal(reads,0);
+ const probe=await readerCommand('probe',token);
+ assert.equal(submit(probe).ready,true);assert.equal(reads,0);
+ s.context.LockService.getScriptLock=()=>({tryLock:()=>false});
+ assert.equal(submit(command).code,'busy');assert.equal(reads,0);
+ s.context.LockService.getScriptLock=()=>({tryLock:()=>true,releaseLock(){}});
+ const valid=submit(command);assert.equal(valid.ok,true);assert.equal(valid.nonce,command.nonce);assert.equal(valid.imported,0);assert.equal(reads,1);
+ assert.equal(submit(command).ok,false);assert.equal(reads,1);
+});

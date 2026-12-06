@@ -1,5 +1,6 @@
 import {GET as getRegister,POST as saveRegister} from './app/api/register/route';
 import {GET as getPlayers} from './app/api/players/route';
+import {POST as checkVenmo} from './app/api/venmo-check/route';
 import {POST as importReceipts} from './app/api/import/route';
 import {accessConfiguration,authorizeOwner,ownerRequest,validImportToken} from './lib/owner-auth.mjs';
 import {passwordConfiguration,passwordLogin,passwordLogout,signInPage} from './lib/password-auth.mjs';
@@ -34,6 +35,7 @@ export default {
     if(!env.IMPORT_TOKEN||env.IMPORT_TOKEN.length<32)return secure(response({error:'The reader connection is not configured yet.'},503));
     return secure(response({origin:url.origin,importToken:env.IMPORT_TOKEN,environment:env.CASHIER_ENV}));
    }
+   if(path==='/api/venmo-check')return secure(request.method==='POST'?await checkVenmo(verified):response({error:'Method not allowed'},405));
    if(path==='/api/register')return secure(await (request.method==='GET'?getRegister(verified):request.method==='POST'?saveRegister(verified):response({error:'Method not allowed'},405)));
    if(path==='/api/players')return secure(request.method==='GET'?await getPlayers(verified):response({error:'Method not allowed'},405));
    if(path==='/api/health')return secure(response({ok:true,environment:env.CASHIER_ENV,owner:owner.email}));
