@@ -36,14 +36,26 @@
         "vish": 0,
         "cougar": 0
       },
-      "chopFinalists": ["liam-o", "providencemike"],
+      "chopFinalists": [
+        "liam-o",
+        "providencemike"
+      ],
       "rolloverRecipient": "providencemike",
       "reloads": [
-        {"slug": "hiro", "time": "2026-10-24T14:51:20"},
-        {"slug": "providencemike", "time": "2026-10-24T17:37:24"}
+        {
+          "slug": "hiro",
+          "time": "2026-10-24T14:51:20"
+        },
+        {
+          "slug": "providencemike",
+          "time": "2026-10-24T17:37:24"
+        }
       ],
       "allowOmittedZeroReceipts": true,
-      "actualReceiptsByPlayer": {"providencemike": 490, "wild-bill": 10},
+      "actualReceiptsByPlayer": {
+        "providencemike": 490,
+        "wild-bill": 10
+      },
       "bounty": {
         "amount": 10,
         "mode": "optional-rebuy",
@@ -279,6 +291,30 @@
         "winnerOnlyRollover": true,
         "retainIfUnbusted": true
       }
+    },
+    "2026-12-05": {
+      "entryAmount": 30,
+      "detailedHistoryFile": "Event History 2026-12-05.txt",
+      "regularPayoutsByPlayer": {
+        "ahmed": 0,
+        "bostnmike": 91.78,
+        "cougar": 100.8,
+        "hiro": 0,
+        "li-fo": 107.42,
+        "providencemike": 0
+      },
+      "allowOmittedZeroReceipts": true,
+      "bounty": {
+        "amount": 10,
+        "mode": "optional-rebuy",
+        "winnerOnlyRollover": true,
+        "retainIfUnbusted": true
+      },
+      "chopFinalists": [
+        "bostnmike",
+        "li-fo",
+        "cougar"
+      ]
     }
   }
 }
