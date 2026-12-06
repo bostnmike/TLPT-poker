@@ -9,10 +9,10 @@ export async function POST(req:Request){
   const token=env.IMPORT_TOKEN;
   const now=Date.now();
   // Reserve the check atomically, including across concurrent taps or devices.
-  const read=await db().prepare('UPDATE manual_venmo_check SET requested_at=? WHERE id=1 AND requested_at<=? RETURNING reader_url')
+  const read=await db().prepare('UPDATE manual_venmo_check SET requested_at=? WHERE id=1 AND reader_url IS NOT NULL AND requested_at<=? RETURNING reader_url')
    .bind(now,now-12000).first<{reader_url:string}>();
   if(!read){
-   const connected=await db().prepare('SELECT 1 FROM manual_venmo_check WHERE id=1').first();
+   const connected=await db().prepare('SELECT 1 FROM manual_venmo_check WHERE id=1 AND reader_url IS NOT NULL').first();
    return connected?json({error:'A Venmo check just started. Give it a few seconds.'},429):json({error:'Check Venmo Now is waiting for its Gmail connection. Automatic checks continue.'},409);
   }
   const result=await callManualReader(read.reader_url,token,'check');
