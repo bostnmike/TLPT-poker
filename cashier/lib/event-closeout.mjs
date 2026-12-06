@@ -3,6 +3,9 @@ import {eventHistoryClearPlan,HISTORY_SCOPE} from './event-history.mjs';
 
 export const CLOSEOUT_PROTOCOL=1;
 const REPOSITORY='https://raw.githubusercontent.com/bostnmike/TLPT-poker/';
+const MAIN_COMMIT='https://api.github.com/repos/bostnmike/TLPT-poker/commits/main';
+const GIT_REFS='https://github.com/bostnmike/TLPT-poker.git/info/refs?service=git-upload-pack';
+const GIT_ADVERTISEMENT='application/x-git-upload-pack-advertisement';
 const titleKey=value=>String(value||'').normalize('NFKC').replace(/\s+/g,' ').trim().replace(/\s*[|·–—-]\s*(?:9|18)\s*[- ]?max\s*$/i,'').trim().toLowerCase();
 export class CloseoutError extends Error {
  constructor(code,message,httpStatus=0){super(message);this.code=code;this.httpStatus=httpStatus;}
@@ -17,17 +20,51 @@ export function closeoutIdentity(input,now=Date.now()){
  requireValue(date<=easternDay(now),'not-finished','Future games cannot be closed out.');
  return {id:input.eventId,slot:match[1],date,title:input.title.trim(),liveEventId:input.rsvpEventId};
 }
-async function readText(fetcher,url,max=2000000){
- const response=await fetcher(url,{cache:'no-store',redirect:'manual',headers:{'User-Agent':'TLPT-Cashier-Closeout','Accept':'application/json'},signal:AbortSignal.timeout(10000)});
+async function readText(fetcher,url,max=2000000,accept='application/json'){
+ const response=await fetcher(url,{cache:'no-store',redirect:'manual',headers:{'User-Agent':'TLPT-Cashier-Closeout','Accept':accept},signal:AbortSignal.timeout(10000)});
  const resource=url.endsWith('/api/public/events')?'the closed RSVP state':url.endsWith('/release.json')?'the published release':url.includes('/data/raw/')?'the original report':url.includes('/data/parsed/')?'the final result':url.includes('/data/generated/')?'the verified data reports':'the canonical revision';
  if(!response.ok)throw new CloseoutError('results-unavailable',`Could not verify ${resource} (HTTP ${response.status}). Nothing was cleared; try again later.`,response.status);
+ if(accept===GIT_ADVERTISEMENT)requireValue(response.headers.get('Content-Type')?.split(';',1)[0]===GIT_ADVERTISEMENT,'results-unavailable','The canonical branch advertisement could not be verified.');
  const value=await response.text();requireValue(value.length<=max,'results-unavailable','The saved results response is too large. Nothing was cleared.');return value;
 }
 const digest=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))).map(n=>n.toString(16).padStart(2,'0')).join('');
+// Git's branch advertisement independently names the same repository and ref.
+// Parse its byte-counted packets, accepting exactly one refs/heads/main.
+function mainFromAdvertisement(text){
+ const prefix='001e# service=git-upload-pack\n0000';
+ if(!text.startsWith(prefix))return null;
+ const bytes=new TextEncoder().encode(text),utf8=new TextDecoder('utf-8',{fatal:true});
+ let main=null;
+ for(let offset=prefix.length;offset+4<=bytes.length;){
+  const size=utf8.decode(bytes.subarray(offset,offset+4));
+  if(!/^[0-9a-f]{4}$/.test(size))return null;
+  const length=parseInt(size,16);
+  if(length===0)return offset+4===bytes.length?main:null;
+  if(length<4||offset+length>bytes.length)return null;
+  const line=utf8.decode(bytes.subarray(offset+4,offset+length));
+  const match=line.match(/^([a-f0-9]{40}) refs\/heads\/main(?:\0[^\n]*)?\n$/);
+  if(match){if(main)return null;main=match[1];}
+  offset+=length;
+ }
+ return null;
+}
+async function canonicalRevision(fetcher){
+ try{
+  const head=JSON.parse(await readText(fetcher,MAIN_COMMIT,500000));
+  requireValue(/^[a-f0-9]{40}$/.test(head.sha||''),'results-unavailable','The canonical results revision could not be verified.');
+  return head.sha;
+ }catch(error){
+  if(!(error instanceof CloseoutError)||![403,429].includes(error.httpStatus))throw error;
+  try{
+   const revision=mainFromAdvertisement(await readText(fetcher,GIT_REFS,1000000,GIT_ADVERTISEMENT));
+   if(revision)return revision;
+  }catch{}
+  throw error;
+ }
+}
 export async function verifyCloseoutResults(event,fetcher=fetch,now=Date.now()){
- const head=JSON.parse(await readText(fetcher,'https://api.github.com/repos/bostnmike/TLPT-poker/commits/main',500000));
- requireValue(/^[a-f0-9]{40}$/.test(head.sha||''),'results-unavailable','The canonical results revision could not be verified.');
- const root=REPOSITORY+head.sha+'/',path='data/parsed/events/'+event.date+'.json';
+ const revision=await canonicalRevision(fetcher);
+ const root=REPOSITORY+revision+'/',path='data/parsed/events/'+event.date+'.json';
  const [parsedText,historyText,validationText,integrityText,publishedText]=await Promise.all([
   readText(fetcher,root+path),readText(fetcher,root+'data/generated/event-history.json',12000000),
   readText(fetcher,root+'data/generated/validation-report.json'),readText(fetcher,root+'data/generated/integrity-report.json'),
@@ -45,7 +82,7 @@ export async function verifyCloseoutResults(event,fetcher=fetch,now=Date.now()){
  requireValue(await digest(publishedText)===await digest(parsedText),'results-unpublished','The verified results are not yet published on TLPT. Nothing was cleared.');
  const raw=await readText(fetcher,root+'data/raw/events/'+encodeURIComponent(parsed.sourceFile));
  requireValue(/<html\b|<!doctype html/i.test(raw)&&raw.length>200,'results-mismatch','The original event report could not be verified.');
- return {revision:head.sha,date:event.date,title:parsed.title,sourceFile:parsed.sourceFile,rawSha256:await digest(raw),parsedSha256:await digest(parsedText),completedAt:new Date(completedAt).toISOString()};
+ return {revision,date:event.date,title:parsed.title,sourceFile:parsed.sourceFile,rawSha256:await digest(raw),parsedSha256:await digest(parsedText),completedAt:new Date(completedAt).toISOString()};
 }
 function receipt(row){return {protocol:CLOSEOUT_PROTOCOL,eventId:row.event_id,rsvpEventId:row.rsvp_event_id,requestId:row.request_id,closed:true,receiptId:row.request_id,closedAt:row.closed_at,resultsRevision:row.results_revision};}
 async function existing(database,event){
