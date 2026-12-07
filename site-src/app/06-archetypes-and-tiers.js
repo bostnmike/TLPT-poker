@@ -197,12 +197,22 @@ function getArchetypeMix(player) {
 
   return shifted.map(item => ({
     ...item,
+    total,
     pct: (item.adjusted / total) * 100
   }));
 }
 
 function archetypeMixMarkup(player) {
-  const mix = getArchetypeMix(player);
+  const mix = getArchetypeMix(player).map(item => {
+    const percent = `${item.pct.toFixed(1)}%`;
+    const formula = [
+      `${archetypeFormulaText(item.name)}.`,
+      "Mix = adjusted score ÷ total adjusted scores × 100.",
+      `${item.adjusted.toFixed(2)} ÷ ${item.total.toFixed(2)} × 100 ≈ ${percent}.`,
+      "Adjusted scores add 0.01 after offsetting any negative minimum."
+    ].join(" ");
+    return { ...item, percent, formula };
+  });
   if (!mix.length) return "";
 
   const toneMap = {
@@ -228,20 +238,27 @@ function archetypeMixMarkup(player) {
             class="player-archetype-spectrum-segment"
             data-archetype-key="${item.key}"
             style="width:${item.pct}%; background:${toneMap[item.key] || 'var(--gold)'};"
-            title="${item.emoji} ${item.name}: ${item.pct.toFixed(1)}%"
+            data-stat-formula="${escapeHtmlAttr(item.formula)}"
           ></div>
         `).join("")}
       </div>
 
       <div class="player-archetype-spectrum-legend">
         ${mix.map(item => `
-          <div class="player-archetype-spectrum-chip" data-archetype-key="${item.key}">
+          <div
+            class="player-archetype-spectrum-chip"
+            data-archetype-key="${item.key}"
+            data-stat-formula="${escapeHtmlAttr(item.formula)}"
+            tabindex="0"
+            role="group"
+            aria-label="${escapeHtmlAttr(`${item.name}: ${item.percent}. Calculation: ${item.formula}`)}"
+          >
             <span
               class="player-archetype-spectrum-dot"
               style="background:${toneMap[item.key] || 'var(--gold)'};"
             ></span>
             <span class="player-archetype-spectrum-label">${item.emoji} ${item.name}</span>
-            <span class="player-archetype-spectrum-value">${item.pct.toFixed(1)}%</span>
+            <span class="player-archetype-spectrum-value">${item.percent}</span>
           </div>
         `).join("")}
       </div>

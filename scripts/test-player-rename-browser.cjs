@@ -63,6 +63,32 @@ const base=process.argv[2]||'http://127.0.0.1:8767';
    }
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
 
+   const formulaBox = page.locator('#player-formula-display');
+   const mix = page.locator('#player-archetypes');
+   const segment = mix.locator('.player-archetype-spectrum-segment').first();
+   const chip = mix.locator('.player-archetype-spectrum-chip').first();
+   const mixFormula = await chip.getAttribute('data-stat-formula');
+   const mixPercent = await chip.locator('.player-archetype-spectrum-value').textContent();
+   assert.ok(mixFormula.includes('Mix = adjusted score ÷ total adjusted scores × 100.'));
+   assert.ok(mixFormula.includes('≈ ' + mixPercent + '.'));
+   await segment.hover();
+   assert.equal(await formulaBox.textContent(), mixFormula, 'The segment shows its calculation');
+   assert.equal(await chip.evaluate(element => element.classList.contains('is-hover-match')), true);
+   assert.equal(await segment.getAttribute('title'), null, 'The browser tooltip does not cover the chip');
+   await chip.hover();
+   assert.equal(await formulaBox.textContent(), mixFormula, 'The legend chip shows the matching calculation');
+   await page.mouse.move(1, 1);
+   assert.equal((await formulaBox.textContent()).trim(), '', 'Leaving the mix clears its calculation');
+   await chip.focus();
+   assert.equal(await formulaBox.textContent(), mixFormula, 'Keyboard focus shows the same calculation');
+   await page.keyboard.press('Tab');
+   const nextChip = mix.locator('.player-archetype-spectrum-chip').nth(1);
+   assert.ok(await nextChip.evaluate(element => document.activeElement === element));
+   assert.equal(await formulaBox.textContent(), await nextChip.getAttribute('data-stat-formula'));
+   const stat = page.locator('.player-stat-card[data-stat-formula]').first();
+   await stat.focus();
+   assert.equal(await formulaBox.textContent(), await stat.getAttribute('data-stat-formula'));
+
    await page.goto(base+'/index.html');
    const homeMetrics=page.locator('#home-snapshot-grid .snapshot-card');
    const counter=homeMetrics.nth(3);
