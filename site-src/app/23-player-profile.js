@@ -242,7 +242,7 @@ function renderPlayerProfile(data) {
 
       <div id="player-formula-display" class="player-formula-display">&nbsp;</div>
 
-            <p class="player-formula-help muted">Mouse over or focus any stat to reveal the calculation.</p>
+            <p class="player-formula-help muted">Mouse over or focus an archetype or stat to reveal the calculation.</p>
 
       <h2 class="stat-results-heading">${window.TLPTStats?.active() ? 'Selected Event Results' : 'All Event Results'}</h2>
       <p class="stat-career-note">${resultPlayer.buyIns} appearance${resultPlayer.buyIns === 1 ? '' : 's'} in this view.${window.TLPTStats?.active() && !resultPlayer.buyIns ? ' This player has no results in the selected events.' : ''} Profile cards, career snapshot, DNA and awards remain career-wide.</p>
@@ -268,11 +268,11 @@ function renderPlayerProfile(data) {
     featuredEditionId
   );
 
-  const formulaDisplay = document.getElementById("player-formula-display");
-  const statCards = container.querySelectorAll("[data-stat-formula]");
+  const formulaDisplay = container.querySelector("#player-formula-display");
+  const formulaTargets = container.querySelectorAll("[data-stat-formula]");
 
-    statCards.forEach(card => {
-    const formula = card.dataset.statFormula || "";
+  formulaTargets.forEach(target => {
+    const formula = target.dataset.statFormula || "";
     const showFormula = () => {
       if (formulaDisplay) formulaDisplay.textContent = formula || "\u00A0";
     };
@@ -280,10 +280,10 @@ function renderPlayerProfile(data) {
       if (formulaDisplay) formulaDisplay.innerHTML = "&nbsp;";
     };
 
-    card.addEventListener("mouseenter", showFormula);
-    card.addEventListener("focusin", showFormula);
-    card.addEventListener("mouseleave", clearFormula);
-    card.addEventListener("focusout", clearFormula);
+    target.addEventListener("mouseenter", showFormula);
+    target.addEventListener("focusin", showFormula);
+    target.addEventListener("mouseleave", clearFormula);
+    target.addEventListener("focusout", clearFormula);
   });
 
 initAnimatedCounters(container);

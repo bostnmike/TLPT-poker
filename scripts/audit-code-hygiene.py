@@ -2385,7 +2385,7 @@ def audit_javascript(path: Path) -> list[str]:
                 "Player Profile stat cards must announce the value and calculation",
             ),
             (
-                "Mouse over or focus any stat to reveal the calculation.",
+                "Mouse over or focus an archetype or stat to reveal the calculation.",
                 "Player Profile stat help must identify both pointer and keyboard access",
             ),
         ):

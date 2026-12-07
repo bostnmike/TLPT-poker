@@ -1335,12 +1335,22 @@ function getArchetypeMix(player) {
 
   return shifted.map(item => ({
     ...item,
+    total,
     pct: (item.adjusted / total) * 100
   }));
 }
 
 function archetypeMixMarkup(player) {
-  const mix = getArchetypeMix(player);
+  const mix = getArchetypeMix(player).map(item => {
+    const percent = `${item.pct.toFixed(1)}%`;
+    const formula = [
+      `${archetypeFormulaText(item.name)}.`,
+      "Mix = adjusted score ÷ total adjusted scores × 100.",
+      `${item.adjusted.toFixed(2)} ÷ ${item.total.toFixed(2)} × 100 ≈ ${percent}.`,
+      "Adjusted scores add 0.01 after offsetting any negative minimum."
+    ].join(" ");
+    return { ...item, percent, formula };
+  });
   if (!mix.length) return "";
 
   const toneMap = {
@@ -1366,20 +1376,27 @@ function archetypeMixMarkup(player) {
             class="player-archetype-spectrum-segment"
             data-archetype-key="${item.key}"
             style="width:${item.pct}%; background:${toneMap[item.key] || 'var(--gold)'};"
-            title="${item.emoji} ${item.name}: ${item.pct.toFixed(1)}%"
+            data-stat-formula="${escapeHtmlAttr(item.formula)}"
           ></div>
         `).join("")}
       </div>
 
       <div class="player-archetype-spectrum-legend">
         ${mix.map(item => `
-          <div class="player-archetype-spectrum-chip" data-archetype-key="${item.key}">
+          <div
+            class="player-archetype-spectrum-chip"
+            data-archetype-key="${item.key}"
+            data-stat-formula="${escapeHtmlAttr(item.formula)}"
+            tabindex="0"
+            role="group"
+            aria-label="${escapeHtmlAttr(`${item.name}: ${item.percent}. Calculation: ${item.formula}`)}"
+          >
             <span
               class="player-archetype-spectrum-dot"
               style="background:${toneMap[item.key] || 'var(--gold)'};"
             ></span>
             <span class="player-archetype-spectrum-label">${item.emoji} ${item.name}</span>
-            <span class="player-archetype-spectrum-value">${item.pct.toFixed(1)}%</span>
+            <span class="player-archetype-spectrum-value">${item.percent}</span>
           </div>
         `).join("")}
       </div>
@@ -6270,7 +6287,7 @@ function renderPlayerProfile(data) {
 
       <div id="player-formula-display" class="player-formula-display">&nbsp;</div>
 
-            <p class="player-formula-help muted">Mouse over or focus any stat to reveal the calculation.</p>
+            <p class="player-formula-help muted">Mouse over or focus an archetype or stat to reveal the calculation.</p>
 
       <h2 class="stat-results-heading">${window.TLPTStats?.active() ? 'Selected Event Results' : 'All Event Results'}</h2>
       <p class="stat-career-note">${resultPlayer.buyIns} appearance${resultPlayer.buyIns === 1 ? '' : 's'} in this view.${window.TLPTStats?.active() && !resultPlayer.buyIns ? ' This player has no results in the selected events.' : ''} Profile cards, career snapshot, DNA and awards remain career-wide.</p>
@@ -6296,11 +6313,11 @@ function renderPlayerProfile(data) {
     featuredEditionId
   );
 
-  const formulaDisplay = document.getElementById("player-formula-display");
-  const statCards = container.querySelectorAll("[data-stat-formula]");
+  const formulaDisplay = container.querySelector("#player-formula-display");
+  const formulaTargets = container.querySelectorAll("[data-stat-formula]");
 
-    statCards.forEach(card => {
-    const formula = card.dataset.statFormula || "";
+  formulaTargets.forEach(target => {
+    const formula = target.dataset.statFormula || "";
     const showFormula = () => {
       if (formulaDisplay) formulaDisplay.textContent = formula || "\u00A0";
     };
@@ -6308,10 +6325,10 @@ function renderPlayerProfile(data) {
       if (formulaDisplay) formulaDisplay.innerHTML = "&nbsp;";
     };
 
-    card.addEventListener("mouseenter", showFormula);
-    card.addEventListener("focusin", showFormula);
-    card.addEventListener("mouseleave", clearFormula);
-    card.addEventListener("focusout", clearFormula);
+    target.addEventListener("mouseenter", showFormula);
+    target.addEventListener("focusin", showFormula);
+    target.addEventListener("mouseleave", clearFormula);
+    target.addEventListener("focusout", clearFormula);
   });
 
 initAnimatedCounters(container);
