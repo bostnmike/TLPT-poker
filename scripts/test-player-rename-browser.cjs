@@ -85,8 +85,13 @@ const base=process.argv[2]||'http://127.0.0.1:8767';
    const nextChip = mix.locator('.player-archetype-spectrum-chip').nth(1);
    assert.ok(await nextChip.evaluate(element => document.activeElement === element));
    assert.equal(await formulaBox.textContent(), await nextChip.getAttribute('data-stat-formula'));
+   await nextChip.blur();
    const stats = await page.locator('.player-stat-card[data-stat-formula]').all();
-   await stats[0].hover();
+   const hoverFirstStat = async () => {
+     await stats[0].evaluate(element => element.scrollIntoView({block:'center'}));
+     await stats[0].hover();
+   };
+   await hoverFirstStat();
    await stats[0].focus();
    assert.equal(await formulaBox.textContent(), await stats[0].getAttribute('data-stat-formula'));
    for (const stat of stats.slice(1)) {
@@ -95,7 +100,7 @@ const base=process.argv[2]||'http://127.0.0.1:8767';
      assert.ok(await stat.evaluate(element => document.activeElement === element));
      assert.equal(await formulaBox.textContent(), await stat.getAttribute('data-stat-formula'), 'The stationary pointer must not replace the focused formula');
    }
-   await stats[0].hover();
+   await hoverFirstStat();
    assert.equal(await formulaBox.textContent(), await stats[0].getAttribute('data-stat-formula'), 'An intentional hover takes priority');
    await page.mouse.move(1, 1);
    assert.equal(await formulaBox.textContent(), await stats.at(-1).getAttribute('data-stat-formula'), 'Leaving the hover restores the focused formula');
