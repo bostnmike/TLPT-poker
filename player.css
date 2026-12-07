@@ -2841,6 +2841,8 @@
 
   .player-page .tlpt-card-portrait{
     --tlpt-profile-avatar-size:160px;
+    /* Keep the decorative portrait from blocking the rating control. */
+    pointer-events:none;
   }
 
   .player-page .tlpt-card-identity .tlpt-card-player-name{
