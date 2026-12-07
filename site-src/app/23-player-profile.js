@@ -271,20 +271,24 @@ function renderPlayerProfile(data) {
 
   const formulaDisplay = container.querySelector("#player-formula-display");
   const formulaTargets = container.querySelectorAll("[data-stat-formula]");
+  const focusedFormulaTarget = () => {
+    const focused = document.activeElement;
+    return container.contains(focused) && focused.matches("[data-stat-formula]") ? focused : null;
+  };
+  const showFormula = target => {
+    const formula = target?.dataset.statFormula || "\u00A0";
+    if (formulaDisplay.textContent !== formula) formulaDisplay.textContent = formula;
+  };
 
   formulaTargets.forEach(target => {
-    const formula = target.dataset.statFormula || "";
-    const showFormula = () => {
-      if (formulaDisplay) formulaDisplay.textContent = formula || "\u00A0";
-    };
-    const clearFormula = () => {
-      if (formulaDisplay) formulaDisplay.innerHTML = "&nbsp;";
-    };
-
-    target.addEventListener("mouseenter", showFormula);
-    target.addEventListener("focusin", showFormula);
-    target.addEventListener("mouseleave", clearFormula);
-    target.addEventListener("focusout", clearFormula);
+    // Keyboard scrolling can fire mouse boundary events under a stationary cursor.
+    target.addEventListener("mouseenter", () => showFormula(focusedFormulaTarget() || target));
+    target.addEventListener("mouseleave", () => showFormula(focusedFormulaTarget()));
+    target.addEventListener("pointermove", event => {
+      if (event.pointerType !== "touch") showFormula(target);
+    });
+    target.addEventListener("focusin", () => showFormula(target));
+    target.addEventListener("focusout", () => showFormula(null));
   });
 
 initAnimatedCounters(container);
