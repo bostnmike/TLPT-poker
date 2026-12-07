@@ -89,6 +89,15 @@ const base=process.argv[2]||'http://127.0.0.1:8767';
    await stat.focus();
    assert.equal(await formulaBox.textContent(), await stat.getAttribute('data-stat-formula'));
 
+   const ratingFormula = page.locator('#tlpt-card-rating-explainer [data-card-rating-formula]');
+   const attributeRating = page.locator('.tlpt-card-attribute').first();
+   await attributeRating.click();
+   assert.equal(await ratingFormula.textContent(), await attributeRating.getAttribute('data-rating-formula'));
+   const overallRating = page.locator('.tlpt-card-rating-block');
+   await overallRating.click();
+   assert.equal(await overallRating.getAttribute('aria-pressed'), 'true');
+   assert.equal(await ratingFormula.textContent(), await overallRating.getAttribute('data-rating-formula'));
+
    await page.goto(base+'/index.html');
    const homeMetrics=page.locator('#home-snapshot-grid .snapshot-card');
    const counter=homeMetrics.nth(3);
