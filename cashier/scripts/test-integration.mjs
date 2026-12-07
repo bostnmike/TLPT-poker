@@ -119,6 +119,37 @@ try{
   assert.equal(state.events.find(e=>e.id===eventId).rules.entry,4000);
   console.log('PASS: explicit $30/$40 Cashier overrides over RSVP defaults, $30 rebuy, stale amount denial, frozen allocations, other-event isolation and default reset.');
  }
+ { // MTT holds its own price override and still supports individual approval.
+  const chosen=first.data.events.find(e=>e.slot==='mtt');
+  const eventId=chosen.id;
+  const format=mode=>post({action:'format',eventId,mode,bountyCents:1000});
+  await format('bounty');
+  const allocs=(await get(eventId)).data.events.find(e=>e.id===eventId).rules;
+  assert.equal(allocs.entry,5000);
+  assert.equal(allocs.rebuy,4000);
+  assert.equal(allocs.bountyOptional,true);
+  const requestId=crypto.randomUUID();
+  await post({action:'manual',eventId,requestId,player:'MTT Test Player',items:['entry','rebuy'],bountyChoices:{entry:false},cents:8000,method:'cash',checked:true});
+  const before=(await get(eventId)).data.payments.find(p=>p.source_id==='manual:'+requestId);
+  assert.equal(before.prize_cents,8000);
+  assert.equal(before.bounty_cents,0);
+  await format('standard');
+  const state=(await get(eventId)).data;
+  const standard=state.events.find(e=>e.id===eventId);
+  assert.equal(standard.rules.entry,4000);
+  assert.equal(standard.rules.rebuy,4000);
+  assert.deepEqual(state.payments.find(p=>p.id===before.id),before);
+  await post({action:'correct',eventId,id:before.id,expectedUpdatedAt:before.updated_at,requestId:crypto.randomUUID(),player:before.player,method:'cash',reason:'Corrected received amount',checked:true,allocations:[{kind:'entry',cents:5000,bountyCents:1000},{kind:'rebuy',cents:4000,bountyCents:0}]});
+  const corrected=(await get(eventId)).data.payments.find(p=>p.id===before.id);
+  assert.equal(corrected.cents,9000);
+  assert.equal(corrected.bounty_cents,1000);
+  await post({action:'delete',eventId,id:corrected.id,expectedUpdatedAt:corrected.updated_at,checked:true});
+  await format('scheduled');
+  const reset=(await get(eventId)).data.events.find(e=>e.id===eventId);
+  assert.deepEqual(reset.rules,chosen.rules);
+  assert.equal(reset.formatOverride,false);
+  console.log('PASS: MTT $40/$50 buy-ins, flat $40 rebuys, individual corrections, saved payments unaffected by format switches and scheduled-price reset.');
+ }
  { // Explicit overrides use only this disposable local database.
   const eventId=first.data.events.find(e=>e.slot==='friday').id;
   const otherId=first.data.events.find(e=>e.slot==='saturday').id,other=(await get(otherId)).data.payments;

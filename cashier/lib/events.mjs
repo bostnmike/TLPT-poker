@@ -86,23 +86,28 @@ export function receiptPaymentItems(event,payment){
  });
  return matches.length===1?matches[0]:fallback;
 }
+export const CASHIER_PRESET_BOUNTY = 1000;
+export function cashierPresetBase(event){
+ const base=event.rsvpBuyInCents??event.rules.entryPrize;
+ if(event.slot==='mtt')return base===4000?base:null;
+ return event.tables===1&&base===3000?base:null;
+}
 export function applyPaymentFormat(event,override){
  const fromRsvp=event.rsvpBountyCents!=null;
  const scheduledBounty=event.rsvpBountyCents??event.rules.bounty;
  // Older rows were intentionally ignored once RSVP became the price source.
  // Only a newly selected Cashier override can supersede those RSVP defaults.
  const explicitCashierOverride=override?.mode?.startsWith('cashier-');
- const eligible=event.tables===1&&event.slot!=='mtt'&&(event.rsvpBuyInCents??event.rules.entryPrize)===3000;
- const localOverride=explicitCashierOverride?(eligible?override:null):fromRsvp?null:override;
+ const presetBase=explicitCashierOverride?cashierPresetBase(event):null;
+ const localOverride=explicitCashierOverride?(presetBase===null?null:override):fromRsvp?null:override;
  const mode=localOverride?.mode.replace(/^cashier-/,'');
  if(localOverride&&(!['standard','bounty'].includes(mode)||!Number.isSafeInteger(localOverride.bounty_cents)||localOverride.bounty_cents<1||localOverride.bounty_cents>100000))throw Error('Invalid bounty settings');
  const bounty=localOverride?(mode==='bounty'?localOverride.bounty_cents:0):scheduledBounty;
  const entryPrize=event.rsvpBuyInCents??event.rules.entryPrize;
- const cashierPreset=explicitCashierOverride&&!!localOverride;
- const rebuyBounty=fromRsvp&&!cashierPreset&&event.rsvpBountyOnRebuy?bounty:0;
- const rules={...event.rules,entryPrize,entry:entryPrize+bounty,bounty,rebuy:(cashierPreset?3000:event.rsvpRebuyCents??event.rules.rebuy)+rebuyBounty};
- if(fromRsvp)rules.rebuyBounty=rebuyBounty;
- if(event.rsvpBountyOptional===true&&bounty>0)rules.bountyOptional=true;
+ const rebuyBounty=fromRsvp&&presetBase===null&&event.rsvpBountyOnRebuy?bounty:0;
+ const rules={...event.rules,entryPrize,entry:entryPrize+bounty,bounty,rebuy:(presetBase??event.rsvpRebuyCents??event.rules.rebuy)+rebuyBounty};
+ if(fromRsvp||presetBase!==null)rules.rebuyBounty=rebuyBounty;
+ if(bounty>0&&(event.rsvpBountyOptional===true||presetBase!==null&&event.slot==='mtt'))rules.bountyOptional=true;
  return {...event,rules,paymentFormat:bounty?'bounty':'standard',formatOverride:!!localOverride,scheduledBounty,...(localOverride?{bountyOption:localOverride.bounty_cents}:{})};
 }
 export function checkoutNote(event,kind){return `TLPT ${event.slot} ${event.date} ${kind}`;}

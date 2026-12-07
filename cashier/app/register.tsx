@@ -16,7 +16,7 @@ import type {PlayerProfile} from '@/lib/player-directory';
 import playerDirectory from '@/lib/player-directory.json';
 import {resolvePlayer,newestPayments} from '@/lib/players.mjs';
 import {registerViewKey} from '@/lib/fullscreen.mjs';
-import {reusableCheckoutUrl,itemBounty,paymentItemPrice,paymentKinds,paymentSelection,receiptPaymentItems,currentEventSlots} from '@/lib/events.mjs';
+import {CASHIER_PRESET_BOUNTY,cashierPresetBase,reusableCheckoutUrl,itemBounty,paymentItemPrice,paymentKinds,paymentSelection,receiptPaymentItems,currentEventSlots} from '@/lib/events.mjs';
 import {createPaymentSound} from '@/lib/payment-sound.mjs';
 import {PAYMENT_METHODS,paymentMethodLabel} from '@/lib/payment-methods.mjs';
 import {paymentPortion} from '@/lib/payment-portions.mjs';
@@ -37,21 +37,22 @@ function PosterLinks({event}:{event:Event}){
 }
 function PaymentFormat({event,busy,onSave}:{event:Event;busy:boolean;onSave:(event:Event,mode:string)=>Promise<void>}){
  const {entry,entryPrize,bounty,rebuy,rebuyBounty}=event.rules;
- const singleTable=event.tables===1&&event.slot!=='mtt'&&entryPrize===3000;
+ const presetBase=cashierPresetBase(event);
+ const presetRebuy=rebuy===presetBase&&!rebuyBounty;
  return <section className="payment-format" aria-label="Payment format">
   <h2>Payment format</h2>
-  {singleTable&&<div className="format-options" role="group" aria-label="Single-table payment format">
-   <button type="button" aria-pressed={bounty===0} disabled={busy} onClick={()=>onSave(event,'standard')}>
-    Buy-in only <b>$30</b>
+  {presetBase!==null&&<div className="format-options" role="group" aria-label={event.slot==='mtt'?'MTT payment format':'Single-table payment format'}>
+   <button type="button" aria-pressed={presetRebuy&&bounty===0} disabled={busy} onClick={()=>onSave(event,'standard')}>
+    Buy-in only <b>{money(presetBase)}</b>
    </button>
-   <button type="button" aria-pressed={bounty===1000} disabled={busy} onClick={()=>onSave(event,'bounty')}>
-    $30 + $10 bounty <b>$40</b>
+   <button type="button" aria-pressed={presetRebuy&&bounty===CASHIER_PRESET_BOUNTY} disabled={busy} onClick={()=>onSave(event,'bounty')}>
+    {money(presetBase)} + {money(CASHIER_PRESET_BOUNTY)} bounty <b>{money(presetBase+CASHIER_PRESET_BOUNTY)}</b>
    </button>
   </div>}
   {event.formatOverride&&<button type="button" disabled={busy} onClick={()=>onSave(event,'scheduled')}>Use Commish prices</button>}
   <p>Buy-in <b>{money(entry)}</b>{bounty>0&&<> ({money(entryPrize)} + {money(bounty)} {event.rules.bountyOptional?'optional bounty':'bounty'})</>}</p>
   <p>Rebuy <b>{money(rebuy)}</b>{!!rebuyBounty&&<> ({money(rebuy-rebuyBounty)} + {money(rebuyBounty)} {event.rules.bountyOptional?'optional bounty':'bounty'})</>}</p>
-  {singleTable&&<p className="format-note">Applies to new payments for this game. Recorded payments keep their saved amounts.</p>}
+  {presetBase!==null&&<p className="format-note">Applies to new payments for this game. Recorded payments keep their saved amounts.</p>}
   <p className="format-note">{event.formatOverride?'Cashier price override for this game.':'Using Commish prices.'} Change the default in the Commish RSVP event editor. <a href="https://tlpt-rsvp.tlpt-bostnmike.workers.dev/?commish=1&amp;activity=event" target="_blank" rel="noopener">Open Commish RSVP ↗</a></p>
   <PosterLinks event={event}/>
  </section>;
@@ -192,7 +193,7 @@ export default function Register(){
   try{
    const response=await fetch('/api/register',{
     method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({action:'format',eventId:chosen.id,mode,bountyCents:1000})
+    body:JSON.stringify({action:'format',eventId:chosen.id,mode,bountyCents:CASHIER_PRESET_BOUNTY})
    });
    const result=await response.json() as {error?:string};
    if(!response.ok)throw Error(result.error||'Could not save payment format.');
