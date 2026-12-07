@@ -3,7 +3,7 @@ import {paymentCorrectionPlan} from '@/lib/payment-corrections.mjs';
 import {processBatch} from '@/lib/process-batch';
 import {db,json,browserAuth,body} from '@/lib/api';
 import {totals} from '@/lib/receipt.mjs';
-import {paymentKinds,paymentSelection} from '@/lib/events.mjs';
+import {CASHIER_PRESET_BOUNTY,cashierPresetBase,paymentKinds,paymentSelection} from '@/lib/events.mjs';
 import {isPaymentMethod} from '@/lib/payment-methods.mjs';
 import {paymentItemAmounts} from '@/lib/payment-portions.mjs';
 import {paymentDeletionPlan} from '@/lib/deletion.mjs';
@@ -41,14 +41,14 @@ export async function POST(req:Request){const denied=browserAuth(req,true);if(de
  if(event.historyClearedAt&& !['select','forget-alias'].includes(input.action))return json({error:'History for this event has been cleared and the event is closed. Use a newly dated event for new payments.'},409);
  if(event.savedOnly&&(input.action==='manual'||input.action==='format'||(input.action==='batch'&&input.groups?.some((g:any)=>g.action==='manual'))))return json({error:'This is saved payment history, not an active game. Choose a current game to record new payments.'},409);
  if(input.action==='format'){
-  if(!['standard','bounty','scheduled'].includes(input.mode))return json({error:'Choose $30 or $30 + $10.'},400);
+  if(!['standard','bounty','scheduled'].includes(input.mode))return json({error:'Choose an available payment format.'},400);
   if(input.mode==='scheduled'){
    await db().prepare('DELETE FROM event_payment_formats WHERE event_id=?').bind(event.id).run();
   }else{
-   if(event.tables!==1||event.slot==='mtt'||event.rules.entryPrize!==3000)return json({error:'These price choices apply to single-table games with a $30 buy-in.'},400);
-   if(input.bountyCents!==1000)return json({error:'Choose $30 or $30 + $10.'},400);
+   if(cashierPresetBase(event)===null)return json({error:'These formats apply to $30 single-table and $40 MTT buy-ins.'},400);
+   if(input.bountyCents!==CASHIER_PRESET_BOUNTY)return json({error:'Choose an available payment format.'},400);
    await db().prepare('INSERT INTO event_payment_formats(event_id,mode,bounty_cents,updated_at,actor) VALUES(?,?,?,?,?) ON CONFLICT(event_id) DO UPDATE SET mode=excluded.mode,bounty_cents=excluded.bounty_cents,updated_at=excluded.updated_at,actor=excluded.actor')
-    .bind(event.id,'cashier-'+input.mode,1000,now,actor).run();
+    .bind(event.id,'cashier-'+input.mode,CASHIER_PRESET_BOUNTY,now,actor).run();
   }
   return json({ok:true,eventId:event.id});
  }

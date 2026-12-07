@@ -51,3 +51,18 @@ test('new Cashier choices override RSVP defaults while old ignored overrides sta
  assert.equal(applyPaymentFormat(scheduledPlain,{mode:'cashier-bounty',bounty_cents:1000}).rules.entry,4000);
  assert.throws(()=>applyPaymentFormat(scheduled,{mode:'cashier-bounty',bounty_cents:1000.5}));
 });
+
+test('MTT overrides replace optional rebuy bounty with a flat $40 while keeping entry bounty optional',()=>{
+ const scheduled={...base[1],rsvpBuyInCents:4000,rsvpRebuyCents:4000,rsvpBountyCents:1000,rsvpBountyOnRebuy:true,rsvpBountyOptional:true};
+ assert.equal(applyPaymentFormat(scheduled).rules.rebuy,5000);
+ const withBounty=applyPaymentFormat(scheduled,{mode:'cashier-bounty',bounty_cents:1000});
+ assert.equal(withBounty.rules.entry,5000);
+ assert.equal(withBounty.rules.bountyOptional,true);
+ assert.deepEqual(allocation(withBounty,'rebuy'),{prize:4000,bounty:0,food:0});
+ const plain=applyPaymentFormat(scheduled,{mode:'cashier-standard',bounty_cents:1000});
+ assert.equal(plain.rules.entry,4000);
+ assert.equal(plain.rules.rebuy,4000);
+ const changedBase=applyPaymentFormat({...scheduled,rsvpBuyInCents:4500},{mode:'cashier-standard',bounty_cents:1000});
+ assert.equal(changedBase.rules.entry,5500);
+ assert.equal(changedBase.formatOverride,false);
+});
