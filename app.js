@@ -311,7 +311,8 @@ const PROFILE_STAT_CONFIG = [
   { key: "survivorIndex", label: "Survivor Index", dashboardLabel: "Survivor", type: "num", icon: "🛟", dashboard: true },
   { key: "tiltIndex", label: "Composure Index", dashboardLabel: "Composure", type: "num", icon: "🧊", dashboard: true },
   
-  { key: "expectedProfit", label: "Expected Profit", type: "money", icon: "💰", dashboard: false, profitClassFromValue: true }
+  { key: "expectedProfit", label: "Expected Profit", type: "money", icon: "💰", dashboard: false, profitClassFromValue: true },
+  { key: "coffeeConsumed", label: "Caffeination", type: "text", icon: coffeeIconMarkup(), dashboard: false }
 ];
 
 const DASHBOARD_META = Object.fromEntries(
@@ -6213,7 +6214,8 @@ function renderPlayerProfile(data) {
   const featuredEditionId = playerCardFeaturedEditionId(player, data);
   const specialEdition = playerCardSpecialEdition(player, data);
 
-  const resultPlayer = window.TLPTStats?.players(data.players).find(p => p.slug === player.slug) || player;
+  const scopedPlayer = window.TLPTStats?.players(data.players).find(p => p.slug === player.slug) || player;
+  const resultPlayer = { ...scopedPlayer, coffeeConsumed: data.coffeeConsumption?.[player.slug] ?? 0 };
   const profileStats = PROFILE_STAT_CONFIG.filter(config => !config.nonzeroOnly || (Number(resultPlayer?.[config.key]) || 0) !== 0).map(config => {
     let valueClass = "";
 
