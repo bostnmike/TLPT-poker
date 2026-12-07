@@ -200,7 +200,8 @@ const PROFILE_STAT_CONFIG = [
   { key: "survivorIndex", label: "Survivor Index", dashboardLabel: "Survivor", type: "num", icon: "🛟", dashboard: true },
   { key: "tiltIndex", label: "Composure Index", dashboardLabel: "Composure", type: "num", icon: "🧊", dashboard: true },
   
-  { key: "expectedProfit", label: "Expected Profit", type: "money", icon: "💰", dashboard: false, profitClassFromValue: true }
+  { key: "expectedProfit", label: "Expected Profit", type: "money", icon: "💰", dashboard: false, profitClassFromValue: true },
+  { key: "coffeeConsumed", label: "Caffeination", type: "text", icon: coffeeIconMarkup(), dashboard: false }
 ];
 
 const DASHBOARD_META = Object.fromEntries(

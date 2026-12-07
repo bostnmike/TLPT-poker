@@ -91,6 +91,11 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
         await page.waitForFunction(count => document.querySelector('[data-stat-scope-summary]').textContent.includes(`${count} matching event`), events.length);
         assert.equal(await page.locator('[data-stat-reset]').getAttribute('aria-disabled'), 'true');
         if (file.startsWith('dashboard')) assert.equal(await page.locator('[data-stat-reset]').isVisible(), false);
+        const profileCoffee = page.locator('#player-stats .player-stat-card').filter({hasText:'Caffeination (Career)'});
+        const expectedCups = String(siteData.coffeeConsumption.providencemike ?? 0);
+        if (file.startsWith('player.html')) {
+          assert.equal(await profileCoffee.locator('.player-stat-metric').textContent(), expectedCups);
+        }
         if (file.startsWith('dashboard')) {
           for (const format of ['all','single','mtt']) for (const bounty of ['all','with','without']) {
             await choose('format', format);
@@ -153,6 +158,10 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
           await page.locator('.player-body-count-card').waitFor();
           assert.ok((await page.locator('#player-stats').innerText()).includes(`$${providenceCash.toLocaleString('en-US')}`));
           assert.equal(await page.locator('.player-dna-card').count(), 1);
+          assert.equal(await profileCoffee.locator('.player-stat-metric').textContent(), expectedCups);
+          assert.equal(await profileCoffee.locator('.coffee-icon').count(), 1);
+          await profileCoffee.focus();
+          assert.equal(await page.locator('#player-formula-display').textContent(), 'Confirmed cups served across all dated tallies.');
         }
         if (file.startsWith('form-lab')) {
           await page.locator('#fl-player-select').selectOption({ label: 'Liam O' }, { force: true });

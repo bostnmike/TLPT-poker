@@ -311,7 +311,8 @@ const PROFILE_STAT_CONFIG = [
   { key: "survivorIndex", label: "Survivor Index", dashboardLabel: "Survivor", type: "num", icon: "🛟", dashboard: true },
   { key: "tiltIndex", label: "Composure Index", dashboardLabel: "Composure", type: "num", icon: "🧊", dashboard: true },
   
-  { key: "expectedProfit", label: "Expected Profit", type: "money", icon: "💰", dashboard: false, profitClassFromValue: true }
+  { key: "expectedProfit", label: "Expected Profit", type: "money", icon: "💰", dashboard: false, profitClassFromValue: true },
+  { key: "coffeeConsumed", label: "Caffeination", type: "text", icon: coffeeIconMarkup(), dashboard: false }
 ];
 
 const DASHBOARD_META = Object.fromEntries(
@@ -6213,7 +6214,8 @@ function renderPlayerProfile(data) {
   const featuredEditionId = playerCardFeaturedEditionId(player, data);
   const specialEdition = playerCardSpecialEdition(player, data);
 
-  const resultPlayer = window.TLPTStats?.players(data.players).find(p => p.slug === player.slug) || player;
+  const scopedPlayer = window.TLPTStats?.players(data.players).find(p => p.slug === player.slug) || player;
+  const resultPlayer = { ...scopedPlayer, coffeeConsumed: data.coffeeConsumption?.[player.slug] ?? 0 };
   const profileStats = PROFILE_STAT_CONFIG.filter(config => !config.nonzeroOnly || (Number(resultPlayer?.[config.key]) || 0) !== 0).map(config => {
     let valueClass = "";
 
@@ -6315,20 +6317,24 @@ function renderPlayerProfile(data) {
 
   const formulaDisplay = container.querySelector("#player-formula-display");
   const formulaTargets = container.querySelectorAll("[data-stat-formula]");
+  const focusedFormulaTarget = () => {
+    const focused = document.activeElement;
+    return container.contains(focused) && focused.matches("[data-stat-formula]") ? focused : null;
+  };
+  const showFormula = target => {
+    const formula = target?.dataset.statFormula || "\u00A0";
+    if (formulaDisplay.textContent !== formula) formulaDisplay.textContent = formula;
+  };
 
   formulaTargets.forEach(target => {
-    const formula = target.dataset.statFormula || "";
-    const showFormula = () => {
-      if (formulaDisplay) formulaDisplay.textContent = formula || "\u00A0";
-    };
-    const clearFormula = () => {
-      if (formulaDisplay) formulaDisplay.innerHTML = "&nbsp;";
-    };
-
-    target.addEventListener("mouseenter", showFormula);
-    target.addEventListener("focusin", showFormula);
-    target.addEventListener("mouseleave", clearFormula);
-    target.addEventListener("focusout", clearFormula);
+    // Keyboard scrolling can fire mouse boundary events under a stationary cursor.
+    target.addEventListener("mouseenter", () => showFormula(focusedFormulaTarget() || target));
+    target.addEventListener("mouseleave", () => showFormula(focusedFormulaTarget()));
+    target.addEventListener("pointermove", event => {
+      if (event.pointerType !== "touch") showFormula(target);
+    });
+    target.addEventListener("focusin", () => showFormula(target));
+    target.addEventListener("focusout", () => showFormula(null));
   });
 
 initAnimatedCounters(container);
