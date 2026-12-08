@@ -2,6 +2,14 @@
   "note": "Paths relative to the TLPT Site Design workspace. Supplied production stills are copied byte-for-byte. Entries with frameSeconds identify uncropped frames extracted from approved video masters.",
   "assets": [
     {
+      "id": "architect-and-red-are-in",
+      "source": "output/video/tlpt-mtt-call-to-rsvp-2027-02-27/thumbnails/thumbnail-portrait.jpg",
+      "src": "images/norm-gallery/architect-and-red-are-in.jpg",
+      "sha256": "3047b201b1679cf76a1ed279671247ddc4e69963f1b295c0981a8e9041f556da",
+      "width": 1080,
+      "height": 1920
+    },
+    {
       "id": "the-call-up",
       "source": "output/video/tlpt-the-call-up-2026-12-04/thumbnails/The Call-Up - Portrait.jpg",
       "src": "images/norm-gallery/the-call-up.jpg",

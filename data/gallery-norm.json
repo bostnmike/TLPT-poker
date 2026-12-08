@@ -10,6 +10,16 @@
   },
   "posters": [
     {
+      "id": "architect-and-red-are-in",
+      "src": "images/norm-gallery/architect-and-red-are-in.jpg",
+      "sha256": "3047b201b1679cf76a1ed279671247ddc4e69963f1b295c0981a8e9041f556da",
+      "width": 1080,
+      "height": 1920,
+      "title": "The Architect & Red Are In | Big Trouble in Little Cary",
+      "filmHref": "media.html#architect-and-red-are-in",
+      "youtubeId": "bAMvbshaPRQ"
+    },
+    {
       "id": "the-call-up",
       "src": "images/norm-gallery/the-call-up.jpg",
       "sha256": "fea0f7d65b3ab88b54e0966473b6caf78cbd7081c5590834f80e650d51714b03",
