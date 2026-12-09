@@ -132,7 +132,7 @@ const expectedYouTubeCovers = 62;
       assert.equal(await mttRsvp.getAttribute('href'), 'https://tlpt-rsvp.tlpt-bostnmike.workers.dev/?event=mtt-pending-2026');
       assert.ok((await mttRsvp.boundingBox()).height >= 44, 'RSVP link keeps a usable touch target');
       for (const [id, youtubeId] of [
-        ['architect-and-red-are-in','bAMvbshaPRQ'],
+        ['architect-and-red-are-in','hmc7uFrUvUw'],
         ['the-call-up','LEBihEuJ4l8'],
         ['rail-birds','7_cFKjExOpQ'],
         ['donk-fish-redux','9YHUDUVFt0k'],
