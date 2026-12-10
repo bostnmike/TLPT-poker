@@ -10,6 +10,16 @@
   },
   "posters": [
     {
+      "id": "a-little-thin",
+      "src": "images/norm-gallery/a-little-thin.jpg",
+      "sha256": "389e705f320d60ca8aab8d4dc0ec1352b62dc9001516f2a8f7307a295d404e90",
+      "width": 1080,
+      "height": 1920,
+      "title": "A Little Thin",
+      "filmHref": "media.html#a-little-thin",
+      "youtubeId": "t3bxgT0eX5A"
+    },
+    {
       "id": "architect-and-red-are-in",
       "src": "images/norm-gallery/architect-and-red-are-in.jpg",
       "sha256": "1f860a837de7d321c4d6ccedb4617b4167bdc8171808e1c50d0321b8ee14ecff",

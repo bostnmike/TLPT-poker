@@ -2,6 +2,14 @@
   "note": "Paths relative to the TLPT Site Design workspace. Supplied production stills are copied byte-for-byte. Entries with frameSeconds identify uncropped frames extracted from approved video masters.",
   "assets": [
     {
+      "id": "a-little-thin",
+      "source": "output/video/tlpt-a-little-thin-2026-12-11/assets/youtube-25s-4k-review-thumbnail.jpg",
+      "src": "images/norm-gallery/a-little-thin.jpg",
+      "sha256": "389e705f320d60ca8aab8d4dc0ec1352b62dc9001516f2a8f7307a295d404e90",
+      "width": 1080,
+      "height": 1920
+    },
+    {
       "id": "architect-and-red-are-in",
       "source": "output/video/tlpt-mtt-call-to-rsvp-2027-02-27/thumbnails/rail-continuity-portrait.jpg",
       "src": "images/norm-gallery/architect-and-red-are-in.jpg",
