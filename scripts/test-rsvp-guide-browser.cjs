@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const {mockRsvpFeed} = require('./browser-rsvp-fixture.cjs');
 const assert = require('node:assert/strict');
 const base = process.argv[2] || 'http://127.0.0.1:8767';
-const expectedYouTubeCovers = 62;
+const expectedYouTubeCovers = 63;
 (async () => {
   const browser = await chromium.launch({ ...(process.env.CI ? {} : {channel:'chrome'}), headless:true });
   try {
@@ -122,16 +122,20 @@ const expectedYouTubeCovers = 62;
       await page.goto(base + '/media.html');
       await page.evaluate(() => document.fonts.ready);
       assert.equal(filmRequests.length, 0, 'Film Room videos must not download before playback');
-      assert.equal(await page.locator('.media-card').count(), 63, 'Retain the existing catalog alongside the new short');
+      assert.equal(await page.locator('.media-card').count(), 64, 'Retain the existing catalog alongside A Little Thin');
       assert.equal(await page.locator('.media-card video').count(), 0, 'No duplicate native Film Room players');
       assert.equal(await page.locator('.media-card iframe').count(), 0, 'No YouTube player loads before a click');
       assert.equal(await page.locator('.media-video-facade').count(), expectedYouTubeCovers, 'All approved YouTube covers retained');
       assert.equal(await page.locator('.media-film-description, .media-film-duration').count(),0,'Cards contain only their title and player');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
       const mttRsvp = page.locator('#architect-and-red-are-in').getByRole('link', {name:'RSVP for February 27 ↗'});
+      const weekendRsvp = page.locator('#a-little-thin').getByRole('link', {name:'RSVP App ↗'});
+      assert.equal(await weekendRsvp.getAttribute('href'), 'https://tlpt.org/rsvp-app');
+      assert.ok((await weekendRsvp.boundingBox()).height >= 44, 'RSVP App link keeps a usable touch target');
       assert.equal(await mttRsvp.getAttribute('href'), 'https://tlpt-rsvp.tlpt-bostnmike.workers.dev/?event=mtt-pending-2026');
       assert.ok((await mttRsvp.boundingBox()).height >= 44, 'RSVP link keeps a usable touch target');
       for (const [id, youtubeId] of [
+        ['a-little-thin','t3bxgT0eX5A'],
         ['architect-and-red-are-in','DbXzsgjmmP8'],
         ['the-call-up','LEBihEuJ4l8'],
         ['rail-birds','7_cFKjExOpQ'],
@@ -173,7 +177,7 @@ const expectedYouTubeCovers = 62;
         ['rsvp-roadshow','MvwsaPIq9-8'],
         ['final-boarding-call','elGvMvI4z98'],['rsvp-main-event','inTd_p7otyE'],['the-kids','AYTCCtyBTqQ'],['call-your-play','GY4uQaUwsbU'],['day-to-day','rzKNK2yiu-I'],['the-elusive-rsvp','iYLibq-VvcQ'],['rsvp-referee','sPBNdswB3Xw'],['the-games-afoot','sr4AU3WoRTA'],['bad-beat-hotline','iugKsWyLU5Y'],['weather-forecast','kFF9RmDW5sk'],['no-empty-chairs','RyPECQqsayY'],['calling-the-clock','ipI7E9GUVnQ'],['rsvp-notifications','ANC2iebFFDc'],['rsvp-commercial','I0EmodtWMV0'],['rsvp-installation','KUArnlk48KQ']]) {
         const card = page.locator('#' + id), cover = card.locator('.media-video-facade'), player = card.locator('iframe');
-        if (['architect-and-red-are-in','the-call-up','rail-birds','donk-fish-redux','membership-drive','norm-the-magnificent','date-derby','amazing-discoveries','happy-thanksgiving','the-red-zone','help-getting-better','the-camel-is-in','calendar-holdem','sports-desk-friday-no-go','going-once','the-big-board','decision-desk','out-of-office','good-will-chopping','now-serving-decaf','coffee-preorders'].includes(id)) {
+        if (['a-little-thin','architect-and-red-are-in','the-call-up','rail-birds','donk-fish-redux','membership-drive','norm-the-magnificent','date-derby','amazing-discoveries','happy-thanksgiving','the-red-zone','help-getting-better','the-camel-is-in','calendar-holdem','sports-desk-friday-no-go','going-once','the-big-board','decision-desk','out-of-office','good-will-chopping','now-serving-decaf','coffee-preorders'].includes(id)) {
           const fallback = card.getByRole('link', {name:'Watch on YouTube ↗'});
           assert.equal(await fallback.getAttribute('href'),'https://www.youtube.com/watch?v='+youtubeId);
           assert.equal(await fallback.getAttribute('target'),'_blank');
