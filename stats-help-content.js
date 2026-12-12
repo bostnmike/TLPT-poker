@@ -25,7 +25,7 @@ window.TLPTStatsGuides = {
   'player-movement': {
     portrait: 'weather',
     title: 'The Heater Meter', audio: 'media/norm-narrates/norm-heater-meter.mp3', scope: true,
-    description: 'This recording predates the scoring update. The Read-me guide has the current formulas.',
+    description: 'Older scoring; read the guide.',
     intro: 'Recent form and direction—not a replacement for the career rankings.',
     sections: [
       ['Start here', 'Choose Hot, Cold, Consistent or Volatile. The leaders and full board use your selected mode. Players need four matching appearances to qualify; the calculations use their last six matching appearances, or all available if fewer than six.'],
