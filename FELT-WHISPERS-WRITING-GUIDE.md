@@ -1,6 +1,6 @@
 # Felt Whispers — writing and publishing guide
 
-Updated October 1, 2026. These instructions supersede all earlier news-story prompts wherever section order, gallery naming, or retired sections conflict.
+Updated December 12, 2026. These instructions supersede all earlier news-story prompts wherever section order, gallery naming, or retired sections conflict.
 
 ## Permanent page layout
 
@@ -50,10 +50,16 @@ Naming: always call the shuffler **The DeckMate**, including the capitalized "Th
 - Dek: one brief hook, not an inventory of every subplot.
 - Here's the story...: usually three or four paragraphs. Establish the central hook, develop the winner/pivotal action, use the strongest supporting table storyline, and finish with a fresh ending. Each paragraph has a different purpose. Use the weekly poster first.
 - Game Spotlight: one to three central people. Use compact context pills and accurate avatar mapping; no second miniature article.
-- By the Numbers: exactly four meaningful, mostly factual items. Different dimensions of the event, not four restatements of the headline. Payout breakdown belongs here when useful.
+- By the Numbers: exactly four meaningful, mostly factual items. Different dimensions of the event, not four restatements of the headline. Payout breakdown belongs here when useful. Keep essential financial and participation bullets clear; use a coffee or other social-stat item for a sharp, player-specific payoff built from the verified detail. Preserve the roast energy in this section without forcing a joke into every accounting line.
 - Host Roast: always BostnMike/the Commissioner, never ProvidenceMike by mistake. One fresh, short closing joke, not a summary of Felt Whispers or a repeated punchline.
 
 Allocate each anecdote or punchline to one main home. Essential outcome overlap between a card and narrative is fine; repeating the same joke, payout, nickname, streak or finish across every section is not. End with the Host Roast: no TL;DR, closing checklist, bonus recap, or renamed replacement for a removed section.
+
+Before presenting a full draft, read all sections together for a final roast pass: sharpen flat observations and remove repeated setups or punchlines. Check recent features for recycled jokes; recurring themes need a fresh payoff each week.
+
+Coffee accuracy: Mike confirms Tony/ButtonMan drinks decaf. His served cups count toward coffee totals; cup share must not be presented as caffeine share. Use the confirmed drink detail as the joke's hook.
+
+Approved example from December 11: "4 coffees served: Ahmed 1, Hiro 1, ButtonMan 2. Tony drank half the coffee, both cups decaf. The league now maintains an official record of a man folding to caffeine."
 
 ## New story schema
 
