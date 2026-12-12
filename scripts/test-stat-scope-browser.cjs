@@ -90,6 +90,29 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
         assert.match(await page.locator('#stat-bounty-trigger').innerText(), /All Events/);
         await page.waitForFunction(count => document.querySelector('[data-stat-scope-summary]').textContent.includes(`${count} matching event`), events.length);
         assert.equal(await page.locator('[data-stat-reset]').getAttribute('aria-disabled'), 'true');
+        let heaterColdBaseline;
+        const heaterBoard = () => page.locator('#pm-player-grid .pm-player-card').evaluateAll(cards => cards.map(card => ({
+          name:card.querySelector('.pm-player-heading strong').textContent,
+          rank:card.querySelector('.pm-player-subhead').textContent,
+          arrow:card.querySelector('.pm-rank-badge').textContent.trim(),
+          comparison:card.querySelector('.pm-rank-badge').title,
+          metric:card.querySelector('.pm-metric-label').textContent,
+          score:card.querySelector('.pm-metric-value').textContent
+        })));
+        if (file.startsWith('player-movement')) {
+          await page.locator('#pm-player-grid .pm-player-card').first().waitFor();
+          const hot = await heaterBoard();
+          assert.ok(hot.every(row => row.metric === 'Heat Score'));
+          assert.ok(hot.every(row => /latest matching event|qualif/.test(row.comparison)));
+          await page.locator('.pm-btn[data-sort="consistent"]').click();
+          assert.ok((await heaterBoard()).every(row => row.metric === 'Steady Score'));
+          await page.locator('.pm-btn[data-sort="momentum"]').click();
+          assert.deepEqual(await heaterBoard(), hot, 'Mode switches preserve actual results movement');
+          await page.locator('.pm-btn[data-sort="cold"]').click();
+          heaterColdBaseline = await heaterBoard();
+          await page.locator('.pm-btn[data-sort="momentum"]').click();
+          assert.match(await page.locator('#pm-top-movers').innerText(), /Current tournament cash streak/);
+        }
         if (file.startsWith('dashboard')) assert.equal(await page.locator('[data-stat-reset]').isVisible(), false);
         const profileCoffee = page.locator('#player-stats .player-stat-card').filter({hasText:'Caffeination (Career)'});
         const expectedCups = String(siteData.coffeeConsumption.providencemike ?? 0);
@@ -192,6 +215,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
         if (file.startsWith('player-movement')) {
           assert.equal(await page.locator('.pm-btn[data-sort="cold"]').getAttribute('aria-pressed'), 'true');
           assert.ok(await page.locator('#pm-player-grid .pm-player-card').count() > 0);
+          assert.deepEqual(await heaterBoard(), heaterColdBaseline, 'Reset rebuilds the same prior-event baseline, without cross-scope movement');
         }
         console.log(`PASS ${width}px ${file}: filters, empty state, reset, overlay and width`);
       }
