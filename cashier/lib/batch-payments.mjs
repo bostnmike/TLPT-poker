@@ -3,7 +3,7 @@ import {paymentItemAmounts} from './payment-portions.mjs';
 import {paymentDeletionPlan} from './deletion.mjs';
 import {rememberPayerPlan,payerKey} from './venmo-aliases.mjs';
 import {resolvePlayer} from './players.mjs';
-import {isPaymentMethod} from './payment-methods.mjs';
+import {hasEmailReceipts,isPaymentMethod,paymentMethodLabel} from './payment-methods.mjs';
 export const MAX_BATCH_GROUPS=30,MAX_BATCH_PLAYERS=80;
 const idPattern=/^[\w-]{20,80}$/;
 export class BatchError extends Error {}
@@ -62,7 +62,7 @@ export function batchPlan({input,event,payments,links,players,actor,now,uuid=()=
    remember(p,group,list.map(a=>a.player));
    if(list.length===1){const a=list[0];writes.push(step('UPDATE payments SET event_id=?,player=?,kind=?,status=\'confirmed\',updated_at=?,prize_cents=?,bounty_cents=?,food_cents=?,item_cents=? WHERE id=?',event.id,a.player,a.kind,now,a.prize,a.bounty,a.food,a.itemCents,p.id));result.addedCents+=p.cents;}
    else{
-    for(const a of list){addPayment(a,'venmo',p.payer,p.received_at,'Allocated from Venmo receipt '+p.id);writes.push(step('INSERT INTO receipt_links (receipt_id,payment_id,cents) VALUES (?,?,?)',p.id,a.id,a.cents));}
+    for(const a of list){addPayment(a,p.method,p.payer,p.received_at,'Allocated from '+paymentMethodLabel(p.method)+' receipt '+p.id);writes.push(step('INSERT INTO receipt_links (receipt_id,payment_id,cents) VALUES (?,?,?)',p.id,a.id,a.cents));}
     writes.push(step('UPDATE payments SET event_id=?,status=\'linked\',updated_at=?,player=?,note=? WHERE id=?',event.id,now,list.map(a=>a.player).join(', ').slice(0,100),'Allocated to '+list.length+' players',p.id));
    }
    audit(p.id,'confirmed',{allocations:list.map(a=>({player:a.player,cents:a.cents,items:a.items}))});result.confirmedReceipts++;
@@ -73,7 +73,7 @@ export function batchPlan({input,event,payments,links,players,actor,now,uuid=()=
    for(const target of group.targets){
     if(targetIds.has(target.paymentId))fail('A recorded payment was repeated in one receipt.');targetIds.add(target.paymentId);
     const t=snapshot(target.paymentId,target.expectedUpdatedAt);
-    if(t.status!=='confirmed'||t.method!=='venmo'||!t.source_id.startsWith('manual:'))fail('Receipts can only match confirmed manual Venmo payments.');
+    if(t.status!=='confirmed'||!hasEmailReceipts(p.method)||t.method!==p.method||!t.source_id.startsWith('manual:'))fail('Match receipts to confirmed manual payments from the same provider.');
     if(!Number.isSafeInteger(target.cents)||target.cents<=0)fail('Enter a positive amount for each receipt match.');
     const amount=(allocated.get(t.id)||0)+target.cents;if(amount>remainingCoverage(t,links))fail('A recorded payment is already covered by another receipt.');allocated.set(t.id,amount);
     if(used.has('payment:'+t.id))fail('Do not change or delete a payment while matching it in the same batch.');

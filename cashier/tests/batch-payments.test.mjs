@@ -64,7 +64,7 @@ test('coverage guards reject concurrent links even if a target timestamp is unch
 test('invalid totals, stale records, duplicated sources, cash targets and over-coverage fail before writing',()=>{
  const r=payment(),m=payment({source_id:'manual:'+uid(),status:'confirmed',player:'A'});
  for(const groups of [[receiptGroup(r,'confirm',{allocations:[row('A',['food'])]})],[receiptGroup(r,'confirm',{allocations:[row('A')],expectedUpdatedAt:'stale'})],[receiptGroup(r,'ignore'),receiptGroup(r,'ignore')],[receiptGroup(r,'link',{targets:[{...target(m),cents:6000}]})],[receiptGroup(r,'link',{targets:[target(m)]}),receiptGroup(m,'void')]])assert.throws(()=>plan(groups,[r,m]),BatchError);
- assert.throws(()=>plan([receiptGroup(r,'link',{targets:[target(m)]})],[r,{...m,method:'cash'}]),/manual Venmo/);
+ assert.throws(()=>plan([receiptGroup(r,'link',{targets:[target(m)]})],[r,{...m,method:'cash'}]),/same provider/);
  assert.throws(()=>plan([receiptGroup(r,'confirm',{allocations:[row('A')]})],[{...r,event_id:'other'}]),/event/);
 });
 test('shared-receipt deletion preserves other players, suppresses re-import, and removes the final orphan',()=>{

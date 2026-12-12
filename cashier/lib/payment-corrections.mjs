@@ -24,8 +24,8 @@ export function paymentCorrectionPlan({input,event,payment,matchedCents=0,actor,
  if(payment){
   if(!['confirmed','review'].includes(payment.status)||payment.updated_at!==input.expectedUpdatedAt)throw Error('This payment changed. Reopen its latest record.');
   if(payment.event_id?payment.event_id!==event.id:!JSON.parse(payment.candidate_event_ids||'[]').includes(event.id))throw Error('This payment belongs to another event.');
-  if(payment.source_id.startsWith('gmail:')&&input.method!==payment.method)throw Error('An email receipt must remain a Venmo payment.');
-  if(matchedCents>a.cents||matchedCents>0&&input.method!=='venmo')throw Error('The corrected amount must cover its matched Venmo receipts.');
+  if(payment.source_id.startsWith('gmail:')&&input.method!==payment.method)throw Error('An email receipt must keep its payment provider.');
+  if(matchedCents>a.cents||matchedCents>0&&input.method!==payment.method)throw Error('The correction must keep the provider and cover the matched email receipts.');
  }else if(event.savedOnly)throw Error('Choose a current game to record a new payment.');
  const id=payment?.id||input.requestId,auditId='correction:'+input.requestId,sourceId='manual:'+input.requestId;
  const after={event_id:event.id,player,cents:a.cents,kind:a.kind,status:'confirmed',method:input.method,prize_cents:a.prize,bounty_cents:a.bounty,food_cents:a.food,item_cents:JSON.stringify(a.itemCents)};

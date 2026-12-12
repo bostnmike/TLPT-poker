@@ -17,19 +17,37 @@ export function classify(cents,note,event){
  return 'unknown';
 }
 export function parseReceipt(mail){
- if(!/(?:<|\s|^)[\w.+-]+@(?:[\w-]+\.)*venmo\.com>?$/i.test(String(mail.from||'')))return {rejected:'sender'};
- const auth=String(mail.authenticationResults||'');if(!/^mx\.google\.com;/i.test(auth.trim())||!/dkim=pass[^;]*header\.(?:i|d)=@?(?:[\w-]+\.)*venmo\.com(?:\s|;|$)/i.test(auth))return {rejected:'authentication'};
+ const from=String(mail.from||'');
+ const paypal=/(?:<|\s|^)service@paypal\.com>?$/i.test(from);
+ if(!paypal&&!/(?:<|\s|^)[\w.+-]+@(?:[\w-]+\.)*venmo\.com>?$/i.test(from))return {rejected:'sender'};
+ const auth=String(mail.authenticationResults||'').trim();
+ const signature=paypal?/dkim=pass[^;]*header\.(?:i|d)=@?paypal\.com(?:\s|;|$)/i:/dkim=pass[^;]*header\.(?:i|d)=@?(?:[\w-]+\.)*venmo\.com(?:\s|;|$)/i;
+ if(!/^mx\.google\.com;/i.test(auth)||!signature.test(auth))return {rejected:'authentication'};
  const at=Number(mail.internalDate);if(!Number.isFinite(at)||at<=0)return {rejected:'timestamp'};
  const subject=String(mail.subject||'').trim();
  if(/^(?:fwd?|re):/i.test(subject))return {rejected:'not-receipt'};
- // Venmo uses both subjects for authenticated incoming payments. Do not infer
- // money received from an outgoing-payment subject or the email body alone.
- const m=subject.match(/^(.{1,100}?)\s+paid you\s+\$([\d,]+\.\d{2})[.!]?$/i)||subject.match(/^(.{1,100}?)\s+paid\s+\$([\d,]+\.\d{2})\s+to your Venmo account(?:\.\s+Leave it in Venmo or transfer it to your bank account)?[.!]?$/i);if(!m)return {rejected:'not-receipt'};
- const cents=Math.round(Number(m[2].replaceAll(',',''))*100);if(!Number.isSafeInteger(cents)||cents<=0||cents>1000000)return {rejected:'amount'};
- const candidates=[String(mail.note||''),...String(mail.body||'').slice(0,30000).split(/\r?\n/).map(x=>x.trim().replace(/^Note:\s*/i,'').replace(/^['"]|['"]$/g,''))];
- const note=candidates.find(x=>/^(?:MTT|Try Again|Reload|🍕|pizza|TLPT|TLPT\s+(?:friday|saturday|sunday|mtt)\s+(?:\d{4}-\d{2}-\d{2}\s+)?(?:entry|rebuy|reload|food))$/i.test(x))||'';
+ const m=paypal?
+  subject.match(/^(.{1,100}?)\s+sent you\s+\$([\d,]+\.\d{2})\s+USD$/i):
+  subject.match(/^(.{1,100}?)\s+paid you\s+\$([\d,]+\.\d{2})[.!]?$/i)||subject.match(/^(.{1,100}?)\s+paid\s+\$([\d,]+\.\d{2})\s+to your Venmo account(?:\.\s+Leave it in Venmo or transfer it to your bank account)?[.!]?$/i);
+ if(!m)return {rejected:'not-receipt'};
+ const toCents=value=>Math.round(Number(value.replaceAll(',',''))*100);
+ const cents=toCents(m[2]);
+ if(!Number.isSafeInteger(cents)||cents<=0||cents>1000000)return {rejected:'amount'};
  if(!/^[a-zA-Z0-9_-]{5,100}$/.test(String(mail.id)))return {rejected:'id'};
- return {sourceId:`gmail:${mail.id}`,payer:m[1],cents,kind:classify(cents,note),note,receivedAt:new Date(at).toISOString()};
+ const body=String(mail.body||'').slice(0,30000);
+ let sourceId='gmail:'+mail.id,method='venmo';
+ if(paypal){
+  const blocks=body.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).join('\n');
+  if(/\b(?:payment is (?:pending|on hold)|claim (?:the|your) payment|money request|payment (?:was )?reversed)\b/i.test(blocks))return {rejected:'not-receipt'};
+  const amounts=[...blocks.matchAll(/^Amount\s*:?\s*\n?\s*\$([\d,]+\.\d{2})[\t \u00a0]+USD$/gim)];
+  const transactions=[...blocks.matchAll(/^Transaction ID\s*:?\s*\n?\s*([A-Z0-9]{17})$/gim)];
+  if(amounts.length!==1||toCents(amounts[0][1])!==cents||transactions.length!==1)return {rejected:'paypal-details'};
+  sourceId='gmail:paypal:'+transactions[0][1].toUpperCase();
+  method='paypal';
+ }
+ const candidates=[String(mail.note||''),...body.split(/\r?\n/).map(x=>x.trim().replace(/^Note:\s*/i,'').replace(/^['"]|['"]$/g,''))];
+ const note=candidates.find(x=>/^(?:MTT|Try Again|Reload|🍕|pizza|TLPT|TLPT\s+(?:friday|saturday|sunday|mtt)\s+(?:\d{4}-\d{2}-\d{2}\s+)?(?:entry|rebuy|reload|food))$/i.test(x))||'';
+ return {sourceId,method,payer:m[1],cents,kind:classify(cents,note),note,receivedAt:new Date(at).toISOString()};
 }
 export function routeReceipt(p,events){
  if(p.rejected)return p;
