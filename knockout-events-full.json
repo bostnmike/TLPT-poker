@@ -3706,5 +3706,61 @@
       "killerEntry": 1,
       "bountyAmount": 10
     }
+  ],
+  "2026-12-11": [
+    {
+      "victim": "hiro",
+      "killer": "phattedcalf",
+      "sourceVictim": "Hiro",
+      "sourceKiller": "PhattedCalf",
+      "victimEntry": 1,
+      "killerEntry": 1,
+      "bountyAmount": 10
+    },
+    {
+      "victim": "providencemike",
+      "killer": "phattedcalf",
+      "sourceVictim": "ProvidenceMike",
+      "sourceKiller": "PhattedCalf",
+      "victimEntry": 1,
+      "killerEntry": 1,
+      "bountyAmount": 10
+    },
+    {
+      "victim": "providencemike",
+      "killer": "phattedcalf",
+      "sourceVictim": "ProvidenceMike",
+      "sourceKiller": "PhattedCalf",
+      "victimEntry": 2,
+      "killerEntry": 1,
+      "bountyAmount": 10
+    },
+    {
+      "victim": "li-fo",
+      "killer": "bostnmike",
+      "sourceVictim": "ButtonMan",
+      "sourceKiller": "BostnMike",
+      "victimEntry": 1,
+      "killerEntry": 1,
+      "bountyAmount": 10
+    },
+    {
+      "victim": "ahmed",
+      "killer": "hiro",
+      "sourceVictim": "Ahmed",
+      "sourceKiller": "Hiro",
+      "victimEntry": 1,
+      "killerEntry": 2,
+      "bountyAmount": 10
+    },
+    {
+      "victim": "phattedcalf",
+      "killer": "bostnmike",
+      "sourceVictim": "PhattedCalf",
+      "sourceKiller": "BostnMike",
+      "victimEntry": 1,
+      "killerEntry": 1,
+      "bountyAmount": 10
+    }
   ]
 }

@@ -7,7 +7,7 @@
       "chris-o": 1,
       "cougar": 1,
       "griffin": 1,
-      "hiro": 6,
+      "hiro": 7,
       "li-fo": 9,
       "nasa-al": 2,
       "phattedcalf": 2,
@@ -134,7 +134,7 @@
       "liam-o": 1,
       "nasa-al": 7,
       "nitro": 1,
-      "phattedcalf": 1,
+      "phattedcalf": 2,
       "providencemike": 10,
       "red": 5,
       "the-architect": 2,
@@ -161,7 +161,7 @@
       "ahmed": 12,
       "ai-dave": 1,
       "big-tim": 1,
-      "bostnmike": 11,
+      "bostnmike": 12,
       "chris-f": 1,
       "chris-o": 4,
       "cougar": 4,
@@ -220,7 +220,7 @@
     "phattedcalf": {
       "ahmed": 1,
       "ai-dave": 1,
-      "bostnmike": 4,
+      "bostnmike": 5,
       "chris-o": 2,
       "cougar": 2,
       "hiro": 2,
@@ -249,6 +249,7 @@
       "li-fo": 5,
       "nasa-al": 1,
       "nitro": 1,
+      "phattedcalf": 2,
       "red": 3,
       "the-architect": 1,
       "tim-s": 1,
@@ -380,10 +381,10 @@
       "hiro": 10,
       "jeff-t": 1,
       "kishan": 1,
-      "li-fo": 11,
+      "li-fo": 12,
       "nasa-al": 3,
       "nitro": 3,
-      "phattedcalf": 4,
+      "phattedcalf": 5,
       "providencemike": 10,
       "red": 4,
       "rob-f": 1,
@@ -462,7 +463,7 @@
       "nitro": 1
     },
     "hiro": {
-      "ahmed": 6,
+      "ahmed": 7,
       "ai-dave": 6,
       "bostnmike": 3,
       "brad-r": 1,
@@ -552,10 +553,11 @@
     "phattedcalf": {
       "ahmed": 2,
       "ai-dave": 1,
-      "hiro": 1,
+      "hiro": 2,
       "li-fo": 1,
       "nasa-al": 1,
       "pittsburghbill": 1,
+      "providencemike": 2,
       "red": 1,
       "rob-f": 1
     },
@@ -700,7 +702,8 @@
     "2026-11-14",
     "2026-11-21",
     "2026-12-04",
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-11"
   ],
   "bounties": {
     "claims": [
@@ -1221,6 +1224,54 @@
         "amount": 10,
         "victimEntry": 1,
         "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-11",
+        "killer": "phattedcalf",
+        "victim": "hiro",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-11",
+        "killer": "phattedcalf",
+        "victim": "providencemike",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-11",
+        "killer": "phattedcalf",
+        "victim": "providencemike",
+        "amount": 10,
+        "victimEntry": 2,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-11",
+        "killer": "bostnmike",
+        "victim": "li-fo",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-11",
+        "killer": "hiro",
+        "victim": "ahmed",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 2
+      },
+      {
+        "eventId": "2026-12-11",
+        "killer": "bostnmike",
+        "victim": "phattedcalf",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
       }
     ],
     "eventsProcessed": [
@@ -1230,7 +1281,8 @@
       "2026-11-14",
       "2026-11-21",
       "2026-12-04",
-      "2026-12-05"
+      "2026-12-05",
+      "2026-12-11"
     ]
   }
 }

@@ -1,0 +1,52 @@
+01:56:23 pm 12/11/2026: Ahmed bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+01:56:23 pm 12/11/2026: Bostnmike bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+01:56:23 pm 12/11/2026: ButtonMan bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+01:56:23 pm 12/11/2026: Hiro bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+01:56:23 pm 12/11/2026: Phattedcalf bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+01:56:23 pm 12/11/2026: Providencemike bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+08:13:09 pm 12/11/2026: Featured, Seat 1: Providencemike
+08:13:09 pm 12/11/2026: Tournament started
+08:13:09 pm 12/11/2026: Featured, Seat 2: ButtonMan
+08:13:09 pm 12/11/2026: Featured, Seat 4: Hiro
+08:13:09 pm 12/11/2026: Featured, Seat 5: Bostnmike
+08:13:09 pm 12/11/2026: Featured, Seat 6: Phattedcalf
+08:13:09 pm 12/11/2026: Featured, Seat 8: Ahmed
+08:30:09 pm 12/11/2026: End of round 1
+08:30:13 pm 12/11/2026: Start of round 2
+08:47:13 pm 12/11/2026: End of round 2
+08:47:17 pm 12/11/2026: Start of round 3
+09:04:17 pm 12/11/2026: End of round 3
+09:04:21 pm 12/11/2026: Start of round 4
+09:21:21 pm 12/11/2026: End of round 4
+09:21:25 pm 12/11/2026: Start of break 1
+09:31:25 pm 12/11/2026: End of break 1
+09:31:29 pm 12/11/2026: Start of round 5
+09:47:48 pm 12/11/2026: ButtonMan rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Profile: TLPT FINAL REBUY)
+09:48:29 pm 12/11/2026: End of round 5
+09:48:33 pm 12/11/2026: Start of round 6
+10:05:33 pm 12/11/2026: End of round 6
+10:05:37 pm 12/11/2026: Start of round 7
+10:17:13 pm 12/11/2026: Hiro busted out of the tournament (Featured, Seat 4) by Phattedcalf (Featured, Seat 6)
+10:17:17 pm 12/11/2026: Hiro rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL REBUY)
+10:24:08 pm 12/11/2026: End of round 7
+10:24:12 pm 12/11/2026: Start of break 2
+10:27:54 pm 12/11/2026: Providencemike busted out of the tournament (Featured, Seat 1) by Phattedcalf (Featured, Seat 6)
+10:28:11 pm 12/11/2026: Providencemike rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL REBUY)
+10:29:54 pm 12/11/2026: Ahmed rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Profile: TLPT FINAL REBUY)
+10:40:56 pm 12/11/2026: User initiated next round
+10:40:56 pm 12/11/2026: Start of round 8
+10:56:58 pm 12/11/2026: Providencemike busted out of the tournament (Featured, Seat 1) by Phattedcalf (Featured, Seat 6)
+10:59:16 pm 12/11/2026: ButtonMan busted out of the tournament (Featured, Seat 2) by Bostnmike (Featured, Seat 5)
+11:01:48 pm 12/11/2026: End of round 8
+11:01:52 pm 12/11/2026: Start of round 9
+11:14:24 pm 12/11/2026: Ahmed busted out of the tournament (Featured, Seat 8) by Hiro (Featured, Seat 4)
+11:21:52 pm 12/11/2026: End of round 9
+11:21:56 pm 12/11/2026: Start of round 10
+11:44:40 pm 12/11/2026: End of round 10
+11:44:44 pm 12/11/2026: Start of break 3
+11:49:53 pm 12/11/2026: User initiated next round
+11:49:53 pm 12/11/2026: Start of round 11
+11:55:46 pm 12/11/2026: Phattedcalf busted out of the tournament (Featured, Seat 6) by Bostnmike (Featured, Seat 5)
+12:02:02 am 12/12/2026: Bostnmike chopped for 1st place
+12:02:02 am 12/12/2026: Hiro chopped for 1st place
+12:02:02 am 12/12/2026: Tournament ended
