@@ -2,9 +2,9 @@
 
 document.addEventListener("DOMContentLoaded", async () => {
   const PAGE_SIZE = 24;
-  const DATA_URL = "data/voice-of-god.json?v=38fd514a2acd8806";
+  const DATA_URL = "data/voice-of-god.json?v=8c62d6db24b556ab";
   const PLAYER_DATA_URL = "data/player-metadata.json?v=20260907-1";
-  const CORRECTIONS_URL = "data/voice-of-god-corrections.json?v=20260909-13";
+  const CORRECTIONS_URL = "data/voice-of-god-corrections.json?v=e94eb1090bc56127";
 
   const audio = document.querySelector("#vog-audio");
   const currentTitle = document.querySelector("#vog-now-playing-title");
