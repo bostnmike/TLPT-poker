@@ -79,6 +79,7 @@
     "node scripts/marchand-media-host.mjs": 1
   },
   "requiredQualityGates": [
+    "node scripts/test-heater-meter.mjs",
     "scripts/build-site-assets.py --check",
     "scripts/test-source-bundles.py",
     "scripts/build-site-shell.py --check",

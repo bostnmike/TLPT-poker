@@ -100,8 +100,17 @@ Streak Tracker replays only matching appearances; skipped or excluded events
 neither break nor extend a filtered streak. Only tournament cashes count, not
 bounty returns. Keep the minimum two matching appearances and two-event runs.
 Heater Meter filters before its six-appearance window and retains its minimum
-four matching appearances. Reset ranking-comparison state between scopes; filter
-changes must not look like new career movement. Keep descriptive empty states
+four matching appearances. Hot uses recency-weighted Form Score plus five points
+per consecutive tournament cash, capped at six cashes; Cold reverses that score.
+Consistent subtracts weighted standard deviation of event scores from their
+weighted mean, using the same score units and weights. Bounty-only returns do
+not extend a cash streak. Volatile retains finish-depth standard deviation.
+Each mode compares its current ranks with its own ranks before the latest
+matching completed event, rebuilding both snapshots under the same filters.
+Never compare ranks across modes or scopes, or use browser interaction order as
+a results baseline. Newly qualified players have a New marker; an absent prior
+qualifying board has a dash. `scripts/test-heater-meter.mjs` locks these semantics.
+Keep descriptive empty states
 for samples below these thresholds, and preserve all career recognition.
 
 After the build, run:
