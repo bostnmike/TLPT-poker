@@ -2,7 +2,7 @@
 
 document.addEventListener("DOMContentLoaded", async () => {
   const PAGE_SIZE = 24;
-  const DATA_URL = "data/voice-of-god.json?v=20260909-13";
+  const DATA_URL = "data/voice-of-god.json?v=38fd514a2acd8806";
   const PLAYER_DATA_URL = "data/player-metadata.json?v=20260907-1";
   const CORRECTIONS_URL = "data/voice-of-god-corrections.json?v=20260909-13";
 

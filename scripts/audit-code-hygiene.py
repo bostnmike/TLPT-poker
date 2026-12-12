@@ -3312,16 +3312,16 @@ def main() -> int:
                 else:
                     clips = archive.get("clips", [])
                     clip_ids = [clip.get("id") for clip in clips]
-                    if archive.get("activeClipCount") != 850 or len(clips) != 850:
-                        parser.errors.append("Voice of God must publish exactly 850 active clips")
+                    if archive.get("activeClipCount") != 1000 or len(clips) != 1000:
+                        parser.errors.append("Voice of God must publish exactly 1000 active clips")
                     if archive.get("ignoredClipIds") != []:
                         parser.errors.append("Voice of God must not have reserved clip IDs")
                     if len(clip_ids) != len(set(clip_ids)):
                         parser.errors.append("Voice of God clip IDs must be unique")
-                    expected_clip_ids = [f"{number:03d}" for number in range(1, 851)]
+                    expected_clip_ids = [f"{number:03d}" for number in range(1, 1001)]
                     if clip_ids != expected_clip_ids:
                         parser.errors.append(
-                            "Voice of God clip IDs must cover the complete 001-850 sequence"
+                            "Voice of God clip IDs must cover the complete 001-1000 sequence"
                         )
                     required_fields = {
                         "id",
@@ -3543,11 +3543,26 @@ def main() -> int:
                         parser.errors.append(
                             "Voice of God clip 818 must retain its approved league-wide transcript"
                         )
+                    def balanced_dialogue(line):
+                        # Contractions, possessives and the elision ’em are not closing quotes.
+                        line = re.sub(r"(?<=\w)’(?=\w)|(?<!\w)’(?=em\b)", "'", line)
+                        for opening, closing in (("‘", "’"), ("“", "”")):
+                            depth = 0
+                            for char in line:
+                                if char == opening:
+                                    depth += 1
+                                elif char == closing:
+                                    depth -= 1
+                                    if depth < 0:
+                                        return False
+                            if depth:
+                                return False
+                        return True
+
                     unbalanced_dialogue = [
                         str(clip.get("id", "?"))
                         for clip in clips
-                        if str(clip.get("transcript", "")).count("‘")
-                        != str(clip.get("transcript", "")).count("’")
+                        if not balanced_dialogue(str(clip.get("transcript", "")))
                     ]
                     if unbalanced_dialogue:
                         parser.errors.append(

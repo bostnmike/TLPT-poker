@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-27T15:49:09Z",
+  "generatedAt": "2026-12-12T20:42:46Z",
   "archiveStatus": "transcribed_normalized_ready_for_page_build",
-  "activeClipCount": 850,
+  "activeClipCount": 1000,
   "ignoredClipIds": [],
   "clips": [
     {
@@ -19176,6 +19176,4009 @@
         "land"
       ],
       "duration": 6.034
+    },
+    {
+      "id": "851",
+      "filename": "851.mp3",
+      "transcript": "BostnMike beat Nitro’s king-ten with king-five. That’s like coming home early and finding the guy across the street wearing your bathrobe.",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "nitro"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "Nitro"
+      ],
+      "category": "roast",
+      "keywords": [
+        "bostnmike",
+        "bathrobe",
+        "finding",
+        "wearing",
+        "coming",
+        "across",
+        "street",
+        "nitro"
+      ],
+      "file": "audio/voice-of-god/851.mp3",
+      "duration": 8.438
+    },
+    {
+      "id": "852",
+      "filename": "852.mp3",
+      "transcript": "Tony knocked Hiro out twice that night. Thanks to the speed of Hiro’s rebuys, they enjoyed a combined seven seconds of peace and quiet from each other.",
+      "canonicalPlayersMentioned": [
+        "li-fo",
+        "hiro"
+      ],
+      "aliasesDetected": [
+        "Tony",
+        "Hiro"
+      ],
+      "category": "roast",
+      "keywords": [
+        "combined",
+        "knocked",
+        "enjoyed",
+        "seconds",
+        "thanks",
+        "rebuys",
+        "twice",
+        "night"
+      ],
+      "file": "audio/voice-of-god/852.mp3",
+      "duration": 9.247
+    },
+    {
+      "id": "853",
+      "filename": "853.mp3",
+      "transcript": "Ahmed says the DeckMate’s in video poker mode. Vish, if it asks which cards you’d like to keep, “the other guy’s” isn’t an option.",
+      "canonicalPlayersMentioned": [
+        "ahmed",
+        "deckmate",
+        "vish"
+      ],
+      "aliasesDetected": [
+        "Ahmed",
+        "DeckMate",
+        "Vish"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "option",
+        "ahmed",
+        "video",
+        "poker",
+        "which",
+        "cards",
+        "other"
+      ],
+      "file": "audio/voice-of-god/853.mp3",
+      "duration": 8.751
+    },
+    {
+      "id": "854",
+      "filename": "854.mp3",
+      "transcript": "Cougar busted Chris F, who bought back in four seconds later. By closing time Cougar had to give him half of first just to get him to leave.",
+      "canonicalPlayersMentioned": [
+        "cougar",
+        "chris-f"
+      ],
+      "aliasesDetected": [
+        "Cougar",
+        "Chris F"
+      ],
+      "category": "roast",
+      "keywords": [
+        "seconds",
+        "closing",
+        "cougar",
+        "busted",
+        "bought",
+        "chris",
+        "later",
+        "leave"
+      ],
+      "file": "audio/voice-of-god/854.mp3",
+      "duration": 8.986
+    },
+    {
+      "id": "855",
+      "filename": "855.mp3",
+      "transcript": "Nat did the heavy lifting and Chris O got his only knockout on the last hand. When I help friends move, I get there just in time to carry the lamp.",
+      "canonicalPlayersMentioned": [
+        "phattedcalf",
+        "chris-o"
+      ],
+      "aliasesDetected": [
+        "Nat",
+        "Chris O"
+      ],
+      "category": "roast",
+      "keywords": [
+        "knockout",
+        "lifting",
+        "friends",
+        "heavy",
+        "chris",
+        "carry",
+        "only",
+        "last"
+      ],
+      "file": "audio/voice-of-god/855.mp3",
+      "duration": 9.482
+    },
+    {
+      "id": "856",
+      "filename": "856.mp3",
+      "transcript": "The Yellow Chip’s chop calculator assumes equal playing ability. BostnMike, you built an entire website to convince Hiro that isn’t true.",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "hiro"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "Hiro"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "tlpt website",
+        "calculator",
+        "bostnmike",
+        "convince",
+        "assumes",
+        "playing",
+        "ability"
+      ],
+      "file": "audio/voice-of-god/856.mp3",
+      "duration": 8.986
+    },
+    {
+      "id": "857",
+      "filename": "857.mp3",
+      "transcript": "Ahmed announced that two pair beats no pair. Somewhere, A.I. Dave is holding a straight and hoping like hell Ahmed bets the rent.",
+      "canonicalPlayersMentioned": [
+        "ahmed",
+        "ai-dave"
+      ],
+      "aliasesDetected": [
+        "Ahmed",
+        "A.I. Dave"
+      ],
+      "category": "roast",
+      "keywords": [
+        "announced",
+        "somewhere",
+        "straight",
+        "holding",
+        "hoping",
+        "ahmed",
+        "beats",
+        "pair"
+      ],
+      "file": "audio/voice-of-god/857.mp3",
+      "duration": 8.438
+    },
+    {
+      "id": "858",
+      "filename": "858.mp3",
+      "transcript": "Red bought back in nine seconds after BostnMike busted him. You can barely get to the oat milk on the Yellow Chip in nine seconds.",
+      "canonicalPlayersMentioned": [
+        "red",
+        "bostnmike"
+      ],
+      "aliasesDetected": [
+        "Red",
+        "BostnMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "bostnmike",
+        "seconds",
+        "bought",
+        "busted",
+        "barely",
+        "yellow",
+        "after"
+      ],
+      "file": "audio/voice-of-god/858.mp3",
+      "duration": 7.889
+    },
+    {
+      "id": "859",
+      "filename": "859.mp3",
+      "transcript": "Tony and Hiro knocked out Piercen three times apiece. I’ve seen two guys chop a tournament, but I’ve never seen ’em chop a third guy.",
+      "canonicalPlayersMentioned": [
+        "li-fo",
+        "hiro",
+        "p"
+      ],
+      "aliasesDetected": [
+        "Tony",
+        "Hiro",
+        "Piercen"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tournament",
+        "knocked",
+        "piercen",
+        "apiece",
+        "three",
+        "times",
+        "never",
+        "third"
+      ],
+      "file": "audio/voice-of-god/859.mp3",
+      "duration": 8.281
+    },
+    {
+      "id": "860",
+      "filename": "860.mp3",
+      "transcript": "Chris O knocked Billy out just before Christmas and again right after. Who the hell draws the same guy twice for Secret Santa?",
+      "canonicalPlayersMentioned": [
+        "chris-o",
+        "the-architect"
+      ],
+      "aliasesDetected": [
+        "Chris O",
+        "Billy"
+      ],
+      "category": "roast",
+      "keywords": [
+        "christmas",
+        "knocked",
+        "secret",
+        "chris",
+        "billy",
+        "again",
+        "right",
+        "after"
+      ],
+      "file": "audio/voice-of-god/860.mp3",
+      "duration": 7.889
+    },
+    {
+      "id": "861",
+      "filename": "861.mp3",
+      "transcript": "Ahmed gave us “Bubble or Double,” and A.I. Dave took him out. I admire Dave for letting Ahmed write his own multiple-choice question.",
+      "canonicalPlayersMentioned": [
+        "ahmed",
+        "ai-dave"
+      ],
+      "aliasesDetected": [
+        "Ahmed",
+        "A.I. Dave"
+      ],
+      "category": "roast",
+      "keywords": [
+        "multiple",
+        "question",
+        "letting",
+        "bubble",
+        "double",
+        "admire",
+        "choice",
+        "ahmed"
+      ],
+      "file": "audio/voice-of-god/861.mp3",
+      "duration": 8.516
+    },
+    {
+      "id": "862",
+      "filename": "862.mp3",
+      "transcript": "I’d ask Jeff T if the new felt plays faster. He’s the only one who could tell you how far a pair of fives used to slide past Vish.",
+      "canonicalPlayersMentioned": [
+        "jeff-t",
+        "vish"
+      ],
+      "aliasesDetected": [
+        "Jeff T",
+        "Vish"
+      ],
+      "category": "roast",
+      "keywords": [
+        "faster",
+        "plays",
+        "could",
+        "fives",
+        "slide",
+        "jeff",
+        "felt",
+        "only"
+      ],
+      "file": "audio/voice-of-god/862.mp3",
+      "duration": 8.438
+    },
+    {
+      "id": "863",
+      "filename": "863.mp3",
+      "transcript": "The Yellow Chip asks, “How many egos are left?” You can see the problem if Cougar’s heads-up with BostnMike and the machine only goes to five.",
+      "canonicalPlayersMentioned": [
+        "cougar",
+        "bostnmike"
+      ],
+      "aliasesDetected": [
+        "Cougar",
+        "BostnMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "bostnmike",
+        "problem",
+        "machine",
+        "yellow",
+        "cougar",
+        "heads",
+        "chip"
+      ],
+      "file": "audio/voice-of-god/863.mp3",
+      "duration": 9.404
+    },
+    {
+      "id": "864",
+      "filename": "864.mp3",
+      "transcript": "Griffin went through ProvidenceMike and Tony both times he won in May. Boys, have you tried dropping off a check at his house and going someplace nice together?",
+      "canonicalPlayersMentioned": [
+        "griffin",
+        "providencemike",
+        "li-fo"
+      ],
+      "aliasesDetected": [
+        "Griffin",
+        "ProvidenceMike",
+        "Tony"
+      ],
+      "category": "roast",
+      "keywords": [
+        "providencemike",
+        "someplace",
+        "dropping",
+        "together",
+        "griffin",
+        "through",
+        "times",
+        "tried"
+      ],
+      "file": "audio/voice-of-god/864.mp3",
+      "duration": 9.247
+    },
+    {
+      "id": "865",
+      "filename": "865.mp3",
+      "transcript": "Red and Hiro each knocked BostnMike out, but Kishan actually got him to stay out. What’d you do, Kishan, change the locks?",
+      "canonicalPlayersMentioned": [
+        "red",
+        "hiro",
+        "bostnmike",
+        "kishan"
+      ],
+      "aliasesDetected": [
+        "Red",
+        "Hiro",
+        "BostnMike",
+        "Kishan"
+      ],
+      "category": "roast",
+      "keywords": [
+        "bostnmike",
+        "actually",
+        "knocked",
+        "kishan",
+        "change",
+        "locks",
+        "hiro",
+        "each"
+      ],
+      "file": "audio/voice-of-god/865.mp3",
+      "duration": 8.202
+    },
+    {
+      "id": "866",
+      "filename": "866.mp3",
+      "transcript": "Ahmed brought wings and samosas, then NASA Al ended his five-game cash streak. Ahmed, leave one tray in the car so they’ve got a reason to keep you.",
+      "canonicalPlayersMentioned": [
+        "ahmed",
+        "nasa-al"
+      ],
+      "aliasesDetected": [
+        "Ahmed",
+        "NASA Al"
+      ],
+      "category": "roast",
+      "keywords": [
+        "brought",
+        "samosas",
+        "streak",
+        "reason",
+        "ahmed",
+        "wings",
+        "ended",
+        "leave"
+      ],
+      "file": "audio/voice-of-god/866.mp3",
+      "duration": 9.718
+    },
+    {
+      "id": "867",
+      "filename": "867.mp3",
+      "transcript": "In the website’s Form Lab, Vish and Nat both went down sixty bucks the same Saturday. I hope at least one of you got the other one to chip in for gas.",
+      "canonicalPlayersMentioned": [
+        "vish",
+        "phattedcalf"
+      ],
+      "aliasesDetected": [
+        "Vish",
+        "Nat"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "saturday",
+        "website",
+        "sixty",
+        "bucks",
+        "least",
+        "other",
+        "form"
+      ],
+      "file": "audio/voice-of-god/867.mp3",
+      "duration": 9.326
+    },
+    {
+      "id": "868",
+      "filename": "868.mp3",
+      "transcript": "BostnMike lost three races and ButtonMan put him on the bubble. Mike, as a divorced man, trust me, quit telling people how much equity you had.",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "li-fo"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "ButtonMan"
+      ],
+      "category": "roast",
+      "keywords": [
+        "bostnmike",
+        "buttonman",
+        "divorced",
+        "telling",
+        "bubble",
+        "people",
+        "equity",
+        "three"
+      ],
+      "file": "audio/voice-of-god/868.mp3",
+      "duration": 9.718
+    },
+    {
+      "id": "869",
+      "filename": "869.mp3",
+      "transcript": "A.I. Dave credited the coffee for two triple-ups. Hiro got him twice, so before I order, I’d like to know what the hell Hiro put in his.",
+      "canonicalPlayersMentioned": [
+        "ai-dave",
+        "hiro"
+      ],
+      "aliasesDetected": [
+        "A.I. Dave",
+        "Hiro"
+      ],
+      "category": "roast",
+      "keywords": [
+        "credited",
+        "coffee",
+        "triple",
+        "twice",
+        "order",
+        "dave",
+        "hiro",
+        "like"
+      ],
+      "file": "audio/voice-of-god/869.mp3",
+      "duration": 8.908
+    },
+    {
+      "id": "870",
+      "filename": "870.mp3",
+      "transcript": "Cougar cashed in a bounty game without knocking anybody out. I like his approach to a potluck, let Ahmed make the samosas and tell everybody you brought the ice.",
+      "canonicalPlayersMentioned": [
+        "cougar",
+        "ahmed"
+      ],
+      "aliasesDetected": [
+        "Cougar",
+        "Ahmed"
+      ],
+      "category": "roast",
+      "keywords": [
+        "everybody",
+        "knocking",
+        "approach",
+        "without",
+        "anybody",
+        "potluck",
+        "samosas",
+        "brought"
+      ],
+      "file": "audio/voice-of-god/870.mp3",
+      "duration": 9.796
+    },
+    {
+      "id": "871",
+      "filename": "871.mp3",
+      "transcript": "ProvidenceMike flopped a flush against BostnMike’s queens. Getting there on the flop must be awful for a man who enjoys the chase that much.",
+      "canonicalPlayersMentioned": [
+        "providencemike",
+        "bostnmike"
+      ],
+      "aliasesDetected": [
+        "ProvidenceMike",
+        "BostnMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "providencemike",
+        "bostnmike",
+        "flopped",
+        "against",
+        "getting",
+        "queens",
+        "enjoys",
+        "flush"
+      ],
+      "file": "audio/voice-of-god/871.mp3",
+      "duration": 8.829
+    },
+    {
+      "id": "872",
+      "filename": "872.mp3",
+      "transcript": "Red knocked PittsburghBill out and won, then Tony knocked PittsburghBill out and chopped. I’d slip Bill twenty bucks to sit on my right.",
+      "canonicalPlayersMentioned": [
+        "red",
+        "pittsburghbill",
+        "li-fo"
+      ],
+      "aliasesDetected": [
+        "Red",
+        "PittsburghBill",
+        "Tony"
+      ],
+      "category": "roast",
+      "keywords": [
+        "pittsburghbill",
+        "knocked",
+        "chopped",
+        "twenty",
+        "bucks",
+        "right",
+        "tony",
+        "slip"
+      ],
+      "file": "audio/voice-of-god/872.mp3",
+      "duration": 8.281
+    },
+    {
+      "id": "873",
+      "filename": "873.mp3",
+      "transcript": "I’m touched that Vish and NASA Al spent the first few minutes of Valentine’s Day together. I just wish Al had made Vish buy him dinner first.",
+      "canonicalPlayersMentioned": [
+        "vish",
+        "nasa-al"
+      ],
+      "aliasesDetected": [
+        "Vish",
+        "NASA Al"
+      ],
+      "category": "roast",
+      "keywords": [
+        "valentine",
+        "together",
+        "touched",
+        "minutes",
+        "dinner",
+        "spent",
+        "vish",
+        "nasa"
+      ],
+      "file": "audio/voice-of-god/873.mp3",
+      "duration": 8.594
+    },
+    {
+      "id": "874",
+      "filename": "874.mp3",
+      "transcript": "Hiro bubbled Billy less than three minutes after A.I. Dave went out. Next time, Billy, walk Dave to his car, help him with his seat belt, check the oil.",
+      "canonicalPlayersMentioned": [
+        "hiro",
+        "the-architect",
+        "ai-dave"
+      ],
+      "aliasesDetected": [
+        "Hiro",
+        "Billy",
+        "A.I. Dave"
+      ],
+      "category": "roast",
+      "keywords": [
+        "bubbled",
+        "minutes",
+        "billy",
+        "three",
+        "after",
+        "check",
+        "hiro",
+        "less"
+      ],
+      "file": "audio/voice-of-god/874.mp3",
+      "duration": 9.404
+    },
+    {
+      "id": "875",
+      "filename": "875.mp3",
+      "transcript": "Wild Bill, I’ll bet you a hundred BostnMike can’t holler “Cougar, your oat milk macchiato’s ready” without giggling. Hand me the Yellow Chip.",
+      "canonicalPlayersMentioned": [
+        "wild-bill",
+        "bostnmike",
+        "cougar"
+      ],
+      "aliasesDetected": [
+        "Wild Bill",
+        "BostnMike",
+        "Cougar"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "bostnmike",
+        "macchiato",
+        "giggling",
+        "hundred",
+        "without",
+        "holler",
+        "cougar"
+      ],
+      "file": "audio/voice-of-god/875.mp3",
+      "duration": 8.986
+    },
+    {
+      "id": "876",
+      "filename": "876.mp3",
+      "transcript": "Ahmed put his phone away and got twice as distracted. Tony, I think we’ve been underestimating the appeal of a poker table with a mute button.",
+      "canonicalPlayersMentioned": [
+        "ahmed",
+        "li-fo"
+      ],
+      "aliasesDetected": [
+        "Ahmed",
+        "Tony"
+      ],
+      "category": "roast",
+      "keywords": [
+        "underestimating",
+        "distracted",
+        "appeal",
+        "button",
+        "ahmed",
+        "phone",
+        "twice",
+        "think"
+      ],
+      "file": "audio/voice-of-god/876.mp3",
+      "duration": 8.673
+    },
+    {
+      "id": "877",
+      "filename": "877.mp3",
+      "transcript": "Nat took both of ProvidenceMike’s stacks in under half an hour. If I’m Vish, I’m going to Nat for lessons on how to get a man to pick up the same check twice.",
+      "canonicalPlayersMentioned": [
+        "phattedcalf",
+        "providencemike",
+        "vish"
+      ],
+      "aliasesDetected": [
+        "Nat",
+        "ProvidenceMike",
+        "Vish"
+      ],
+      "category": "roast",
+      "keywords": [
+        "providencemike",
+        "lessons",
+        "stacks",
+        "under",
+        "going",
+        "check",
+        "twice",
+        "took"
+      ],
+      "file": "audio/voice-of-god/877.mp3",
+      "duration": 9.874
+    },
+    {
+      "id": "878",
+      "filename": "878.mp3",
+      "transcript": "Alex C dispatched BostnMike at eleven forty-three and Red at eleven fifty-five. Did he have to get the car back to the airport by midnight?",
+      "canonicalPlayersMentioned": [
+        "alex-c",
+        "bostnmike",
+        "red"
+      ],
+      "aliasesDetected": [
+        "Alex C",
+        "BostnMike",
+        "Red"
+      ],
+      "category": "roast",
+      "keywords": [
+        "dispatched",
+        "bostnmike",
+        "midnight",
+        "airport",
+        "eleven",
+        "forty",
+        "three",
+        "fifty"
+      ],
+      "file": "audio/voice-of-god/878.mp3",
+      "duration": 9.326
+    },
+    {
+      "id": "879",
+      "filename": "879.mp3",
+      "transcript": "Hiro, try a decaf latte on the Yellow Chip, then add two shots of espresso. I want to see A.I. Dave get a read on a guy who check-raises his own coffee.",
+      "canonicalPlayersMentioned": [
+        "hiro",
+        "ai-dave"
+      ],
+      "aliasesDetected": [
+        "Hiro",
+        "A.I. Dave"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "espresso",
+        "yellow",
+        "raises",
+        "coffee",
+        "decaf",
+        "latte",
+        "shots"
+      ],
+      "file": "audio/voice-of-god/879.mp3",
+      "duration": 9.718
+    },
+    {
+      "id": "880",
+      "filename": "880.mp3",
+      "transcript": "Cougar, Tony and Ahmed each knocked NASA Al out the same night. At that point I’d leave the name tag on till I was sure I’d met everybody.",
+      "canonicalPlayersMentioned": [
+        "cougar",
+        "li-fo",
+        "ahmed",
+        "nasa-al"
+      ],
+      "aliasesDetected": [
+        "Cougar",
+        "Tony",
+        "Ahmed",
+        "NASA Al"
+      ],
+      "category": "roast",
+      "keywords": [
+        "everybody",
+        "knocked",
+        "cougar",
+        "ahmed",
+        "night",
+        "point",
+        "leave",
+        "tony"
+      ],
+      "file": "audio/voice-of-god/880.mp3",
+      "duration": 8.751
+    },
+    {
+      "id": "881",
+      "filename": "881.mp3",
+      "transcript": "BostnMike figured Billy’s winnings should count toward his own cash streak. My first wife had a remarkably similar understanding of whose money was whose.",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "the-architect"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "Billy"
+      ],
+      "category": "roast",
+      "keywords": [
+        "understanding",
+        "remarkably",
+        "bostnmike",
+        "winnings",
+        "figured",
+        "similar",
+        "should",
+        "toward"
+      ],
+      "file": "audio/voice-of-god/881.mp3",
+      "duration": 9.326
+    },
+    {
+      "id": "882",
+      "filename": "882.mp3",
+      "transcript": "Five sets of quads in one night and the DeckMate’s still welcome. Griffin wins twice and suddenly Jeff T wants to know who gave the kid the address.",
+      "canonicalPlayersMentioned": [
+        "deckmate",
+        "griffin",
+        "jeff-t"
+      ],
+      "aliasesDetected": [
+        "DeckMate",
+        "Griffin",
+        "Jeff T"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "suddenly",
+        "welcome",
+        "griffin",
+        "address",
+        "quads",
+        "night",
+        "twice"
+      ],
+      "file": "audio/voice-of-god/882.mp3",
+      "duration": 9.091
+    },
+    {
+      "id": "883",
+      "filename": "883.mp3",
+      "transcript": "ProvidenceMike told ButtonMan, “I want to gamble,” and ran into two kings. I love it when a man gets exactly what he asked for and looks absolutely devastated.",
+      "canonicalPlayersMentioned": [
+        "providencemike",
+        "li-fo"
+      ],
+      "aliasesDetected": [
+        "ProvidenceMike",
+        "ButtonMan"
+      ],
+      "category": "roast",
+      "keywords": [
+        "providencemike",
+        "absolutely",
+        "devastated",
+        "buttonman",
+        "exactly",
+        "gamble",
+        "kings",
+        "asked"
+      ],
+      "file": "audio/voice-of-god/883.mp3",
+      "duration": 10.762
+    },
+    {
+      "id": "884",
+      "filename": "884.mp3",
+      "transcript": "Liam O knocked out Cougar and Hiro at the very same second. I’ve been married to women I couldn’t get to leave a party with me.",
+      "canonicalPlayersMentioned": [
+        "liam-o",
+        "cougar",
+        "hiro"
+      ],
+      "aliasesDetected": [
+        "Liam O",
+        "Cougar",
+        "Hiro"
+      ],
+      "category": "roast",
+      "keywords": [
+        "knocked",
+        "married",
+        "cougar",
+        "second",
+        "couldn",
+        "women",
+        "leave",
+        "party"
+      ],
+      "file": "audio/voice-of-god/884.mp3",
+      "duration": 7.549
+    },
+    {
+      "id": "885",
+      "filename": "885.mp3",
+      "transcript": "BostnMike shoved with jacks to isolate NASA Al. Ahmed’s queens got the two of them a nice quiet table for two at the rail.",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "nasa-al",
+        "ahmed"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "NASA Al",
+        "Ahmed"
+      ],
+      "category": "roast",
+      "keywords": [
+        "bostnmike",
+        "isolate",
+        "shoved",
+        "queens",
+        "jacks",
+        "ahmed",
+        "quiet",
+        "table"
+      ],
+      "file": "audio/voice-of-god/885.mp3",
+      "duration": 8.359
+    },
+    {
+      "id": "886",
+      "filename": "886.mp3",
+      "transcript": "The Yellow Chip wants a whole number for your chip count. Red, kindly explain to Vish that “about what I started with” is still missing a number.",
+      "canonicalPlayersMentioned": [
+        "red",
+        "vish"
+      ],
+      "aliasesDetected": [
+        "Red",
+        "Vish"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "explain",
+        "started",
+        "missing",
+        "yellow",
+        "number",
+        "kindly",
+        "wants"
+      ],
+      "file": "audio/voice-of-god/886.mp3",
+      "duration": 9.247
+    },
+    {
+      "id": "887",
+      "filename": "887.mp3",
+      "transcript": "A.I. Dave sent Hiro and ProvidenceMike packing sixteen seconds apart. Fellas, if the door’s still swinging, just yell “Hold it.”",
+      "canonicalPlayersMentioned": [
+        "ai-dave",
+        "hiro",
+        "providencemike"
+      ],
+      "aliasesDetected": [
+        "A.I. Dave",
+        "Hiro",
+        "ProvidenceMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "providencemike",
+        "swinging",
+        "packing",
+        "sixteen",
+        "seconds",
+        "fellas",
+        "apart",
+        "dave"
+      ],
+      "file": "audio/voice-of-god/887.mp3",
+      "duration": 8.829
+    },
+    {
+      "id": "888",
+      "filename": "888.mp3",
+      "transcript": "On the Fourth of July, ButtonMan knocked out Cougar and Chris O. By the time he got to Ahmed, I was standing for the anthem with my hand over my wallet.",
+      "canonicalPlayersMentioned": [
+        "li-fo",
+        "cougar",
+        "chris-o",
+        "ahmed"
+      ],
+      "aliasesDetected": [
+        "ButtonMan",
+        "Cougar",
+        "Chris O",
+        "Ahmed"
+      ],
+      "category": "roast",
+      "keywords": [
+        "buttonman",
+        "standing",
+        "knocked",
+        "fourth",
+        "cougar",
+        "anthem",
+        "wallet",
+        "chris"
+      ],
+      "file": "audio/voice-of-god/888.mp3",
+      "duration": 9.169
+    },
+    {
+      "id": "889",
+      "filename": "889.mp3",
+      "transcript": "The website gave The Architect a card for ten appearances the night he bubbled. BostnMike, be a dad and put a twenty in the damn card.",
+      "canonicalPlayersMentioned": [
+        "the-architect",
+        "bostnmike"
+      ],
+      "aliasesDetected": [
+        "The Architect",
+        "BostnMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "appearances",
+        "architect",
+        "bostnmike",
+        "website",
+        "bubbled",
+        "twenty",
+        "night"
+      ],
+      "file": "audio/voice-of-god/889.mp3",
+      "duration": 8.359
+    },
+    {
+      "id": "890",
+      "filename": "890.mp3",
+      "transcript": "Nat, when you’re ahead on the turn and the DeckMate owes you one card, ask NASA Al for a countdown. Tell him to start at a million.",
+      "canonicalPlayersMentioned": [
+        "phattedcalf",
+        "deckmate",
+        "nasa-al"
+      ],
+      "aliasesDetected": [
+        "Nat",
+        "DeckMate",
+        "NASA Al"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "countdown",
+        "million",
+        "ahead",
+        "start",
+        "turn",
+        "owes",
+        "card"
+      ],
+      "file": "audio/voice-of-god/890.mp3",
+      "duration": 8.359
+    },
+    {
+      "id": "891",
+      "filename": "891.mp3",
+      "transcript": "Tony knocked out PittsburghBill and finished two dollars and forty-eight cents ahead. He’d have made more checking the cushions where Bill sat.",
+      "canonicalPlayersMentioned": [
+        "li-fo",
+        "pittsburghbill"
+      ],
+      "aliasesDetected": [
+        "Tony",
+        "PittsburghBill"
+      ],
+      "category": "roast",
+      "keywords": [
+        "pittsburghbill",
+        "finished",
+        "checking",
+        "cushions",
+        "knocked",
+        "dollars",
+        "forty",
+        "eight"
+      ],
+      "file": "audio/voice-of-god/891.mp3",
+      "duration": 8.046
+    },
+    {
+      "id": "892",
+      "filename": "892.mp3",
+      "transcript": "In Back from Broadway, A.I. Dave took out Billy, BostnMike and ProvidenceMike to close the show. Give Dave credit, most critics stop at the first Blanchette.",
+      "canonicalPlayersMentioned": [
+        "ai-dave",
+        "the-architect",
+        "bostnmike",
+        "providencemike"
+      ],
+      "aliasesDetected": [
+        "A.I. Dave",
+        "Billy",
+        "BostnMike",
+        "ProvidenceMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "providencemike",
+        "blanchette",
+        "bostnmike",
+        "broadway",
+        "critics",
+        "credit",
+        "billy",
+        "close"
+      ],
+      "file": "audio/voice-of-god/892.mp3",
+      "duration": 10.109
+    },
+    {
+      "id": "893",
+      "filename": "893.mp3",
+      "transcript": "Red knocked Hiro out twice and still had to share first with him. Hiro, did you get your hand stamped on the way out?",
+      "canonicalPlayersMentioned": [
+        "red",
+        "hiro"
+      ],
+      "aliasesDetected": [
+        "Red",
+        "Hiro"
+      ],
+      "category": "roast",
+      "keywords": [
+        "knocked",
+        "stamped",
+        "twice",
+        "share",
+        "hiro",
+        "hand"
+      ],
+      "file": "audio/voice-of-god/893.mp3",
+      "duration": 7.314
+    },
+    {
+      "id": "894",
+      "filename": "894.mp3",
+      "transcript": "Nat knocked out NASA Al and Ahmed four minutes apart. You’d think one of those guys would have the courtesy to tell the other one the stove was hot.",
+      "canonicalPlayersMentioned": [
+        "phattedcalf",
+        "nasa-al",
+        "ahmed"
+      ],
+      "aliasesDetected": [
+        "Nat",
+        "NASA Al",
+        "Ahmed"
+      ],
+      "category": "roast",
+      "keywords": [
+        "courtesy",
+        "knocked",
+        "minutes",
+        "ahmed",
+        "apart",
+        "think",
+        "those",
+        "other"
+      ],
+      "file": "audio/voice-of-god/894.mp3",
+      "duration": 8.281
+    },
+    {
+      "id": "895",
+      "filename": "895.mp3",
+      "transcript": "Liam O folded jacks and would’ve made a set between BostnMike’s aces and Tony’s sevens. What a lovely, inexpensive way to find out you had Tony beat.",
+      "canonicalPlayersMentioned": [
+        "liam-o",
+        "bostnmike",
+        "li-fo"
+      ],
+      "aliasesDetected": [
+        "Liam O",
+        "BostnMike",
+        "Tony"
+      ],
+      "category": "roast",
+      "keywords": [
+        "inexpensive",
+        "bostnmike",
+        "between",
+        "folded",
+        "sevens",
+        "lovely",
+        "jacks",
+        "liam"
+      ],
+      "file": "audio/voice-of-god/895.mp3",
+      "duration": 10.109
+    },
+    {
+      "id": "896",
+      "filename": "896.mp3",
+      "transcript": "Cougar, always hit “Copy results” after a Yellow Chip chop with ProvidenceMike. I’ve seen a decimal point move three places in the telling of a good story.",
+      "canonicalPlayersMentioned": [
+        "cougar",
+        "providencemike"
+      ],
+      "aliasesDetected": [
+        "Cougar",
+        "ProvidenceMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "providencemike",
+        "results",
+        "decimal",
+        "telling",
+        "cougar",
+        "always",
+        "yellow"
+      ],
+      "file": "audio/voice-of-god/896.mp3",
+      "duration": 9.639
+    },
+    {
+      "id": "897",
+      "filename": "897.mp3",
+      "transcript": "Knockout Central lists the three men Jeff T’s eliminated. I’d like A.I. Dave, Griffin and Vish to explain how they got him to play a hand.",
+      "canonicalPlayersMentioned": [
+        "jeff-t",
+        "ai-dave",
+        "griffin",
+        "vish"
+      ],
+      "aliasesDetected": [
+        "Jeff T",
+        "A.I. Dave",
+        "Griffin",
+        "Vish"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "eliminated",
+        "knockout",
+        "central",
+        "griffin",
+        "explain",
+        "lists",
+        "three"
+      ],
+      "file": "audio/voice-of-god/897.mp3",
+      "duration": 9.169
+    },
+    {
+      "id": "898",
+      "filename": "898.mp3",
+      "transcript": "Ahmed busted BostnMike, then Billy busted BostnMike, then Ahmed busted BostnMike. Nice of Ahmed to let the kid have a turn.",
+      "canonicalPlayersMentioned": [
+        "ahmed",
+        "bostnmike",
+        "the-architect"
+      ],
+      "aliasesDetected": [
+        "Ahmed",
+        "BostnMike",
+        "Billy"
+      ],
+      "category": "roast",
+      "keywords": [
+        "bostnmike",
+        "busted",
+        "ahmed",
+        "billy",
+        "nice",
+        "have",
+        "turn"
+      ],
+      "file": "audio/voice-of-god/898.mp3",
+      "duration": 8.751
+    },
+    {
+      "id": "899",
+      "filename": "899.mp3",
+      "transcript": "Nat knocked out PittsburghBill, and four seconds later Bill bought back in. Tony, how the hell did it take you another thirty-three minutes to talk him out of it?",
+      "canonicalPlayersMentioned": [
+        "phattedcalf",
+        "pittsburghbill",
+        "li-fo"
+      ],
+      "aliasesDetected": [
+        "Nat",
+        "PittsburghBill",
+        "Tony"
+      ],
+      "category": "roast",
+      "keywords": [
+        "pittsburghbill",
+        "knocked",
+        "seconds",
+        "another",
+        "minutes",
+        "bought",
+        "thirty",
+        "later"
+      ],
+      "file": "audio/voice-of-god/899.mp3",
+      "duration": 10.031
+    },
+    {
+      "id": "900",
+      "filename": "900.mp3",
+      "transcript": "They called NASA Al Berserk and ProvidenceMike Berserker. Then Al knocked Mike out, so we can hold off on the search for Berserkest.",
+      "canonicalPlayersMentioned": [
+        "nasa-al",
+        "providencemike"
+      ],
+      "aliasesDetected": [
+        "NASA Al",
+        "ProvidenceMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "providencemike",
+        "berserkest",
+        "berserker",
+        "berserk",
+        "knocked",
+        "called",
+        "search",
+        "nasa"
+      ],
+      "file": "audio/voice-of-god/900.mp3",
+      "duration": 9.091
+    },
+    {
+      "id": "901",
+      "filename": "901.mp3",
+      "transcript": "Nitro, if you order a coffee on the Yellow Chip and BostnMike hands it to you in a to-go cup, I’d fold.",
+      "canonicalPlayersMentioned": [
+        "nitro",
+        "bostnmike"
+      ],
+      "aliasesDetected": [
+        "Nitro",
+        "BostnMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "bostnmike",
+        "coffee",
+        "yellow",
+        "nitro",
+        "order",
+        "hands",
+        "chip"
+      ],
+      "file": "audio/voice-of-god/901.mp3",
+      "duration": 6.922
+    },
+    {
+      "id": "902",
+      "filename": "902.mp3",
+      "transcript": "Wild Bill finally busted A.I. Dave. He had an hour and sixteen minutes to enjoy it before Dave showed him why you never let the heckler back in.",
+      "canonicalPlayersMentioned": [
+        "wild-bill",
+        "ai-dave"
+      ],
+      "aliasesDetected": [
+        "Wild Bill",
+        "A.I. Dave"
+      ],
+      "category": "roast",
+      "keywords": [
+        "finally",
+        "sixteen",
+        "minutes",
+        "heckler",
+        "busted",
+        "showed",
+        "enjoy",
+        "never"
+      ],
+      "file": "audio/voice-of-god/902.mp3",
+      "duration": 9.404
+    },
+    {
+      "id": "903",
+      "filename": "903.mp3",
+      "transcript": "Somebody at the table said, “I’m folding for beer.” I can see Hiro folding for a good beer, but Ahmed, you’ve already shown us you can play with one hand.",
+      "canonicalPlayersMentioned": [
+        "hiro",
+        "ahmed"
+      ],
+      "aliasesDetected": [
+        "Hiro",
+        "Ahmed"
+      ],
+      "category": "roast",
+      "keywords": [
+        "somebody",
+        "folding",
+        "already",
+        "table",
+        "ahmed",
+        "shown",
+        "said",
+        "beer"
+      ],
+      "file": "audio/voice-of-god/903.mp3",
+      "duration": 9.404
+    },
+    {
+      "id": "904",
+      "filename": "904.mp3",
+      "transcript": "BostnMike flopped three aces, Tony flopped three sevens, and the DeckMate still had two cards to go. That’s a lot of stoppage time for two Arsenal fans.",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "li-fo",
+        "deckmate"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "Tony",
+        "DeckMate"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "bostnmike",
+        "stoppage",
+        "flopped",
+        "arsenal",
+        "sevens",
+        "three",
+        "cards"
+      ],
+      "file": "audio/voice-of-god/904.mp3",
+      "duration": 10.266
+    },
+    {
+      "id": "905",
+      "filename": "905.mp3",
+      "transcript": "Alex C went by Alex, Sasha and the Mad Russian. NASA Al might’ve liked a little more warning he was playing three-handed.",
+      "canonicalPlayersMentioned": [
+        "alex-c",
+        "nasa-al"
+      ],
+      "aliasesDetected": [
+        "Alex C",
+        "NASA Al"
+      ],
+      "category": "roast",
+      "keywords": [
+        "russian",
+        "warning",
+        "playing",
+        "little",
+        "handed",
+        "sasha",
+        "might",
+        "liked"
+      ],
+      "file": "audio/voice-of-god/905.mp3",
+      "duration": 8.594
+    },
+    {
+      "id": "906",
+      "filename": "906.mp3",
+      "transcript": "Nitro eliminated ProvidenceMike and A.I. Dave in a six-man game with two paid spots. There’s something terribly American about doing half the work and getting none of the money.",
+      "canonicalPlayersMentioned": [
+        "nitro",
+        "providencemike",
+        "ai-dave"
+      ],
+      "aliasesDetected": [
+        "Nitro",
+        "ProvidenceMike",
+        "A.I. Dave"
+      ],
+      "category": "roast",
+      "keywords": [
+        "providencemike",
+        "eliminated",
+        "something",
+        "terribly",
+        "american",
+        "getting",
+        "nitro",
+        "spots"
+      ],
+      "file": "audio/voice-of-god/906.mp3",
+      "duration": 10.841
+    },
+    {
+      "id": "907",
+      "filename": "907.mp3",
+      "transcript": "Friday, Vish beat BostnMike and lost to Red, then Saturday he beat Red and lost to BostnMike. Next time just rotate the envelopes, fellas.",
+      "canonicalPlayersMentioned": [
+        "vish",
+        "bostnmike",
+        "red"
+      ],
+      "aliasesDetected": [
+        "Vish",
+        "BostnMike",
+        "Red"
+      ],
+      "category": "roast",
+      "keywords": [
+        "bostnmike",
+        "envelopes",
+        "saturday",
+        "friday",
+        "rotate",
+        "fellas",
+        "vish",
+        "beat"
+      ],
+      "file": "audio/voice-of-god/907.mp3",
+      "duration": 9.874
+    },
+    {
+      "id": "908",
+      "filename": "908.mp3",
+      "transcript": "Both times Tony finished second to Chris O, Chris had to beat him twice. Tony referees soccer, so I guess the first one’s always subject to video review.",
+      "canonicalPlayersMentioned": [
+        "li-fo",
+        "chris-o"
+      ],
+      "aliasesDetected": [
+        "Tony",
+        "Chris O"
+      ],
+      "category": "roast",
+      "keywords": [
+        "finished",
+        "referees",
+        "subject",
+        "second",
+        "soccer",
+        "always",
+        "review",
+        "times"
+      ],
+      "file": "audio/voice-of-god/908.mp3",
+      "duration": 10.109
+    },
+    {
+      "id": "909",
+      "filename": "909.mp3",
+      "transcript": "Liam O learned the worst possible response to “I have a full house.” Even Hiro, who used to host trivia, couldn’t come up with a tougher question than “Which one?”",
+      "canonicalPlayersMentioned": [
+        "liam-o",
+        "hiro"
+      ],
+      "aliasesDetected": [
+        "Liam O",
+        "Hiro"
+      ],
+      "category": "roast",
+      "keywords": [
+        "possible",
+        "response",
+        "question",
+        "learned",
+        "tougher",
+        "trivia",
+        "couldn",
+        "worst"
+      ],
+      "file": "audio/voice-of-god/909.mp3",
+      "duration": 10.841
+    },
+    {
+      "id": "910",
+      "filename": "910.mp3",
+      "transcript": "A.I. Dave knocked out Cougar and Ahmed at the same second, and they bought back in together twenty seconds later. I didn’t know synchronized swimming had a dry season.",
+      "canonicalPlayersMentioned": [
+        "ai-dave",
+        "cougar",
+        "ahmed"
+      ],
+      "aliasesDetected": [
+        "A.I. Dave",
+        "Cougar",
+        "Ahmed"
+      ],
+      "category": "roast",
+      "keywords": [
+        "synchronized",
+        "together",
+        "swimming",
+        "knocked",
+        "seconds",
+        "cougar",
+        "second",
+        "bought"
+      ],
+      "file": "audio/voice-of-god/910.mp3",
+      "duration": 9.639
+    },
+    {
+      "id": "911",
+      "filename": "911.mp3",
+      "transcript": "The DeckMate kept sending the good hands one seat to BostnMike’s left. Mike, sit Jeff T there next time and buy ’em off him, still in the wrapper.",
+      "canonicalPlayersMentioned": [
+        "deckmate",
+        "bostnmike",
+        "jeff-t"
+      ],
+      "aliasesDetected": [
+        "DeckMate",
+        "BostnMike",
+        "Jeff T"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "bostnmike",
+        "sending",
+        "wrapper",
+        "hands",
+        "kept",
+        "good",
+        "seat"
+      ],
+      "file": "audio/voice-of-god/911.mp3",
+      "duration": 8.986
+    },
+    {
+      "id": "912",
+      "filename": "912.mp3",
+      "transcript": "Nat busted Tony first and Tony came back to bubble Nat. Sure, it’s nice to be remembered, but I’d have settled for a Christmas card.",
+      "canonicalPlayersMentioned": [
+        "phattedcalf",
+        "li-fo"
+      ],
+      "aliasesDetected": [
+        "Nat",
+        "Tony"
+      ],
+      "category": "roast",
+      "keywords": [
+        "remembered",
+        "christmas",
+        "settled",
+        "busted",
+        "bubble",
+        "tony",
+        "came",
+        "back"
+      ],
+      "file": "audio/voice-of-god/912.mp3",
+      "duration": 8.751
+    },
+    {
+      "id": "913",
+      "filename": "913.mp3",
+      "transcript": "It took Kishan two seconds to get another stack after losing one to Red. Takes me longer than that to decide whether I like the guy enough to say “nice hand.”",
+      "canonicalPlayersMentioned": [
+        "kishan",
+        "red"
+      ],
+      "aliasesDetected": [
+        "Kishan",
+        "Red"
+      ],
+      "category": "roast",
+      "keywords": [
+        "seconds",
+        "another",
+        "whether",
+        "kishan",
+        "losing",
+        "longer",
+        "decide",
+        "enough"
+      ],
+      "file": "audio/voice-of-god/913.mp3",
+      "duration": 9.169
+    },
+    {
+      "id": "914",
+      "filename": "914.mp3",
+      "transcript": "On the website, Billy’s entire knockout list from that nine-hour tournament reads “Vish, Vish.” At some point, Billy, you’re just following a man around a party.",
+      "canonicalPlayersMentioned": [
+        "the-architect",
+        "vish"
+      ],
+      "aliasesDetected": [
+        "Billy",
+        "Vish"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "tournament",
+        "following",
+        "knockout",
+        "website",
+        "entire",
+        "around",
+        "billy"
+      ],
+      "file": "audio/voice-of-god/914.mp3",
+      "duration": 10.188
+    },
+    {
+      "id": "915",
+      "filename": "915.mp3",
+      "transcript": "Hiro, don’t let Chris O near the Yellow Chip when you work out the chop. He sees “Start over” and you’re there till breakfast.",
+      "canonicalPlayersMentioned": [
+        "hiro",
+        "chris-o"
+      ],
+      "aliasesDetected": [
+        "Hiro",
+        "Chris O"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "breakfast",
+        "yellow",
+        "chris",
+        "start",
+        "hiro",
+        "near",
+        "chip"
+      ],
+      "file": "audio/voice-of-god/915.mp3",
+      "duration": 7.471
+    },
+    {
+      "id": "916",
+      "filename": "916.mp3",
+      "transcript": "BostnMike’s queens found kings, then his kings found aces. Even Nitro would’ve said, “How about we try the other end of the DeckMate?”",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "nitro",
+        "deckmate"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "Nitro",
+        "DeckMate"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "bostnmike",
+        "queens",
+        "found",
+        "kings",
+        "nitro",
+        "about",
+        "other"
+      ],
+      "file": "audio/voice-of-god/916.mp3",
+      "duration": 9.091
+    },
+    {
+      "id": "917",
+      "filename": "917.mp3",
+      "transcript": "ButtonMan split first and lost forty-two dollars and fifty-eight cents. Wild Bill, you ever get a standing ovation and then a bill for the folding chairs?",
+      "canonicalPlayersMentioned": [
+        "li-fo",
+        "wild-bill"
+      ],
+      "aliasesDetected": [
+        "ButtonMan",
+        "Wild Bill"
+      ],
+      "category": "roast",
+      "keywords": [
+        "buttonman",
+        "standing",
+        "dollars",
+        "ovation",
+        "folding",
+        "chairs",
+        "split",
+        "forty"
+      ],
+      "file": "audio/voice-of-god/917.mp3",
+      "duration": 9.718
+    },
+    {
+      "id": "918",
+      "filename": "918.mp3",
+      "transcript": "Ahmed named Kishan the Silent Assassin. I imagine Kishan’s got a name for Ahmed, too, but he’s awfully good at the silent part.",
+      "canonicalPlayersMentioned": [
+        "ahmed",
+        "kishan"
+      ],
+      "aliasesDetected": [
+        "Ahmed",
+        "Kishan"
+      ],
+      "category": "roast",
+      "keywords": [
+        "assassin",
+        "imagine",
+        "awfully",
+        "kishan",
+        "silent",
+        "ahmed",
+        "named",
+        "name"
+      ],
+      "file": "audio/voice-of-god/918.mp3",
+      "duration": 8.673
+    },
+    {
+      "id": "919",
+      "filename": "919.mp3",
+      "transcript": "BostnMike paid six spots and finished fifteenth. I’d ask The Architect to check my measurements, but I believe Mike just missed the money by an entire table.",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "the-architect"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "The Architect"
+      ],
+      "category": "roast",
+      "keywords": [
+        "measurements",
+        "bostnmike",
+        "fifteenth",
+        "architect",
+        "finished",
+        "believe",
+        "missed",
+        "entire"
+      ],
+      "file": "audio/voice-of-god/919.mp3",
+      "duration": 10.266
+    },
+    {
+      "id": "920",
+      "filename": "920.mp3",
+      "transcript": "Nat knocked out Hiro, took his bounty and watched Hiro split first. That’s like getting a ten-dollar tip from the guy driving off in your car.",
+      "canonicalPlayersMentioned": [
+        "phattedcalf",
+        "hiro"
+      ],
+      "aliasesDetected": [
+        "Nat",
+        "Hiro"
+      ],
+      "category": "roast",
+      "keywords": [
+        "knocked",
+        "watched",
+        "getting",
+        "driving",
+        "bounty",
+        "dollar",
+        "split",
+        "hiro"
+      ],
+      "file": "audio/voice-of-god/920.mp3",
+      "duration": 8.751
+    },
+    {
+      "id": "921",
+      "filename": "921.mp3",
+      "transcript": "The minute ProvidenceMike’s flight got canceled, he got into the game. Cougar had him back on standby before the airline knew he was missing.",
+      "canonicalPlayersMentioned": [
+        "providencemike",
+        "cougar"
+      ],
+      "aliasesDetected": [
+        "ProvidenceMike",
+        "Cougar"
+      ],
+      "category": "roast",
+      "keywords": [
+        "providencemike",
+        "canceled",
+        "standby",
+        "airline",
+        "missing",
+        "minute",
+        "flight",
+        "cougar"
+      ],
+      "file": "audio/voice-of-god/921.mp3",
+      "duration": 8.124
+    },
+    {
+      "id": "922",
+      "filename": "922.mp3",
+      "transcript": "ButtonMan invented the term “draw-maxing.” A.I. Dave, I think we’ve found the man who’s been going through your trash.",
+      "canonicalPlayersMentioned": [
+        "li-fo",
+        "ai-dave"
+      ],
+      "aliasesDetected": [
+        "ButtonMan",
+        "A.I. Dave"
+      ],
+      "category": "roast",
+      "keywords": [
+        "buttonman",
+        "invented",
+        "through",
+        "maxing",
+        "think",
+        "found",
+        "going",
+        "trash"
+      ],
+      "file": "audio/voice-of-god/922.mp3",
+      "duration": 7.314
+    },
+    {
+      "id": "923",
+      "filename": "923.mp3",
+      "transcript": "I looked up Ahmed’s five straight cashes on the website. BostnMike, is there any way to turn off the little voice that keeps saying, “I had nine”?",
+      "canonicalPlayersMentioned": [
+        "ahmed",
+        "bostnmike"
+      ],
+      "aliasesDetected": [
+        "Ahmed",
+        "BostnMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "bostnmike",
+        "straight",
+        "website",
+        "looked",
+        "cashes",
+        "little",
+        "saying"
+      ],
+      "file": "audio/voice-of-god/923.mp3",
+      "duration": 8.673
+    },
+    {
+      "id": "924",
+      "filename": "924.mp3",
+      "transcript": "Five entries got Piercen twelfth place. Jeff T, tell the man how to get that same seat on the rail for a fifth of the price.",
+      "canonicalPlayersMentioned": [
+        "p",
+        "jeff-t"
+      ],
+      "aliasesDetected": [
+        "Piercen",
+        "Jeff T"
+      ],
+      "category": "roast",
+      "keywords": [
+        "entries",
+        "piercen",
+        "twelfth",
+        "place",
+        "fifth",
+        "price",
+        "five",
+        "jeff"
+      ],
+      "file": "audio/voice-of-god/924.mp3",
+      "duration": 7.811
+    },
+    {
+      "id": "925",
+      "filename": "925.mp3",
+      "transcript": "When the Yellow Chip says “Your coffee awaits,” Hiro gets a drink. When it says “See you soon,” Nitro takes it as a threat.",
+      "canonicalPlayersMentioned": [
+        "hiro",
+        "nitro"
+      ],
+      "aliasesDetected": [
+        "Hiro",
+        "Nitro"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "yellow",
+        "coffee",
+        "awaits",
+        "threat",
+        "drink",
+        "nitro",
+        "takes"
+      ],
+      "file": "audio/voice-of-god/925.mp3",
+      "duration": 8.359
+    },
+    {
+      "id": "926",
+      "filename": "926.mp3",
+      "transcript": "Red got BostnMike to lay down jacks to a pair of sevens. I’ll say this for Mike, he can lose with an overpair without the slightest help from the DeckMate.",
+      "canonicalPlayersMentioned": [
+        "red",
+        "bostnmike",
+        "deckmate"
+      ],
+      "aliasesDetected": [
+        "Red",
+        "BostnMike",
+        "DeckMate"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "bostnmike",
+        "slightest",
+        "overpair",
+        "without",
+        "sevens",
+        "jacks",
+        "down"
+      ],
+      "file": "audio/voice-of-god/926.mp3",
+      "duration": 9.326
+    },
+    {
+      "id": "927",
+      "filename": "927.mp3",
+      "transcript": "Cougar couldn’t get a dime with four kings, and Tony got paid with four threes. I guess even in poker it helps to look like you have no idea what you’re doing.",
+      "canonicalPlayersMentioned": [
+        "cougar",
+        "li-fo"
+      ],
+      "aliasesDetected": [
+        "Cougar",
+        "Tony"
+      ],
+      "category": "roast",
+      "keywords": [
+        "cougar",
+        "couldn",
+        "threes",
+        "kings",
+        "guess",
+        "poker",
+        "helps",
+        "doing"
+      ],
+      "file": "audio/voice-of-god/927.mp3",
+      "duration": 9.639
+    },
+    {
+      "id": "928",
+      "filename": "928.mp3",
+      "transcript": "ProvidenceMike gave us the tilt raise and the tilt continuation bet. I’m delighted Ahmed was there for the world premiere of the tilt handshake.",
+      "canonicalPlayersMentioned": [
+        "providencemike",
+        "ahmed"
+      ],
+      "aliasesDetected": [
+        "ProvidenceMike",
+        "Ahmed"
+      ],
+      "category": "roast",
+      "keywords": [
+        "providencemike",
+        "continuation",
+        "delighted",
+        "handshake",
+        "premiere",
+        "raise",
+        "ahmed",
+        "world"
+      ],
+      "file": "audio/voice-of-god/928.mp3",
+      "duration": 8.751
+    },
+    {
+      "id": "929",
+      "filename": "929.mp3",
+      "transcript": "NASA Al got sixth place in the big one and lost a hundred bucks. If you’re wondering how seventh-place Billy felt about bubbling, I’d go with “considerably better.”",
+      "canonicalPlayersMentioned": [
+        "nasa-al",
+        "the-architect"
+      ],
+      "aliasesDetected": [
+        "NASA Al",
+        "Billy"
+      ],
+      "category": "roast",
+      "keywords": [
+        "considerably",
+        "wondering",
+        "bubbling",
+        "hundred",
+        "seventh",
+        "better",
+        "sixth",
+        "place"
+      ],
+      "file": "audio/voice-of-god/929.mp3",
+      "duration": 10.449
+    },
+    {
+      "id": "930",
+      "filename": "930.mp3",
+      "transcript": "If Hiro ever offers you a chop, do what BostnMike should’ve done. Find out what time Japan kicks off and make him sweat through the anthem.",
+      "canonicalPlayersMentioned": [
+        "hiro",
+        "bostnmike"
+      ],
+      "aliasesDetected": [
+        "Hiro",
+        "BostnMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "bostnmike",
+        "through",
+        "offers",
+        "should",
+        "anthem",
+        "japan",
+        "kicks",
+        "sweat"
+      ],
+      "file": "audio/voice-of-god/930.mp3",
+      "duration": 8.516
+    },
+    {
+      "id": "931",
+      "filename": "931.mp3",
+      "transcript": "Chris O knocked Nat out in third, then knocked him out in second. I’ve run the numbers, Nat, and for you to win this thing Chris has to finish zeroth.",
+      "canonicalPlayersMentioned": [
+        "chris-o",
+        "phattedcalf"
+      ],
+      "aliasesDetected": [
+        "Chris O",
+        "Nat"
+      ],
+      "category": "roast",
+      "keywords": [
+        "knocked",
+        "numbers",
+        "second",
+        "finish",
+        "zeroth",
+        "chris",
+        "third",
+        "thing"
+      ],
+      "file": "audio/voice-of-god/931.mp3",
+      "duration": 9.482
+    },
+    {
+      "id": "932",
+      "filename": "932.mp3",
+      "transcript": "Cougar, Tony and ProvidenceMike locked up seventy-five apiece, then Mike won the last seventy-five. I’ve never seen anybody sneak a fourth chair into a three-way chop.",
+      "canonicalPlayersMentioned": [
+        "cougar",
+        "li-fo",
+        "providencemike"
+      ],
+      "aliasesDetected": [
+        "Cougar",
+        "Tony",
+        "ProvidenceMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "providencemike",
+        "seventy",
+        "anybody",
+        "cougar",
+        "locked",
+        "apiece",
+        "fourth",
+        "never"
+      ],
+      "file": "audio/voice-of-god/932.mp3",
+      "duration": 10.762
+    },
+    {
+      "id": "933",
+      "filename": "933.mp3",
+      "transcript": "Ahmed spent five hours thinning the field for Chris F. I’ve had dates like that, right down to the part where she goes home with the waiter.",
+      "canonicalPlayersMentioned": [
+        "ahmed",
+        "chris-f"
+      ],
+      "aliasesDetected": [
+        "Ahmed",
+        "Chris F"
+      ],
+      "category": "roast",
+      "keywords": [
+        "thinning",
+        "waiter",
+        "ahmed",
+        "spent",
+        "hours",
+        "field",
+        "chris",
+        "dates"
+      ],
+      "file": "audio/voice-of-god/933.mp3",
+      "duration": 8.046
+    },
+    {
+      "id": "934",
+      "filename": "934.mp3",
+      "transcript": "The DeckMate missed a whole game and BostnMike still knocked out six, including A.I. Dave. Dave, have you considered unplugging Mike?",
+      "canonicalPlayersMentioned": [
+        "deckmate",
+        "bostnmike",
+        "ai-dave"
+      ],
+      "aliasesDetected": [
+        "DeckMate",
+        "BostnMike",
+        "A.I. Dave"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "considered",
+        "unplugging",
+        "bostnmike",
+        "including",
+        "knocked",
+        "missed",
+        "whole"
+      ],
+      "file": "audio/voice-of-god/934.mp3",
+      "duration": 9.247
+    },
+    {
+      "id": "935",
+      "filename": "935.mp3",
+      "transcript": "Jeff T busted Griffin, and Griffin bought back in and won. Poor Jeff had to watch his best hand earn interest for somebody else.",
+      "canonicalPlayersMentioned": [
+        "jeff-t",
+        "griffin"
+      ],
+      "aliasesDetected": [
+        "Jeff T",
+        "Griffin"
+      ],
+      "category": "roast",
+      "keywords": [
+        "interest",
+        "somebody",
+        "griffin",
+        "busted",
+        "bought",
+        "watch",
+        "jeff",
+        "back"
+      ],
+      "file": "audio/voice-of-god/935.mp3",
+      "duration": 8.516
+    },
+    {
+      "id": "936",
+      "filename": "936.mp3",
+      "transcript": "It took less than six minutes to agree on a split after NASA Al bounced Nitro. Evidently the sticking point in the negotiations was Nitro.",
+      "canonicalPlayersMentioned": [
+        "nasa-al",
+        "nitro"
+      ],
+      "aliasesDetected": [
+        "NASA Al",
+        "Nitro"
+      ],
+      "category": "roast",
+      "keywords": [
+        "negotiations",
+        "evidently",
+        "sticking",
+        "minutes",
+        "bounced",
+        "agree",
+        "split",
+        "after"
+      ],
+      "file": "audio/voice-of-god/936.mp3",
+      "duration": 8.908
+    },
+    {
+      "id": "937",
+      "filename": "937.mp3",
+      "transcript": "Hiro tied Tony at nine bounties and earned a Bounty Hunter card on the website. Oh, good, another picture of a guy holding something that used to be mine.",
+      "canonicalPlayersMentioned": [
+        "hiro",
+        "li-fo"
+      ],
+      "aliasesDetected": [
+        "Hiro",
+        "Tony"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "something",
+        "bounties",
+        "website",
+        "another",
+        "picture",
+        "holding",
+        "earned"
+      ],
+      "file": "audio/voice-of-god/937.mp3",
+      "duration": 9.326
+    },
+    {
+      "id": "938",
+      "filename": "938.mp3",
+      "transcript": "Chris F finally beat Ahmed heads-up at twelve thirty-four in the morning to win his debut. Took him two days, if it makes the regulars feel any better.",
+      "canonicalPlayersMentioned": [
+        "chris-f",
+        "ahmed"
+      ],
+      "aliasesDetected": [
+        "Chris F",
+        "Ahmed"
+      ],
+      "category": "roast",
+      "keywords": [
+        "regulars",
+        "finally",
+        "morning",
+        "twelve",
+        "thirty",
+        "better",
+        "chris",
+        "ahmed"
+      ],
+      "file": "audio/voice-of-god/938.mp3",
+      "duration": 9.404
+    },
+    {
+      "id": "939",
+      "filename": "939.mp3",
+      "transcript": "Nat spent a hundred and twenty bucks to finish third for sixty-four. Cougar, give the man a ride home, he’s paid for the gas twice.",
+      "canonicalPlayersMentioned": [
+        "phattedcalf",
+        "cougar"
+      ],
+      "aliasesDetected": [
+        "Nat",
+        "Cougar"
+      ],
+      "category": "roast",
+      "keywords": [
+        "hundred",
+        "twenty",
+        "finish",
+        "cougar",
+        "spent",
+        "bucks",
+        "third",
+        "sixty"
+      ],
+      "file": "audio/voice-of-god/939.mp3",
+      "duration": 8.281
+    },
+    {
+      "id": "940",
+      "filename": "940.mp3",
+      "transcript": "Vish cracked BostnMike’s jacks with a pair of sixes before Mike’s early flight. When they asked if he’d packed his bags himself, I hope Mike gave Vish a little credit.",
+      "canonicalPlayersMentioned": [
+        "vish",
+        "bostnmike"
+      ],
+      "aliasesDetected": [
+        "Vish",
+        "BostnMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "bostnmike",
+        "cracked",
+        "himself",
+        "flight",
+        "packed",
+        "little",
+        "credit",
+        "jacks"
+      ],
+      "file": "audio/voice-of-god/940.mp3",
+      "duration": 9.796
+    },
+    {
+      "id": "941",
+      "filename": "941.mp3",
+      "transcript": "The moment Kishan eliminated ButtonMan, I heard a funny little sound. Turns out the DeckMate had been running all evening.",
+      "canonicalPlayersMentioned": [
+        "kishan",
+        "li-fo",
+        "deckmate"
+      ],
+      "aliasesDetected": [
+        "Kishan",
+        "ButtonMan",
+        "DeckMate"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "eliminated",
+        "buttonman",
+        "running",
+        "evening",
+        "moment",
+        "kishan",
+        "little"
+      ],
+      "file": "audio/voice-of-god/941.mp3",
+      "duration": 7.967
+    },
+    {
+      "id": "942",
+      "filename": "942.mp3",
+      "transcript": "I want a director’s commentary in the website’s Film Room. Let Billy explain where it all went wrong, then let ProvidenceMike explain why he’d call again.",
+      "canonicalPlayersMentioned": [
+        "the-architect",
+        "providencemike"
+      ],
+      "aliasesDetected": [
+        "Billy",
+        "ProvidenceMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "providencemike",
+        "commentary",
+        "director",
+        "website",
+        "explain",
+        "billy",
+        "where"
+      ],
+      "file": "audio/voice-of-god/942.mp3",
+      "duration": 9.404
+    },
+    {
+      "id": "943",
+      "filename": "943.mp3",
+      "transcript": "Griffin knocked NASA Al out twice in May, and Al got him back in October at two thirty in the afternoon. I love a man who gets his errands done early.",
+      "canonicalPlayersMentioned": [
+        "griffin",
+        "nasa-al"
+      ],
+      "aliasesDetected": [
+        "Griffin",
+        "NASA Al"
+      ],
+      "category": "roast",
+      "keywords": [
+        "afternoon",
+        "griffin",
+        "knocked",
+        "october",
+        "errands",
+        "thirty",
+        "twice",
+        "early"
+      ],
+      "file": "audio/voice-of-god/943.mp3",
+      "duration": 9.874
+    },
+    {
+      "id": "944",
+      "filename": "944.mp3",
+      "transcript": "Ahmed brought samosas and pakoras and got bubbled by Hiro. I’ve been in a lot of restaurants, but that’s the first time I’ve seen the tip go back to the customer.",
+      "canonicalPlayersMentioned": [
+        "ahmed",
+        "hiro"
+      ],
+      "aliasesDetected": [
+        "Ahmed",
+        "Hiro"
+      ],
+      "category": "roast",
+      "keywords": [
+        "restaurants",
+        "customer",
+        "brought",
+        "samosas",
+        "pakoras",
+        "bubbled",
+        "ahmed",
+        "hiro"
+      ],
+      "file": "audio/voice-of-god/944.mp3",
+      "duration": 10.109
+    },
+    {
+      "id": "945",
+      "filename": "945.mp3",
+      "transcript": "Jeff T knocked out A.I. Dave and Vish and wound up on the bubble. Jeff, you’re the first guy I’ve seen walk into an aquarium and let all the fish out.",
+      "canonicalPlayersMentioned": [
+        "jeff-t",
+        "ai-dave",
+        "vish"
+      ],
+      "aliasesDetected": [
+        "Jeff T",
+        "A.I. Dave",
+        "Vish"
+      ],
+      "category": "roast",
+      "keywords": [
+        "aquarium",
+        "knocked",
+        "bubble",
+        "wound",
+        "jeff",
+        "dave",
+        "vish",
+        "seen"
+      ],
+      "file": "audio/voice-of-god/945.mp3",
+      "duration": 9.404
+    },
+    {
+      "id": "946",
+      "filename": "946.mp3",
+      "transcript": "BostnMike can tap “Mark complete” on a Yellow Chip coffee order. I’d like him to try it halfway through one of Tony’s sentences.",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "li-fo"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "Tony"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "bostnmike",
+        "sentences",
+        "complete",
+        "halfway",
+        "through",
+        "yellow",
+        "coffee"
+      ],
+      "file": "audio/voice-of-god/946.mp3",
+      "duration": 7.549
+    },
+    {
+      "id": "947",
+      "filename": "947.mp3",
+      "transcript": "The Trophy Room commemorated Nat’s tenth appearance and Cougar’s twenty-fifth. Cougar’s lucky they count evenings, not entrances.",
+      "canonicalPlayersMentioned": [
+        "phattedcalf",
+        "cougar"
+      ],
+      "aliasesDetected": [
+        "Nat",
+        "Cougar"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "commemorated",
+        "appearance",
+        "entrances",
+        "evenings",
+        "trophy",
+        "cougar",
+        "twenty"
+      ],
+      "file": "audio/voice-of-god/947.mp3",
+      "duration": 8.124
+    },
+    {
+      "id": "948",
+      "filename": "948.mp3",
+      "transcript": "Chris F knocked out Griffin, NASA Al, Griffin and NASA Al. I thought I was watching a replay until I saw Griffin reach for his wallet again.",
+      "canonicalPlayersMentioned": [
+        "chris-f",
+        "griffin",
+        "nasa-al"
+      ],
+      "aliasesDetected": [
+        "Chris F",
+        "Griffin",
+        "NASA Al"
+      ],
+      "category": "roast",
+      "keywords": [
+        "watching",
+        "knocked",
+        "griffin",
+        "thought",
+        "replay",
+        "wallet",
+        "chris",
+        "until"
+      ],
+      "file": "audio/voice-of-god/948.mp3",
+      "duration": 9.326
+    },
+    {
+      "id": "949",
+      "filename": "949.mp3",
+      "transcript": "ProvidenceMike turned down a chop with BostnMike and lost in one hand. The DeckMate was in the shop, so it took longer to shuffle for the match than to play it.",
+      "canonicalPlayersMentioned": [
+        "providencemike",
+        "bostnmike",
+        "deckmate"
+      ],
+      "aliasesDetected": [
+        "ProvidenceMike",
+        "BostnMike",
+        "DeckMate"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "providencemike",
+        "bostnmike",
+        "shuffle",
+        "turned",
+        "longer",
+        "match",
+        "down"
+      ],
+      "file": "audio/voice-of-god/949.mp3",
+      "duration": 9.718
+    },
+    {
+      "id": "950",
+      "filename": "950.mp3",
+      "transcript": "Tony drank the last of Red’s Guinness. That’s a lovely Irish wake for a guy who just moved out of state.",
+      "canonicalPlayersMentioned": [
+        "li-fo",
+        "red"
+      ],
+      "aliasesDetected": [
+        "Tony",
+        "Red"
+      ],
+      "category": "roast",
+      "keywords": [
+        "guinness",
+        "lovely",
+        "drank",
+        "irish",
+        "moved",
+        "state",
+        "tony",
+        "last"
+      ],
+      "file": "audio/voice-of-god/950.mp3",
+      "duration": 6.426
+    },
+    {
+      "id": "951",
+      "filename": "951.mp3",
+      "transcript": "Nitro asked, “What would Cougar do?” Well, I checked the results, and Cougar saved forty bucks by not entering.",
+      "canonicalPlayersMentioned": [
+        "nitro",
+        "cougar"
+      ],
+      "aliasesDetected": [
+        "Nitro",
+        "Cougar"
+      ],
+      "category": "roast",
+      "keywords": [
+        "entering",
+        "checked",
+        "results",
+        "cougar",
+        "nitro",
+        "asked",
+        "saved",
+        "forty"
+      ],
+      "file": "audio/voice-of-god/951.mp3",
+      "duration": 7.811
+    },
+    {
+      "id": "952",
+      "filename": "952.mp3",
+      "transcript": "Hiro knocked out five people, including Billy, then finished second to BostnMike. You were doing fine until you touched the boy.",
+      "canonicalPlayersMentioned": [
+        "hiro",
+        "the-architect",
+        "bostnmike"
+      ],
+      "aliasesDetected": [
+        "Hiro",
+        "Billy",
+        "BostnMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "including",
+        "bostnmike",
+        "finished",
+        "knocked",
+        "touched",
+        "people",
+        "second",
+        "billy"
+      ],
+      "file": "audio/voice-of-god/952.mp3",
+      "duration": 8.359
+    },
+    {
+      "id": "953",
+      "filename": "953.mp3",
+      "transcript": "Kishan’s got two thirds and a fourth. Kishan, if you’re going to copy Ahmed’s homework, stop before the last question.",
+      "canonicalPlayersMentioned": [
+        "kishan",
+        "ahmed"
+      ],
+      "aliasesDetected": [
+        "Kishan",
+        "Ahmed"
+      ],
+      "category": "roast",
+      "keywords": [
+        "homework",
+        "question",
+        "kishan",
+        "thirds",
+        "fourth",
+        "going",
+        "ahmed",
+        "copy"
+      ],
+      "file": "audio/voice-of-god/953.mp3",
+      "duration": 7.811
+    },
+    {
+      "id": "954",
+      "filename": "954.mp3",
+      "transcript": "Wild Bill, here’s a magic trick for your act. Go to the website, find A.I. Dave’s five knockouts, switch to bounties and presto, squadoosh.",
+      "canonicalPlayersMentioned": [
+        "wild-bill",
+        "ai-dave"
+      ],
+      "aliasesDetected": [
+        "Wild Bill",
+        "A.I. Dave"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "knockouts",
+        "squadoosh",
+        "bounties",
+        "website",
+        "switch",
+        "presto",
+        "magic"
+      ],
+      "file": "audio/voice-of-god/954.mp3",
+      "duration": 10.109
+    },
+    {
+      "id": "955",
+      "filename": "955.mp3",
+      "transcript": "The DeckMate came back from the shop and BostnMike busted Tony and Chris O seventeen seconds apart. What was wrong with it before, was it fair?",
+      "canonicalPlayersMentioned": [
+        "deckmate",
+        "bostnmike",
+        "li-fo",
+        "chris-o"
+      ],
+      "aliasesDetected": [
+        "DeckMate",
+        "BostnMike",
+        "Tony",
+        "Chris O"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "bostnmike",
+        "seventeen",
+        "seconds",
+        "busted",
+        "chris",
+        "apart",
+        "wrong"
+      ],
+      "file": "audio/voice-of-god/955.mp3",
+      "duration": 9.482
+    },
+    {
+      "id": "956",
+      "filename": "956.mp3",
+      "transcript": "Alex C collected two bounties off Red at his farewell game. Alex, you’re supposed to pass the envelope around and give it to Red.",
+      "canonicalPlayersMentioned": [
+        "alex-c",
+        "red"
+      ],
+      "aliasesDetected": [
+        "Alex C",
+        "Red"
+      ],
+      "category": "roast",
+      "keywords": [
+        "collected",
+        "bounties",
+        "farewell",
+        "supposed",
+        "envelope",
+        "around",
+        "alex",
+        "game"
+      ],
+      "file": "audio/voice-of-god/956.mp3",
+      "duration": 8.202
+    },
+    {
+      "id": "957",
+      "filename": "957.mp3",
+      "transcript": "Ahmed got a hundred thirty-five and Hiro got a hundred thirty in a chop. I’d love to know which one said “even” and which one counted.",
+      "canonicalPlayersMentioned": [
+        "ahmed",
+        "hiro"
+      ],
+      "aliasesDetected": [
+        "Ahmed",
+        "Hiro"
+      ],
+      "category": "roast",
+      "keywords": [
+        "hundred",
+        "counted",
+        "thirty",
+        "ahmed",
+        "which",
+        "five",
+        "hiro",
+        "chop"
+      ],
+      "file": "audio/voice-of-god/957.mp3",
+      "duration": 8.908
+    },
+    {
+      "id": "958",
+      "filename": "958.mp3",
+      "transcript": "NASA Al and Cougar split first with six knockouts between them. I like that word “between,” it lets Al walk right past the part where he got one.",
+      "canonicalPlayersMentioned": [
+        "nasa-al",
+        "cougar"
+      ],
+      "aliasesDetected": [
+        "NASA Al",
+        "Cougar"
+      ],
+      "category": "roast",
+      "keywords": [
+        "knockouts",
+        "between",
+        "cougar",
+        "split",
+        "right",
+        "where",
+        "nasa",
+        "them"
+      ],
+      "file": "audio/voice-of-god/958.mp3",
+      "duration": 9.247
+    },
+    {
+      "id": "959",
+      "filename": "959.mp3",
+      "transcript": "Tony turned queen-three into quads against BostnMike’s full house. I take back what I said about the three, but I stand by every word about the queen.",
+      "canonicalPlayersMentioned": [
+        "li-fo",
+        "bostnmike"
+      ],
+      "aliasesDetected": [
+        "Tony",
+        "BostnMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "bostnmike",
+        "against",
+        "turned",
+        "queen",
+        "three",
+        "quads",
+        "house",
+        "about"
+      ],
+      "file": "audio/voice-of-god/959.mp3",
+      "duration": 9.561
+    },
+    {
+      "id": "960",
+      "filename": "960.mp3",
+      "transcript": "Griffin brought four buy-ins to Re-Buy Hard. If he keeps studying under Chris O, pretty soon he’ll qualify for in-state tuition.",
+      "canonicalPlayersMentioned": [
+        "griffin",
+        "chris-o"
+      ],
+      "aliasesDetected": [
+        "Griffin",
+        "Chris O"
+      ],
+      "category": "roast",
+      "keywords": [
+        "studying",
+        "griffin",
+        "brought",
+        "qualify",
+        "tuition",
+        "pretty",
+        "keeps",
+        "under"
+      ],
+      "file": "audio/voice-of-god/960.mp3",
+      "duration": 7.706
+    },
+    {
+      "id": "961",
+      "filename": "961.mp3",
+      "transcript": "The Yellow Chip plays “Pay that man his money.” Red, that “Replay sound” button is for your entertainment, it doesn’t mean Ahmed owes you another hundred.",
+      "canonicalPlayersMentioned": [
+        "red",
+        "ahmed"
+      ],
+      "aliasesDetected": [
+        "Red",
+        "Ahmed"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "entertainment",
+        "another",
+        "hundred",
+        "yellow",
+        "replay",
+        "button",
+        "plays"
+      ],
+      "file": "audio/voice-of-god/961.mp3",
+      "duration": 9.482
+    },
+    {
+      "id": "962",
+      "filename": "962.mp3",
+      "transcript": "ProvidenceMike was eliminated by Chris F in September and again in October. Mike, a second opinion generally involves a different guy.",
+      "canonicalPlayersMentioned": [
+        "providencemike",
+        "chris-f"
+      ],
+      "aliasesDetected": [
+        "ProvidenceMike",
+        "Chris F"
+      ],
+      "category": "roast",
+      "keywords": [
+        "providencemike",
+        "eliminated",
+        "september",
+        "generally",
+        "different",
+        "involves",
+        "october",
+        "opinion"
+      ],
+      "file": "audio/voice-of-god/962.mp3",
+      "duration": 9.326
+    },
+    {
+      "id": "963",
+      "filename": "963.mp3",
+      "transcript": "BostnMike listed a nine-oh-two morning start for a game that began at seven twenty-one that night. And here I’d been blaming Tony.",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "li-fo"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "Tony"
+      ],
+      "category": "roast",
+      "keywords": [
+        "bostnmike",
+        "morning",
+        "blaming",
+        "listed",
+        "twenty",
+        "start",
+        "began",
+        "seven"
+      ],
+      "file": "audio/voice-of-god/963.mp3",
+      "duration": 8.202
+    },
+    {
+      "id": "964",
+      "filename": "964.mp3",
+      "transcript": "Knockout Central has Nitro and Cougar tied at one apiece. We’re waiting on a ruling from the little plastic cougar, and I don’t like Nitro’s chances.",
+      "canonicalPlayersMentioned": [
+        "nitro",
+        "cougar"
+      ],
+      "aliasesDetected": [
+        "Nitro",
+        "Cougar"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "knockout",
+        "central",
+        "waiting",
+        "plastic",
+        "chances",
+        "cougar",
+        "apiece"
+      ],
+      "file": "audio/voice-of-god/964.mp3",
+      "duration": 9.326
+    },
+    {
+      "id": "965",
+      "filename": "965.mp3",
+      "transcript": "I love that little whir from the DeckMate. Billy, Nat, that’s the sound of somebody at this table letting go of the last hand.",
+      "canonicalPlayersMentioned": [
+        "deckmate",
+        "the-architect",
+        "phattedcalf"
+      ],
+      "aliasesDetected": [
+        "DeckMate",
+        "Billy",
+        "Nat"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "somebody",
+        "letting",
+        "little",
+        "billy",
+        "sound",
+        "table",
+        "love"
+      ],
+      "file": "audio/voice-of-god/965.mp3",
+      "duration": 8.281
+    },
+    {
+      "id": "966",
+      "filename": "966.mp3",
+      "transcript": "Ahmed made Liam O the first guy permanently out in his debut. Liam split first the next time he played, so naturally Ahmed gets full credit for the coaching.",
+      "canonicalPlayersMentioned": [
+        "ahmed",
+        "liam-o"
+      ],
+      "aliasesDetected": [
+        "Ahmed",
+        "Liam O"
+      ],
+      "category": "roast",
+      "keywords": [
+        "permanently",
+        "naturally",
+        "coaching",
+        "played",
+        "credit",
+        "ahmed",
+        "debut",
+        "split"
+      ],
+      "file": "audio/voice-of-god/966.mp3",
+      "duration": 10.188
+    },
+    {
+      "id": "967",
+      "filename": "967.mp3",
+      "transcript": "Wild Bill, I see the Yellow Chip counts individual packets of Stevia. Now we can tell NASA Al precisely how much artificial sweetness went into that “nice hand.”",
+      "canonicalPlayersMentioned": [
+        "wild-bill",
+        "nasa-al"
+      ],
+      "aliasesDetected": [
+        "Wild Bill",
+        "NASA Al"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "individual",
+        "artificial",
+        "precisely",
+        "sweetness",
+        "packets",
+        "yellow",
+        "counts"
+      ],
+      "file": "audio/voice-of-god/967.mp3",
+      "duration": 10.606
+    },
+    {
+      "id": "968",
+      "filename": "968.mp3",
+      "transcript": "How bad was ProvidenceMike running that night the whole room kept yawning? A.I. Dave spent the evening getting rivered, and Providence was jealous he got that far.",
+      "canonicalPlayersMentioned": [
+        "providencemike",
+        "ai-dave"
+      ],
+      "aliasesDetected": [
+        "ProvidenceMike",
+        "A.I. Dave"
+      ],
+      "category": "roast",
+      "keywords": [
+        "providencemike",
+        "providence",
+        "running",
+        "yawning",
+        "evening",
+        "getting",
+        "rivered",
+        "jealous"
+      ],
+      "file": "audio/voice-of-god/968.mp3",
+      "duration": 10.527
+    },
+    {
+      "id": "969",
+      "filename": "969.mp3",
+      "transcript": "BostnMike rushed PittsburghBill’s new avatar onto the website. He wanted Bill to be around to see it.",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "pittsburghbill"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "PittsburghBill"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "pittsburghbill",
+        "bostnmike",
+        "website",
+        "rushed",
+        "avatar",
+        "wanted",
+        "around"
+      ],
+      "file": "audio/voice-of-god/969.mp3",
+      "duration": 6.426
+    },
+    {
+      "id": "970",
+      "filename": "970.mp3",
+      "transcript": "The night the DeckMate dealt quads five times and Nat kept getting rivered, I thought of Jeff T. Go ahead, Jeff, I’ll hear your argument for folding a full house.",
+      "canonicalPlayersMentioned": [
+        "deckmate",
+        "phattedcalf",
+        "jeff-t"
+      ],
+      "aliasesDetected": [
+        "DeckMate",
+        "Nat",
+        "Jeff T"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "argument",
+        "getting",
+        "rivered",
+        "thought",
+        "folding",
+        "night",
+        "dealt"
+      ],
+      "file": "audio/voice-of-god/970.mp3",
+      "duration": 10.031
+    },
+    {
+      "id": "971",
+      "filename": "971.mp3",
+      "transcript": "Piercen’s rebuys took nine seconds, seven seconds, seven seconds and four seconds. At that rate, Chris O’s going to have to start warming up in the driveway.",
+      "canonicalPlayersMentioned": [
+        "p",
+        "chris-o"
+      ],
+      "aliasesDetected": [
+        "Piercen",
+        "Chris O"
+      ],
+      "category": "roast",
+      "keywords": [
+        "driveway",
+        "piercen",
+        "seconds",
+        "warming",
+        "rebuys",
+        "seven",
+        "chris",
+        "going"
+      ],
+      "file": "audio/voice-of-god/971.mp3",
+      "duration": 9.639
+    },
+    {
+      "id": "972",
+      "filename": "972.mp3",
+      "transcript": "Yellow Chip lets you cancel your coffee right up until BostnMike makes it. Vish, that look on your face tells me you’d like the same arrangement on the turn.",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "vish"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "Vish"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "arrangement",
+        "bostnmike",
+        "yellow",
+        "cancel",
+        "coffee",
+        "right",
+        "until"
+      ],
+      "file": "audio/voice-of-god/972.mp3",
+      "duration": 9.169
+    },
+    {
+      "id": "973",
+      "filename": "973.mp3",
+      "transcript": "On the website’s coffee board Hiro was up eighteen cups to two on A.I. Dave. Dave, they won’t count the whole pot if you drink right out of it.",
+      "canonicalPlayersMentioned": [
+        "hiro",
+        "ai-dave"
+      ],
+      "aliasesDetected": [
+        "Hiro",
+        "A.I. Dave"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "eighteen",
+        "website",
+        "coffee",
+        "board",
+        "count",
+        "whole",
+        "drink"
+      ],
+      "file": "audio/voice-of-god/973.mp3",
+      "duration": 9.561
+    },
+    {
+      "id": "974",
+      "filename": "974.mp3",
+      "transcript": "PittsburghBill was first to leave for good in March and again in November. Wild Bill, that’s how you get out of a room without having to do an encore.",
+      "canonicalPlayersMentioned": [
+        "pittsburghbill",
+        "wild-bill"
+      ],
+      "aliasesDetected": [
+        "PittsburghBill",
+        "Wild Bill"
+      ],
+      "category": "roast",
+      "keywords": [
+        "pittsburghbill",
+        "november",
+        "without",
+        "having",
+        "encore",
+        "leave",
+        "march",
+        "again"
+      ],
+      "file": "audio/voice-of-god/974.mp3",
+      "duration": 9.169
+    },
+    {
+      "id": "975",
+      "filename": "975.mp3",
+      "transcript": "The DeckMate let aces hold seven times out of eight. I’d love to hear NASA Al explain to Nitro why the eighth guy was still entitled to be excited.",
+      "canonicalPlayersMentioned": [
+        "deckmate",
+        "nasa-al",
+        "nitro"
+      ],
+      "aliasesDetected": [
+        "DeckMate",
+        "NASA Al",
+        "Nitro"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "entitled",
+        "explain",
+        "excited",
+        "eighth",
+        "seven",
+        "times",
+        "eight"
+      ],
+      "file": "audio/voice-of-god/975.mp3",
+      "duration": 9.404
+    },
+    {
+      "id": "976",
+      "filename": "976.mp3",
+      "transcript": "ButtonMan knocked out seven guys and finished third behind ProvidenceMike, who didn’t knock out a soul. Tell me again which one of them was playing a bounty tournament.",
+      "canonicalPlayersMentioned": [
+        "li-fo",
+        "providencemike"
+      ],
+      "aliasesDetected": [
+        "ButtonMan",
+        "ProvidenceMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "providencemike",
+        "tournament",
+        "buttonman",
+        "finished",
+        "knocked",
+        "playing",
+        "behind",
+        "bounty"
+      ],
+      "file": "audio/voice-of-god/976.mp3",
+      "duration": 10.031
+    },
+    {
+      "id": "977",
+      "filename": "977.mp3",
+      "transcript": "BostnMike built a section of the website called “Who’s your TLPT Daddy?” Billy, I’d be a little hurt he needed to ask.",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "the-architect"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "Billy"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "bostnmike",
+        "section",
+        "website",
+        "called",
+        "little",
+        "needed",
+        "built"
+      ],
+      "file": "audio/voice-of-god/977.mp3",
+      "duration": 8.281
+    },
+    {
+      "id": "978",
+      "filename": "978.mp3",
+      "transcript": "Hiro, the Yellow Chip allows one coffee preorder per player. Explain to Chris O that coming in with a fresh stack doesn’t make him somebody else.",
+      "canonicalPlayersMentioned": [
+        "hiro",
+        "chris-o"
+      ],
+      "aliasesDetected": [
+        "Hiro",
+        "Chris O"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "preorder",
+        "somebody",
+        "explain",
+        "yellow",
+        "allows",
+        "coffee",
+        "player"
+      ],
+      "file": "audio/voice-of-god/978.mp3",
+      "duration": 9.561
+    },
+    {
+      "id": "979",
+      "filename": "979.mp3",
+      "transcript": "That nine of diamonds kept hitting the river the night Ahmed and Cougar chopped. If you ask me, the DeckMate owes that card a third of the money.",
+      "canonicalPlayersMentioned": [
+        "ahmed",
+        "cougar",
+        "deckmate"
+      ],
+      "aliasesDetected": [
+        "Ahmed",
+        "Cougar",
+        "DeckMate"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "diamonds",
+        "hitting",
+        "chopped",
+        "cougar",
+        "river",
+        "night",
+        "ahmed"
+      ],
+      "file": "audio/voice-of-god/979.mp3",
+      "duration": 8.281
+    },
+    {
+      "id": "980",
+      "filename": "980.mp3",
+      "transcript": "Liam O knocked A.I. Dave out in consecutive games. The second time Dave took it personally, which is quite a breakthrough for artificial intelligence.",
+      "canonicalPlayersMentioned": [
+        "liam-o",
+        "ai-dave"
+      ],
+      "aliasesDetected": [
+        "Liam O",
+        "A.I. Dave"
+      ],
+      "category": "roast",
+      "keywords": [
+        "breakthrough",
+        "intelligence",
+        "consecutive",
+        "personally",
+        "artificial",
+        "knocked",
+        "second",
+        "games"
+      ],
+      "file": "audio/voice-of-god/980.mp3",
+      "duration": 9.561
+    },
+    {
+      "id": "981",
+      "filename": "981.mp3",
+      "transcript": "There’s a Player DNA tab on the website. I’d like to go back a few generations and meet the poor bastard who tried to teach Vish and Red to fold.",
+      "canonicalPlayersMentioned": [
+        "vish",
+        "red"
+      ],
+      "aliasesDetected": [
+        "Vish",
+        "Red"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "generations",
+        "website",
+        "bastard",
+        "player",
+        "tried",
+        "teach",
+        "like"
+      ],
+      "file": "audio/voice-of-god/981.mp3",
+      "duration": 9.404
+    },
+    {
+      "id": "982",
+      "filename": "982.mp3",
+      "transcript": "Cougar bubbled BostnMike, then had him work out a chop with NASA Al. There’s a man who’ll fire you on Friday and still ask you to come in Saturday.",
+      "canonicalPlayersMentioned": [
+        "cougar",
+        "bostnmike",
+        "nasa-al"
+      ],
+      "aliasesDetected": [
+        "Cougar",
+        "BostnMike",
+        "NASA Al"
+      ],
+      "category": "roast",
+      "keywords": [
+        "bostnmike",
+        "saturday",
+        "bubbled",
+        "cougar",
+        "friday",
+        "work",
+        "chop",
+        "nasa"
+      ],
+      "file": "audio/voice-of-god/982.mp3",
+      "duration": 9.091
+    },
+    {
+      "id": "983",
+      "filename": "983.mp3",
+      "transcript": "The DeckMate gave ProvidenceMike quads on the first deal, then gave him kings against Ahmed’s aces. Oh, I know this promotion, the first taste is free.",
+      "canonicalPlayersMentioned": [
+        "deckmate",
+        "providencemike",
+        "ahmed"
+      ],
+      "aliasesDetected": [
+        "DeckMate",
+        "ProvidenceMike",
+        "Ahmed"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "providencemike",
+        "promotion",
+        "against",
+        "quads",
+        "kings",
+        "ahmed",
+        "taste"
+      ],
+      "file": "audio/voice-of-god/983.mp3",
+      "duration": 9.718
+    },
+    {
+      "id": "984",
+      "filename": "984.mp3",
+      "transcript": "BostnMike figured the whole room would need nine rebuys. Piercen heard nine and thought the two of them were going halves.",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "p"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "Piercen"
+      ],
+      "category": "roast",
+      "keywords": [
+        "bostnmike",
+        "figured",
+        "piercen",
+        "thought",
+        "rebuys",
+        "halves",
+        "whole",
+        "heard"
+      ],
+      "file": "audio/voice-of-god/984.mp3",
+      "duration": 7.314
+    },
+    {
+      "id": "985",
+      "filename": "985.mp3",
+      "transcript": "Poor Red used to have the whole ride home to decide how much he won. Now Jeff T can look it up on the website before Red gets his seat belt on.",
+      "canonicalPlayersMentioned": [
+        "red",
+        "jeff-t"
+      ],
+      "aliasesDetected": [
+        "Red",
+        "Jeff T"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "website",
+        "decide",
+        "whole",
+        "poor",
+        "used",
+        "have",
+        "ride"
+      ],
+      "file": "audio/voice-of-god/985.mp3",
+      "duration": 8.673
+    },
+    {
+      "id": "986",
+      "filename": "986.mp3",
+      "transcript": "“What were you supposed to win?” is a question on the Yellow Chip. Nat, don’t let Billy answer, he’ll start with a hand from three Thanksgivings ago.",
+      "canonicalPlayersMentioned": [
+        "phattedcalf",
+        "the-architect"
+      ],
+      "aliasesDetected": [
+        "Nat",
+        "Billy"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "thanksgivings",
+        "supposed",
+        "question",
+        "yellow",
+        "answer",
+        "billy",
+        "start"
+      ],
+      "file": "audio/voice-of-god/986.mp3",
+      "duration": 8.594
+    },
+    {
+      "id": "987",
+      "filename": "987.mp3",
+      "transcript": "ProvidenceMike disguised aces so beautifully BostnMike shoved with top pair. The one time Providence has a product worth advertising, the marketing guy shuts up.",
+      "canonicalPlayersMentioned": [
+        "providencemike",
+        "bostnmike"
+      ],
+      "aliasesDetected": [
+        "ProvidenceMike",
+        "BostnMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "providencemike",
+        "beautifully",
+        "advertising",
+        "providence",
+        "disguised",
+        "bostnmike",
+        "marketing",
+        "product"
+      ],
+      "file": "audio/voice-of-god/987.mp3",
+      "duration": 10.684
+    },
+    {
+      "id": "988",
+      "filename": "988.mp3",
+      "transcript": "Tony took out NASA Al, Ahmed and Hiro in a row. I hope the DeckMate at least got a cut of the tips for keeping that line moving.",
+      "canonicalPlayersMentioned": [
+        "li-fo",
+        "nasa-al",
+        "ahmed",
+        "hiro",
+        "deckmate"
+      ],
+      "aliasesDetected": [
+        "Tony",
+        "NASA Al",
+        "Ahmed",
+        "Hiro",
+        "DeckMate"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "keeping",
+        "moving",
+        "ahmed",
+        "least",
+        "tony",
+        "took",
+        "nasa"
+      ],
+      "file": "audio/voice-of-god/988.mp3",
+      "duration": 8.359
+    },
+    {
+      "id": "989",
+      "filename": "989.mp3",
+      "transcript": "Wild Bill, if you’re trying out darker material, read Vish his bankroll page. I’d put a stool and a glass of water out for the audience, too.",
+      "canonicalPlayersMentioned": [
+        "wild-bill",
+        "vish"
+      ],
+      "aliasesDetected": [
+        "Wild Bill",
+        "Vish"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "material",
+        "bankroll",
+        "audience",
+        "trying",
+        "darker",
+        "stool",
+        "glass"
+      ],
+      "file": "audio/voice-of-god/989.mp3",
+      "duration": 8.594
+    },
+    {
+      "id": "990",
+      "filename": "990.mp3",
+      "transcript": "Alex C got rid of BostnMike for two seconds. I’ve held the elevator longer for people I specifically wanted to leave without.",
+      "canonicalPlayersMentioned": [
+        "alex-c",
+        "bostnmike"
+      ],
+      "aliasesDetected": [
+        "Alex C",
+        "BostnMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "specifically",
+        "bostnmike",
+        "elevator",
+        "seconds",
+        "without",
+        "longer",
+        "people",
+        "wanted"
+      ],
+      "file": "audio/voice-of-god/990.mp3",
+      "duration": 8.124
+    },
+    {
+      "id": "991",
+      "filename": "991.mp3",
+      "transcript": "The website gives Tony credit for cashing when he spent ninety to win eighty. Chris O, get yourself a good accountant, you may have been a professional all along.",
+      "canonicalPlayersMentioned": [
+        "li-fo",
+        "chris-o"
+      ],
+      "aliasesDetected": [
+        "Tony",
+        "Chris O"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "professional",
+        "accountant",
+        "yourself",
+        "website",
+        "cashing",
+        "credit",
+        "ninety"
+      ],
+      "file": "audio/voice-of-god/991.mp3",
+      "duration": 9.639
+    },
+    {
+      "id": "992",
+      "filename": "992.mp3",
+      "transcript": "BostnMike already had three kings against Alex C. That fourth king was the DeckMate standing up to get a better look at Alex’s face.",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "alex-c",
+        "deckmate"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "Alex C",
+        "DeckMate"
+      ],
+      "category": "roast",
+      "keywords": [
+        "deckmate",
+        "bostnmike",
+        "standing",
+        "already",
+        "against",
+        "fourth",
+        "better",
+        "three"
+      ],
+      "file": "audio/voice-of-god/992.mp3",
+      "duration": 8.516
+    },
+    {
+      "id": "993",
+      "filename": "993.mp3",
+      "transcript": "The Trophy Room freezes a rookie’s rating on day one. Wild Bill, if the Jets did that with the standings, they’d be tied with Red’s Bills for eternity.",
+      "canonicalPlayersMentioned": [
+        "wild-bill",
+        "red"
+      ],
+      "aliasesDetected": [
+        "Wild Bill",
+        "Red"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "standings",
+        "eternity",
+        "freezes",
+        "trophy",
+        "rookie",
+        "rating",
+        "bills"
+      ],
+      "file": "audio/voice-of-god/993.mp3",
+      "duration": 9.169
+    },
+    {
+      "id": "994",
+      "filename": "994.mp3",
+      "transcript": "Tony drank half the coffee one night, both cups decaf. BostnMike, if that’s Tony without caffeine, I’d take the extra shots off the Yellow Chip menu.",
+      "canonicalPlayersMentioned": [
+        "li-fo",
+        "bostnmike"
+      ],
+      "aliasesDetected": [
+        "Tony",
+        "BostnMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "bostnmike",
+        "caffeine",
+        "without",
+        "coffee",
+        "yellow",
+        "drank",
+        "night"
+      ],
+      "file": "audio/voice-of-god/994.mp3",
+      "duration": 9.561
+    },
+    {
+      "id": "995",
+      "filename": "995.mp3",
+      "transcript": "Piercen’s website profile says, “Super excited to play!” By his fifth buy-in even Vish would’ve taken the exclamation point off.",
+      "canonicalPlayersMentioned": [
+        "p",
+        "vish"
+      ],
+      "aliasesDetected": [
+        "Piercen",
+        "Vish"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "exclamation",
+        "piercen",
+        "website",
+        "profile",
+        "excited",
+        "super",
+        "fifth"
+      ],
+      "file": "audio/voice-of-god/995.mp3",
+      "duration": 8.516
+    },
+    {
+      "id": "996",
+      "filename": "996.mp3",
+      "transcript": "The Yellow Chip shows BostnMike which coffee orders are pending, completed or canceled. Add “should’ve been canceled” and he can use the same screen for A.I. Dave’s river calls.",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "ai-dave"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "A.I. Dave"
+      ],
+      "category": "roast",
+      "keywords": [
+        "yellow chip",
+        "bostnmike",
+        "completed",
+        "canceled",
+        "pending",
+        "yellow",
+        "coffee",
+        "orders"
+      ],
+      "file": "audio/voice-of-god/996.mp3",
+      "duration": 10.606
+    },
+    {
+      "id": "997",
+      "filename": "997.mp3",
+      "transcript": "The website lets you select Tony’s roasts and sort by “Shortest first.” Sorry, Nitro, that only works on the recordings.",
+      "canonicalPlayersMentioned": [
+        "li-fo",
+        "nitro"
+      ],
+      "aliasesDetected": [
+        "Tony",
+        "Nitro"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "recordings",
+        "shortest",
+        "website",
+        "select",
+        "roasts",
+        "sorry",
+        "nitro"
+      ],
+      "file": "audio/voice-of-god/997.mp3",
+      "duration": 8.046
+    },
+    {
+      "id": "998",
+      "filename": "998.mp3",
+      "transcript": "NASA Al bubbled Jeff T at eleven fifty-nine and twenty-one seconds. Cinderella got another thirty-nine seconds and a shoe.",
+      "canonicalPlayersMentioned": [
+        "nasa-al",
+        "jeff-t"
+      ],
+      "aliasesDetected": [
+        "NASA Al",
+        "Jeff T"
+      ],
+      "category": "roast",
+      "keywords": [
+        "cinderella",
+        "bubbled",
+        "seconds",
+        "another",
+        "eleven",
+        "twenty",
+        "thirty",
+        "fifty"
+      ],
+      "file": "audio/voice-of-god/998.mp3",
+      "duration": 8.359
+    },
+    {
+      "id": "999",
+      "filename": "999.mp3",
+      "transcript": "Cougar and ProvidenceMike both had pocket kings. I love watching two grown men pray for a card the other guy’s got both of.",
+      "canonicalPlayersMentioned": [
+        "cougar",
+        "providencemike"
+      ],
+      "aliasesDetected": [
+        "Cougar",
+        "ProvidenceMike"
+      ],
+      "category": "roast",
+      "keywords": [
+        "providencemike",
+        "watching",
+        "cougar",
+        "pocket",
+        "kings",
+        "grown",
+        "other",
+        "both"
+      ],
+      "file": "audio/voice-of-god/999.mp3",
+      "duration": 8.516
+    },
+    {
+      "id": "1000",
+      "filename": "1000.mp3",
+      "transcript": "That’s a thousand of these on the Voice of God page, BostnMike. I’d like to thank Chris O for buying back in often enough to make it possible.",
+      "canonicalPlayersMentioned": [
+        "bostnmike",
+        "chris-o"
+      ],
+      "aliasesDetected": [
+        "BostnMike",
+        "Chris O"
+      ],
+      "category": "roast",
+      "keywords": [
+        "tlpt website",
+        "bostnmike",
+        "thousand",
+        "possible",
+        "buying",
+        "enough",
+        "these",
+        "voice"
+      ],
+      "file": "audio/voice-of-god/1000.mp3",
+      "duration": 7.889
     }
   ]
 }
