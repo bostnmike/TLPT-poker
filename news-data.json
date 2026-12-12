@@ -13,11 +13,153 @@
   },
   "weeks": [
 {
+  "id": "week-12-11-2026",
+  "date": "12/11/2026",
+  "eventName": "The River Thing | 9-Max",
+  "title": "The River Thing | 9-Max",
+  "featured": true,
+  "dek": "Five Quads. One Very Nervous Appliance.",
+  "summaryCards": [
+    {
+      "tone": "green",
+      "label": "🏆 The Big Winner",
+      "player": "BostnMike / Hiro",
+      "value": "Shared first",
+      "copy": "Two-way ICM chop.",
+      "avatars": [
+        {
+          "src": "images/players/bostnmike.jpg",
+          "slug": "bostnmike",
+          "alt": "BostnMike",
+          "fallback": "BM"
+        },
+        {
+          "src": "images/players/hiro-99e824230355a648.png",
+          "slug": "hiro",
+          "alt": "Hiro",
+          "fallback": "HI"
+        }
+      ]
+    },
+    {
+      "tone": "purple",
+      "label": "🥉 Third Place",
+      "player": "PhattedCalf",
+      "value": "$60 regular prize",
+      "copy": "Third-place tournament cash.",
+      "avatars": [
+        {
+          "src": "images/players/phattedcalf.jpg",
+          "slug": "phattedcalf",
+          "alt": "PhattedCalf",
+          "fallback": "PC"
+        }
+      ]
+    },
+    {
+      "tone": "blue",
+      "label": "🍽️ Table Hospitality",
+      "player": "Ahmed",
+      "value": "Samosas and pakoras",
+      "copy": "Dinner received excellent reviews. Fourth place followed.",
+      "avatars": [
+        {
+          "src": "images/players/ahmed.jpg",
+          "slug": "ahmed",
+          "alt": "Ahmed",
+          "fallback": "AH"
+        }
+      ]
+    },
+    {
+      "tone": "red",
+      "label": "🃏 Table Report",
+      "player": "The River Thing",
+      "value": "Five quads",
+      "copy": "The DeckMate is under investigation again.",
+      "fallback": "4K"
+    }
+  ],
+  "statPills": [
+    {
+      "icon": "🎟️",
+      "label": "Total Entries",
+      "value": "10"
+    },
+    {
+      "icon": "♻️",
+      "label": "Rebuys",
+      "value": "4"
+    },
+    {
+      "icon": "💰",
+      "label": "Prize Pool",
+      "value": "$300"
+    },
+    {
+      "icon": "⏱️",
+      "label": "Play Time",
+      "value": "3h 48m"
+    }
+  ],
+  "summary": {
+    "startTime": "8:13:09 pm 12/11/2026",
+    "endTime": "12:02:02 am 12/12/2026",
+    "durationLabel": "3h 48m",
+    "buyIns": 6,
+    "rebuys": 4,
+    "entries": 10,
+    "totalPot": 300,
+    "paidSpots": 3,
+    "winner": "BostnMike, Hiro",
+    "firstOut": "Hiro",
+    "firstPermanentOut": "ProvidenceMike"
+  },
+  "mainStoryHtml": "<div class=\"news-story-poster-wrap\"><img src=\"images/fw/fw26-12-11.jpg\" alt=\"Poster for the 12/11/2026 game\" class=\"news-story-poster\" loading=\"lazy\" decoding=\"async\"></div><p><em>Samosas. Pakoras. Sympathy. Still Fourth.</em></p><p>Five quads appeared during <em>The River Thing</em>, and The DeckMate is under investigation… again. Apparently a regular shuffle wasn’t providing enough material for the newsletter. At this point, the machine should come with a carrying case, a cleaning brush and retained counsel. Six people assembled for poker and got a demonstration of why nobody trusts the equipment.</p><p>Ahmed upgraded the food service to <strong>both samosas and pakoras</strong>, considerably raising the hospitality standard for a room whose principal activity is taking money from its guests. The table was delighted. Then Ahmed finished on the bubble, and everyone felt guilty. It’s a particularly cruel evening when you provide the catering and still leave with fourth place. Dinner received excellent reviews. The loyalty program needs work.</p><p><strong>Mike-on-Mike crime also added another case to the files.</strong> ProvidenceMike solidly disguised pocket aces while BostnMike flopped top pair with A-Q. The Commissioner jammed. Providence insta-called and doubled up. Same first name. Very different understanding of how well that flop had gone. Providence had concealed a premium hand; BostnMike had helpfully volunteered to find out what it was.</p><p>By just after midnight, BostnMike and Hiro agreed to a <strong>two-way ICM chop</strong>, with PhattedCalf taking third. The calculator continues its undefeated run, successfully producing an agreement between poker players without requiring a mediator or a second round of snacks. The DeckMate can answer questions about the evening’s card distribution. The app’s department remains arithmetic, and business is good.</p>",
+  "spotlight": {
+    "player": "BostnMike / Hiro / PhattedCalf",
+    "fallback": "BHP",
+    "pills": [
+      "BostnMike: Reached the chop after the ProvidenceMike ambush",
+      "Hiro: Shared first in the two-way deal",
+      "PhattedCalf: Third-place tournament cash",
+      "Finish: Another ICM agreement"
+    ],
+    "avatars": [
+      {
+        "src": "images/players/bostnmike.jpg",
+        "slug": "bostnmike",
+        "alt": "BostnMike",
+        "fallback": "BM"
+      },
+      {
+        "src": "images/players/hiro-99e824230355a648.png",
+        "slug": "hiro",
+        "alt": "Hiro",
+        "fallback": "HI"
+      },
+      {
+        "src": "images/players/phattedcalf.jpg",
+        "slug": "phattedcalf",
+        "alt": "PhattedCalf",
+        "fallback": "PC"
+      }
+    ]
+  },
+  "numbersThatMatter": [
+    "6 players, 4 rebuys, 10 total entries. The Friday game finished just after midnight.",
+    "$300 in regular prizes and $80 in bounties. Six knockout bounties accounted for $60; two retained bounties accounted for the remaining $20.",
+    "Regular tournament prizes: BostnMike $127.05, Hiro $112.95, PhattedCalf $60. Bounty money is separate.",
+    "4 coffees served: Ahmed 1, Hiro 1, ButtonMan 2. Tony accounted for half the room’s documented caffeine intake. Finally, a 50% stake he could afford."
+  ],
+  "roastHtml": "<p>Mike is developing an excellent relationship with technology: the app handles the arithmetic, The DeckMate takes the blame, and the newsletter explains why none of this was his fault.</p>"
+},
+{
   "id": "week-12-05-2026",
   "date": "12/05/2026",
   "eventName": "Top Stack | 9-Max",
   "title": "Top Stack | 9-Max",
-  "featured": true,
+  "featured": false,
   "dek": "“Yeah, Let’s Go. I Want to Gamble.”",
   "summaryCards": [
     {
