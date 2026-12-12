@@ -29,8 +29,10 @@ try{
  assert.equal((await registerCheck(fixtureReader)).status,200);
  const nextChecks=await Promise.all([manualCheck(),manualCheck()]);
  assert.deepEqual(nextChecks.map(r=>r.status).sort(),[200,429]);
- assert.equal((await nextChecks.find(r=>r.ok).json()).imported,1);
- console.log('PASS: authenticated Check Venmo Now, signed Google callback and safe redirect, atomic duplicate-tap limit, and blocked unauthorized setup.');
+ const checkResult=await nextChecks.find(r=>r.ok).json();
+ assert.equal(checkResult.imported,1);
+ assert.deepEqual(checkResult.providers,['venmo','paypal']);
+ console.log('PASS: authenticated Check Payments Now for Venmo and PayPal, signed Google callback and safe redirect, atomic duplicate-tap limit, and blocked unauthorized setup.');
  const cents=event.rules.entry+event.rules.food,requestId=crypto.randomUUID();
  const manual={action:'manual',eventId:event.id,player:'QA Combined Payment',items:['entry','food'],cents,method:'venmo',checked:true,requestId};
  await post(manual);await post(manual);let stateNow=(await get(event.id)).data;assert.equal(stateNow.totals.collected,cents);assert.equal(stateNow.totals.entries,1);assert.equal(stateNow.totals.pizzas,1);
@@ -63,6 +65,35 @@ try{
  assert.equal(stateNow.totals.other,725);
  await post({action:'delete',eventId:event.id,id:correctedApple.id,expectedUpdatedAt:correctedApple.updated_at,checked:true});
  console.log('PASS: verified Apple Cash entry, idempotent retry, and custom correction preserve the payment method.');
+ // Verify provider-specific amount checks, deduplication and manual matching.
+ const paypal={id:'PAYPAL_'+crypto.randomUUID().replaceAll('-',''),from:'PayPal <service@paypal.com>',
+  authenticationResults:'mx.google.com; dkim=pass header.i=@paypal.com;',subject:'PayPal Fixture sent you $'+(cents/100).toFixed(2)+' USD',
+  body:'Amount\n$'+(cents/100).toFixed(2)+' USD\nTransaction ID\n8AB123456C7890123\nTLPT '+event.slot+' '+event.date+' entry',
+  internalDate:String(Date.now())};
+ assert.equal((await intake([paypal],'receipt-test')).diagnostics[0].accepted,true);
+ assert.equal((await intake([paypal])).imported,1);
+ assert.equal((await intake([{...paypal,id:'DUP_'+paypal.id}])).imported,0);
+ const payPalReceipt=(await get(event.id)).data.payments.find(p=>p.source_id==='gmail:paypal:8AB123456C7890123');
+ assert.equal(payPalReceipt.method,'paypal');assert.equal(payPalReceipt.status,'review');
+ const venmoManual={...manual,requestId:crypto.randomUUID(),player:'PayPal Fixture'};
+ const paypalManual={...venmoManual,requestId:crypto.randomUUID(),method:'paypal'};
+ await post(venmoManual);await post(paypalManual);
+ stateNow=(await get(event.id)).data;
+ const target=stateNow.payments.find(p=>p.source_id==='manual:'+paypalManual.requestId);
+ const wrong=stateNow.payments.find(p=>p.source_id==='manual:'+venmoManual.requestId);
+ const linkPayPal={action:'link',eventId:event.id,id:payPalReceipt.id,linkId:target.id,player:target.player,checked:true,requestId:crypto.randomUUID()};
+ await post({...linkPayPal,linkId:wrong.id},400);
+ const payPalCollected=stateNow.totals.collected;
+ await post(linkPayPal);
+ stateNow=(await get(event.id)).data;
+ assert.equal(stateNow.totals.collected,payPalCollected);
+ assert.ok(stateNow.receiptLinks.some(link=>link.receipt_id===payPalReceipt.id&&link.payment_id===target.id));
+ for(const id of [target.id,wrong.id]){
+  const current=stateNow.payments.find(p=>p.id===id);
+  await post({action:'delete',eventId:event.id,id,expectedUpdatedAt:current.updated_at,checked:true});
+ }
+ assert.equal((await intake([{...paypal,id:'AFTER_DELETE_'+paypal.id}])).imported,0);
+ console.log('PASS: PayPal authentication and dry run, transaction-ID deduplication, same-provider receipt match, and deleted-source protection.');
  const players=await (await fetch(base+'/api/players')).json();assert.ok(players.players.some(p=>p.venmoUsername==='dmichaelson'),'Central Venmo identities should survive the migration');
  console.log('PASS: real local Cloudflare Worker/D1 — bound TLPT schedule despite HTTP 403, ETags, origin protection, combined allocations, idempotent manual entry, receipt dry run, duplicate suppression, link, confirm, void, delete, and public player mappings.');
  { // RSVP owns prices for the scheduled event.

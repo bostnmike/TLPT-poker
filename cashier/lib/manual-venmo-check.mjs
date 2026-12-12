@@ -46,5 +46,5 @@ export async function callManualReader(url,token,action,fetcher=fetch){
  if(result.ok===false&&result.code==='busy')return {ok:false,code:'busy'};
  if(action==='probe'&&result.ok===true&&result.ready===true)return {ok:true,ready:true};
  if(result.ok!==true||!Number.isSafeInteger(result.imported)||result.imported<0||result.imported>200)throw Error('Invalid reader response');
- return {ok:true,imported:result.imported,partial:result.partial===true,scheduleStale:result.scheduleStale===true};
+ return {ok:true,imported:result.imported,providers:Array.isArray(result.providers)&&result.providers.includes('paypal')?['venmo','paypal']:['venmo'],partial:result.partial===true,scheduleStale:result.scheduleStale===true};
 }

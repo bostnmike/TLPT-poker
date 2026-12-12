@@ -25,3 +25,18 @@ test('the alternate incoming format retains all authentication checks and never 
  const subject='Test Player paid $30.00 to your Venmo account. Leave it in Venmo or transfer it to your bank account.';
  for(const change of [{authenticationResults:'mx.google.com; dkim=fail header.i=@venmo.com'},{authenticationResults:'mx.google.com; dkim=pass header.i=@evil.com'},{from:'Venmo <venmo@evil.com>'},{subject:'You paid Test Player $30.00'},{subject:'Your $30.00 transfer from Visa is complete'},{subject:'Test Player requested $30.00'},{subject:'Fwd: '+subject},{subject:subject+' Click here to claim.'}])assert.ok(parseReceipt({...receipt,subject,...change}).rejected);
 });
+
+test('incoming PayPal text requires an authenticated service sender, matching USD amount and transaction ID',()=>{
+ const payment={...receipt,id:'paypal-gmail-1',from:'PayPal <service@paypal.com>',authenticationResults:'mx.google.com; dkim=pass header.i=@paypal.com;',subject:'Fixture Player sent you $40.00 USD',body:'Hello, Sample Recipient\nFixture Player sent you $40.00\u00a0USD\nAmount\n$40.00\u00a0USD\nTransaction date\nOctober 16, 2026\nTransaction ID\n12AB34567CD890123\nGo to PayPal'};
+ const parsed=parseReceipt(payment);
+ assert.equal(parsed.method,'paypal');assert.equal(parsed.cents,4000);assert.equal(parsed.payer,'Fixture Player');
+ assert.equal(parsed.sourceId,'gmail:paypal:12AB34567CD890123');
+ assert.equal(parseReceipt({...payment,id:'paypal-gmail-2'}).sourceId,parsed.sourceId);
+ assert.equal(parseReceipt({...payment,from:'service@paypal.com.example.org'}).rejected,'sender');
+ assert.equal(parseReceipt({...payment,authenticationResults:'mx.google.com; dkim=pass header.i=@evil.example;'}).rejected,'authentication');
+ assert.equal(parseReceipt({...payment,subject:'You sent a $40.00 USD payment'}).rejected,'not-receipt');
+ assert.equal(parseReceipt({...payment,subject:'Fixture Player sent you $40.00 EUR'}).rejected,'not-receipt');
+ assert.equal(parseReceipt({...payment,body:payment.body+'\nYour payment is pending'}).rejected,'not-receipt');
+ assert.equal(parseReceipt({...payment,body:payment.body.replace('\n$40.00','\n$41.00')}).rejected,'paypal-details');
+ assert.equal(parseReceipt({...payment,body:payment.body.replace('12AB34567CD890123','')}).rejected,'paypal-details');
+});

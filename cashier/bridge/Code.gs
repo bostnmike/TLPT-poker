@@ -1,6 +1,7 @@
 /* TLPT payment reader: legacy default stays active until an explicit, tested cutover. */
 const LEGACY_REGISTER_ORIGIN='https://tlpt-cash-register-oct24.blanchettemr.chatgpt.site';
 const RECEIPT_QUERY='from:venmo.com {subject:"paid you" subject:"to your Venmo account"}';
+const PAYPAL_QUERY='from:service@paypal.com subject:"sent you" subject:USD';
 function header_(m,name){return ((m.payload.headers||[]).find(x=>x.name.toLowerCase()===name.toLowerCase())||{}).value||'';}
 function decodePart_(part){if(!part.body||!part.body.data)return '';try{const raw=String(part.body.data).replace(/\s/g,'');return Utilities.newBlob(Utilities.base64DecodeWebSafe(raw+'='.repeat((4-raw.length%4)%4))).getDataAsString('UTF-8');}catch{return '';}}
 function htmlText_(html){
@@ -26,7 +27,7 @@ function sendBatch_(messages,mode){
  const result=requestRegister_(origin,p.getProperty('IMPORT_TOKEN'),p.getProperty('SITES_ACCESS_TOKEN'),messages,mode);
  // Secondary intake is independent: failure never changes primary acknowledgments.
  const shadow=p.getProperty('SHADOW_REGISTER_ORIGIN');
- if(shadow&&shadow!==origin){try{requestRegister_(shadow,p.getProperty('SHADOW_IMPORT_TOKEN'),null,messages,mode);}catch{console.log('Secondary cashier check failed; the current register remains active.');}}
+ if(shadow&&shadow!==origin){try{requestRegister_(shadow,p.getProperty('SHADOW_IMPORT_TOKEN'),null,messages.filter(message=>!/(?:<|\s|^)service@paypal\.com>?$/i.test(message.from)),mode);}catch{console.log('Secondary cashier check failed; the current register remains active.');}}
  return result;
 }
 function checkShadowConnection(){const p=PropertiesService.getScriptProperties();requestRegister_(p.getProperty('SHADOW_REGISTER_ORIGIN'),p.getProperty('SHADOW_IMPORT_TOKEN'),null,[],'connection-test');console.log('Secondary cashier connection verified. Current reader target unchanged.');}
@@ -54,11 +55,19 @@ function verifyShadowReceiptFormat(){
 function diagnoseVenmoEmails(){const list=Gmail.Users.Messages.list('me',{q:'in:anywhere from:venmo.com',maxResults:30});const samples=(list.messages||[]).map(x=>receipt_(Gmail.Users.Messages.get('me',x.id,{format:'metadata'})));console.log(JSON.stringify(samples.map(x=>({subject:x.subject,from:x.from,date:new Date(Number(x.internalDate)).toISOString(),gmailAuthenticated:/dkim=pass/.test(x.authenticationResults)})),null,2));console.log('Venmo emails: '+samples.length+'; payment subjects: '+samples.filter(x=>/paid you/i.test(x.subject)).length+'.');}
 function checkConnection(){sendBatch_([],'connection-test');console.log('Default register connection verified. No payment records were created.');}
 function verifyReceiptFormat(){const list=Gmail.Users.Messages.list('me',{q:'in:anywhere '+RECEIPT_QUERY+' newer_than:14d',maxResults:30});if(!(list.messages||[]).length){console.log('No genuine received-payment emails found. Format remains unverified.');return;}const samples=list.messages.map(x=>receipt_(Gmail.Users.Messages.get('me',x.id,{format:'full'})));console.log(JSON.stringify(sendBatch_(samples,'receipt-test').diagnostics,null,2));console.log('Dry run only. No payment records or totals were changed.');}
-function connectManualVenmoCheck(){
- const properties=PropertiesService.getScriptProperties(),url=ScriptApp.getService().getUrl();
- if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{16,200}\/exec$/.test(url||''))throw new Error('Deploy this reader as a web app first.');
+function verifyPayPalReceiptFormat(){
+ const list=Gmail.Users.Messages.list('me',{q:'in:anywhere '+PAYPAL_QUERY+' newer_than:14d',includeSpamTrash:true,maxResults:20});
+ const samples=(list.messages||[]).map(item=>receipt_(Gmail.Users.Messages.get('me',item.id,{format:'full'})));
+ if(!samples.length){console.log('No incoming PayPal emails found to verify.');return;}
+ const result=sendBatch_(samples,'receipt-test');
+ console.log('PayPal receipt format accepted for '+result.diagnostics.filter(row=>row.accepted).length+' of '+samples.length+' candidates. No payment records created.');
+}
+function connectManualPaymentsCheck(){
+ const properties=PropertiesService.getScriptProperties();
+ const url=properties.getProperty('PAYMENT_READER_URL')||ScriptApp.getService().getUrl();
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{16,200}\/exec$/.test(url||''))throw new Error('Set PAYMENT_READER_URL to the published web app URL shown in Manage deployments.');
  requestRegister_(properties.getProperty('REGISTER_ORIGIN'),properties.getProperty('IMPORT_TOKEN'),null,[],'manual-check-config',url);
- console.log('Check Venmo Now is connected. The automatic reader timer stays active.');
+ console.log('Check Payments Now is connected. The automatic reader timer stays active.');
 }
 function manualCheckResult_(result){return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);}
 function authorizedReaderCommand_(command,token){
@@ -77,7 +86,7 @@ function doPost(event){
  if(!authorizedReaderCommand_(command,token))return manualCheckResult_({ok:false});
  if(command.action==='probe')return manualCheckResult_({ok:true,ready:true,nonce:command.nonce});
  try{return manualCheckResult_({...pollVenmoReceipts_(2,command.nonce),nonce:command.nonce});}
- catch{console.log('On-demand Venmo check could not finish. The automatic timer will continue.');return manualCheckResult_({ok:false,nonce:command.nonce});}
+ catch{console.log('On-demand payment check could not finish. The automatic timer will continue.');return manualCheckResult_({ok:false,nonce:command.nonce});}
 }
 function pollVenmoReceipts(){return pollVenmoReceipts_(10);}
 function pollVenmoReceipts_(maxPages,nonce){
@@ -91,13 +100,24 @@ function pollVenmoReceipts_(maxPages,nonce){
   const config=sendBatch_([],'config'),p=PropertiesService.getScriptProperties();
   let seen=JSON.parse(p.getProperty('ROLLING_PROCESSED_IDS')||'[]');
   if(p.getProperty('SCHEDULE_GENERATION')!==config.generation){seen=[];p.setProperty('ROLLING_PROCESSED_IDS','[]');p.setProperty('SCHEDULE_GENERATION',config.generation);}
-  if(!config.events.length){sendBatch_([]);return {ok:true,imported:0,scheduleStale:!!config.scheduleError};}
-  const query=RECEIPT_QUERY+' after:'+config.queryAfter;
+  const providers=['venmo'];
+  let query=RECEIPT_QUERY+' after:'+config.queryAfter;
+  if(config.receiptProviders?.includes('paypal')){
+   providers.push('paypal');
+   // PayPal starts at activation so old receipts cannot be counted again.
+   let initiated=Number(p.getProperty('PAYPAL_SCAN_AFTER'));
+   if(!Number.isSafeInteger(initiated)||initiated<=0){
+    initiated=Math.floor(Date.now()/1000);
+    p.setProperty('PAYPAL_SCAN_AFTER',String(initiated));
+   }
+   query='{('+query+') ('+PAYPAL_QUERY+' after:'+Math.max(config.queryAfter,initiated)+')}';
+  }
+  if(!config.events.length){sendBatch_([]);return {ok:true,imported:0,providers,scheduleStale:!!config.scheduleError};}
   let page='',batch=[],imported=0;
   function flush(){
    const result=sendBatch_(batch);
    imported+=result.imported||0;
-   if(batch.length)console.log('Venmo intake '+JSON.stringify({sent:batch.length,accepted:(result.acceptedIds||[]).length,ignored:(result.ignoredIds||[]).length,rejected:result.rejected||0,rejectedReasons:result.rejectedReasons||{}}));
+   if(batch.length)console.log('Payment intake '+JSON.stringify({sent:batch.length,accepted:(result.acceptedIds||[]).length,ignored:(result.ignoredIds||[]).length,rejected:result.rejected||0,rejectedReasons:result.rejectedReasons||{}}));
    seen.push(...(result.acceptedIds||[]),...(result.ignoredIds||[]));
    seen=Array.from(new Set(seen)).slice(-2000);
    p.setProperty('ROLLING_PROCESSED_IDS',JSON.stringify(seen));batch=[];
@@ -109,7 +129,7 @@ function pollVenmoReceipts_(maxPages,nonce){
    page=list.nextPageToken||'';if(!page)break;
   }
   flush();
-  return {ok:true,imported,partial:!!page,scheduleStale:!!config.scheduleError};
+  return {ok:true,imported,providers,partial:!!page,scheduleStale:!!config.scheduleError};
  }finally{lock.releaseLock();}
 }
 function startReceiptImport(){checkConnection();stopReceiptImport();ScriptApp.newTrigger('pollVenmoReceipts').timeBased().everyMinutes(1).create();sendBatch_([],'armed');pollVenmoReceipts();console.log('Default reader active. Friday, Saturday, and MTT follow the live event JSON. Replaced event records clear after a successful schedule refresh.');}
