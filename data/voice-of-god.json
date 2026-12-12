@@ -19580,14 +19580,14 @@
     {
       "id": "866",
       "filename": "866.mp3",
-      "transcript": "Ahmed brought wings and samosas, then NASA Al ended his five-game cash streak. Ahmed, leave one tray in the car so they’ve got a reason to keep you.",
+      "transcript": "Ahmed brought wings and samosas, then Al ended his five-game cash streak. Ahmed, leave one tray in the car so they’ve got a reason to keep you.",
       "canonicalPlayersMentioned": [
         "ahmed",
         "nasa-al"
       ],
       "aliasesDetected": [
         "Ahmed",
-        "NASA Al"
+        "Al"
       ],
       "category": "roast",
       "keywords": [
@@ -19601,7 +19601,8 @@
         "leave"
       ],
       "file": "audio/voice-of-god/866.mp3",
-      "duration": 9.718
+      "duration": 9.326,
+      "audioVersion": "a6d25f6f067f19f9"
     },
     {
       "id": "867",
@@ -19785,7 +19786,8 @@
         "nasa"
       ],
       "file": "audio/voice-of-god/873.mp3",
-      "duration": 8.594
+      "duration": 8.359,
+      "audioVersion": "ae407d17d2802fd4"
     },
     {
       "id": "874",
@@ -22175,7 +22177,7 @@
     {
       "id": "963",
       "filename": "963.mp3",
-      "transcript": "BostnMike listed a nine-oh-two morning start for a game that began at seven twenty-one that night. And here I’d been blaming Tony.",
+      "transcript": "BostnMike listed a 09:02 AM start for a game that began at 07:21 PM that night. And here I’d been blaming Tony.",
       "canonicalPlayersMentioned": [
         "bostnmike",
         "li-fo"
@@ -22187,13 +22189,13 @@
       "category": "roast",
       "keywords": [
         "bostnmike",
-        "morning",
+        "09:02",
+        "07:21",
         "blaming",
         "listed",
-        "twenty",
         "start",
         "began",
-        "seven"
+        "tony"
       ],
       "file": "audio/voice-of-god/963.mp3",
       "duration": 8.202
@@ -22328,7 +22330,8 @@
         "jealous"
       ],
       "file": "audio/voice-of-god/968.mp3",
-      "duration": 10.527
+      "duration": 9.934,
+      "audioVersion": "82da1651ae459cb2"
     },
     {
       "id": "969",
@@ -22837,7 +22840,7 @@
     {
       "id": "988",
       "filename": "988.mp3",
-      "transcript": "Tony took out NASA Al, Ahmed and Hiro in a row. I hope the DeckMate at least got a cut of the tips for keeping that line moving.",
+      "transcript": "Tony took Ahmed, Hiro and Sir Al of NASA in a row. I hope the DeckMate at least got a cut of the tips for keeping that line moving.",
       "canonicalPlayersMentioned": [
         "li-fo",
         "nasa-al",
@@ -22847,9 +22850,9 @@
       ],
       "aliasesDetected": [
         "Tony",
-        "NASA Al",
         "Ahmed",
         "Hiro",
+        "Sir Al of NASA",
         "DeckMate"
       ],
       "category": "roast",
@@ -22864,7 +22867,8 @@
         "nasa"
       ],
       "file": "audio/voice-of-god/988.mp3",
-      "duration": 8.359
+      "duration": 8.516,
+      "audioVersion": "77f34e23e5e004ad"
     },
     {
       "id": "989",
