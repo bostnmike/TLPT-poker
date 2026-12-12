@@ -14,7 +14,7 @@ globalThis.fetch=async (input,options)=>{
  if(url.startsWith('https://script.googleusercontent.com/macros/echo?fixture=')){
   if(options?.method!=='GET'||options?.body||options?.headers)throw Error('Fixture redirect must not forward signed data');
   const query=new URL(url).searchParams,nonce=query.get('nonce');
-  return Response.json(query.get('fixture')==='probe'?{ok:true,ready:true,nonce}:{ok:true,imported:1,nonce});
+  return Response.json(query.get('fixture')==='probe'?{ok:true,ready:true,nonce}:{ok:true,imported:1,providers:['venmo','paypal'],nonce});
  }
  if(url===LIVE_RSVP_URL)return new Response('Fixture public transport denied',{status:403});
  return fixedFeed(input);

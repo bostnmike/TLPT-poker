@@ -4,7 +4,7 @@ import {processBatch} from '@/lib/process-batch';
 import {db,json,browserAuth,body} from '@/lib/api';
 import {totals} from '@/lib/receipt.mjs';
 import {CASHIER_PRESET_BOUNTY,cashierPresetBase,paymentKinds,paymentSelection} from '@/lib/events.mjs';
-import {isPaymentMethod} from '@/lib/payment-methods.mjs';
+import {hasEmailReceipts,isPaymentMethod} from '@/lib/payment-methods.mjs';
 import {paymentItemAmounts} from '@/lib/payment-portions.mjs';
 import {paymentDeletionPlan} from '@/lib/deletion.mjs';
 import {canClearEventHistory,eventHistoryClearPlan,HISTORY_SCOPE} from '@/lib/event-history.mjs';
@@ -117,12 +117,12 @@ export async function POST(req:Request){const denied=browserAuth(req,true);if(de
  }
  if(input.action==='link'){
   const target:any=await db().prepare('SELECT * FROM payments WHERE id=?').bind(String(input.linkId)).first();
-  if(!input.checked||p.status!=='review'||!target||target.event_id!==event.id||target.status!=='confirmed'||target.method!=='venmo'||!String(target.source_id).startsWith('manual:')||p.cents!==target.cents)return json({error:'Choose a manual Venmo record from this event with the same amount.'},400);
+  if(!input.checked||p.status!=='review'||!target||target.event_id!==event.id||target.status!=='confirmed'||!hasEmailReceipts(p.method)||target.method!==p.method||!String(target.source_id).startsWith('manual:')||p.cents!==target.cents)return json({error:'Choose a manual record from this event with the same provider and amount.'},400);
   return processBatch({action:'batch',eventId:event.id,requestId:input.requestId,checked:input.checked,groups:[{id:input.requestId,action:'link',paymentId:p.id,expectedUpdatedAt:p.updated_at,rememberPayer:input.rememberPayer===true,targets:[{paymentId:target.id,cents:target.cents,expectedUpdatedAt:target.updated_at}]}]},event,actor,now);
  }
  if(['confirm','ignore','void'].includes(input.action)){
   const expected=input.action==='void'?'confirmed':'review';if(p.status!==expected)return json({error:'This payment has already been handled.'},409);
-  if(input.action==='confirm'&&(p.cents!==selection!.cents||!input.checked))return json({error:'Verify receipt in Venmo; the selected items must match the full payment amount.'},400);
+  if(input.action==='confirm'&&(p.cents!==selection!.cents||!input.checked))return json({error:'Verify the receipt and select items that match the full payment amount.'},400);
   if(input.action==='void'&&!input.checked)return json({error:'Confirm the correction.'},400);
   const status=input.action==='confirm'?'confirmed':input.action==='void'?'void':'ignored';
   const remembered=input.action==='confirm'?await aliasPlan(player):null;

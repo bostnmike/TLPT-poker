@@ -11,7 +11,7 @@ function directoryVenmoMatches(payment,players){
 export function resolveDirectoryVenmoPlayer(payment,players){const matches=directoryVenmoMatches(payment,players);return matches.length===1?matches[0]:null;}
 export function resolvePaymentPlayer(payment,players,aliases=[]){
  if(String(payment.player||'').trim())return resolvePlayer({player:payment.player},players);
- const alias=rememberedPayer(payment.payer,aliases);
+ const alias=payment.method==='paypal'?null:rememberedPayer(payment.payer,aliases);
  if(alias){const matches=players.filter(p=>p.slug===alias.player_slug);return matches.length===1?matches[0]:null;}
  const matches=directoryVenmoMatches(payment,players);
  if(matches.length)return matches.length===1?matches[0]:null;

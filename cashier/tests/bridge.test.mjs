@@ -78,3 +78,35 @@ test('the manual reader checks signatures, expiry and replay before reading Gmai
  const valid=submit(command);assert.equal(valid.ok,true);assert.equal(valid.nonce,command.nonce);assert.equal(valid.imported,0);assert.equal(reads,1);
  assert.equal(submit(command).ok,false);assert.equal(reads,1);
 });
+
+test('the existing timer uses one search for both enabled providers and never backfills PayPal',()=>{
+ const s=setup(),queries=[];
+ s.context.Gmail.Users.Messages.list=(_user,options)=>{queries.push(options.q);return {messages:[]};};
+ s.context.UrlFetchApp.fetch=(_url,args)=>{
+  const input=JSON.parse(args.payload);s.sent.push(input);
+  return {getResponseCode:()=>200,getContentText:()=>JSON.stringify({ok:true,events:[{id:'friday:2026-11-06'}],generation:'fixed',queryAfter:1791000000,receiptProviders:['venmo','paypal']})};
+ };
+ s.context.startReceiptImport();
+ const activated=Number(s.props.get('PAYPAL_SCAN_AFTER'));
+ assert.ok(Math.abs(activated-Date.now()/1000)<3);
+ assert.match(queries[0],/^\{\(from:venmo\.com .* after:1791000000\) \(from:service@paypal\.com subject:"sent you" subject:USD after:\d+\)\}$/);
+ assert.ok(queries[0].includes('after:'+activated+')'));
+ assert.equal(s.context.pollVenmoReceipts().providers.join(','),'venmo,paypal');
+ assert.equal(queries.length,2);
+ assert.equal(queries[0],queries[1]);
+ assert.equal(s.triggers.length,1);
+});
+
+test('editor connects the configured public deployment when the automatic URL is unavailable',()=>{
+ const s=setup(),target='https://tlpt-cashier.owner.workers.dev';
+ const url='https://script.google.com/macros/s/published-reader-fixture/exec';
+ s.props.set('REGISTER_ORIGIN',target);s.props.set('IMPORT_TOKEN','test-fixture-import-key-at-least-32-characters');
+ s.context.ScriptApp.getService=()=>({getUrl:()=>null});
+ assert.throws(()=>s.context.connectManualPaymentsCheck(),/PAYMENT_READER_URL/);
+ s.props.set('PAYMENT_READER_URL',url+'/dev');
+ assert.throws(()=>s.context.connectManualPaymentsCheck(),/PAYMENT_READER_URL/);
+ s.props.set('PAYMENT_READER_URL',url);
+ s.context.connectManualPaymentsCheck();
+ assert.equal(s.sent.length,1);assert.equal(s.sent[0].readerUrl,url);
+ assert.equal(s.sent[0].mode,'manual-check-config');assert.deepEqual(s.sent[0].messages,[]);
+});

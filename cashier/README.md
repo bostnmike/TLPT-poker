@@ -501,10 +501,12 @@ Do not blindly replay messages into a newly selected event, untrash emails, clea
 processed IDs, or reconstruct a closed event's ledger. An explicit close-out may
 already have cleared its working data and permanently blocked further imports.
 
-## Check Venmo Now
+## Check Payments Now
 
-**Check Venmo Now** asks the existing Gmail reader to run
-immediately. The receipt must already be in Gmail. The regular one-minute timer
+**Check Payments Now** scans for Venmo and PayPal receipts already in Gmail.
+PayPal imports begin when the updated reader first connects and use the PayPal
+transaction ID for duplicate protection. Apple Cash stays a verified manual
+payment. The regular one-minute timer
 continues, and overlapping checks share the same lock and duplicate protection.
 The button reports newly imported receipts and refreshes the register.
 
@@ -513,9 +515,12 @@ matching `bridge/Code.gs` and keep its manifest, existing properties and timer.
 Deploy that version as a web app that executes as the owner. Use the **Anyone**
 setting so Cloudflare can reach the endpoint. Each request still needs a fresh
 signature made with the existing private import key before it can read Gmail.
-Run `connectManualVenmoCheck` once from the editor. It checks the deployed reader
+Run `verifyPayPalReceiptFormat` to test recent PayPal emails without creating
+transactions. Then run `connectManualPaymentsCheck` once from the editor. It checks the deployed reader
 before registering its `/exec` URL privately in Cashier. The handshake does not
-read Gmail or create transactions. Reconnect after changing the web app URL or
+read Gmail or create transactions. If the editor does not report the published
+URL, save the Web app URL from Manage deployments as the `PAYMENT_READER_URL`
+script property and run the connection function again. Reconnect after changing the web app URL or
 restoring the database. No credentials need to be copied into a browser or chat.
 
 For rollback, archive the web app deployment in Apps Script. The timer and
