@@ -85,6 +85,16 @@
         "hiro": 1,
         "li-fo": 1
       }
+    },
+    {
+      "id": "weekly-tally-2026-12-11",
+      "date": "2026-12-11",
+      "source": "owner-tally",
+      "counts": {
+        "ahmed": 1,
+        "hiro": 1,
+        "li-fo": 2
+      }
     }
   ]
 }

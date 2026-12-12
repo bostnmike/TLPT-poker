@@ -315,6 +315,39 @@
         "li-fo",
         "cougar"
       ]
+    },
+    "2026-12-11": {
+      "entryAmount": 30,
+      "detailedHistoryFile": "Event History 2026-12-11.txt",
+      "regularPayoutsByPlayer": {
+        "ahmed": 0,
+        "bostnmike": 127.05,
+        "hiro": 112.95,
+        "li-fo": 0,
+        "phattedcalf": 60,
+        "providencemike": 0
+      },
+      "chopFinalists": [
+        "bostnmike",
+        "hiro"
+      ],
+      "reloads": [
+        {
+          "slug": "li-fo",
+          "time": "2026-12-11T21:47:48"
+        },
+        {
+          "slug": "ahmed",
+          "time": "2026-12-11T22:29:54"
+        }
+      ],
+      "allowOmittedZeroReceipts": true,
+      "bounty": {
+        "amount": 10,
+        "mode": "optional-rebuy",
+        "winnerOnlyRollover": true,
+        "retainIfUnbusted": true
+      }
     }
   }
 }
