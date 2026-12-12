@@ -164,7 +164,7 @@ h2 { font-size: 18px; font-weight: 800; letter-spacing: -.3px; }
 .coin { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 18px; border: 1px solid rgba(255,184,28,.34); border-radius: 50%; color: var(--gold); font-size: 28px; background: radial-gradient(circle,rgba(255,184,28,.1),transparent); }
 .empty h3 { font-size: 22px; font-weight: 800; letter-spacing: -.6px; margin: 15px 0 10px; }
 .empty p { color: var(--muted); font-size: 13px; line-height: 1.7; }
-.prices { display: flex; gap: 30px; justify-content: center; margin-top: 25px; }
+.prices { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; margin-top: 25px; }
 .prices span { color: var(--muted); font-size: 11px; letter-spacing: 1px; }
 .prices b { display: block; margin-top: 8px; color: var(--text); font-size: 24px; letter-spacing: -.5px; }
 .payment { display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
@@ -350,8 +350,8 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
 .payment-items { border: 0; padding: 0; margin: 14px 0; min-width: 0; }
 .payment-items legend { width: 100%; margin-bottom: 10px; font-size: 13px; font-weight: 700; }
 .payment-items legend span { float: right; color: var(--muted); font-size: 12px; font-weight: 400; }
-.payment-items>div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
-.custom-payment-items>div { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.payment-items>div { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+.custom-payment-items>div { grid-template-columns:repeat(5,minmax(0,1fr)); }
 .bounty-choice small { color:var(--muted); }
 .payment-items button { flex-direction: column; align-items: flex-start; text-align: left; min-height: 78px; padding: 12px; color: var(--text); border-color: var(--line); }
 .payment-items button b { font-size: 24px; }
@@ -363,6 +363,7 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
 .payment-breakdown small { margin-top: 6px; }
 @media (max-width: 540px) {
  .form-fields { grid-template-columns: 1fr; gap: 0; }
+ .payment-items>div { grid-template-columns: repeat(2,minmax(0,1fr)); }
  .payment-items button { padding: 10px 8px; font-size: 12px; }
  .payment-items legend span { float: none; display: block; margin-top: 5px; }
 }

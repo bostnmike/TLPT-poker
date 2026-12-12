@@ -6,7 +6,7 @@ import {CUSTOM_PAYMENT_KINDS,itemBounty,paymentItemPrice,paymentKinds} from '@/l
 import {paymentPortion} from '@/lib/payment-portions.mjs';
 import {PAYMENT_METHODS} from '@/lib/payment-methods.mjs';
 import {correctionAllocation} from '@/lib/payment-corrections.mjs';
-const labels:Record<string,string>={entry:'Buy-in',rebuy:'Rebuy',food:'Food',other:'Other'};
+const labels:Record<string,string>={entry:'Buy-in',rebuy:'Rebuy',reload:'Reload',food:'Food',other:'Other'};
 const money=(cents:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
 const parse=(value:string)=>/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(value.trim())?Math.round(Number(value)*100):NaN;
 const hasBounty=(kind:string)=>kind==='entry'||kind==='rebuy';

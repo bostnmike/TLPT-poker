@@ -43,10 +43,11 @@ export function allocation(event,kind){
   const bounty=r.rebuyBounty??0;
   return {prize:r.rebuy-bounty,bounty,food:0};
  }
+ if(kind==='reload')return {prize:r.rebuy-(r.rebuyBounty??0),bounty:0,food:0};
  if(kind==='food')return {prize:0,bounty:0,food:r.food};
  throw Error('Unknown payment type');
 }
-export const PAYMENT_KINDS=['entry','rebuy','food'];
+export const PAYMENT_KINDS=['entry','rebuy','reload','food'];
 export const CUSTOM_PAYMENT_KINDS=[...PAYMENT_KINDS,'other'];
 export function paymentKinds(kind){const items=String(kind||'').split('+');return items.length<=CUSTOM_PAYMENT_KINDS.length&&new Set(items).size===items.length&&items.every(k=>CUSTOM_PAYMENT_KINDS.includes(k))?CUSTOM_PAYMENT_KINDS.filter(k=>items.includes(k)):[];}
 export function itemBounty(event,kind,choices={}){
@@ -54,11 +55,11 @@ export function itemBounty(event,kind,choices={}){
  return event.rules.bountyOptional&&choices[kind]===false?0:bounty;
 }
 export function paymentItemPrice(event,kind,choices={}){
- const listedPrice=event.rules[kind];
+ const listedPrice=kind==='reload'?allocation(event,kind).prize:event.rules[kind];
  return listedPrice-itemBounty(event,kind)+itemBounty(event,kind,choices);
 }
 export function paymentSelection(event,items,choices={}){
- if(!Array.isArray(items)||!items.length||items.length>3||new Set(items).size!==items.length||items.some(k=>!PAYMENT_KINDS.includes(k)))throw Error('Select at least one payment item.');
+ if(!Array.isArray(items)||!items.length||items.length>PAYMENT_KINDS.length||new Set(items).size!==items.length||items.some(k=>!PAYMENT_KINDS.includes(k)))throw Error('Select at least one payment item.');
  if(!choices||typeof choices!=='object'||Array.isArray(choices)||Object.entries(choices).some(([kind,include])=>!['entry','rebuy'].includes(kind)||typeof include!=='boolean'))throw Error('Choose an available bounty option.');
  const selected=PAYMENT_KINDS.filter(k=>items.includes(k)),result={items:selected,kind:selected.join('+'),cents:0,prize:0,bounty:0,food:0};
  for(const kind of selected){
@@ -111,9 +112,9 @@ export function applyPaymentFormat(event,override){
  return {...event,rules,paymentFormat:bounty?'bounty':'standard',formatOverride:!!localOverride,scheduledBounty,...(localOverride?{bountyOption:localOverride.bounty_cents}:{})};
 }
 export function checkoutNote(event,kind){return `TLPT ${event.slot} ${event.date} ${kind}`;}
-export function checkoutUrl(event,kind){return 'https://venmo.com/BostnMike?'+new URLSearchParams({txn:'pay',amount:(event.rules[kind]/100).toFixed(2),note:checkoutNote(event,kind)});}
+export function checkoutUrl(event,kind){return 'https://venmo.com/BostnMike?'+new URLSearchParams({txn:'pay',amount:(paymentItemPrice(event,kind)/100).toFixed(2),note:checkoutNote(event,kind)});}
 export function reusableCheckoutUrl(slot,kind,cents){
- if(!SLOTS.includes(slot)||!['entry','rebuy','food'].includes(kind)||!Number.isSafeInteger(cents)||cents<=0||cents>1000000)throw Error('Invalid poster payment');
+ if(!SLOTS.includes(slot)||!PAYMENT_KINDS.includes(kind)||!Number.isSafeInteger(cents)||cents<=0||cents>1000000)throw Error('Invalid poster payment');
  return 'https://venmo.com/BostnMike?'+new URLSearchParams({txn:'pay',amount:(cents/100).toFixed(2),note:`TLPT ${slot} ${kind}`});
 }
 export function stalePaymentPredicate(ids,table='payments'){if(!['payments','deleted_payment_sources'].includes(table))throw Error('Unknown retention table');if(!ids.length)return {sql:'1=1',values:[]};const marks=ids.map(()=>'?').join(',');return {sql:`(event_id IS NOT NULL AND event_id NOT IN (${marks})) OR (event_id IS NULL AND NOT EXISTS (SELECT 1 FROM json_each(${table}.candidate_event_ids) WHERE value IN (${marks})))`,values:[...ids,...ids]};}

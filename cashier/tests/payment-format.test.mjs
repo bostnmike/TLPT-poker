@@ -21,7 +21,7 @@ test('format changes are scoped to the chosen event and reset uses the schedule'
 test('payments collected before and after toggling retain the correct money split',()=>{
  const plain=applyPaymentFormat(base[0]),bounty=applyPaymentFormat(base[0],{mode:'bounty',bounty_cents:500});
  const row=(e,kind)=>{const a=allocation(e,kind);return {status:'confirmed',kind,cents:e.rules[kind],prize_cents:a.prize,bounty_cents:a.bounty,food_cents:a.food};};
- assert.deepEqual(totals([row(plain,'entry'),row(bounty,'entry'),row(bounty,'rebuy')]),{collected:9500,prizePool:9000,bounty:500,food:0,other:0,entries:2,rebuys:1,pizzas:0,review:0});
+ assert.deepEqual(totals([row(plain,'entry'),row(bounty,'entry'),row(bounty,'rebuy')]),{collected:9500,prizePool:9000,bounty:500,food:0,other:0,entries:2,rebuys:1,reloads:0,pizzas:0,review:0});
  assert.equal(applyPaymentFormat(base[0],{mode:'bounty',bounty_cents:750}).rules.entry,3750);
  for(const o of [{mode:'other',bounty_cents:500},{mode:'bounty',bounty_cents:0},{mode:'bounty',bounty_cents:501.5},{mode:'bounty',bounty_cents:100001}])assert.throws(()=>applyPaymentFormat(base[0],o));
 });
