@@ -63,8 +63,9 @@ function verifyPayPalReceiptFormat(){
  console.log('PayPal receipt format accepted for '+result.diagnostics.filter(row=>row.accepted).length+' of '+samples.length+' candidates. No payment records created.');
 }
 function connectManualPaymentsCheck(){
- const properties=PropertiesService.getScriptProperties(),url=ScriptApp.getService().getUrl();
- if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{16,200}\/exec$/.test(url||''))throw new Error('Deploy this reader as a web app first.');
+ const properties=PropertiesService.getScriptProperties();
+ const url=properties.getProperty('PAYMENT_READER_URL')||ScriptApp.getService().getUrl();
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{16,200}\/exec$/.test(url||''))throw new Error('Set PAYMENT_READER_URL to the published web app URL shown in Manage deployments.');
  requestRegister_(properties.getProperty('REGISTER_ORIGIN'),properties.getProperty('IMPORT_TOKEN'),null,[],'manual-check-config',url);
  console.log('Check Payments Now is connected. The automatic reader timer stays active.');
 }

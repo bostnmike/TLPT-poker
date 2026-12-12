@@ -96,3 +96,17 @@ test('the existing timer uses one search for both enabled providers and never ba
  assert.equal(queries[0],queries[1]);
  assert.equal(s.triggers.length,1);
 });
+
+test('editor connects the configured public deployment when the automatic URL is unavailable',()=>{
+ const s=setup(),target='https://tlpt-cashier.owner.workers.dev';
+ const url='https://script.google.com/macros/s/published-reader-fixture/exec';
+ s.props.set('REGISTER_ORIGIN',target);s.props.set('IMPORT_TOKEN','test-fixture-import-key-at-least-32-characters');
+ s.context.ScriptApp.getService=()=>({getUrl:()=>null});
+ assert.throws(()=>s.context.connectManualPaymentsCheck(),/PAYMENT_READER_URL/);
+ s.props.set('PAYMENT_READER_URL',url+'/dev');
+ assert.throws(()=>s.context.connectManualPaymentsCheck(),/PAYMENT_READER_URL/);
+ s.props.set('PAYMENT_READER_URL',url);
+ s.context.connectManualPaymentsCheck();
+ assert.equal(s.sent.length,1);assert.equal(s.sent[0].readerUrl,url);
+ assert.equal(s.sent[0].mode,'manual-check-config');assert.deepEqual(s.sent[0].messages,[]);
+});

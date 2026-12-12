@@ -518,7 +518,9 @@ signature made with the existing private import key before it can read Gmail.
 Run `verifyPayPalReceiptFormat` to test recent PayPal emails without creating
 transactions. Then run `connectManualPaymentsCheck` once from the editor. It checks the deployed reader
 before registering its `/exec` URL privately in Cashier. The handshake does not
-read Gmail or create transactions. Reconnect after changing the web app URL or
+read Gmail or create transactions. If the editor does not report the published
+URL, save the Web app URL from Manage deployments as the `PAYMENT_READER_URL`
+script property and run the connection function again. Reconnect after changing the web app URL or
 restoring the database. No credentials need to be copied into a browser or chat.
 
 For rollback, archive the web app deployment in Apps Script. The timer and
