@@ -136,7 +136,7 @@ const expectedYouTubeCovers = 63;
       assert.ok((await mttRsvp.boundingBox()).height >= 44, 'RSVP link keeps a usable touch target');
       for (const [id, youtubeId] of [
         ['a-little-thin','t3bxgT0eX5A'],
-        ['architect-and-red-are-in','DbXzsgjmmP8'],
+        ['architect-and-red-are-in','lRVembRJMfY'],
         ['the-call-up','LEBihEuJ4l8'],
         ['rail-birds','7_cFKjExOpQ'],
         ['donk-fish-redux','9YHUDUVFt0k'],
