@@ -15,6 +15,7 @@ export function paymentPortion(payment,kind){
  const {prize_cents:prize,bounty_cents:bounty,food_cents:food}=payment;
  if(![prize,bounty,food].every(n=>Number.isSafeInteger(n)&&n>=0)||prize+bounty+food!==payment.cents)return null;
  if(kind==='food')return food;
+ if(items.includes('reload'))return null;
  if(kind==='entry'&&!items.includes('rebuy'))return prize+bounty;
  if(kind==='rebuy'&&!items.includes('entry'))return prize;
  // Older entry + rebuy bundles did not store each prize contribution separately.

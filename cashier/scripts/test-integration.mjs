@@ -150,6 +150,40 @@ try{
   assert.equal(reset.formatOverride,false);
   console.log('PASS: MTT $40/$50 buy-ins, flat $40 rebuys, individual corrections, saved payments unaffected by format switches and scheduled-price reset.');
  }
+ { // Reload receipts link to recorded contributions without buying another bounty.
+  const friday=first.data.events.find(e=>e.slot==='friday');
+  const eventId=friday.id;
+  const before=(await get(eventId)).data;
+  const requestId=crypto.randomUUID();
+  await post({action:'manual',eventId,requestId,player:'Reload Fixture',items:['reload'],cents:3000,method:'venmo',checked:true});
+  let state=(await get(eventId)).data;
+  let recorded=state.payments.find(p=>p.source_id==='manual:'+requestId);
+  assert.deepEqual([recorded.kind,recorded.prize_cents,recorded.bounty_cents],['reload',3000,0]);
+  assert.equal(state.totals.reloads,before.totals.reloads+1);
+  assert.equal(state.totals.rebuys,before.totals.rebuys);
+  const source='RELOAD_'+crypto.randomUUID().replaceAll('-','');
+  await intake([{id:source,from:'Venmo <venmo@venmo.com>',authenticationResults:'mx.google.com; dkim=pass header.i=@venmo.com',subject:'Reload Fixture paid you $30.00',body:'TLPT friday 2026-11-13 reload',internalDate:String(Date.parse('2026-11-14T01:00:00Z'))}]);
+  const receipt=(await get(eventId)).data.payments.find(p=>p.source_id==='gmail:'+source);
+  assert.equal(receipt.kind,'reload');
+  assert.equal(receipt.status,'review');
+  await post({action:'link',eventId,id:receipt.id,linkId:recorded.id,player:recorded.player,checked:true,requestId:crypto.randomUUID()});
+  state=(await get(eventId)).data;
+  assert.equal(state.totals.collected,before.totals.collected+3000);
+  recorded=state.payments.find(p=>p.id===recorded.id);
+  await post({action:'delete',eventId,id:recorded.id,expectedUpdatedAt:recorded.updated_at,checked:true});
+  const id=crypto.randomUUID();
+  await post({action:'batch',eventId,requestId:crypto.randomUUID(),checked:true,groups:[
+   {id:crypto.randomUUID(),action:'manual',method:'cash',allocations:[{id,player:'Batch Reload Fixture',items:['reload','food'],cents:4500}]}
+  ]});
+  const mixed=(await get(eventId)).data.payments.find(p=>p.id===id);
+  assert.deepEqual(JSON.parse(mixed.item_cents),{reload:3000,food:1500});
+  await post({action:'correct',eventId,id,expectedUpdatedAt:mixed.updated_at,requestId:crypto.randomUUID(),player:mixed.player,method:'cash',reason:'Verified custom reload',checked:true,allocations:[{kind:'reload',cents:2500,bountyCents:1000}]},409);
+  await post({action:'correct',eventId,id,expectedUpdatedAt:mixed.updated_at,requestId:crypto.randomUUID(),player:mixed.player,method:'cash',reason:'Verified custom reload',checked:true,allocations:[{kind:'reload',cents:2500,bountyCents:0}]});
+  const custom=(await get(eventId)).data.payments.find(p=>p.id===id);
+  assert.deepEqual([custom.kind,custom.prize_cents,custom.bounty_cents],['reload',2500,0]);
+  await post({action:'delete',eventId,id,expectedUpdatedAt:custom.updated_at,checked:true});
+  console.log('PASS: reload entry, tagged Venmo receipt and no double-counting, mixed batch, custom reload and bounty rejection.');
+ }
  { // Explicit overrides use only this disposable local database.
   const eventId=first.data.events.find(e=>e.slot==='friday').id;
   const otherId=first.data.events.find(e=>e.slot==='saturday').id,other=(await get(otherId)).data.payments;

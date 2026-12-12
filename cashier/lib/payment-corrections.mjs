@@ -6,10 +6,10 @@ export function correctionAllocation(rows){
  for(const row of rows){
   if(!row||!CUSTOM_PAYMENT_KINDS.includes(row.kind)||seen.has(row.kind))throw Error('Choose each payment item once.');
   seen.add(row.kind);
-  if(!Number.isSafeInteger(row.cents)||row.cents<1||row.cents>1000000||!Number.isSafeInteger(row.bountyCents)||row.bountyCents<0||row.bountyCents>row.cents||['food','other'].includes(row.kind)&&row.bountyCents!==0)throw Error('Enter valid item amounts and a bounty no larger than its item amount.');
+  if(!Number.isSafeInteger(row.cents)||row.cents<1||row.cents>1000000||!Number.isSafeInteger(row.bountyCents)||row.bountyCents<0||row.bountyCents>row.cents||['reload','food','other'].includes(row.kind)&&row.bountyCents!==0)throw Error('Enter valid item amounts and a bounty no larger than its item amount.');
   result.cents+=row.cents;result.bounty+=row.bountyCents;
   if(row.kind==='food')result.food+=row.cents;
-  if(row.kind==='entry'||row.kind==='rebuy')result.prize+=row.cents-row.bountyCents;
+  if(row.kind==='entry'||row.kind==='rebuy'||row.kind==='reload')result.prize+=row.cents-row.bountyCents;
   result.itemCents[row.kind]=row.cents;
  }
  result.items=CUSTOM_PAYMENT_KINDS.filter(kind=>seen.has(kind));
