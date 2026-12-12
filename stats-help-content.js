@@ -25,12 +25,14 @@ window.TLPTStatsGuides = {
   'player-movement': {
     portrait: 'weather',
     title: 'The Heater Meter', audio: 'media/norm-narrates/norm-heater-meter.mp3', scope: true,
+    description: 'This recording predates the scoring update. The Read-me guide has the current formulas.',
     intro: 'Recent form and direction—not a replacement for the career rankings.',
     sections: [
       ['Start here', 'Choose Hot, Cold, Consistent or Volatile. The leaders and full board use your selected mode. Players need four matching appearances to qualify; the calculations use their last six matching appearances, or all available if fewer than six.'],
-      ['What the four views mean', 'Hot and Cold sort by improving or declining finish-depth momentum, with Form Score as a tie-break. Consistent balances Form Score against finish-depth volatility. Volatile highlights the biggest swings in finishing depth. Consistent does not simply mean the smallest swings.'],
-      ['What adds heat', 'Form Score uses finishing position relative to field size, knockouts, rebuys, bubbles and clean runs. Deeper finishes and knockouts help; rebuys and early exits hurt. More recent events receive more weight. A bubble can add form credit even though it is not a cash.'],
-      ['Read the window', 'The board shows each player’s recent sample and matching appearance count. Narrow filters may leave nobody qualified. Reset to All broadens the sample; it does not manufacture a heater or change career awards.']
+      ['What the four views mean', 'Hot ranks sustained recent performance: Form Score plus 5 points per consecutive tournament cash, capped at 6 cashes. Cold reverses that ranking. Consistent uses Form Score minus weighted event-score standard deviation, balancing strong performance and stability in the same points. Volatile continues to rank swings in finishing depth.'],
+      ['What adds heat', 'Form Score uses finishing position relative to entry count, knockouts, rebuys, bubbles and clean runs. The oldest to newest appearances receive weights 1 through 6, or 1 through the available sample size. Event-score variation uses the same weights. A bubble can add form credit, but only a tournament cash extends the cash-streak bonus; bounty-only returns do not.'],
+      ['Read the window', 'The board shows the ranking score, recent sample, current tournament cash streak and matching appearance count. This is each player’s last six matching appearances, with no calendar expiry. Narrow filters may leave nobody qualified. Reset to All broadens the sample; it does not change career awards.'],
+      ['Read the arrows', 'Arrows compare this mode with the same mode before the latest matching event, using the same filters and formulas. Switching views cannot create movement. New marks a newly qualified player; a dash means no previous qualifying ranking exists.']
     ]
   },
   streaks: {

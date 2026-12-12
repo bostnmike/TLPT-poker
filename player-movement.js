@@ -2,7 +2,6 @@ const DATA_URL = "data/generated/site-data.json";
 const EVENT_HISTORY_URL = "data/generated/event-history.json";
 
 let players = [];
-let previousRanks = {};
 
 const KNOWN_PLAYER_ALIASES = {
   "buffalomike": ["mike-g", "mikeg", "buffalo mike"],
@@ -108,9 +107,8 @@ async function init() {
     const render = () => {
       const ids = window.TLPTStats?.eventIds();
       const selected = ids ? eventData.filter(event => ids.has(event.eventId)) : eventData;
-      const enriched = buildAnalytics(players, selected);
-      previousRanks = {};
-      bindControls(enriched);
+      const snapshot = buildRankingSnapshots(players, selected);
+      bindControls(snapshot.current, snapshot.previous, snapshot.comparisonEventId);
     };
     window.addEventListener('tlpt:stat-scope-change', render);
     render();
@@ -420,6 +418,7 @@ function buildAnalytics(players, events) {
         totalEntries: finish.totalEntries,
         finishLabel: finish.finishLabel,
         source: finish.source,
+        cash: toNumber(row.timesPlaced, 0) > 0,
         badges: getEventBadges(finish.finishPct, row)
       });
     });
@@ -430,6 +429,12 @@ function buildAnalytics(players, events) {
 
     const trend = recent.map(event => 1 - event.finishPct);
     const scores = recent.map(event => event.score);
+    const formScore = weightedAverage(scores);
+    const formVolatility = weightedStdDev(scores);
+    let cashStreak = 0;
+    for (let i = playerEvents.length - 1; i >= 0 && playerEvents[i].cash; i--) {
+      cashStreak++;
+    }
 
     const avgFinishPosition =
       recent.reduce((sum, event) => sum + event.finishPosition, 0) / recent.length;
@@ -459,9 +464,27 @@ function buildAnalytics(players, events) {
       bestFinish: best ? best.finishLabel : "--",
       momentum: calcMomentum(trend),
       volatility: calcStdDev(trend),
-      formScore: weightedAverage(scores)
+      formScore,
+      formVolatility,
+      cashStreak,
+      // A five-point bonus per consecutive tournament cash, capped at the
+      // six-appearance window. Bounty-only returns never count as cashes.
+      heatScore: Number((formScore + 5 * Math.min(cashStreak, 6)).toFixed(2)),
+      consistentScore: Number((formScore - formVolatility).toFixed(2))
     };
   }).filter(Boolean);
+}
+
+function buildRankingSnapshots(players, events) {
+  const ordered = [...events].sort((a, b) =>
+    String(a.summary?.endTimeIso || a.date || a.eventId).localeCompare(
+      String(b.summary?.endTimeIso || b.date || b.eventId))
+  );
+  return {
+    current: buildAnalytics(players, ordered),
+    previous: buildAnalytics(players, ordered.slice(0, -1)),
+    comparisonEventId: ordered.at(-1)?.eventId || ""
+  };
 }
 
 /* =========================================
@@ -509,6 +532,16 @@ function weightedAverage(values) {
   return weightTotal ? Number((total / weightTotal).toFixed(2)) : 0;
 }
 
+function weightedStdDev(values) {
+  if (!values || values.length < 2) return 0;
+  const weights = values.map((_, index) => index + 1);
+  const weightTotal = weights.reduce((sum, weight) => sum + weight, 0);
+  const mean = values.reduce((sum, value, index) => sum + value * weights[index], 0) / weightTotal;
+  const variance = values.reduce((sum, value, index) =>
+    sum + (value - mean) ** 2 * weights[index], 0) / weightTotal;
+  return Number(Math.sqrt(variance).toFixed(2));
+}
+
 /* =========================================
    🎯 RANKING
 ========================================= */
@@ -518,7 +551,7 @@ function sortPlayersByMode(players, mode) {
 
   if (mode === "momentum") {
     sorted.sort((a, b) =>
-      (b.momentum - a.momentum) ||
+      (b.heatScore - a.heatScore) ||
       (b.formScore - a.formScore) ||
       (a.avgFinishPosition - b.avgFinishPosition) ||
       a.name.localeCompare(b.name)
@@ -527,7 +560,7 @@ function sortPlayersByMode(players, mode) {
 
   if (mode === "cold") {
     sorted.sort((a, b) =>
-      (a.momentum - b.momentum) ||
+      (a.heatScore - b.heatScore) ||
       (a.formScore - b.formScore) ||
       (b.avgFinishPosition - a.avgFinishPosition) ||
       a.name.localeCompare(b.name)
@@ -536,7 +569,7 @@ function sortPlayersByMode(players, mode) {
 
   if (mode === "consistent") {
     sorted.sort((a, b) =>
-      ((b.formScore - b.volatility) - (a.formScore - a.volatility)) ||
+      (b.consistentScore - a.consistentScore) ||
       (a.avgFinishPosition - b.avgFinishPosition) ||
       a.name.localeCompare(b.name)
     );
@@ -553,35 +586,23 @@ function sortPlayersByMode(players, mode) {
   return sorted;
 }
 
-function seedRankBaseline(players, mode) {
-  const baseline = sortPlayersByMode(players, mode);
-
-  baseline.forEach((player, index) => {
-    previousRanks[player.slug] = index + 1;
-  });
-}
-
-function applyRanking(players, mode) {
+function applyRanking(players, mode, previousPlayers = [], comparisonEventId = "") {
   const sorted = sortPlayersByMode(players, mode);
-
-  sorted.forEach((player, index) => {
-    player.rank = index + 1;
-
-    player.rankChange = previousRanks[player.slug]
-      ? previousRanks[player.slug] - player.rank
-      : 0;
-
-    previousRanks[player.slug] = player.rank;
+  const baseline = new Map(sortPlayersByMode(previousPlayers, mode)
+    .map((player, index) => [player.slug, index + 1]));
+  return sorted.map((player, index) => {
+    const previousRank = baseline.get(player.slug) ?? null;
+    return { ...player, rank: index + 1, previousRank,
+      rankChange: previousRank === null ? null : previousRank - (index + 1),
+      isNew: previousRank === null && baseline.size > 0, mode, comparisonEventId };
   });
-
-  return sorted;
 }
 
 /* =========================================
    🎛 CONTROLS
 ========================================= */
 
-function bindControls(players) {
+function bindControls(players, previousPlayers = [], comparisonEventId = "") {
   const buttons = document.querySelectorAll(".pm-btn");
   const selectedMode = document.querySelector('.pm-btn.active')?.dataset.sort || 'momentum';
   const modes = { momentum: ['5 Biggest Heaters', '🔥'], cold: ['5 Coldest Decks', '❄️'],
@@ -596,7 +617,7 @@ function bindControls(players) {
   };
 
   const update = (mode, label, emoji) => {
-    const ranked = applyRanking(players, mode);
+    const ranked = applyRanking(players, mode, previousPlayers, comparisonEventId);
 
     const title = document.getElementById("pm-top-title");
     if (title) {
@@ -621,12 +642,6 @@ function bindControls(players) {
     };
   });
 
-  /*
-    Seed baseline before first render so the default Hot view
-    does not show every player as → 0.
-  */
-  seedRankBaseline(players, "consistent");
-
   const hotButton = document.querySelector(`.pm-btn[data-sort="${selectedMode}"]`);
   if (hotButton) {
     setActiveButton(hotButton);
@@ -640,19 +655,28 @@ function bindControls(players) {
 ========================================= */
 
 function rankArrowMarkup(player) {
+  const comparison = `Compared with this view before the latest matching event (${player.comparisonEventId || "unavailable"})`;
+  const attributes = `title="${escapeHtml(comparison)}"`;
+  if (player.previousRank === null || player.previousRank === undefined) {
+    const label = player.isNew ? "New" : "—";
+    return `<span class="pm-rank-badge pm-rank-flat" title="${player.isNew ? "Newly qualified in this view" : "No previous qualifying ranking"}">${label}</span>`;
+  }
   if (player.rankChange > 0) {
-    return `<span class="pm-rank-badge pm-rank-up"><span class="pm-rank-arrow">↑</span><span class="pm-rank-number">${player.rankChange}</span></span>`;
+    return `<span class="pm-rank-badge pm-rank-up" ${attributes} aria-label="Up ${player.rankChange} places. ${escapeHtml(comparison)}"><span class="pm-rank-arrow">↑</span><span class="pm-rank-number">${player.rankChange}</span></span>`;
   }
 
   if (player.rankChange < 0) {
-    return `<span class="pm-rank-badge pm-rank-down"><span class="pm-rank-arrow">↓</span><span class="pm-rank-number">${Math.abs(player.rankChange)}</span></span>`;
+    return `<span class="pm-rank-badge pm-rank-down" ${attributes} aria-label="Down ${Math.abs(player.rankChange)} places. ${escapeHtml(comparison)}"><span class="pm-rank-arrow">↓</span><span class="pm-rank-number">${Math.abs(player.rankChange)}</span></span>`;
   }
 
-  return `<span class="pm-rank-badge pm-rank-flat"><span class="pm-rank-arrow">→</span><span class="pm-rank-number">0</span></span>`;
+  return `<span class="pm-rank-badge pm-rank-flat" ${attributes} aria-label="Unchanged. ${escapeHtml(comparison)}"><span class="pm-rank-arrow">→</span><span class="pm-rank-number">0</span></span>`;
 }
 
 function createCard(player, options = {}) {
   const imageLoading = options.imageLoading === "eager" ? "eager" : "lazy";
+  const metric = player.mode === "consistent" ? ["Steady Score", player.consistentScore]
+    : player.mode === "volatile" ? ["Finish Swings", player.volatility * 100]
+    : ["Heat Score", player.heatScore];
   const finishHistory = player.finishes
     .map(finish => escapeHtml(finish))
     .join(" | ");
@@ -695,6 +719,10 @@ function createCard(player, options = {}) {
       <div class="pm-card-metrics">
         <div class="pm-metric-list">
           <div class="pm-metric-row">
+            <span class="pm-metric-label">${metric[0]}</span>
+            <span class="pm-metric-value">${toNumber(metric[1]).toFixed(2)}${player.mode === "volatile" ? "%" : ""}</span>
+          </div>
+          <div class="pm-metric-row">
             <span class="pm-metric-label">Avg Finish</span>
             <span class="pm-metric-value">${escapeHtml(player.avgFinishDisplay)}</span>
           </div>
@@ -713,6 +741,8 @@ function createCard(player, options = {}) {
         <span class="pm-finish-history-label">Recent Finishes:</span>
         <span class="pm-finish-history-values">${finishHistory}</span>
       </div>
+
+      <div class="pm-stats">Current tournament cash streak: ${player.cashStreak}</div>
 
       <div class="pm-card-badges">
         ${badgeHtml}
