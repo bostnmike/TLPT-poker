@@ -41,12 +41,34 @@ async function snapshot(target, name, page) {
   // headshot, caption, switch, written guide or container. Functional gates verify playback,
   // dimensions and wrapping separately; all site-owned pixels stay compared.
   await page.waitForLoadState('networkidle');
-  await page.evaluate(async () => {
-    await Promise.all(Array.from(document.images).filter(img => {
-      const box = img.getBoundingClientRect();
+  await page.evaluate(async dashboard => {
+    // A lazy portrait can intersect the bottom edge by only a few pixels.
+    // Check the wrapper too so a failed image hidden by its fallback is caught.
+    const portrait = img => dashboard && img.matches('#dashboard-grid img.player-avatar');
+    const visible = () => Array.from(document.images).filter(img => {
+      const box = (portrait(img) ? img.closest('.player-avatar-wrap') || img : img).getBoundingClientRect();
       return box.width && box.height && box.top < innerHeight && box.bottom > 0;
-    }).map(img => img.decode().catch(() => {})));
-  });
+    });
+    const images = visible();
+    const portraits = images.filter(portrait).map(img => ({img, src: img.currentSrc || img.src}));
+    await Promise.all(images.map(async img => {
+      try {
+        await img.decode();
+      } catch (err) {
+        if (portrait(img)) throw new Error('Dashboard portrait failed to decode: ' + img.src, {cause: err});
+      }
+    }));
+    if (!dashboard) return;
+    // Let Chromium paint after decoding, then fail if the grid changed underneath us.
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const painted = visible().filter(portrait);
+    if (painted.length !== portraits.length) throw new Error('Visible dashboard portraits changed before capture');
+    portraits.forEach(({img, src}, index) => {
+      if (img !== painted[index] || !img.isConnected || img.currentSrc !== src ||
+          !img.complete || !img.naturalWidth || !img.naturalHeight || !img.getClientRects().length)
+        throw new Error('Dashboard portrait not ready for capture: ' + src);
+    });
+  }, name === 'dashboard-entrance.png');
   const options = {mask: [target.locator('audio')], maskColor: '#c9d1d9'};
   // With updateSnapshots:none Playwright rejects missing references before
   // writing an actual image. Save a review candidate ONLY in the report folder;
