@@ -37,8 +37,24 @@ const pages = ['dashboard','standings','form-lab','knockouts','streaks','player-
           assert.equal(await page.locator('#stat-format').inputValue(), 'all');
           assert.equal(await page.locator('#stat-bounty').inputValue(), 'all');
           await page.locator('#stat-format-trigger').click();
-          await page.locator('#stat-format-menu [data-value="mtt"]').click();
-          assert.equal(await page.locator('#stat-format').inputValue(), 'mtt');
+          // The fixed menu can already be visible at the viewport origin before
+          // it moves below the trigger. Check its final hit target before the
+          // single click, including when the last option needs an internal scroll.
+          const mtt = page.locator('#stat-format-menu [data-value="mtt"]');
+          await mtt.scrollIntoViewIfNeeded();
+          await page.waitForFunction(() => {
+            const menu = document.getElementById('stat-format-menu');
+            const trigger = document.getElementById('stat-format-trigger');
+            const option = menu?.querySelector('[data-value="mtt"]');
+            if (!option || !trigger || menu.hidden) return false;
+            const field = trigger.getBoundingClientRect(), box = menu.getBoundingClientRect();
+            const rect = option.getBoundingClientRect();
+            const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+            return box.top >= field.bottom - 1 && box.bottom <= innerHeight + 1 &&
+              y >= box.top && y <= box.bottom && option.contains(document.elementFromPoint(x, y));
+          });
+          await mtt.click();
+          assert.equal(await page.locator('#stat-format').inputValue(), 'mtt', name + ' at ' + width + 'px: MTT selected');
           assert.match(await page.locator('[data-stat-scope-summary]').textContent(), /Filtered view/);
           await page.locator('[data-stat-reset]').click();
           assert.equal(await page.locator('#stat-format').inputValue(), 'all');
