@@ -13,6 +13,8 @@ Every featured and archived story uses this body order:
 
 The page header, author strip, Last Week's Highlights (four summary cards), four event-total stat pills, Latest Stories heading, story title/date/dek, and Story Archive navigation stay in place. They are not additional body sections. Do not add a publication-name kicker above individual stories; the date line and event title are sufficient.
 
+The five newest stories start expanded: the feature plus the next four stories in the list. Older stories start collapsed, including stories added with Show Older Stories. Archived stories retain their manual expand/collapse control, and an archive-date link opens its requested story. Only one story has featured styling; expanded state does not change the stored feature flags.
+
 TL;DR, the old four-card Felt Whispers grid (stored historically as `feltSaid` and also formerly called Felt Said / What the Felt Said), and Quick Hits are permanently retired. **Felt Whispers is now the page name; the long-form narrative section is labeled `Here's the story...` and backed by `mainStoryHtml`.** Never generate `tldr`, `feltSaid`, `quickHitsLeft`, or `quickHitsRight` in a new story. Do not recreate the removed card-grid sections under different names, embed them in HTML, or move all of their content into another section.
 
 Historical objects can retain those unused source fields without displaying them: the shared renderer ignores them. A routine weekly update must not rewrite or clean the entire archive. Existing missing optional archive content stays missing unless Mike requests an editorial backfill; do not invent a roast or an empty placeholder merely to fill a box.
