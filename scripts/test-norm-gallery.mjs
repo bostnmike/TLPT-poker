@@ -12,7 +12,8 @@ const all=manifest.posters;
 assert.equal(all.find(art=>art.id==='now-serving-decaf').sha256,'7a3a006aa70213e2a349c422374434474315c213d8defcd1ebaba88cabf11e4f','Use the approved Now Serving DeCaf portrait');
 assert.equal(all.find(art=>art.id==='coffee-preorders').sha256,'da5907a9f923b628a8d71099ab9d64df78079b543853aa234d5893ecb38cb7fe','Use the approved coffee pre-order portrait');
 assert.equal(all.find(art=>art.id==='two-seats-remain').sha256,'8c39bf6e93a73cee50f96d17340243ca95ecf2807b78328a9956cf2fc6f6090d','Use the exact approved Two Seats Remain portrait');
-const filmRoomOnlyIds = new Set(['donk-fish-redux']);
+const filmRoomOnlyIds = new Set(['donk-fish-redux','angel-shooting']);
+assert.ok(!all.some(art => art.youtubeId === '7w3751IV35I'), 'Angel Shooting is exclusive to the Film Room');
 const filmCards = media.split(/<div class="media-card" id="([a-z0-9-]+)"[^>]*>/);
 const normFilmIds = filmCards.filter((_, index) =>
   index % 2 === 1 && !filmRoomOnlyIds.has(filmCards[index]) && filmCards[index + 1].includes('data-thumbnail=')
