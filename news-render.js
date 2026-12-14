@@ -301,7 +301,7 @@ function renderWeek(week, index, isFeatured) {
   const storyBody = isFeatured
     ? `<div class="news-post-body">${bodyHtml}</div>`
     : `
-      <details class="news-post-details">
+      <details class="news-post-details"${index < 5 ? ' open' : ''}>
         <summary>
           <span>Read the full story</span>
           <span class="news-post-details-hint">Open the file</span>

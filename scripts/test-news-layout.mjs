@@ -199,16 +199,22 @@ for (const [index, week] of data.weeks.entries()) {
     assert.deepEqual(sectionTitles(article), expected, `Featured/archive layout: ${week.id}`);
     assert.ok(article.includes(`id="${week.id}"`), `Stable story anchor: ${week.id}`);
     assert.equal(article.includes(' news-post-featured'), isFeatured, `Featured styling: ${week.id}`);
+    if (isFeatured) {
+      assert.doesNotMatch(article, /<details\b/, `Feature stays fully visible: ${week.id}`);
+    } else {
+      assert.equal(/<details class="news-post-details" open>/.test(article), index < 5, `Only the five newest stories default expanded: ${week.id}`);
+    }
     assert.doesNotMatch(article, /<h3 class="news-post-title">FW:/i, `Redundant title prefix: ${week.id}`);
     assert.doesNotMatch(article, /Felt Whispers|news-post-kicker/i, `Redundant publication kicker: ${week.id}`);
   }
 }
 
+let loadMoreStories;
 const feed = {
   innerHTML: '',
   querySelector(selector) {
     return selector === '[data-news-load-more]'
-      ? { addEventListener() {} }
+      ? { addEventListener(event, listener) { loadMoreStories = listener; } }
       : null;
   }
 };
@@ -217,6 +223,12 @@ assert.equal((feed.innerHTML.match(/class="news-post-card/g) || []).length, 6, '
 assert.match(feed.innerHTML, /data-news-load-more/, 'Long archive exposes a progressive-load control');
 assert.equal((feed.innerHTML.match(/ news-post-featured/g) || []).length, 1, 'Only one featured article');
 assert.doesNotMatch(feed.innerHTML, deprecatedMarkup, 'No retired sections in the initial feed');
+assert.equal((feed.innerHTML.match(/<details class="news-post-details" open>/g) || []).length, 4, 'Feature plus four older stories start expanded');
+assert.equal((feed.innerHTML.match(/<details class="news-post-details">/g) || []).length, 1, 'Sixth story starts collapsed');
+loadMoreStories();
+assert.equal((feed.innerHTML.match(/class="news-post-card/g) || []).length, 12, 'Load more retains the next batch of six');
+assert.equal((feed.innerHTML.match(/<details class="news-post-details" open>/g) || []).length, 4, 'Loading more keeps only the next four after the feature expanded');
+assert.equal((feed.innerHTML.match(/<details class="news-post-details">/g) || []).length, 7, 'Additional older stories stay collapsed');
 const archive = { innerHTML: '' };
 sandbox.renderArchiveList(data.weeks, archive);
 assert.equal((archive.innerHTML.match(/class="news-archive-link/g) || []).length, data.weeks.length, 'Every archive link retained');
