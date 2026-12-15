@@ -317,3 +317,11 @@ edits. Fixtures, masks and comparison tolerances are unchanged.
 The 820px follow-up (`038343e9`) restores the original 24px cup and adjusts
 label spacing. The reviewed difference is confined to that tab. The other
 59 scenes passed against the preceding references.
+
+The December 15, 2026 workflow update changes the four Behind the Cards
+journey captures. Review of the pinned Linux actual, expected and difference
+images at 1440, 820, 390 and 320 confirmed the intended nine-step joining
+path, decision labels, step reader, map markers and guide history. On smaller
+screens the reader precedes the illustrated stations. Only the corrected
+320px control row was accepted (PNG SHA-256 starts with b90841900c28). The original artwork,
+the other 56 comparisons, the fixtures and all tolerances are unchanged.

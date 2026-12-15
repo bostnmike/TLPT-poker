@@ -26,9 +26,31 @@ async function bounds(page){
    const layout=await bounds(page);
    if(out){fs.mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/overview-'+width+'.png',fullPage:true});}
    const choose=async id=>{await page.locator('#journey-picker-trigger').click();await page.locator('#journey-picker-menu [data-value="'+id+'"]').click();};
+   assert.equal(await page.locator('.route-link').count(),15);
+   await page.locator('.route-link[data-journey="results"]').click();
+   assert.equal(await page.locator('#journey-picker').inputValue(),'results');
+   await page.locator('.read-all').click();
+   assert.equal(await page.locator('.journey-step small:visible').count(),8);
+   await bounds(page);
+   await page.locator('.read-all').click();
+   assert.equal(await page.locator('.journey-step small:visible').count(),0);
+   await page.locator('#full-map').click();
+   for(const n of data.nodes){
+    await page.locator('.map-node[data-id="'+n.id+'"]').click();
+    assert.equal(await page.locator('#inspector h2').innerText(),n.title);
+    assert.equal(await page.locator('#inspector .route-link').count(),n.related.length);
+    await bounds(page);
+   }
+   await page.locator('#full-map').click();
    for(const j of data.journeys){
     await choose(j.id);
     await page.waitForTimeout(100);await bounds(page);
+    const controlRows=await page.locator('#previous,#step-count,#next').evaluateAll(els=>els.map(el=>{
+     const rect=el.getBoundingClientRect();
+     return Math.round(rect.top+rect.height/2);
+    }));
+    assert.equal(controlRows.length,3);
+    assert.ok(Math.max(...controlRows)-Math.min(...controlRows)<=1,'Both arrows stay with the step count');
     assert.equal(await page.locator('.journey-marker').count(),j.steps.length);assert.equal(await page.locator('.journey-marker.is-current').count(),0);
     assert.equal(await page.locator('#step-count').innerText(),'0 / '+j.steps.length);
     for(let i=0;i<j.steps.length;i++){
@@ -36,6 +58,9 @@ async function bounds(page){
      assert.equal(await page.locator('#step-count').innerText(),(i+1)+' / '+j.steps.length);
      assert.equal(await page.locator('.journey-marker.is-current').count(),1);
      const step=j.steps[i],station=step.nodeId||edges.get(step.edgeId).to;
+     assert.equal(await page.locator('#flow-mode').getAttribute('data-mode'),step.mode);
+     assert.equal(await page.locator('.journey-step small:visible').textContent(),step.detail);
+     assert.ok((await page.locator('#flow-caption').textContent()).includes(step.detail));
      assert.equal(await page.locator('.map-node[data-id="'+station+'"] .journey-marker.is-current').innerText(),String(i+1));
      assert.equal(await page.locator('.journey-step[aria-current="step"] .ordinal').innerText(),String(i+1));
     }
@@ -43,15 +68,16 @@ async function bounds(page){
     if(j.id==='seats')assert.equal(await page.locator('.map-node[data-id="rsvp"] .journey-marker').count(),2,'Repeated station visits keep both step numbers');
    }
    await choose('join');await page.getByRole('button',{name:'Play journey',exact:true}).click();
-   assert.equal(await page.locator('#step-count').innerText(),'1 / 6');await page.getByRole('button',{name:'Pause',exact:true}).click();
+   assert.equal(await page.locator('#step-count').innerText(),'1 / 9');await page.getByRole('button',{name:'Pause',exact:true}).click();
    const paused=await page.locator('#step-count').innerText();await page.waitForTimeout(2850);assert.equal(await page.locator('#step-count').innerText(),paused,'Pause stops progression');assert.equal(await page.locator('#packet.visible').count(),0,'Reduced motion suppresses moving packets');
-   await page.locator('#next').click();await page.locator('#previous').click();assert.equal(await page.locator('#step-count').innerText(),'1 / 6');
-   await page.locator('.journey-step[data-step="2"]').click();assert.equal(await page.locator('#step-count').innerText(),'3 / 6');assert.equal(await page.locator('.journey-marker.is-current').innerText(),'3');
+   await page.locator('#next').click();await page.locator('#previous').click();assert.equal(await page.locator('#step-count').innerText(),'1 / 9');
+   await page.locator('.journey-step[data-step="2"]').click();assert.equal(await page.locator('#step-count').innerText(),'3 / 9');assert.equal(await page.locator('.journey-marker.is-current').innerText(),'3');
    if(out){await page.locator('#main-content').screenshot({path:out+'/journey-'+width+'.png'});}
    await page.keyboard.press('Escape');assert.equal(await page.locator('.journey-marker').count(),0);assert.equal(await page.locator('#journey-picker').inputValue(),'overview');
    await page.locator('.map-node[data-id="registration"]').click();assert.equal(await page.locator('#inspector h2').innerText(),data.nodes.find(n=>n.id==='registration').title);assert.equal(await page.locator('.journey-marker').count(),0);await page.locator('#full-map').click();
    await page.locator('#journey-picker-trigger').focus();await page.keyboard.press('Enter');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');assert.notEqual(await page.locator('#journey-picker').inputValue(),'overview');await page.keyboard.press('Escape');
    await page.evaluate(()=>document.documentElement.style.fontSize='200%');await page.waitForTimeout(200);await bounds(page);
+   await choose('results');await page.locator('.read-all').click();await page.waitForTimeout(150);await bounds(page);
    assert.deepEqual(errors,[]);assert.deepEqual(operational,[]);console.log('PASS Behind the Cards '+width+'px '+layout+': all '+data.journeys.reduce((n,j)=>n+j.steps.length,0)+' steps, markers, playback/pause, reset, keyboard, large text and no operational requests');await page.close();
   }
   // Root-absolute recovery link remains valid even for a missing nested URL.

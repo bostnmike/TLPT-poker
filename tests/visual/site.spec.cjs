@@ -106,7 +106,7 @@ test('Behind the Cards journey map', async ({page}) => {
   await page.locator('#journey-picker-trigger').click();
   await page.getByRole('option', {name:'Join the league', exact:true}).click();
   await page.locator('#next').click();
-  await expect(page.locator('.journey-marker')).toHaveCount(6);
+  await expect(page.locator('.journey-marker')).toHaveCount(9);
   await expect(page.locator('.journey-marker.is-current')).toHaveText('1');
   await snapshot(page.locator('.ecosystem-app'), 'ecosystem-journey.png', page);
 });
