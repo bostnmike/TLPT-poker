@@ -10,6 +10,16 @@
   },
   "posters": [
     {
+      "id": "river-rats",
+      "src": "images/norm-gallery/river-rats.jpg",
+      "sha256": "42fa331101d80ba07ad23e10bf6edd2690c2a1371daf55c648ec7d9b1cd4b0f8",
+      "width": 1080,
+      "height": 1920,
+      "title": "Season’s Greetings, Ya River Rats! | The REAL Norman Chad",
+      "filmHref": "media.html#river-rats",
+      "youtubeId": "2fIINtRsU24"
+    },
+    {
       "id": "a-little-thin",
       "src": "images/norm-gallery/a-little-thin.jpg",
       "sha256": "389e705f320d60ca8aab8d4dc0ec1352b62dc9001516f2a8f7307a295d404e90",

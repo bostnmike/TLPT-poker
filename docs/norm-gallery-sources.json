@@ -2,6 +2,14 @@
   "note": "Paths relative to the TLPT Site Design workspace. Supplied production stills are copied byte-for-byte. Entries with frameSeconds identify uncropped frames extracted from approved video masters.",
   "assets": [
     {
+      "id": "river-rats",
+      "source": "output/video/tlpt-real-norm-greetings/river-rats-many-faces-of-norm.jpg",
+      "src": "images/norm-gallery/river-rats.jpg",
+      "sha256": "42fa331101d80ba07ad23e10bf6edd2690c2a1371daf55c648ec7d9b1cd4b0f8",
+      "width": 1080,
+      "height": 1920
+    },
+    {
       "id": "a-little-thin",
       "source": "output/video/tlpt-a-little-thin-2026-12-11/assets/youtube-25s-4k-review-thumbnail.jpg",
       "src": "images/norm-gallery/a-little-thin.jpg",
