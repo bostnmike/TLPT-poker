@@ -280,3 +280,74 @@
   .ecosystem-page .ecosystem-app .map.is-stacked{grid-template-columns:minmax(0,1fr)}
   .ecosystem-page .ecosystem-app .map-node.hub{grid-column:1}
 }
+
+/* The map shows connections. The reading panel explains each decision. */
+.ecosystem-page .ecosystem-app .toolbar,
+.ecosystem-page .ecosystem-app .inspector{scroll-margin-top:112px}
+.ecosystem-page .ecosystem-app .inspector{position:static;min-width:0}
+.ecosystem-page .ecosystem-app .toolbar{justify-content:space-between}
+.ecosystem-page .ecosystem-app .picker{flex:1;max-width:38rem}
+.ecosystem-page .ecosystem-app .picker .site-select-trigger{white-space:normal;overflow-wrap:anywhere}
+.ecosystem-page .ecosystem-app:not([data-view="journey"]) .trace-controls,
+.ecosystem-page .ecosystem-app[data-view="overview"] .caption-strip{display:none}
+.ecosystem-page .ecosystem-app .caption-strip{padding:14px 16px;align-items:flex-start;gap:16px}
+.ecosystem-page .ecosystem-app .caption-strip strong{display:block;color:var(--text);font-size:1rem}
+.ecosystem-page .ecosystem-app .caption-strip p{max-width:83ch}
+.ecosystem-page .ecosystem-app .mode{display:block;font-size:.7rem;letter-spacing:.07em;color:var(--cyan);margin:0 0 3px}
+.ecosystem-page .ecosystem-app .caption-strip .mode{margin:.22rem 0 0;flex:0 0 7rem;text-align:center}
+.ecosystem-page .ecosystem-app .mode[data-mode="automatic"]{color:#63e4ad}
+.ecosystem-page .ecosystem-app .mode[data-mode="approval"]{color:var(--gold)}
+.ecosystem-page .ecosystem-app .mode[data-mode="review"]{color:#ebbcff}
+.ecosystem-page .ecosystem-app .mode[data-mode="reference"]{color:#bccbdc}
+.ecosystem-page .ecosystem-app .detail-heading{margin:1.1rem 0 .3rem;color:var(--gold)}
+.ecosystem-page .ecosystem-app .route-link{
+  display:flex;justify-content:space-between;align-items:center;gap:.6rem;
+  text-align:left;padding:9px 0;min-height:44px;width:100%;border:0;background:none;
+  color:var(--text);font-size:.925rem;line-height:1.35;border-bottom:1px solid var(--line)
+}
+.ecosystem-page .ecosystem-app .route-link svg{width:18px;height:18px;flex:none;color:var(--gold)}
+.ecosystem-page .ecosystem-app .route-link:hover{color:var(--gold)}
+.ecosystem-page .ecosystem-app .reading-tools{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.875rem;color:var(--muted)}
+.ecosystem-page .ecosystem-app .read-all{background:none;border:0;padding:0;min-height:44px;color:var(--gold);font-size:.875rem;text-decoration:underline;text-underline-offset:4px}
+.ecosystem-page .ecosystem-app .journey-steps{display:grid;gap:8px}
+.ecosystem-page .ecosystem-app .journey-steps li+li{margin:0}
+.ecosystem-page .ecosystem-app .journey-step{align-items:center;padding:10px 12px}
+.ecosystem-page .ecosystem-app .journey-step.current .ordinal{color:var(--panel);background:var(--gold)}
+.ecosystem-page .ecosystem-app .journey-step small{display:block;margin-top:6px}
+.ecosystem-page .ecosystem-app .description{margin:0 0 10px;font-size:.9375rem}
+.ecosystem-page .ecosystem-app .guide-history{margin-top:1.25rem;border-top:1px solid var(--line);font-size:.875rem;line-height:1.6;color:var(--muted)}
+.ecosystem-page .ecosystem-app .guide-history summary{cursor:pointer;padding:14px 0;min-height:44px;color:var(--text);font-weight:bold}
+.ecosystem-page .ecosystem-app .guide-history p{margin:.3rem 0 .75rem;max-width:80ch}
+.ecosystem-page .ecosystem-app .map-node.dim{opacity:.58}
+@media(min-width:1151px){
+  .ecosystem-page .ecosystem-app .workspace{grid-template-columns:minmax(0,1fr) minmax(320px,31%)}
+  .ecosystem-page .ecosystem-app .map-wrap{position:sticky;top:100px}
+}
+@media(max-width:1150px){
+  .ecosystem-page .ecosystem-app .inspector{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ecosystem-page .ecosystem-app .route-groups{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+  .ecosystem-page .ecosystem-app[data-view="overview"] .inspector>:is(h2,.detail-label){grid-column:1/-1}
+  .ecosystem-page .ecosystem-app[data-view="journey"] .inspector{grid-row:1}
+  .ecosystem-page .ecosystem-app[data-view="journey"] .mobile-jump{display:none}
+}
+@media(max-width:820px){
+  .ecosystem-page .ecosystem-app .map-caption .legend{display:none}
+  .ecosystem-page .ecosystem-app .picker{max-width:none}
+  .ecosystem-page .ecosystem-app .caption-strip{display:block}
+  .ecosystem-page .ecosystem-app .caption-strip .mode{text-align:left;margin:0 0 5px}
+}
+@media(max-width:620px){
+  .ecosystem-page .ecosystem-app .inspector,
+  .ecosystem-page .ecosystem-app .route-groups,
+  .ecosystem-page .ecosystem-app .journey-steps{grid-template-columns:minmax(0,1fr)}
+  .ecosystem-page .ecosystem-app .inspector{padding:15px}
+  .ecosystem-page .ecosystem-app .journey-step{gap:8px}
+  .ecosystem-page .ecosystem-app .map-caption>span{display:none}
+  .ecosystem-page .ecosystem-app .trace-controls .ctrl.primary{flex-basis:auto;width:auto;flex:1 1 auto}
+  .ecosystem-page .ecosystem-app .detail-top{grid-template-columns:2.6rem minmax(0,1fr);align-items:center;margin-bottom:12px}
+  .ecosystem-page .ecosystem-app .detail-art{width:2.6rem;height:2.6rem}
+  .ecosystem-page .ecosystem-app .inspector h2{font-size:1.25rem}
+}
+@media(max-width:380px){
+  .ecosystem-page .ecosystem-app .trace-controls .ctrl.primary{flex:1 0 100%}
+}

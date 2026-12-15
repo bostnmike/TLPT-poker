@@ -41,7 +41,7 @@ for(const n of data.nodes){
     +`<svg class="node-art" viewBox="${hub?'0 0 700 350':'0 0 100 100'}" aria-hidden="true"><use href="#art-${n.id}"/></svg>`
     +(hub?'':`<span class="name">${escape(mapNames[n.id])}</span>`)
     +`<span class="kind">${escape(mapKinds[n.id])}</span>`;
-  b.addEventListener('click',()=>showNode(n.id,true));
+  b.addEventListener('click',()=>showNode(n.id));
   $('nodes').append(b);
 }
 for(const j of data.journeys){const o=document.createElement('option');o.value=j.id;o.textContent=j.title;$('journey-picker').append(o)}
@@ -73,18 +73,108 @@ function paint(){updateJourneyMarkers();const jEdges=new Set(journey?.edgeIds||j
  for(const e of data.edges){const el=$('edge-'+e.id);const active=journey?jEdges.has(e.id):selected?touching.has(e.id):false;el.classList.toggle('active',active);el.classList.toggle('dim',journey?!jEdges.has(e.id):selected?!touching.has(e.id):false);el.classList.toggle('current',activeStep?.edgeId===e.id)}
  document.querySelectorAll('.map-node').forEach(b=>{const on=selected===b.dataset.id;b.classList.toggle('selected',on);b.classList.toggle('active',jNodes.has(b.dataset.id));b.classList.toggle('dim',(journey||selected)?!jNodes.has(b.dataset.id)&&!on:false);b.setAttribute('aria-pressed',String(on))});
  controls();}
-const modeLabel={automatic:'Automatic',review:'Human review',input:'Member / Commish input',reference:'Factual reference'};
-function setCaption(title,detail){$('flow-caption').innerHTML=`<strong>${escape(title)}</strong> ${escape(detail||'')}`}
-function showNode(id,user=false){if(user){stop();journey=null;index=-1;setPicker('overview');}selected=id;const n=nodes.get(id);$('inspector').style.setProperty('--detail-color',`var(--${n.color})`);$('inspector').innerHTML=`<div class="detail-top"><svg class="detail-art" aria-hidden="true"><use href="#art-${id}"/></svg><div><p class="detail-label">${escape(n.subtitle)}</p><h2>${escape(n.title)}</h2></div></div><p class="description">${escape(n.description)}</p><div class="detail-block"><h3 class="detail-heading">How it works</h3><ol class="detail-steps">${n.steps.map(s=>`<li data-mode="${escape(s.mode)}"><span class="mode">${modeLabel[s.mode]||s.mode}</span><b>${escape(s.title)}</b><p>${escape(s.detail)}</p></li>`).join('')}</ol></div><div class="detail-block"><h3 class="detail-heading">Where it appears</h3><div class="outputs">${n.outputs.map(o=>`<span class="output-tag">${escape(o)}</span>`).join('')}</div><h3 class="detail-heading">Behind the scenes</h3><p class="tech">${n.tech.map(escape).join(' · ')}</p></div><p class="note">${escape(n.note)}</p>`;if(user)setCaption(n.title,n.description);paint()}
-function overview(){selected=null;journey=null;index=-1;stop();$('inspector').style.setProperty('--detail-color','var(--gold)');$('inspector').innerHTML=`<div class="detail-top"><svg class="detail-art" aria-hidden="true"><use href="#art-website"/></svg><div><p class="detail-label">One connected league</p><h2>Follow the data.<br>See the story.</h2></div></div><p class="description">From a new member's first photos to the final result, each station has a specific job. Explore the connections that keep the league running.</p><ul class="world-list"><li>${icon('icon-identity')}People and approved player identity</li><li>${icon('art-rsvp')}Live games, seats and communication</li><li>${icon('art-cashier')}Private payment reconciliation</li><li>${icon('art-results')}Audited results and league history</li><li>${icon('art-content')}Stories, artwork and narration</li><li>${icon('icon-shield')}Checked website publishing</li></ul><div class="overview-hint"><b>Choose a journey above, then step through it.</b><p>Or click any illustrated station to see its inputs, review steps and outputs. Solid lines are automatic, dashed lines involve human review, and dotted lines supply reference information.</p></div><p class="note">The live RSVP feed reaches Home, Schedule and Cashier directly. Official statistics follow the separate Tournament Director results path.</p>`;setCaption('Explore the full ecosystem.','Choose a journey to trace the flow, or click any station for the details.');paint()}
-function showJourney(){selected=null;const j=journey;if(!j)return;const active=j.steps[index];$('inspector').style.setProperty('--detail-color','var(--gold)');$('inspector').innerHTML=`<div class="detail-top"><svg class="detail-art" aria-hidden="true"><use href="#art-${j.icon||j.nodeIds[0]}"/></svg><div><p class="detail-label">Follow a journey</p><h2>${escape(j.title)}</h2></div></div><p class="description">${escape(j.summary)}</p><p class="marker-hint">Numbered circles mark where each step happens. The filled circle is the current step.</p><ol class="journey-steps">${j.steps.map((s,i)=>`<li><button type="button" class="journey-step${i===index?' current':''}" data-step="${i}" aria-current="${i===index?'step':'false'}"><span class="ordinal">${i+1}</span><span><b>${escape(s.title||edges.get(s.edgeId)?.label||'')}</b><small>${escape(s.detail||'')}</small></span></button></li>`).join('')}</ol>${j.note?`<p class="note">${escape(j.note)}</p>`:''}`;$('inspector').querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.step);stop();setStep(i);$('inspector').querySelector('[data-step="'+i+'"]').focus()}));if(active)setCaption(active.title,active.detail);else setCaption(j.title,j.summary);paint()}
+const modeLabel={automatic:'Automatic',review:'Human review',input:'Member input',approval:'Approval',request:'On request',reference:'Reference'};
+const app=document.querySelector('.ecosystem-app'), inspector=$('inspector');
+const heading=(id,label,title)=>`<div class="detail-top"><svg class="detail-art" aria-hidden="true"><use href="#art-${id}"/></svg><div><p class="detail-label">${escape(label)}</p><h2>${escape(title)}</h2></div></div>`;
+const shortcut=j=>`<button type="button" class="route-link" data-journey="${j.id}"><span>${escape(j.title)}</span>${icon('icon-arrow')}</button>`;
+function setCaption(title,detail,mode){
+  $('flow-caption').innerHTML=`<strong>${escape(title)}</strong> ${escape(detail)}`;
+  $('flow-mode').textContent=modeLabel[mode]||mode;
+  $('flow-mode').dataset.mode=mode;
+}
+function focusDetails(){
+  inspector.focus({preventScroll:true});
+  if(window.innerWidth<=1150)inspector.scrollIntoView({block:'start'});
+}
+function showNode(id){
+  stop();journey=null;index=-1;setPicker('overview');
+  selected=id;
+  const n=nodes.get(id);
+  app.dataset.view='station';
+  inspector.style.setProperty('--detail-color',`var(--${n.color})`);
+  inspector.innerHTML=heading(id,n.subtitle,n.title)
+    +`<p class="description">${escape(n.description)}</p>
+       <div class="detail-block"><h3 class="detail-heading">What happens next</h3><p class="description">${escape(n.handoff)}</p>
+       ${n.link?`<a class="visit-link" href="${escape(n.link[1])}">${escape(n.link[0])} ↗</a>`:''}</div>
+       <div class="detail-block"><h3 class="detail-heading">Related journeys</h3>
+       ${n.related.map(key=>shortcut(data.journeys.find(j=>j.id===key))).join('')}</div>
+       <p class="note">${escape(n.note)}</p>`;
+  setCaption(n.title,n.description,'Station');
+  paint();focusDetails();
+}
+function overview(){
+  selected=null;journey=null;index=-1;stop();
+  app.dataset.view='overview';
+  inspector.style.setProperty('--detail-color','var(--gold)');
+  const groups=[...new Set(data.journeys.map(j=>j.group))];
+  inspector.innerHTML=`<p class="detail-label">Choose a journey</p><h2>How does it work?</h2>
+    <div class="route-groups">${groups.map(group=>`<section><h3 class="detail-heading">${escape(group)}</h3>
+      ${data.journeys.filter(j=>j.group===group).map(shortcut).join('')}</section>`).join('')}</div>`;
+  setCaption('Explore the map.','Pick a station for its role or follow a journey to see each handoff.','Overview');
+  paint();
+}
+function showJourney(){
+  const j=journey;
+  app.dataset.view='journey';
+  inspector.style.setProperty('--detail-color','var(--gold)');
+  inspector.innerHTML=heading(j.icon,j.group,j.title)
+    +`<p class="description">${escape(j.summary)}</p>
+       <div class="reading-tools"><span>${j.steps.length} steps</span><button class="read-all" type="button" aria-pressed="false">Show all details</button></div>
+       <ol class="journey-steps">${j.steps.map((s,i)=>`<li><button type="button" class="journey-step" data-step="${i}">
+        <span class="ordinal">${i+1}</span><span><span class="mode" data-mode="${s.mode}">${modeLabel[s.mode]}</span>
+        <b>${escape(s.title)}</b><small hidden>${escape(s.detail)}</small></span></button></li>`).join('')}</ol>
+       <p class="note">${escape(j.note)}</p>`;
+  setCaption(j.title,j.summary,'Journey');
+  paint();
+}
+function highlight(){
+  const expanded=inspector.querySelector('.read-all').getAttribute('aria-pressed')==='true';
+  inspector.querySelectorAll('.journey-step').forEach((b,i)=>{
+    b.classList.toggle('current',index===i);
+    b.setAttribute('aria-current',index===i?'step':'false');
+    b.querySelector('small').hidden=!expanded&&index!==i;
+  });
+}
+inspector.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(b.dataset.journey){
+    $('journey-picker').value=b.dataset.journey;
+    $('journey-picker').dispatchEvent(new Event('change',{bubbles:true}));
+    $('play').focus({preventScroll:true});
+    $('journey-picker').closest('.toolbar').scrollIntoView({block:'start'});
+  }else if(b.matches('.read-all')){
+    stop();
+    const expanded=b.getAttribute('aria-pressed')==='true';
+    b.setAttribute('aria-pressed',String(!expanded));
+    b.textContent=expanded?'Show all details':'Show current only';
+    highlight();
+  }else if(b.hasAttribute('data-step')){
+    stop();setStep(Number(b.dataset.step));
+  }
+});
+
 function animateEdge(id){cancelAnimationFrame(anim);const p=$('edge-'+id),dot=$('packet');dot.classList.remove('visible');if(!p||reduced.matches||window.innerWidth<=820||$('map').classList.contains('is-stacked'))return;const length=p.getTotalLength();const start=performance.now(),duration=1500;dot.classList.add('visible');function frame(now){const t=Math.min(1,(now-start)/duration);const pt=p.getPointAtLength(t*length);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);if(t<1)anim=requestAnimationFrame(frame);else dot.classList.remove('visible')}anim=requestAnimationFrame(frame)}
-function setStep(i){if(!journey)return;index=Math.max(0,Math.min(i,journey.steps.length-1));selected=null;showJourney();const s=journey.steps[index];if(s.edgeId)animateEdge(s.edgeId);else{cancelAnimationFrame(anim);$('packet').classList.remove('visible');if(s.nodeId){selected=s.nodeId;paint()}}}
-$('full-map').addEventListener('click',()=>{setPicker('overview');overview()});
+function setStep(i){
+  if(!journey)return;
+  index=Math.max(0,Math.min(i,journey.steps.length-1));
+  const s=journey.steps[index];
+  selected=s.nodeId||null;
+  setCaption(s.title,s.detail,s.mode);
+  highlight();paint();
+  if(s.edgeId)animateEdge(s.edgeId);
+  else{cancelAnimationFrame(anim);$('packet').classList.remove('visible')}
+}
+function reset(){
+  setPicker('overview');overview();
+  $('journey-picker-trigger')?.focus();
+}
+$('full-map').addEventListener('click',reset);
+
 $('journey-picker').addEventListener('change',e=>{if(pickerSync)return;stop();index=-1;journey=data.journeys.find(j=>j.id===e.target.value)||null;if(journey)showJourney();else overview()});
 $('next').addEventListener('click',()=>{stop();setStep(index+1)});$('previous').addEventListener('click',()=>{stop();setStep(index-1)});
-$('play').addEventListener('click',()=>{if(playing){stop();return}if(!journey)return;playing=true;if(index>=journey.steps.length-1)index=-1;function tick(){if(!playing)return;setStep(index+1);if(index>=journey.steps.length-1){timer=setTimeout(stop,1900);return}timer=setTimeout(tick,2700)}tick();controls()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.target.closest?.('.site-header,.site-select-menu')){stop();setPicker('overview');overview()}});
+$('play').addEventListener('click',()=>{if(playing){stop();return}if(!journey)return;playing=true;if(index>=journey.steps.length-1)index=-1;function tick(){if(!playing)return;setStep(index+1);if(index>=journey.steps.length-1){timer=setTimeout(stop,1900);return}timer=setTimeout(tick,Math.max(4500,journey.steps[index].detail.split(/\s+/).length*330))}tick();controls()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.target.closest?.('.site-header,.site-select-menu')){stop();reset()}});
 function installLayout(){
   const map=$('map');
   if(typeof map.getBoundingClientRect!=='function')return;

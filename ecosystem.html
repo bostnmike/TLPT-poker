@@ -24,7 +24,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="images/site/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css?v=c987e0ecc25ddcb2">
   <link rel="stylesheet" href="site-tail.css?v=f8719564073af1ab">
-  <link rel="stylesheet" href="ecosystem.css?v=4aec270f02fe35da">
+  <link rel="stylesheet" href="ecosystem.css?v=5390009407b4ace4">
   <link rel="stylesheet" href="ux-convergence.css?v=6638a46c06139cb3">
 </head>
 <body class="ecosystem-page">
@@ -125,7 +125,7 @@
       <div class="site-page-hero-copy">
         <span class="site-page-hero-kicker">The League. The Players. The Tilt.</span>
         <h1 id="ecosystem-title" class="site-page-title site-page-hero-title">Behind the Cards</h1>
-        <p class="site-page-hero-description">Real players. Real data. A whole lot happening behind the felt.</p>
+        <p class="site-page-hero-description">Follow a player, a game or a story through TLPT. See what updates automatically and where someone makes a call.</p>
       </div>
       <div class="site-page-hero-brand" aria-hidden="true">
         <span class="site-page-hero-watermark"></span>
@@ -137,23 +137,32 @@
         <section class="toolbar" aria-label="Explore the ecosystem">
 <div class="picker"><label for="journey-picker">Follow a journey</label><select id="journey-picker"><option value="overview">The full ecosystem</option></select></div>
 <div class="trace-controls"><button class="ctrl primary" id="play" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z" fill="currentColor"/></svg><span>Play journey</span></button><button class="ctrl" id="previous" type="button" aria-label="Previous step" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><span id="step-count" class="step-count">—</span><button class="ctrl" id="next" type="button" aria-label="Next step" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
-<div class="legend" aria-label="Connection legend"><span><i></i>Automatic</span><span><i class="review"></i>Human review</span><span><i class="reference"></i>Reference</span></div>
+<button class="ctrl" type="button" id="full-map" hidden>Full map</button>
+<div class="caption-strip" aria-live="polite" aria-atomic="true"><span class="mode" id="flow-mode"></span><p id="flow-caption"></p></div>
 </section>
       </section>
       <section class="section ecosystem-map-shell" aria-labelledby="map-heading">
         <div class="workspace">
-<section class="map-wrap" aria-labelledby="map-heading"><div class="map-caption"><h2 id="map-heading">Every system has a role</h2><span>Click a station to see what enters, changes and updates.</span><button class="ctrl" type="button" id="full-map" hidden>Full map</button><a class="mobile-jump" href="#inspector">Workflow details</a></div>
+<section class="map-wrap" aria-labelledby="map-heading"><div class="map-caption"><h2 id="map-heading">League map</h2><span>Select a station to explore its role.</span><a class="mobile-jump" href="#inspector">Workflow details ↓</a><div class="legend" aria-label="Connection legend"><span><i></i>Automatic</span><span><i class="review"></i>Human review</span><span><i class="reference"></i>Reference</span></div></div>
 <div id="map" class="map" role="group" aria-label="Interactive TLPT system map">
 <svg class="wire-layer" viewBox="0 0 1120 860" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-normal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="m2 1 6 4-6 4" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g id="edge-paths"></g><circle id="packet" class="packet" r="5"/></svg>
 <span class="zone people">People & identity</span><span class="zone operations">Live game operations</span><span class="zone history">Stories, history & publishing</span>
 <div class="map-note">Independent systems.<br>Connected by the right data.</div><div class="feed-note">LIVE EVENT FEED</div>
 <div id="nodes"></div>
 </div>
-<div class="caption-strip" aria-live="polite" aria-atomic="true"><span class="flow-symbol" aria-hidden="true">↗</span><p id="flow-caption"><strong>Explore the full ecosystem.</strong> Choose a journey to trace the flow, or click any station for the details.</p></div>
+
 </section>
-<aside class="inspector" id="inspector" aria-label="Workflow details"></aside>
+<aside class="inspector" id="inspector" tabindex="-1" aria-label="Workflow details"></aside>
 </div>
-        <section class="boundaries" aria-label="How the systems stay reliable"><div class="boundary"><svg aria-hidden="true"><use href="#icon-identity"/></svg><div><b>One player identity</b><p>Approved names and avatars connect the website and apps. New membership and seat booking have their own steps.</p></div></div><div class="boundary"><svg aria-hidden="true"><use href="#icon-lock"/></svg><div><b>Separate private operations</b><p>RSVP manages games and seats. Cashier manages payment records. Each has its own private database.</p></div></div><div class="boundary"><svg aria-hidden="true"><use href="#icon-shield"/></svg><div><b>Official history from verified results</b><p>Tournament Director exports and confirmed rules rebuild league stats. Checked website releases preserve the last good version.</p></div></div></section>
+        <section class="boundaries" aria-label="How the league works">
+          <div class="boundary"><svg aria-hidden="true"><use href="#icon-identity"/></svg><div><b>One approval per change</b><p>Mike’s approval covers the agreed work, checks and release. New content, costs or financial decisions need their own go-ahead.</p></div></div>
+          <div class="boundary"><svg aria-hidden="true"><use href="#icon-lock"/></svg><div><b>Separate records</b><p>RSVP tracks seats. Cashier reviews payments. Completed Tournament Director results determine official stats.</p></div></div>
+          <div class="boundary"><svg aria-hidden="true"><use href="#icon-shield"/></svg><div><b>Who hands off to whom?</b><p>The workflow coordinator maintains this guide with each team. Website publishes approved changes and verifies them live.</p></div></div>
+        </section>
+        <details class="guide-history"><summary>Guide history · Updated December 15, 2026</summary>
+          <p>November’s original map introduced nine stations and seven journeys. The December update keeps those routes and adds scheduling, creative and release walkthroughs.</p>
+          <p>The December 11 game went through official results processing and live verification. The December 15 handoff rehearsal checked private delivery between the PC and Mac without importing a game.</p>
+        </details>
         <p class="ecosystem-tagline">REAL DATA, REAL PLAYERS, REAL HUMOR, FUELED WITH AUTOMATION</p>
       </section>
     </div>
@@ -170,8 +179,1027 @@
   </div>
 </footer>
 <!-- END TLPT GENERATED FOOTER -->
-<script id="ecosystem-data" type="application/json">{"meta":{"title":"The TLPT Ecosystem","subtitle":"From first sign-up to the final river","description":"Explore how members, game night, official results and league stories connect.","asOf":"November 2026","footer":"Real Data, Real Players, Real Humor, Fueled with Automation","authorityNote":"Live game-night apps and canonical league history have different jobs. RSVP does not mean payment, attendance or an official result.","legend":[{"mode":"automatic","label":"Automatic update"},{"mode":"review","label":"Human input or review"},{"mode":"reference","label":"Reference, not an automatic write"}]},"nodes":[{"id":"registration","title":"New member registration","subtitle":"The front door to the league","category":"mixed","color":"cyan","description":"A player submits the details and photos needed to join. The application reaches the Commish for review before the member is added.","steps":[{"title":"Player completes the form","detail":"Name, contact details, table identity, one to four photos and an avatar brief.","mode":"input"},{"title":"Application is delivered","detail":"FormSubmit sends the pending-review member packet and photos to the Commish in Gmail.","mode":"automatic"},{"title":"Commish reviews membership","detail":"Commish reviews the application and creates the approved member identity and roster entries.","mode":"review"}],"outputs":["Reviewed member application","Canonical player identity","Photos and creative brief"],"tech":["register.tlpt.org","FormSubmit","Commish Gmail","Registration packet schemaVersion 3"],"note":"An application is a request to join. It does not automatically reserve a seat or create a payment."},{"id":"avatars","title":"Avatar creation","subtitle":"A recognizable league identity","category":"mixed","color":"violet","description":"Registration photos and the player's brief guide the artwork. Mike reviews the portrait before its approved image and canonical mapping are published.","steps":[{"title":"Create the portrait","detail":"Use the supplied photos and avatar brief to create the player's artwork.","mode":"input"},{"title":"Mike approves the image","detail":"Review identity, styling and the final portrait before publication.","mode":"review"},{"title":"Publish the approved asset","detail":"Save the approved image with a content-hash filename and update the canonical player-image mapping for the site release.","mode":"input"},{"title":"Apps refresh the image","detail":"RSVP and Cashier read the published mapping for their existing roster players; no per-app image editing is needed.","mode":"automatic"}],"outputs":["Approved player portrait","Versioned image file","Canonical image mapping"],"tech":["Hash-named images/players/ assets","data/player-metadata.json","Tested site release","Published image feed"],"note":"Avatar synchronization updates images for existing app identities. It is not an automatic new-member roster import."},{"id":"directory","title":"Shared player directory","subtitle":"Consistent names and approved images","category":"canonical","color":"gold","description":"Canonical player identity, display names and approved avatar mappings keep profiles, player cards and league content consistent. Live apps overlay published images by canonical player slug.","steps":[{"title":"Maintain canonical identity","detail":"Keep the player's stable identity and display-name mapping consistent with established league records.","mode":"review"},{"title":"Include approved metadata","detail":"The player directory and versioned image files enter the tested site release.","mode":"automatic"},{"title":"Refresh app portraits","detail":"After publication, each app refreshes the directory following its five-minute cache interval and the next client read.","mode":"automatic"}],"outputs":["Player display names","Approved avatar paths","Consistent player presentation"],"tech":["data/player-metadata.json","Canonical player slugs","Versioned image URLs"],"note":"Each live app retains authority over its roster, responses and payment history. The image feed does not write those records."},{"id":"rsvp","title":"RSVP & player app","subtitle":"Live games, seats and league communication","category":"live","color":"green","description":"The Commish opens and manages games. Players choose In, Maybe or Out; the app manages confirmed seats, an ordered waitlist and automatic promotions.","steps":[{"title":"Open a game","detail":"Commish sets the date, format, capacity and RSVP availability for Friday, Saturday, optional Sunday or MTT games.","mode":"input"},{"title":"Players reply","detail":"Choose a canonical roster name and select In, Maybe or Out. Confirmed seats follow the saved queue.","mode":"input"},{"title":"Keep the lineup current","detail":"Releasing a seat promotes the next waiting player. Home, Schedule and Cashier refresh the live event feed each minute.","mode":"automatic"},{"title":"Coordinate game night","detail":"Opt-in notifications, Commish messages and polls, coffee pre-orders and ICM chop proposals support the event.","mode":"input"},{"title":"Close out after final review","detail":"Once published results are verified, the host confirms payouts, reviewed receipts and final results. Coordinated closeout clears only that game's operational records and keeps official history.","mode":"review"}],"outputs":["Live games and capacities","Confirmed lineups and waitlists","Shared public event feed","Coffee queue, polls and optional alerts"],"tech":["Cloudflare Worker","Separate RSVP D1 database","/api/public/events","Browser push notifications"],"note":"RSVP does not mean payment, actual attendance or official seating. Coffee does not reserve a seat. ICM is a proposal calculator and writes no results or payments."},{"id":"cashier","title":"Cashier","subtitle":"Payments, check-in and reconciliation","category":"live","color":"orange","description":"Venmo email receipts reach a private ledger for matching and review. Manual cash or Venmo payments and batch check-in stay linked to the correct game.","steps":[{"title":"Select the live game","detail":"The shared RSVP feed supplies current games and confirmed lineups. Published financial settings supply prices and event rules.","mode":"automatic"},{"title":"Collect receipt candidates","detail":"A read-only Gmail reader in Google Apps Script sends authenticated Venmo receipt batches to Cashier.","mode":"automatic"},{"title":"Review and reconcile","detail":"Confirm new payments or match receipts to recorded payments. Add cash or Venmo manually, check in groups and allocate entries, rebuys, food and bounties.","mode":"review"},{"title":"Finish the working ledger","detail":"The explicit Commish closeout verifies published results and clears the selected game's operational payment data after host confirmation.","mode":"review"}],"outputs":["Reviewed payment ledger","Event-linked allocations","Receipt matching","Batch check-in and exports"],"tech":["cashier.tlpt.org","Cloudflare Worker","Separate private Cashier D1","Google Apps Script + Gmail"],"note":"Cashier supports game-night operations. It does not automatically create official tournament results or send payouts. Schedule changes do not move or delete saved payments."},{"id":"results","title":"Official results processing","subtitle":"Run the Results: from completed event to audited history","category":"mixed","color":"gold","description":"Mike starts Run the Results in the existing PC chat. The currently open, completed Tournament Director event crosses a verified private handoff to the existing Mac results processor, then the canonical league-data and publication checks.","steps":[{"title":"Start Run the Results","detail":"In the existing PC chat, type Run the Results, optionally followed by the actual coffee tally for that event.","mode":"input"},{"title":"Check the currently open event","detail":"The event must be named, saved and completed with final payouts. A blank, running or unfinished event is refused cleanly; the process never silently selects the newest archived save.","mode":"automatic"},{"title":"Capture authoritative evidence","detail":"Export the original standard Event Summary report as HTML and the complete detailed history as UTF-8. Native event parsing is inert and data-only; native snapshots remain private on the PC.","mode":"automatic"},{"title":"Build and seal the event package","detail":"Retain the original HTML, full history, settlement and coffee records, plus a manifest with exact byte lengths and SHA-256 hashes. READY is written last.","mode":"automatic"},{"title":"Deliver through private OneDrive","detail":"Use the existing private transfer, including the already authenticated connector fallback when direct folder writes are unavailable. No broader permissions or new service is required.","mode":"automatic"},{"title":"Validate and queue on the Mac","detail":"The watcher checks completeness, hashes, canonical player identities, financial reconciliation and duplicates before queuing the existing results processor. Read the actual receipt: placement or queue acceptance is not completed processing.","mode":"automatic"},{"title":"Replay, reconcile and rebuild","detail":"The canonical pipeline processes entries, rebuys, knockouts, payouts and bounty accounting, then rebuilds league history, statistics, rankings and earned records. Duplicate events are not imported again.","mode":"automatic"},{"title":"Resolve genuine financial conflicts","detail":"Missing or conflicting financial evidence pauses safely for the host. Optional coffee is separate: use the actual same-event tally and canonical identities, or unknown with empty counts and continue financial results delivery. Never substitute RSVP orders, examples or another event’s tally.","mode":"review"},{"title":"Check the source through publication","detail":"Existing data, integrity, build, browser and publication gates remain authoritative. Read the completed processing receipt and verify the published release.","mode":"automatic"}],"outputs":["Validated event package and processing receipt","site-data.json","Parsed event history and stat events","Knockout and bounty data","Rankings, honors, records and cards","Validation and integrity evidence"],"tech":["Run the Results on the PC","Private OneDrive transfer + Mac watcher","TD Event Summary HTML + detailed history","scripts/run-data-build.sh","event-financials.json + event-formats.json","Player aliases","Generated site data + card ledger"],"note":"Official results never query private RSVP or Cashier databases. Setup checks and bidirectional transfer passed; the setup-only test queued no import, publication or editorial task. A completed new-event production run remains the next live validation."},{"id":"content","title":"Stories & creative content","subtitle":"The league's personality, backed by real events","category":"mixed","color":"violet","description":"Verified results and table notes provide the factual reference for league stories. Artwork, galleries, films and narration are created and reviewed before publication.","steps":[{"title":"Reuse the same-event facts and notes","detail":"Use verified results, approved player identities and any existing notes from this same event.","mode":"input"},{"title":"Ask Mike and wait","detail":"Ask for noteworthy items and WAIT for his reply or explicit “none.” Financial results delivery does not wait on editorial notes.","mode":"review"},{"title":"Offer three story options","detail":"Only after Mike replies or explicitly says none, develop three lead angles.","mode":"review"},{"title":"Mike chooses the direction","detail":"Let Mike select the lead. Never automatically choose a story or publish it.","mode":"review"},{"title":"Create the story and media","detail":"Produce the selected story, artwork and audio, plus related posters, galleries or Film Room material.","mode":"input"},{"title":"Mike approves the creative","detail":"Approved stories and media enter the tested website release.","mode":"review"}],"outputs":["Felt Whispers stories","Posters and galleries","Film Room","Norm narration and help audio"],"tech":["Felt Whispers editorial workflow","news-data.json","Gallery manifest + media assets","Narration and help audio"],"note":"Felt Whispers is a separate editorial branch. Reuse same-event notes, ask Mike and wait; after his reply or explicit none, offer three options. Never automatically select or publish a story."},{"id":"publishing","title":"Tested website publishing","subtitle":"Only the checked package goes live","category":"mixed","color":"gold","description":"Approved identity changes, generated league data and creative content enter the GitHub release workflow. Build, audits and browser checks establish the package that is published.","steps":[{"title":"Prepare the site changes","detail":"Bring the approved assets, canonical metadata, generated results and reviewed content into the source revision.","mode":"input"},{"title":"Build and audit","detail":"GitHub Actions rebuilds the site package and runs data, integrity and site-quality checks appropriate to the change.","mode":"automatic"},{"title":"Check the experience","detail":"Desktop, mobile and visual checks verify the published page experience.","mode":"automatic"},{"title":"Publish the checked artifact","detail":"GitHub Pages serves the tested package; the live release is then verified.","mode":"automatic"}],"outputs":["Tested website artifact","Passing release checks","Verified published release"],"tech":["GitHub","GitHub Actions","Data and integrity audits","Browser and visual checks","GitHub Pages"],"note":"Registration and live apps have their own release checks. A website publication does not clear game-night records or replace the live app databases."},{"id":"website","title":"The live TLPT website","subtitle":"One league experience, several connected sources","category":"published","color":"gold","description":"TLPT.org combines the tested site release with the live RSVP feed. Players see current planning, their identity, official league intelligence and the league's stories.","steps":[{"title":"Show the published league","detail":"Render player identities, approved avatars, official historical statistics and reviewed creative content from the checked release.","mode":"automatic"},{"title":"Overlay live planning","detail":"Home and Schedule read current games, seats and waitlists from RSVP each minute rather than presenting a stale static lineup.","mode":"automatic"},{"title":"Connect players to the apps","detail":"RSVP links open the relevant live game; Cashier remains a separate private operations app.","mode":"automatic"}],"outputs":["Home and Schedule","The Crew, profiles, avatars and player cards","Dashboard, Standings and (Dis)Honors","Knockouts, Bounty Hunters and Hall","Form Lab, Heater Meter and Streaks","Trophy Room and collectibles","Felt Whispers, galleries, Film Room and audio"],"tech":["TLPT.org","GitHub Pages","Published JSON and media","Live RSVP event feed"],"note":"Live planning and official history are connected but keep separate authority. A live feed outage must not turn old RSVP data into a claimed current confirmation."}],"edges":[{"id":"registration-avatars","from":"registration","to":"avatars","label":"Photos + brief, after Commish review","mode":"review"},{"id":"registration-directory","from":"registration","to":"directory","label":"Approved member identity","mode":"review"},{"id":"avatars-directory","from":"avatars","to":"directory","label":"Approved image + canonical mapping","mode":"review"},{"id":"directory-publishing","from":"directory","to":"publishing","label":"Canonical metadata + approved assets","mode":"automatic"},{"id":"directory-rsvp","from":"directory","to":"rsvp","label":"Published avatars for existing roster players","mode":"automatic","detail":"After the checked site release, the app refreshes the published image mapping following its five-minute directory cache and next client read. Existing app identities keep their roster, responses and payment history."},{"id":"directory-cashier","from":"directory","to":"cashier","label":"Published avatars for existing roster players","mode":"automatic","detail":"After the checked site release, the app refreshes the published image mapping following its five-minute directory cache and next client read. Existing app identities keep their roster, responses and payment history."},{"id":"rsvp-cashier","from":"rsvp","to":"cashier","label":"Live games + confirmed lineup","mode":"automatic","detail":"Cashier refreshes the shared public event feed each minute. RSVP answers do not establish a payment."},{"id":"rsvp-website","from":"rsvp","to":"website","label":"Live games, seats + waitlists","mode":"automatic","detail":"Home and Schedule refresh the shared public event feed each minute."},{"id":"results-publishing","from":"results","to":"publishing","label":"Rebuilt history, stats + passing audits","mode":"automatic"},{"id":"results-content","from":"results","to":"content","label":"Verified facts for stories","mode":"reference"},{"id":"directory-content","from":"directory","to":"content","label":"Player identity + approved artwork","mode":"reference"},{"id":"content-publishing","from":"content","to":"publishing","label":"Reviewed stories + media","mode":"review"},{"id":"publishing-website","from":"publishing","to":"website","label":"Tested artifact → verified live release","mode":"automatic"}],"journeys":[{"id":"join","title":"Join the league","summary":"One application starts membership review and supplies the portrait brief. Approved identity and artwork come together in the shared directory.","icon":"registration","steps":[{"title":"Submit the application","detail":"Name, contact details, reference photos and avatar brief go through FormSubmit to the Commish in Gmail.","nodeId":"registration"},{"title":"Approve the member identity","detail":"The Commish reviews membership and adds the canonical identity and roster entries.","edgeId":"registration-directory"},{"title":"Pass the photos and avatar brief","detail":"The same registration supplies the creative reference, through Commish review.","edgeId":"registration-avatars"},{"title":"Approve the portrait","detail":"Create the artwork; Mike approves it before its versioned image and mapping are added.","edgeId":"avatars-directory"},{"title":"Prepare the site release","detail":"Approved metadata and image files enter the checked website build.","edgeId":"directory-publishing"},{"title":"Show the player on TLPT.org","detail":"The tested site package publishes profiles, cards and approved artwork.","edgeId":"publishing-website"}],"nodeIds":["registration","directory","avatars","publishing","website"],"edgeIds":["registration-directory","registration-avatars","avatars-directory","directory-publishing","publishing-website"],"note":"Membership review and avatar creation are related branches. The portrait does not reserve a seat; RSVP access and roster setup have their own steps."},{"id":"seats","title":"Book a seat","summary":"A game opens, players reply, the queue updates, and the same live schedule reaches the site and Cashier.","icon":"rsvp","steps":[{"title":"Commish opens the game","detail":"Set the date, capacity and open state for Friday, Saturday, optional Sunday or MTT.","nodeId":"rsvp"},{"title":"Player replies In, Maybe or Out","detail":"Confirmed seats and the ordered waitlist follow the saved queue. A released seat promotes the next waiting player.","nodeId":"rsvp"},{"title":"Refresh Home and Schedule","detail":"The public event feed supplies live games, confirmed seats and waitlists.","edgeId":"rsvp-website"},{"title":"Keep Cashier on the same game","detail":"Cashier reads current games and the confirmed lineup from the same public feed.","edgeId":"rsvp-cashier"}],"nodeIds":["rsvp","website","cashier"],"edgeIds":["rsvp-website","rsvp-cashier"],"note":"Live schedule and seat updates bypass the website publishing pipeline. RSVP does not establish payment or official Tournament Director seating."},{"id":"payments","title":"Reconcile payments","summary":"Live event context and receipt evidence meet inside the private Cashier ledger.","icon":"cashier","steps":[{"title":"Use the current game and lineup","detail":"The live RSVP feed provides event context. Published financial settings provide prices.","edgeId":"rsvp-cashier"},{"title":"Import Venmo receipt candidates","detail":"The read-only Gmail reader in Google Apps Script sends authenticated receipt batches.","nodeId":"cashier"},{"title":"Match, review and confirm","detail":"Confirm new payments or match receipts to recorded entries. Add cash, manual Venmo and batch allocations as needed.","nodeId":"cashier"},{"title":"Keep a reconciled event ledger","detail":"Entries, rebuys, food and bounties stay linked to their original game.","nodeId":"cashier"}],"nodeIds":["rsvp","cashier"],"edgeIds":["rsvp-cashier"],"note":"Cashier records working payments. Official tournament history is built from verified TD exports, and close-out never sends a payout."},{"id":"results","title":"Run the Results","summary":"Start with the completed event on the PC, verify its private handoff, then publish through the existing canonical results and release checks.","icon":"results","steps":[{"title":"Mike starts Run the Results","detail":"Type Run the Results in the existing PC chat, optionally with the actual coffee tally for this event.","nodeId":"results"},{"title":"Check the currently open TD event","detail":"Require a named, saved and completed event with final payouts. Refuse blank, running or unfinished events; never silently choose an archived save.","nodeId":"results"},{"title":"Export the authoritative evidence","detail":"Capture the original standard Event Summary HTML and complete UTF-8 detailed history. Native parsing is inert and data-only; native snapshots stay private on the PC.","nodeId":"results"},{"title":"Verify and seal the package","detail":"Include original HTML, full history, settlement and coffee records, and a manifest of byte lengths and SHA-256 hashes. Write READY last.","nodeId":"results"},{"title":"Transfer privately through OneDrive","detail":"Use the existing private transfer and authenticated connector fallback when direct folder writes are unavailable, without broader permissions or a new service.","nodeId":"results"},{"title":"Validate, queue and read the receipt","detail":"The Mac watcher checks completeness, hashes, identities, financial reconciliation and duplicates before queuing the existing results processor. Placement or queue acceptance alone is not completed processing.","nodeId":"results"},{"title":"Process canonical results and rebuild","detail":"The existing pipeline reconciles the event and rebuilds league data. Never import duplicates; pause on genuine missing or conflicting financial evidence.","edgeId":"results-publishing"},{"title":"Publish and verify the checked release","detail":"Existing data, integrity, build, desktop/mobile, visual and publication gates remain authoritative. Read the actual processing receipt and verify the live website.","edgeId":"publishing-website"}],"nodeIds":["results","publishing","website"],"edgeIds":["results-publishing","publishing-website"],"note":"Use Mike’s actual same-event coffee tally with canonical identities when supplied. Otherwise record unknown with empty counts and continue financial results delivery; never use RSVP orders, examples or another event’s tally. Setup checks passed, but the setup-only test imported and published no event. A completed new-event production run remains the next live validation. Felt Whispers follows a separate reviewed editorial branch."},{"id":"avatar","title":"Refresh a player avatar","summary":"Approve one portrait, publish its canonical mapping, then let the website and existing app identities refresh it.","icon":"avatars","steps":[{"title":"Use the photos and personal brief","detail":"Registration supplies the reference photos and avatar direction through Commish review.","edgeId":"registration-avatars"},{"title":"Approve and map the artwork","detail":"Mike approves the portrait. Its content-hash filename is mapped to the same canonical player slug.","edgeId":"avatars-directory"},{"title":"Check the new image in the release","detail":"The approved asset and metadata enter the normal site build and quality gates.","edgeId":"directory-publishing"},{"title":"Publish the updated site","detail":"Profiles, cards and relevant story views use the approved image mapping.","edgeId":"publishing-website"},{"title":"Refresh the RSVP portrait","detail":"Existing RSVP identities read the published directory after the five-minute cache interval and next client read.","edgeId":"directory-rsvp"},{"title":"Refresh the Cashier portrait","detail":"Existing Cashier identities use the same published mapping without a per-avatar app redeploy.","edgeId":"directory-cashier"}],"nodeIds":["registration","avatars","directory","publishing","website","rsvp","cashier"],"edgeIds":["registration-avatars","avatars-directory","directory-publishing","publishing-website","directory-rsvp","directory-cashier"],"note":"Image sync does not create new app roster identities. Historical posters, videos, table tents and PDF artwork remain separate deliverables."},{"id":"story","title":"Publish a story","summary":"Verified same-event facts and notes support a separate editorial branch: ask Mike, wait for his response, offer three options, then create and publish only the approved story.","icon":"content","steps":[{"title":"Start with verified same-event facts","detail":"Reuse canonical results and any notes already recorded for this same event.","edgeId":"results-content"},{"title":"Use approved player identities","detail":"Approved names and artwork keep player presentation consistent.","edgeId":"directory-content"},{"title":"Ask Mike for noteworthy items and WAIT","detail":"Reuse existing same-event notes, ask what else mattered, and wait for Mike’s reply or explicit none. This editorial pause does not block financial results delivery.","nodeId":"content"},{"title":"After the reply, offer three options","detail":"Only after Mike replies or explicitly says none, develop three story angles.","nodeId":"content"},{"title":"Mike chooses; create the story","detail":"Mike selects the lead before the story and related artwork or audio are created. Never automatically choose or publish a story.","nodeId":"content"},{"title":"Approve the creative","detail":"Mike reviews the story and media before they enter the source revision.","edgeId":"content-publishing"},{"title":"Publish the checked experience","detail":"Approved Felt Whispers and relevant media enter the normal tested website release.","edgeId":"publishing-website"}],"nodeIds":["results","content","directory","publishing","website"],"edgeIds":["results-content","directory-content","content-publishing","publishing-website"],"note":"The dotted results-to-story connection is a factual reference. The ask-and-wait step, Mike’s choice and creative approval remain explicit human decisions."},{"id":"closeout","title":"Close out a finished game","summary":"After published results and reviewed payments are verified, an explicit host confirmation coordinates game close-out.","icon":"cashier","steps":[{"title":"Verify the published results","detail":"Commish checks the canonical raw report, processed results, data checks and published finish.","nodeId":"results"},{"title":"Confirm payouts and receipt review","detail":"The host confirms payouts, reviewed receipts and final results against the current revisions.","nodeId":"cashier"},{"title":"Freeze and clear the working records","detail":"Commish freezes the game; a coordinated Cashier completion receipt permits final RSVP, waitlist and coffee cleanup.","nodeId":"rsvp"},{"title":"Keep official league history","detail":"Canonical reports and processed results remain available in league history.","nodeId":"website"}],"nodeIds":["results","cashier","rsvp","website"],"edgeIds":[],"note":"This is an explicit, reviewed dependency sequence. It does not imply an automatic transaction feed from Cashier into official statistics."}],"sources":[{"path":"registration-domain/README.md","topic":"Registration website and publication"},{"path":"MAINTENANCE-RUNBOOK.md","topic":"Canonical player metadata, avatar publication and release workflow"},{"path":"rsvp/README.md","topic":"Live event authority, queues, notifications, coffee, ICM and closeout"},{"path":"rsvp/wrangler.jsonc","topic":"RSVP Worker, D1 and private closeout service binding"},{"path":"cashier/README.md","topic":"Payments, Gmail receipt import, live schedule and private ledger"},{"path":"cashier/CLOSEOUT-PROTOCOL.md","topic":"Explicit coordinated event closeout"},{"path":".github/workflows/tlpt-update.yml","topic":"Results build, audit and publication"},{"path":"docs/statistics-pipeline-assessment-2026-11-08.md","topic":"Canonical statistics processing"}]}</script>
+<script id="ecosystem-data" type="application/json">
+{
+  "meta": {
+    "asOf": "December 15, 2026",
+    "title": "Behind the Cards"
+  },
+  "nodes": [
+    {
+      "id": "registration",
+      "title": "New member registration",
+      "subtitle": "The front door to the league",
+      "color": "cyan",
+      "category": "mixed",
+      "description": "New Members & Contacts reviews applications on request and coordinates the first portrait. Contact details and source photos stay private.",
+      "handoff": "Mike approves the identity and the exact artwork before any roster addition. Website verifies the profile first. RSVP and Tournament Director then check their own entries.",
+      "note": "A membership request reserves no seat and authorizes no group message.",
+      "related": [
+        "join",
+        "avatar"
+      ],
+      "link": [
+        "Registration form",
+        "https://register.tlpt.org/"
+      ]
+    },
+    {
+      "id": "avatars",
+      "title": "Avatar creation",
+      "subtitle": "A recognizable league identity",
+      "color": "violet",
+      "category": "mixed",
+      "description": "The avatar artist uses the player’s references to create a draft. Mike selects the final version and confirms the name shown in each destination.",
+      "handoff": "Website publishes a versioned portrait. A printed tent, a video appearance and an in-game portrait each have their own handoff.",
+      "note": "An updated portrait keeps the same player history.",
+      "related": [
+        "avatar",
+        "join",
+        "video"
+      ],
+      "link": [
+        "TLPT Crew",
+        "players.html"
+      ]
+    },
+    {
+      "id": "directory",
+      "title": "Shared player directory",
+      "subtitle": "Consistent names and approved images",
+      "color": "gold",
+      "category": "canonical",
+      "description": "The player directory ties approved names and images to one continuing identity, even as portraits change.",
+      "handoff": "The website uses the directory for player cards and profiles. RSVP and Cashier refresh portraits for people already on their rosters.",
+      "note": "Only verified participation in completed results adds a game to a profile.",
+      "related": [
+        "join",
+        "avatar",
+        "results"
+      ],
+      "link": [
+        "Player profiles",
+        "players.html"
+      ]
+    },
+    {
+      "id": "rsvp",
+      "title": "RSVP & player app",
+      "subtitle": "Live games, seats and league communication",
+      "color": "green",
+      "category": "live",
+      "description": "RSVP manages game dates, sign-ups, waitlists and promotions. The Commish controls when a game opens and which players receive announcements.",
+      "handoff": "Home, Schedule and Cashier read the live game feed. A device alert depends on opt-in and delivery. A coffee order or proposed chop stays separate from the official finish.",
+      "note": "Closing sign-ups preserves the game. Closing out a finished event requires a separate review.",
+      "related": [
+        "seats",
+        "schedule",
+        "postpone",
+        "mtt",
+        "closeout",
+        "rsvp-change"
+      ],
+      "link": [
+        "Schedule",
+        "schedule.html"
+      ]
+    },
+    {
+      "id": "cashier",
+      "title": "Cashier",
+      "subtitle": "Payments, check-in and reconciliation",
+      "color": "orange",
+      "category": "live",
+      "description": "Cashier keeps payments, check-in and receipt review private. The schedule identifies open games, while the ledger keeps the original game slot and date.",
+      "handoff": "Cashier checks receipt matches and manual entries. Prices can change for new payments without rewriting confirmed ones.",
+      "note": "An RSVP does not prove payment. Cashier neither sends payouts nor calculates official standings.",
+      "related": [
+        "payments",
+        "postpone",
+        "closeout",
+        "cashier-change"
+      ]
+    },
+    {
+      "id": "results",
+      "title": "Official results processing",
+      "subtitle": "From the final hand to league history",
+      "color": "gold",
+      "category": "mixed",
+      "description": "The Windows Tournament Director team captures the completed event on Mike’s request. The Mac results team checks it before updating league history.",
+      "handoff": "The processor rebuilds finishes, rebuys, knockouts, payouts, bounties, rankings and player cards. Website verifies the published results and totals.",
+      "note": "Neither a staged transfer nor an entry in the queue proves the event is live.",
+      "related": [
+        "results",
+        "story",
+        "closeout"
+      ],
+      "link": [
+        "Standings",
+        "standings.html"
+      ]
+    },
+    {
+      "id": "content",
+      "title": "Stories & creative content",
+      "subtitle": "The league's personality, backed by real events",
+      "color": "violet",
+      "category": "mixed",
+      "description": "Felt Whispers works from verified results and Mike’s highlights. Artwork, audio and video each have a dedicated creator and approval step.",
+      "handoff": "The creator supplies the approved work for its intended destination. Website verifies public stories and media. Tournament Director verifies game-only audio privately.",
+      "note": "Approving a story does not authorize another recording or a video.",
+      "related": [
+        "story",
+        "video",
+        "audio",
+        "mtt"
+      ],
+      "link": [
+        "Felt Whispers",
+        "news.html"
+      ]
+    },
+    {
+      "id": "publishing",
+      "title": "Tested website publishing",
+      "subtitle": "Only the checked package goes live",
+      "color": "gold",
+      "category": "mixed",
+      "description": "Website handles the public site and registration page. GitHub checks the approved revision and Cloudflare Pages serves the checked files.",
+      "handoff": "Data, privacy, browser and visual checks must pass. Website confirms the live release. RSVP and Cashier use separate app releases.",
+      "note": "One approval covers routine checks and publication within scope. A new decision, cost or destination goes back to Mike.",
+      "related": [
+        "publish",
+        "rsvp-change",
+        "cashier-change"
+      ]
+    },
+    {
+      "id": "website",
+      "title": "The live TLPT website",
+      "subtitle": "One league experience, several connected sources",
+      "color": "gold",
+      "category": "published",
+      "description": "Members see two kinds of information side by side. RSVP supplies open games and seat updates. Checked releases supply profiles, official stats and approved stories.",
+      "handoff": "Schedule refreshes independently of website releases. If live data is unavailable, an old lineup cannot confirm a current seat.",
+      "note": "The workflow guide explains these connections. It never reads your app records or changes a game.",
+      "related": [
+        "seats",
+        "results",
+        "story",
+        "publish"
+      ],
+      "link": [
+        "Home",
+        "index.html"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "registration-avatars",
+      "from": "registration",
+      "to": "avatars",
+      "mode": "review",
+      "label": "Photos + brief, after Commish review"
+    },
+    {
+      "id": "registration-directory",
+      "from": "registration",
+      "to": "directory",
+      "mode": "review",
+      "label": "Approved member identity"
+    },
+    {
+      "id": "avatars-directory",
+      "from": "avatars",
+      "to": "directory",
+      "mode": "review",
+      "label": "Approved image + canonical mapping"
+    },
+    {
+      "id": "directory-publishing",
+      "from": "directory",
+      "to": "publishing",
+      "mode": "automatic",
+      "label": "Canonical metadata + approved assets"
+    },
+    {
+      "id": "directory-rsvp",
+      "from": "directory",
+      "to": "rsvp",
+      "mode": "automatic",
+      "label": "Published avatars for existing roster players"
+    },
+    {
+      "id": "directory-cashier",
+      "from": "directory",
+      "to": "cashier",
+      "mode": "automatic",
+      "label": "Published avatars for existing roster players"
+    },
+    {
+      "id": "rsvp-cashier",
+      "from": "rsvp",
+      "to": "cashier",
+      "mode": "automatic",
+      "label": "Live games + confirmed lineup"
+    },
+    {
+      "id": "rsvp-website",
+      "from": "rsvp",
+      "to": "website",
+      "mode": "automatic",
+      "label": "Live games, seats + waitlists"
+    },
+    {
+      "id": "results-publishing",
+      "from": "results",
+      "to": "publishing",
+      "mode": "automatic",
+      "label": "Rebuilt history, stats + passing audits"
+    },
+    {
+      "id": "results-content",
+      "from": "results",
+      "to": "content",
+      "mode": "reference",
+      "label": "Verified facts for stories"
+    },
+    {
+      "id": "directory-content",
+      "from": "directory",
+      "to": "content",
+      "mode": "reference",
+      "label": "Player identity + approved artwork"
+    },
+    {
+      "id": "content-publishing",
+      "from": "content",
+      "to": "publishing",
+      "mode": "review",
+      "label": "Reviewed stories + media"
+    },
+    {
+      "id": "publishing-website",
+      "from": "publishing",
+      "to": "website",
+      "mode": "automatic",
+      "label": "Tested artifact → verified live release"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "join",
+      "title": "Join the league",
+      "group": "Players",
+      "icon": "registration",
+      "summary": "From a private application to a first official appearance.",
+      "steps": [
+        {
+          "nodeId": "registration",
+          "mode": "input",
+          "title": "Send an application",
+          "detail": "The player sends contact details, reference photos and an avatar brief through the registration form."
+        },
+        {
+          "edgeId": "registration-avatars",
+          "mode": "request",
+          "title": "Review the request",
+          "detail": "On request, New Members & Contacts checks for a duplicate and asks the avatar artist for a draft."
+        },
+        {
+          "edgeId": "registration-directory",
+          "mode": "approval",
+          "title": "Approve the player and portrait",
+          "detail": "Mike approves the exact public name, names for each destination and final portrait together before anyone adds the player."
+        },
+        {
+          "edgeId": "avatars-directory",
+          "mode": "review",
+          "title": "Match the approved image",
+          "detail": "The artist hands the approved version to Website. The directory links it to the right player."
+        },
+        {
+          "edgeId": "directory-publishing",
+          "mode": "automatic",
+          "title": "Check the public profile",
+          "detail": "The site build checks the profile and artwork. Application details and reference photos stay private."
+        },
+        {
+          "edgeId": "publishing-website",
+          "mode": "review",
+          "title": "Verify the profile first",
+          "detail": "Website verifies the live profile. Only then does Registration coordinate separate RSVP and Tournament Director roster checks."
+        },
+        {
+          "nodeId": "rsvp",
+          "mode": "input",
+          "title": "Get a confirmed seat",
+          "detail": "The player replies In and waits for confirmation. A waitlist spot is still pending."
+        },
+        {
+          "nodeId": "cashier",
+          "mode": "review",
+          "title": "Check in and play",
+          "detail": "Cashier confirms payment and check-in. Tournament Director records the player’s entry and actual participation."
+        },
+        {
+          "nodeId": "results",
+          "mode": "automatic",
+          "title": "Record the first appearance",
+          "detail": "Verified results from the completed game add the appearance to the player’s official history."
+        }
+      ],
+      "nodeIds": [
+        "registration",
+        "avatars",
+        "directory",
+        "publishing",
+        "website",
+        "rsvp",
+        "cashier",
+        "results"
+      ],
+      "edgeIds": [
+        "registration-avatars",
+        "registration-directory",
+        "avatars-directory",
+        "directory-publishing",
+        "publishing-website"
+      ],
+      "note": "Registration adds no games to a player’s record. Contact updates and printed name tents have their own checks."
+    },
+    {
+      "id": "avatar",
+      "title": "Refresh a player avatar",
+      "group": "Players",
+      "icon": "avatars",
+      "summary": "A new portrait follows the same player across the league.",
+      "steps": [
+        {
+          "edgeId": "registration-avatars",
+          "mode": "request",
+          "title": "Request a revision",
+          "detail": "The artist uses the member’s private reference and requested changes to draft the portrait."
+        },
+        {
+          "edgeId": "avatars-directory",
+          "mode": "approval",
+          "title": "Select the final portrait",
+          "detail": "Mike approves the exact artwork. Website keeps the player’s identity and links the new image version."
+        },
+        {
+          "edgeId": "directory-publishing",
+          "mode": "automatic",
+          "title": "Check the image",
+          "detail": "The build verifies the asset and the directory entry together."
+        },
+        {
+          "edgeId": "publishing-website",
+          "mode": "review",
+          "title": "Verify the live portrait",
+          "detail": "Website checks the published profile and cards at desktop and phone sizes."
+        },
+        {
+          "edgeId": "directory-rsvp",
+          "mode": "automatic",
+          "title": "Refresh RSVP",
+          "detail": "Existing roster entries pick up the portrait when the directory refreshes."
+        },
+        {
+          "edgeId": "directory-cashier",
+          "mode": "automatic",
+          "title": "Refresh Cashier",
+          "detail": "Cashier uses the same published image for the matching player on its next refresh."
+        }
+      ],
+      "nodeIds": [
+        "registration",
+        "avatars",
+        "directory",
+        "publishing",
+        "website",
+        "rsvp",
+        "cashier"
+      ],
+      "edgeIds": [
+        "registration-avatars",
+        "avatars-directory",
+        "directory-publishing",
+        "publishing-website",
+        "directory-rsvp",
+        "directory-cashier"
+      ],
+      "note": "An image refresh leaves rosters, responses and payments alone. Printed tents, old posters and finished videos keep their own artwork."
+    },
+    {
+      "id": "seats",
+      "title": "Book a seat",
+      "group": "Players",
+      "icon": "rsvp",
+      "summary": "Follow an answer from the RSVP app to the lineup.",
+      "steps": [
+        {
+          "nodeId": "rsvp",
+          "mode": "request",
+          "title": "Open the game",
+          "detail": "The Commish opens a dated event with the agreed format and capacity."
+        },
+        {
+          "nodeId": "rsvp",
+          "mode": "input",
+          "title": "Reply In, Maybe or Out",
+          "detail": "In requests a seat. The app fills seats in order, then starts a waitlist. When a seat opens, the next waiting player moves up."
+        },
+        {
+          "edgeId": "rsvp-website",
+          "mode": "automatic",
+          "title": "Refresh Home and Schedule",
+          "detail": "The website reads the current lineup on load and about once a minute. No site release is needed."
+        },
+        {
+          "edgeId": "rsvp-cashier",
+          "mode": "automatic",
+          "title": "Show the same game in Cashier",
+          "detail": "Cashier reads the lineup for check-in. An RSVP alone records no payment."
+        }
+      ],
+      "nodeIds": [
+        "rsvp",
+        "website",
+        "cashier"
+      ],
+      "edgeIds": [
+        "rsvp-website",
+        "rsvp-cashier"
+      ],
+      "note": "Maybe and waitlisted are different from a confirmed seat. Tournament Director records who actually plays."
+    },
+    {
+      "id": "schedule",
+      "title": "Add more game dates",
+      "group": "Game planning",
+      "icon": "rsvp",
+      "summary": "New games start with dates the Commish has chosen.",
+      "steps": [
+        {
+          "nodeId": "rsvp",
+          "mode": "approval",
+          "title": "Review the remaining games",
+          "detail": "Mike sets dates, skips, formats, times and capacity. A complete approved batch needs just one decision."
+        },
+        {
+          "nodeId": "rsvp",
+          "mode": "request",
+          "title": "Create fresh events",
+          "detail": "RSVP gives each new game its own identity and opens the approved dates. Completed games keep their history."
+        },
+        {
+          "edgeId": "rsvp-website",
+          "mode": "automatic",
+          "title": "Refresh the lineup",
+          "detail": "The player app and public schedule show the open dates. The organizer checks them against the plan."
+        },
+        {
+          "edgeId": "rsvp-cashier",
+          "mode": "review",
+          "title": "Check the payment setup",
+          "detail": "Cashier checks the selected games and prices. The organizer chooses separately whether to announce them and to whom."
+        }
+      ],
+      "nodeIds": [
+        "rsvp",
+        "website",
+        "cashier"
+      ],
+      "edgeIds": [
+        "rsvp-website",
+        "rsvp-cashier"
+      ],
+      "note": "The queue never invents future dates. Schedule can show several open games while Home and Cashier show the next available game of each type."
+    },
+    {
+      "id": "postpone",
+      "title": "Postpone a game",
+      "group": "Game planning",
+      "icon": "rsvp",
+      "summary": "One rescheduled game keeps its identity, even when its date changes.",
+      "steps": [
+        {
+          "nodeId": "rsvp",
+          "mode": "approval",
+          "title": "Confirm the replacement date",
+          "detail": "If the date is unknown, the Commish closes sign-ups until a date is agreed."
+        },
+        {
+          "nodeId": "rsvp",
+          "mode": "request",
+          "title": "Move the existing game",
+          "detail": "RSVP keeps the event, format and saved answers. The organizer asks players to reconfirm availability for the new date."
+        },
+        {
+          "edgeId": "rsvp-website",
+          "mode": "automatic",
+          "title": "Refresh the schedule",
+          "detail": "Home and Schedule update from RSVP. Date-specific posters and guides need a separate check."
+        },
+        {
+          "edgeId": "rsvp-cashier",
+          "mode": "review",
+          "title": "Check the original payments",
+          "detail": "Cashier sees the new schedule. Saved payments stay with the original game slot and date for separate review."
+        }
+      ],
+      "nodeIds": [
+        "rsvp",
+        "website",
+        "cashier"
+      ],
+      "edgeIds": [
+        "rsvp-website",
+        "rsvp-cashier"
+      ],
+      "note": "Closing sign-ups preserves the event. A date change never transfers money, refunds players or sends a new-game announcement by itself."
+    },
+    {
+      "id": "mtt",
+      "title": "Plan a multi-table event",
+      "group": "Game planning",
+      "icon": "rsvp",
+      "summary": "One planning team coordinates the availability poll, food and player guide.",
+      "steps": [
+        {
+          "nodeId": "rsvp",
+          "mode": "input",
+          "title": "Collect availability",
+          "detail": "Players answer the planning survey. The organizer checks food preferences, quotes and the draft guide."
+        },
+        {
+          "nodeId": "rsvp",
+          "mode": "approval",
+          "title": "Set the terms",
+          "detail": "Mike confirms the date, start time, format, capacity, prices and any spending before commitments."
+        },
+        {
+          "nodeId": "rsvp",
+          "mode": "request",
+          "title": "Set up the tournament",
+          "detail": "RSVP uses the intended undated event when available or creates a distinct game. Tournament Director prepares the actual tournament."
+        },
+        {
+          "nodeId": "cashier",
+          "mode": "review",
+          "title": "Check the prices",
+          "detail": "Cashier checks the payment rules for this event. Planning checks food decisions against the approved budget."
+        },
+        {
+          "edgeId": "content-publishing",
+          "mode": "review",
+          "title": "Check the public details",
+          "detail": "The poster and player guide use the agreed details. Website checks and publishes the approved versions."
+        },
+        {
+          "edgeId": "rsvp-website",
+          "mode": "automatic",
+          "title": "Show the open game",
+          "detail": "Once RSVP opens the dated game, the schedule refreshes. Any announcement goes to a deliberately chosen audience."
+        }
+      ],
+      "nodeIds": [
+        "rsvp",
+        "cashier",
+        "content",
+        "publishing",
+        "website"
+      ],
+      "edgeIds": [
+        "content-publishing",
+        "rsvp-website"
+      ],
+      "note": "A survey vote helps choose a date. Only an RSVP for the open game requests a seat."
+    },
+    {
+      "id": "payments",
+      "title": "Reconcile payments",
+      "group": "Game night",
+      "icon": "cashier",
+      "summary": "Cashier brings the open game and payment evidence together for review.",
+      "steps": [
+        {
+          "edgeId": "rsvp-cashier",
+          "mode": "automatic",
+          "title": "Find the current game",
+          "detail": "The live RSVP feed identifies the game. Cashier checks its event-specific prices and uses published settings when needed."
+        },
+        {
+          "nodeId": "cashier",
+          "mode": "automatic",
+          "title": "Gather possible matches",
+          "detail": "The receipt reader brings eligible payment notices into private review."
+        },
+        {
+          "nodeId": "cashier",
+          "mode": "review",
+          "title": "Confirm each payment",
+          "detail": "Cashier matches receipts to the right game and player, checks for duplicates and records manual payments."
+        },
+        {
+          "nodeId": "cashier",
+          "mode": "review",
+          "title": "Check the totals",
+          "detail": "The host checks entries, rebuys, bounties and food against the event. Unresolved differences stay open."
+        }
+      ],
+      "nodeIds": [
+        "rsvp",
+        "cashier"
+      ],
+      "edgeIds": [
+        "rsvp-cashier"
+      ],
+      "note": "A match still needs review. Recording a payment never writes a tournament finish or sends a payout."
+    },
+    {
+      "id": "results",
+      "title": "Run the Results",
+      "group": "Game night",
+      "icon": "results",
+      "summary": "The finished tournament is the source for official statistics. A private handoff connects the PC and Mac.",
+      "steps": [
+        {
+          "nodeId": "results",
+          "mode": "request",
+          "title": "Start on the PC",
+          "detail": "Mike requests Run the Results from Tournament Director on Windows and can include the actual coffee tally."
+        },
+        {
+          "nodeId": "results",
+          "mode": "review",
+          "title": "Check the open event",
+          "detail": "The PC needs a named, saved, completed tournament with final payouts. A blank or running game stops here. An older save is never chosen silently."
+        },
+        {
+          "nodeId": "results",
+          "mode": "automatic",
+          "title": "Capture the original record",
+          "detail": "Tournament Director supplies the original Event Summary and complete play history. Private working copies stay on the PC."
+        },
+        {
+          "nodeId": "results",
+          "mode": "automatic",
+          "title": "Check the package",
+          "detail": "The capture tool checks the original files, settlement and coffee record, then marks the complete package ready."
+        },
+        {
+          "nodeId": "results",
+          "mode": "request",
+          "title": "Admit the handoff",
+          "detail": "Results on the Mac distinguishes a staged transfer from an admitted submission. Staging alone starts no import."
+        },
+        {
+          "nodeId": "results",
+          "mode": "automatic",
+          "title": "Validate before processing",
+          "detail": "The Mac watcher checks admitted submissions for completeness, file integrity, event revision, identities, financial agreement and duplicates before queuing them. Queued work still needs a processing receipt."
+        },
+        {
+          "edgeId": "results-publishing",
+          "mode": "automatic",
+          "title": "Rebuild the records",
+          "detail": "Results checks completion, rebuilds history, stats and earned cards, and flags milestones. Missing or conflicting financial evidence stops the import."
+        },
+        {
+          "edgeId": "publishing-website",
+          "mode": "review",
+          "title": "Verify the live result",
+          "detail": "Website checks the live event and aggregate stats. Verified facts go to Felt Whispers. Qualifying milestones are flagged for Registration and Audio review."
+        }
+      ],
+      "nodeIds": [
+        "results",
+        "publishing",
+        "website"
+      ],
+      "edgeIds": [
+        "results-publishing",
+        "publishing-website"
+      ],
+      "note": "Only the actual coffee tally for this game counts. Missing coffee stays unknown and never delays valid financial results. Pre-orders and other games’ totals don’t count."
+    },
+    {
+      "id": "closeout",
+      "title": "Close out a finished game",
+      "group": "Game night",
+      "icon": "cashier",
+      "summary": "Publishing a finish and closing the game are separate decisions.",
+      "steps": [
+        {
+          "nodeId": "results",
+          "mode": "review",
+          "title": "Verify the published finish",
+          "detail": "The Commish checks the original report, processed results and the live finish for the exact game."
+        },
+        {
+          "nodeId": "cashier",
+          "mode": "review",
+          "title": "Reconcile payments",
+          "detail": "Cashier reviews payments and receipts. Balanced tournament totals alone cannot confirm actual payouts."
+        },
+        {
+          "nodeId": "rsvp",
+          "mode": "approval",
+          "title": "Confirm closeout",
+          "detail": "The host reviews the event preview and confirms payouts were made, receipts were reviewed and results are final. RSVP freezes that game."
+        },
+        {
+          "nodeId": "cashier",
+          "mode": "automatic",
+          "title": "Match both confirmations",
+          "detail": "Cashier completes its event cleanup first. Only a matching confirmation allows RSVP to finish clearing the game’s working records."
+        },
+        {
+          "nodeId": "website",
+          "mode": "reference",
+          "title": "Keep league history",
+          "detail": "Official reports, statistics and player records remain. Other games stay untouched."
+        }
+      ],
+      "nodeIds": [
+        "results",
+        "cashier",
+        "rsvp",
+        "website"
+      ],
+      "edgeIds": [],
+      "note": "Closeout sends no payouts. A changed result or payment record requires a fresh review. Both apps must confirm the same event before it’s complete."
+    },
+    {
+      "id": "story",
+      "title": "Publish a story",
+      "group": "Stories & media",
+      "icon": "content",
+      "summary": "Felt Whispers starts with the facts. Mike decides which story to tell.",
+      "steps": [
+        {
+          "edgeId": "results-content",
+          "mode": "reference",
+          "title": "Start with verified results",
+          "detail": "Felt Whispers checks the event details and any earned cards or milestones."
+        },
+        {
+          "edgeId": "directory-content",
+          "mode": "reference",
+          "title": "Check names and artwork",
+          "detail": "The writer uses approved player identities and the event’s own poster."
+        },
+        {
+          "nodeId": "content",
+          "mode": "review",
+          "title": "Gather Mike’s highlights",
+          "detail": "Reuse Mike’s same-event notes. If none have arrived, wait for his highlights or an explicit answer that there are none."
+        },
+        {
+          "nodeId": "content",
+          "mode": "request",
+          "title": "Offer three angles",
+          "detail": "With Mike’s answer in hand, Felt Whispers prepares three options."
+        },
+        {
+          "nodeId": "content",
+          "mode": "approval",
+          "title": "Choose the lead",
+          "detail": "Mike selects the angle. The writer develops the full story."
+        },
+        {
+          "edgeId": "content-publishing",
+          "mode": "approval",
+          "title": "Approve the finished feature",
+          "detail": "Mike approves the specific copy and artwork for Website to release."
+        },
+        {
+          "edgeId": "publishing-website",
+          "mode": "review",
+          "title": "Check the published story",
+          "detail": "Website verifies the feature, poster and previous stories in the archive."
+        }
+      ],
+      "nodeIds": [
+        "results",
+        "content",
+        "directory",
+        "publishing",
+        "website"
+      ],
+      "edgeIds": [
+        "results-content",
+        "directory-content",
+        "content-publishing",
+        "publishing-website"
+      ],
+      "note": "Editorial work can wait without delaying official results. A finish never triggers automatic writing, recording or publication."
+    },
+    {
+      "id": "video",
+      "title": "Add a film",
+      "group": "Stories & media",
+      "icon": "content",
+      "summary": "Video Production handles the cut and upload. Website handles the Film Room.",
+      "steps": [
+        {
+          "edgeId": "directory-content",
+          "mode": "reference",
+          "title": "Check the source material",
+          "detail": "Video Production checks approved artwork, titles and player details."
+        },
+        {
+          "nodeId": "content",
+          "mode": "approval",
+          "title": "Approve the cut and covers",
+          "detail": "Mike reviews the finished video, cover art and intended destinations."
+        },
+        {
+          "edgeId": "content-publishing",
+          "mode": "review",
+          "title": "Hand off the verified video",
+          "detail": "Video Production verifies the YouTube upload and playback, then sends the link, approved covers and credits to Website."
+        },
+        {
+          "edgeId": "publishing-website",
+          "mode": "review",
+          "title": "Test the Film Room",
+          "detail": "Website checks the thumbnail, playback and fallback link on desktop and mobile, plus any requested gallery placement."
+        }
+      ],
+      "nodeIds": [
+        "directory",
+        "content",
+        "publishing",
+        "website"
+      ],
+      "edgeIds": [
+        "directory-content",
+        "content-publishing",
+        "publishing-website"
+      ],
+      "note": "An existing video gets a linked card. A gallery portrait is included only when requested."
+    },
+    {
+      "id": "audio",
+      "title": "Prepare game audio",
+      "group": "Stories & media",
+      "icon": "content",
+      "summary": "A private tournament cue and a public Voice of God clip have different destinations.",
+      "steps": [
+        {
+          "edgeId": "directory-content",
+          "mode": "reference",
+          "title": "Check the identity",
+          "detail": "For a personalized cue, Audio starts with the verified Tournament Director identity and pronunciation."
+        },
+        {
+          "nodeId": "content",
+          "mode": "approval",
+          "title": "Approve the recording plan",
+          "detail": "Mike approves exact lines, speakers, pronunciation, destinations and a credit limit before recording."
+        },
+        {
+          "nodeId": "content",
+          "mode": "review",
+          "title": "Listen to the finished audio",
+          "detail": "Audio checks the wording, timing, pronunciation and sound quality."
+        },
+        {
+          "nodeId": "content",
+          "mode": "review",
+          "title": "Verify the intended destination",
+          "detail": "Tournament Director checks installation and offline playback. Private cues stay off the website. Only separately approved public clips go to Website."
+        }
+      ],
+      "nodeIds": [
+        "directory",
+        "content"
+      ],
+      "edgeIds": [
+        "directory-content"
+      ],
+      "note": "A new member or an appearance milestone can prompt review. Neither authorizes paid audio generation."
+    },
+    {
+      "id": "publish",
+      "title": "Publish a site change",
+      "group": "Releases",
+      "icon": "publishing",
+      "summary": "One specific approval covers the routine work to test, publish and verify that change.",
+      "steps": [
+        {
+          "nodeId": "publishing",
+          "mode": "approval",
+          "title": "Agree on the change",
+          "detail": "The responsible team sends the approved work to Website. Mike doesn’t need to approve each technical step again."
+        },
+        {
+          "nodeId": "publishing",
+          "mode": "automatic",
+          "title": "Test the exact revision",
+          "detail": "GitHub runs data, privacy and build checks, browser tests and Linux screenshot comparisons."
+        },
+        {
+          "nodeId": "publishing",
+          "mode": "automatic",
+          "title": "Merge the checked change",
+          "detail": "The queue checks that the approved revision is still current before merging to the protected main branch."
+        },
+        {
+          "edgeId": "publishing-website",
+          "mode": "automatic",
+          "title": "Publish the checked packages",
+          "detail": "The main workflow repeats the release checks and sends the website and registration packages to Cloudflare Pages."
+        },
+        {
+          "nodeId": "website",
+          "mode": "review",
+          "title": "Confirm it’s live",
+          "detail": "Website verifies the release, both site addresses, registration and the changed experience. A queued release is still pending."
+        }
+      ],
+      "nodeIds": [
+        "publishing",
+        "website"
+      ],
+      "edgeIds": [
+        "publishing-website"
+      ],
+      "note": "A failed check or changed revision stops the release. New scope, spending or a new creative decision goes back to Mike."
+    },
+    {
+      "id": "rsvp-change",
+      "title": "Update the RSVP app",
+      "group": "Releases",
+      "icon": "rsvp",
+      "summary": "The RSVP team owns the app and its separate release.",
+      "steps": [
+        {
+          "nodeId": "rsvp",
+          "mode": "request",
+          "title": "Define the change",
+          "detail": "The RSVP team prepares the approved app change and private test cases."
+        },
+        {
+          "nodeId": "rsvp",
+          "mode": "automatic",
+          "title": "Run checks",
+          "detail": "Automated checks cover the app and its connections to the other systems."
+        },
+        {
+          "nodeId": "rsvp",
+          "mode": "review",
+          "title": "Deploy and verify",
+          "detail": "The RSVP owner performs the guarded deployment and checks the live behavior, privacy and relevant lineup or notification settings."
+        }
+      ],
+      "nodeIds": [
+        "rsvp"
+      ],
+      "edgeIds": [],
+      "note": "A website update does not deploy RSVP, change seats or broadcast to players."
+    },
+    {
+      "id": "cashier-change",
+      "title": "Update Cashier",
+      "group": "Releases",
+      "icon": "cashier",
+      "summary": "Cashier has its own checks and automated publication.",
+      "steps": [
+        {
+          "nodeId": "cashier",
+          "mode": "request",
+          "title": "Prepare the change",
+          "detail": "The Cashier team checks the requested behavior against financial rules using test data."
+        },
+        {
+          "nodeId": "cashier",
+          "mode": "automatic",
+          "title": "Test and publish",
+          "detail": "After the checked change merges, Cashier’s own workflow publishes and verifies its tested build."
+        },
+        {
+          "nodeId": "cashier",
+          "mode": "review",
+          "title": "Verify the live app",
+          "detail": "The Cashier owner checks the affected experience and access protections without creating live test payments."
+        }
+      ],
+      "nodeIds": [
+        "cashier"
+      ],
+      "edgeIds": [],
+      "note": "The live payment database stays separate. Testing uses isolated records."
+    }
+  ]
+}
+</script>
 <script src="site-shell.js?v=b3d8fa495a53dd44"></script>
-<script src="ecosystem.js?v=d3e047f8bf27d583"></script>
+<script src="ecosystem.js?v=fa116158d1dbdff3"></script>
 </body>
 </html>

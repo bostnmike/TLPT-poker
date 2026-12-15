@@ -1276,7 +1276,7 @@ primary-navigation item. Keep the rest of the attribution sentence and TD link.
 The 404 footer uses `/ecosystem.html` so nested recovery URLs reach the root page.
 
 `ecosystem.css` and `ecosystem.js` own the page presentation and behavior. The
-nine stations, thirteen connections, seven journeys and 39 steps are explanatory
+nine stations, thirteen connections, fifteen journeys and 76 steps are explanatory
 content, with no operational API reads or private database access. Use the exact
 Winter Classic felt asset in its proportional center frame. Journey markers
 retain repeated station steps, highlight only the current step, and clear in
@@ -1312,10 +1312,25 @@ three options. Mike chooses and approves; never auto-select or publish a story.
 The November 26 handoff reports Windows 44/Mac 17 tests and bidirectional private
 transfer passing, a November 21 setup-regression receipt of setup-validated,
 and clean refusal of the blank current TD event. That setup test queued no
-import, publication or editorial task. A completed new-event production run is
-still the next live validation. Do not reimport November 21 or alter league
+import, publication or editorial task. At that point a completed event was still pending. Do not reimport November 21 or alter league
 results for this documentation release. Keep native snapshots, machine paths,
 private links, thread identifiers and queue/socket details off the public page.
+
+### December 15 workflow review
+
+Keep the November history above. The December 11 event was processed and
+verified live. The December 15 rehearsal exercised private delivery and
+acknowledgment only. Windows Tournament Director owns on-request capture.
+Mac Results validates the admitted package. Staging is separate from watcher
+intake. A queued request still requires a completed receipt and live checks.
+
+The workflow coordinator maintains the cross-team guide. Website owns this
+public explanation. Verify changes with both the coordinator and the current
+product owners’ documentation. The guide contains only public descriptions.
+Never paste internal routing references or transfer details into its data.
+The original seven journeys remain, with separate routes for new dates,
+postponements, MTT planning, audio, video, website, RSVP and Cashier changes.
+The joining walkthrough now covers the first verified appearance.
 
 ## Dated next-MTT poster
 
