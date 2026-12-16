@@ -3598,6 +3598,7 @@ const CREW_TIER_CHIP_VALUES = {
 
 function crewCardMarkup(player, data) {
   const players = data?.players || [];
+  const ranking = isCrewEstablished(player) ? getPlayerTierScore(player).toFixed(1) : "NR";
   const overall = playerCardOverallRating(player, players);
   const tierMeta = playerCardTierMeta(player, players);
   const chipValue = CREW_TIER_CHIP_VALUES[tierMeta.className] ?? 1000;
@@ -3619,14 +3620,15 @@ function crewCardMarkup(player, data) {
       href="${playerUrl(player)}"
       data-featured-edition="${escapeHtmlAttr(featuredEditionId)}"
       ${specialEdition ? `data-special-edition="${escapeHtmlAttr(specialEdition.id)}"` : ""}
-      aria-label="Open ${displayPlayerNamePlain(player)} profile. Overall rating ${overall}. ${tierMeta.status} ${tierMeta.name}. Active Crew Skin: ${specialEdition ? `${specialEdition.eyebrow}, ${specialEdition.label}` : "Base Edition"}.${specialEditions.length ? ` ${specialEditions.length} special edition${specialEditions.length === 1 ? "" : "s"} collected: ${specialCollectionLabel}.` : ""}"
+      aria-label="Open ${displayPlayerNamePlain(player)} profile. Crew Ranking ${ranking}. Overall rating ${overall}. ${tierMeta.status} ${tierMeta.name}. Active Crew Skin: ${specialEdition ? `${specialEdition.eyebrow}, ${specialEdition.label}` : "Base Edition"}.${specialEditions.length ? ` ${specialEditions.length} special edition${specialEditions.length === 1 ? "" : "s"} collected: ${specialCollectionLabel}.` : ""}"
     >
       <div class="crew-ultimate-card-inner">
         <div class="crew-ultimate-metal" aria-hidden="true"></div>
 
         <header class="crew-ultimate-header">
           <div class="crew-ultimate-rating-block">
-            <span class="crew-ultimate-overall">${overall}</span>
+            <span class="crew-ranking-score">${ranking}</span>
+            <span class="crew-ranking-label">Crew Ranking</span>
             <span class="crew-ultimate-tier-code">${tierMeta.code}</span>
           </div>
 
@@ -3671,6 +3673,11 @@ function crewCardMarkup(player, data) {
               <span>${attribute.code}</span>
             </div>
           `).join("")}
+        </div>
+
+        <div class="crew-overall-row">
+          <span class="crew-ultimate-overall">${overall}</span>
+          <span>Overall</span>
         </div>
 
         <div class="crew-ultimate-footer">

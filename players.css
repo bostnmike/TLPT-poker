@@ -596,6 +596,78 @@
   letter-spacing:.025em;
 }
 
+/* The home spotlight shares the original card styles, but has no ranking row. */
+#players-grid .crew-ultimate-card{
+  min-height:348px;
+  container-type:inline-size;
+}
+
+#players-grid .crew-ultimate-card-inner{
+  grid-template-rows:52px minmax(88px,1fr) 48px 68px 25px 16px;
+  padding-bottom:19px;
+}
+
+#players-grid .crew-ultimate-rating-block{
+  /* Follow the curved shoulder when single-column cards grow on phones. */
+  margin:clamp(10px, 21cqi - 41px, 20px) -6px 0 -20px;
+  white-space:nowrap;
+}
+
+@container (min-width:260px){
+  #players-grid .crew-ultimate-rating-block{
+    margin-inline:-14px -12px;
+  }
+}
+
+@container (max-width:226px){
+  #players-grid .crew-ultimate-rating-block{
+    margin-inline:-24px -4px;
+  }
+
+  .crew-ranking-label{
+    letter-spacing:-.025em;
+  }
+}
+
+.crew-ranking-score{
+  font-size:clamp(1.25rem, 10.5cqi, 1.65rem);
+  font-weight:900;
+  letter-spacing:-.05em;
+}
+
+.crew-ranking-label{
+  margin-top:2px;
+  font-size:clamp(.44rem, 3.45cqi, .55rem);
+  font-weight:900;
+  text-transform:uppercase;
+}
+
+#players-grid .crew-ultimate-tier-code{
+  font-size:.82rem;
+  min-width:44px;
+}
+
+.crew-overall-row{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border-top:1px solid var(--crew-card-line);
+  font-size:.68rem;
+  font-weight:900;
+  line-height:1;
+  letter-spacing:.055em;
+  text-transform:uppercase;
+}
+
+.crew-overall-row .crew-ultimate-overall{
+  font-size:1.16rem;
+  font-weight:900;
+  letter-spacing:0;
+}
+
 .crew-page .crew-ultimate-footer{
   display:flex;
   align-items:center;

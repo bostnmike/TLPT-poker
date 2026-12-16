@@ -618,6 +618,11 @@ for (const player of players) {
   );
 
   const crewMarkup = crewCardMarkup(player, data);
+  const ranking = Number(player.buyIns) >= 5 ? manualTierScore(player).toFixed(1) : "NR";
+  check(
+    crewMarkup.includes(`crew-ranking-score">${ranking}</span>`),
+    `${player.slug}: Crew Ranking must use the qualified tier score at one decimal place`
+  );
   check(
     crewMarkup.includes(`data-featured-edition="${expectedSkinId}"`),
     `${player.slug}: Crew card does not identify the automatic skin`
