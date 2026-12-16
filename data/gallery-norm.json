@@ -10,6 +10,16 @@
   },
   "posters": [
     {
+      "id": "two-christmas-miracles",
+      "src": "images/norm-gallery/two-christmas-miracles.jpg",
+      "sha256": "8c51e5d209e76e2f3126cd582d747f98c313086340e212447094dff99b9d7176",
+      "width": 1080,
+      "height": 1920,
+      "title": "Two Christmas Miracles | TLPT RSVP",
+      "filmHref": "media.html#two-christmas-miracles",
+      "youtubeId": "987bKNvNgUw"
+    },
+    {
       "id": "river-rats",
       "src": "images/norm-gallery/river-rats.jpg",
       "sha256": "42fa331101d80ba07ad23e10bf6edd2690c2a1371daf55c648ec7d9b1cd4b0f8",

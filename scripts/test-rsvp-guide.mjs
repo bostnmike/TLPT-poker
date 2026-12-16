@@ -68,6 +68,7 @@ assert.doesNotMatch(filmRoom, /WnWQ9UaJ4LY/, 'Superseded Elusive RSVP upload mus
 assert.doesNotMatch(filmRoom, /9Cmli_tTMSg/, 'Superseded Roadshow upload must not return');
 assert.doesNotMatch(read('data/gallery-norm.json'), /9Cmli_tTMSg/, 'Gallery must reference the revised Roadshow upload');
 for (const [file, expected] of Object.entries({
+  'two-christmas-miracles-thumbnail.jpg':'cbed1f3717af1e3e776a3a9be8097a0ecaa042048e6f4a6e521c01c36d48d7be',
   'river-rats-thumbnail.jpg':'975aded5dc33c231e2414b892e185f5509060ad87efc779a30a7de2c43588e9f',
   'angel-shooting-thumbnail.jpg':'95bcbe2d94ddeb4007f2e44a59dfea4287276462010630ae4ff0d7d6e6dc8fec',
   'the-call-up-thumbnail.jpg':'d100a551f497113e62d8e1f1f00177e001bf723f500de809ed84e48d5e49694d',
@@ -197,6 +198,7 @@ for (const [slug, duration] of [['the-games-afoot',36],['bad-beat-hotline',30],[
   }
 }
 const youtubeFilms = [
+  ['two-christmas-miracles','987bKNvNgUw'],
   ['river-rats','2fIINtRsU24'],
   ['angel-shooting','7w3751IV35I'],
   ['a-little-thin','t3bxgT0eX5A'],
