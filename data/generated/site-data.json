@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T05:59:49.507045Z",
+  "generatedAt": "2026-12-16T13:12:09.902553Z",
   "sourceMode": "event_reports",
   "events": [
     {
@@ -866,6 +866,11 @@
           }
         }
       ],
+      "cardTierScores": {
+        "heater-2": 411.94748372007695,
+        "milestone-25": 387.4631011190527,
+        "milestone-10": 412.2696629695456
+      },
       "rosterStatus": "active",
       "featuredCardEdition": "heater-2",
       "featuredCardMode": "automatic",
@@ -1580,6 +1585,13 @@
           }
         }
       ],
+      "cardTierScores": {
+        "hall-billing-department": 494.5458888124349,
+        "infamy-boy-in-the-bubble": 447.21980327740323,
+        "heater-5": 521.0695467159974,
+        "milestone-25": 432.48053878350714,
+        "milestone-10": 494.5458888124349
+      },
       "rosterStatus": "active",
       "featuredCardEdition": "hall-billing-department",
       "featuredCardMode": "automatic",
@@ -1929,6 +1941,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "heater-2",
       "featuredCardMode": "automatic",
@@ -2158,6 +2171,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "alumni",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -2430,6 +2444,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "alumni",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -3473,6 +3488,19 @@
           }
         }
       ],
+      "cardTierScores": {
+        "hall-tax-collector": 472.0234503961844,
+        "hall-billing-department": 535.8127757362585,
+        "infamy-boy-in-the-bubble": 491.4400849660611,
+        "leader-profit": 531.119210967489,
+        "leader-knockouts": 536.8175870684923,
+        "leader-roi": 531.119210967489,
+        "leader-bounties": 576.5476861979351,
+        "heater-9": 609.8009846760061,
+        "milestone-50": 584.6603975239349,
+        "milestone-25": 517.4778802209531,
+        "milestone-10": 491.4400849660611
+      },
       "rosterStatus": "active",
       "featuredCardEdition": "hall-tax-collector",
       "featuredCardMode": "automatic",
@@ -3722,6 +3750,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "alumni",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -3950,6 +3979,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -4994,6 +5024,19 @@
           }
         }
       ],
+      "cardTierScores": {
+        "hall-tax-collector": 551.2485190163662,
+        "hall-direct-deposit": 551.2485190163662,
+        "hall-billing-department": 551.2485190163662,
+        "leader-profit": 555.9031701546519,
+        "leader-knockouts": 554.4533038987239,
+        "leader-roi": 555.9031701546519,
+        "leader-cash-rate": 516.5288992872986,
+        "leader-bounties": 438.86175127751426,
+        "heater-5": 554.4533038987239,
+        "milestone-25": 440.0469650305936,
+        "milestone-10": 551.2485190163662
+      },
       "rosterStatus": "active",
       "featuredCardEdition": "hall-tax-collector",
       "featuredCardMode": "automatic",
@@ -5327,6 +5370,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "heater-2",
       "featuredCardMode": "automatic",
@@ -5931,6 +5975,11 @@
           }
         }
       ],
+      "cardTierScores": {
+        "leader-roi": 435.0832017467956,
+        "heater-3": 421.2810564840104,
+        "milestone-10": 435.0832017467956
+      },
       "rosterStatus": "active",
       "featuredCardEdition": "leader-roi",
       "featuredCardMode": "automatic",
@@ -6587,6 +6636,11 @@
           }
         }
       ],
+      "cardTierScores": {
+        "leader-roi": 537.3545114881723,
+        "milestone-25": 549.4271400702988,
+        "milestone-10": 489.8611772026771
+      },
       "rosterStatus": "active",
       "featuredCardEdition": "leader-roi",
       "featuredCardMode": "automatic",
@@ -6880,6 +6934,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -7108,6 +7163,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -7336,6 +7392,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "alumni",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -7585,6 +7642,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "alumni",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -7913,6 +7971,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "heater-2",
       "featuredCardMode": "automatic",
@@ -8166,6 +8225,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "alumni",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -9262,6 +9322,20 @@
           }
         }
       ],
+      "cardTierScores": {
+        "hall-tax-collector": 515.6492834044917,
+        "hall-direct-deposit": 515.6492834044917,
+        "hall-billing-department": 515.6492834044917,
+        "leader-profit": 605.4309791156921,
+        "leader-knockouts": 605.4309791156921,
+        "leader-roi": 605.4309791156921,
+        "leader-cash-rate": 605.4309791156921,
+        "leader-bounties": 333.37862986583986,
+        "heater-2": 515.6492834044917,
+        "milestone-50": 304.2174581674391,
+        "milestone-25": 389.86242076397747,
+        "milestone-10": 515.6492834044917
+      },
       "rosterStatus": "active",
       "featuredCardEdition": "hall-tax-collector",
       "featuredCardMode": "automatic",
@@ -9652,6 +9726,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -10002,6 +10077,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "heater-2",
       "featuredCardMode": "automatic",
@@ -10273,6 +10349,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -10414,6 +10491,7 @@
         }
       },
       "cardCollection": [],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -11289,6 +11367,16 @@
           }
         }
       ],
+      "cardTierScores": {
+        "hall-tax-collector": 656.6215174388387,
+        "hall-direct-deposit": 656.6215174388387,
+        "hall-billing-department": 656.6215174388387,
+        "leader-profit": 656.6215174388387,
+        "leader-roi": 589.5290485054281,
+        "leader-cash-rate": 495.5931388356517,
+        "heater-4": 683.4694339203368,
+        "milestone-10": 656.6215174388387
+      },
       "rosterStatus": "active",
       "featuredCardEdition": "hall-tax-collector",
       "featuredCardMode": "automatic",
@@ -11780,6 +11868,9 @@
           }
         }
       ],
+      "cardTierScores": {
+        "milestone-10": 234.8834172289802
+      },
       "rosterStatus": "active",
       "featuredCardEdition": "milestone-10",
       "featuredCardMode": "automatic",
@@ -12008,6 +12099,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -12497,6 +12589,9 @@
           }
         }
       ],
+      "cardTierScores": {
+        "milestone-10": 279.2755237114263
+      },
       "rosterStatus": "active",
       "featuredCardEdition": "milestone-10",
       "featuredCardMode": "automatic",
@@ -12749,6 +12844,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -13002,6 +13098,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -13606,6 +13703,11 @@
           }
         }
       ],
+      "cardTierScores": {
+        "heater-3": 329.44147343133227,
+        "milestone-25": 345.8329220468675,
+        "milestone-10": 380.94363430824785
+      },
       "rosterStatus": "active",
       "featuredCardEdition": "heater-3",
       "featuredCardMode": "automatic",
@@ -14207,6 +14309,10 @@
           }
         }
       ],
+      "cardTierScores": {
+        "leader-knockouts": 372.2463091807811,
+        "milestone-10": 331.28310589233524
+      },
       "rosterStatus": "alumni",
       "featuredCardEdition": "leader-knockouts",
       "featuredCardMode": "automatic",
@@ -14347,6 +14453,7 @@
         }
       },
       "cardCollection": [],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -14890,6 +14997,10 @@
           }
         }
       ],
+      "cardTierScores": {
+        "heater-2": 491.43763191722604,
+        "milestone-10": 418.2898138475571
+      },
       "rosterStatus": "active",
       "featuredCardEdition": "heater-2",
       "featuredCardMode": "automatic",
@@ -15143,6 +15254,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -15416,6 +15528,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -15905,6 +16018,9 @@
           }
         }
       ],
+      "cardTierScores": {
+        "milestone-10": 255.9208460789254
+      },
       "rosterStatus": "active",
       "featuredCardEdition": "milestone-10",
       "featuredCardMode": "automatic",
@@ -16295,6 +16411,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "active",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",
@@ -16524,6 +16641,7 @@
           }
         }
       ],
+      "cardTierScores": {},
       "rosterStatus": "alumni",
       "featuredCardEdition": "base",
       "featuredCardMode": "automatic",

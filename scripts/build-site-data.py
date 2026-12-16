@@ -969,6 +969,8 @@ def build_historical_card_collections(players, parsed_events):
         for slug, player_meta in metadata.items()
     }
     collections = {slug: {} for slug in metadata}
+    # Keep derived display scores separate from the permanent award records.
+    checkpoint_scores = {}
     streaks = {
         slug: {
             "current": 0,
@@ -1056,6 +1058,9 @@ def build_historical_card_collections(players, parsed_events):
             if int(cumulative[player["slug"]].get("buyIns", 0) or 0) > 0
         ]
         finalize_historical_metrics(checkpoint)
+        for participant in checkpoint:
+            if participant["buyIns"] >= CREW_ESTABLISHED_MIN_BUY_INS:
+                checkpoint_scores[participant["slug"], event["date"]] = historical_tier_score(participant)
         by_slug = {player["slug"]: player for player in checkpoint}
 
         for slug, row in event_rows.items():
@@ -1195,10 +1200,19 @@ def build_historical_card_collections(players, parsed_events):
             order = fixed_order.get(edition_id, 99)
         return (-record["priority"], order, record["earnedDate"], edition_id)
 
-    return {
+    ordered = {
         slug: sorted(records.values(), key=collection_sort_key)
         for slug, records in collections.items()
     }
+    scores = {
+        slug: {
+            record["id"]: checkpoint_scores[slug, record.get("upgradedDate") or record["earnedDate"]]
+            for record in records
+            if record["snapshot"]["appearances"] >= CREW_ESTABLISHED_MIN_BUY_INS
+        }
+        for slug, records in ordered.items()
+    }
+    return ordered, scores
 
 
 def build_card_form_payload(players, parsed_events, window_size=CARD_FORM_WINDOW):
@@ -1354,10 +1368,11 @@ def main():
     player_lookup = build_player_lookup(players)
     parsed_events = sorted(parsed_events, key=parse_event_date)
     card_form = build_card_form_payload(players, parsed_events)
-    card_collections = build_historical_card_collections(players, parsed_events)
+    card_collections, card_scores = build_historical_card_collections(players, parsed_events)
     for player in players:
         player["cardForm"] = card_form.get(player["slug"])
         player["cardCollection"] = card_collections.get(player["slug"], [])
+        player["cardTierScores"] = card_scores[player["slug"]]
         player["rosterStatus"] = roster_status.get(player["slug"], "active")
     featured_card_summary = apply_featured_card_policy(players, featured_card_policy)
     aliases_by_slug = {p["slug"]: list(p.get("aliases", [])) for p in metadata["players"]}

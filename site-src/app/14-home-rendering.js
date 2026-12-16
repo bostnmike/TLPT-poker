@@ -368,6 +368,7 @@ function buildFeaturedPlayerCard(player, data) {
   if (!player) return "";
 
   const players = data?.players || [];
+  const ranking = playerCardCrewRanking(player);
   const overall = playerCardOverallRating(player, players);
   const tierMeta = playerCardTierMeta(player, players);
   const primaryArchetype = getPlayerArchetypes(player).primary;
@@ -391,14 +392,15 @@ function buildFeaturedPlayerCard(player, data) {
           href="${playerUrl(player)}"
           data-featured-edition="${escapeHtmlAttr(featuredEditionId)}"
           ${specialEdition ? `data-special-edition="${escapeHtmlAttr(specialEdition.id)}"` : ""}
-          aria-label="Open ${displayPlayerNamePlain(player)} profile. Overall rating ${overall}. ${tierMeta.status} ${tierMeta.name}. Active Crew Skin: ${escapeHtmlAttr(activeCrewSkinLabel)}."
+          aria-label="Open ${displayPlayerNamePlain(player)} profile. Crew Ranking ${ranking}. Overall rating ${overall}. ${tierMeta.status} ${tierMeta.name}. Active Crew Skin: ${escapeHtmlAttr(activeCrewSkinLabel)}."
         >
           <div class="crew-ultimate-card-inner">
             <div class="crew-ultimate-metal" aria-hidden="true"></div>
 
             <header class="crew-ultimate-header">
               <div class="crew-ultimate-rating-block">
-                <span class="crew-ultimate-overall">${overall}</span>
+                <span class="crew-ranking-score">${ranking}</span>
+                <span class="crew-ranking-label">Crew Ranking</span>
                 <span class="crew-ultimate-tier-code">${tierMeta.code}</span>
               </div>
 
@@ -451,6 +453,9 @@ function buildFeaturedPlayerCard(player, data) {
               <small>${attribute.label}</small>
             </div>
           `).join("")}
+          <div class="home-featured-overall">
+            <span class="crew-ultimate-overall">${overall}</span> Overall
+          </div>
         </div>
       </div>
 

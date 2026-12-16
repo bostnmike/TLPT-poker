@@ -11,7 +11,7 @@ const CREW_TIER_CHIP_VALUES = {
 
 function crewCardMarkup(player, data) {
   const players = data?.players || [];
-  const ranking = isCrewEstablished(player) ? getPlayerTierScore(player).toFixed(1) : "NR";
+  const ranking = playerCardCrewRanking(player);
   const overall = playerCardOverallRating(player, players);
   const tierMeta = playerCardTierMeta(player, players);
   const chipValue = CREW_TIER_CHIP_VALUES[tierMeta.className] ?? 1000;

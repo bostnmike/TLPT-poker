@@ -172,6 +172,20 @@ function playerCardTierMeta(player, players) {
   };
 }
 
+function playerCardRankingFormula(ranking) {
+  return ranking === "NR"
+    ? "Crew Ranking starts after five tournament appearances."
+    : `${tierFormulaText()} The sample bonus is 0.25 at 5 appearances, 1 at 10, 2 at 15 and 3 at 20. Each rebuy costs 0.6 points.`;
+}
+
+function playerCardCrewRanking(player, edition = null) {
+  if (edition?.snapshot) {
+    const score = player.cardTierScores?.[edition.id];
+    return Number.isFinite(score) ? score.toFixed(1) : "NR";
+  }
+  return isCrewEstablished(player) ? getPlayerTierScore(player).toFixed(1) : "NR";
+}
+
 function playerCardOverallRating(player, players) {
   if (isPlayerUnscouted(player)) return "NR";
 

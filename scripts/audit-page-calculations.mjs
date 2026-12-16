@@ -646,6 +646,10 @@ for (const player of players) {
     `${player.slug}: Home card does not identify the automatic skin`
   );
   check(
+    homeMarkup.includes(`crew-ranking-score">${ranking}</span>`),
+    `${player.slug}: Home card must display the same Crew Ranking`
+  );
+  check(
     homeMarkup.includes(`crew-ultimate-overall">${overall}</span>`),
     `${player.slug}: Home skin changed the live overall rating`
   );
@@ -766,7 +770,11 @@ for (const player of players) {
       `${key}: Trophy Room markup lost the edition id`
     );
     check(
-      markup.includes(`trophy-card-rating">\n                <strong>${record.snapshot.overall}</strong>`),
+      markup.includes(`trophy-card-rating">\n                <strong>${player.cardTierScores?.[record.id]?.toFixed(1) ?? "NR"}</strong>`),
+      `${key}: Trophy Room Crew Ranking differs from its checkpoint`
+    );
+    check(
+      markup.includes(`trophy-card-overall"><strong>${record.snapshot.overall}</strong> Overall`),
       `${key}: Trophy Room markup changed the frozen overall rating`
     );
     check(

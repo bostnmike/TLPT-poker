@@ -3290,6 +3290,7 @@ function buildFeaturedPlayerCard(player, data) {
   if (!player) return "";
 
   const players = data?.players || [];
+  const ranking = playerCardCrewRanking(player);
   const overall = playerCardOverallRating(player, players);
   const tierMeta = playerCardTierMeta(player, players);
   const primaryArchetype = getPlayerArchetypes(player).primary;
@@ -3313,14 +3314,15 @@ function buildFeaturedPlayerCard(player, data) {
           href="${playerUrl(player)}"
           data-featured-edition="${escapeHtmlAttr(featuredEditionId)}"
           ${specialEdition ? `data-special-edition="${escapeHtmlAttr(specialEdition.id)}"` : ""}
-          aria-label="Open ${displayPlayerNamePlain(player)} profile. Overall rating ${overall}. ${tierMeta.status} ${tierMeta.name}. Active Crew Skin: ${escapeHtmlAttr(activeCrewSkinLabel)}."
+          aria-label="Open ${displayPlayerNamePlain(player)} profile. Crew Ranking ${ranking}. Overall rating ${overall}. ${tierMeta.status} ${tierMeta.name}. Active Crew Skin: ${escapeHtmlAttr(activeCrewSkinLabel)}."
         >
           <div class="crew-ultimate-card-inner">
             <div class="crew-ultimate-metal" aria-hidden="true"></div>
 
             <header class="crew-ultimate-header">
               <div class="crew-ultimate-rating-block">
-                <span class="crew-ultimate-overall">${overall}</span>
+                <span class="crew-ranking-score">${ranking}</span>
+                <span class="crew-ranking-label">Crew Ranking</span>
                 <span class="crew-ultimate-tier-code">${tierMeta.code}</span>
               </div>
 
@@ -3373,6 +3375,9 @@ function buildFeaturedPlayerCard(player, data) {
               <small>${attribute.label}</small>
             </div>
           `).join("")}
+          <div class="home-featured-overall">
+            <span class="crew-ultimate-overall">${overall}</span> Overall
+          </div>
         </div>
       </div>
 
@@ -3598,7 +3603,7 @@ const CREW_TIER_CHIP_VALUES = {
 
 function crewCardMarkup(player, data) {
   const players = data?.players || [];
-  const ranking = isCrewEstablished(player) ? getPlayerTierScore(player).toFixed(1) : "NR";
+  const ranking = playerCardCrewRanking(player);
   const overall = playerCardOverallRating(player, players);
   const tierMeta = playerCardTierMeta(player, players);
   const chipValue = CREW_TIER_CHIP_VALUES[tierMeta.className] ?? 1000;
@@ -4450,6 +4455,20 @@ function playerCardTierMeta(player, players) {
   };
 }
 
+function playerCardRankingFormula(ranking) {
+  return ranking === "NR"
+    ? "Crew Ranking starts after five tournament appearances."
+    : `${tierFormulaText()} The sample bonus is 0.25 at 5 appearances, 1 at 10, 2 at 15 and 3 at 20. Each rebuy costs 0.6 points.`;
+}
+
+function playerCardCrewRanking(player, edition = null) {
+  if (edition?.snapshot) {
+    const score = player.cardTierScores?.[edition.id];
+    return Number.isFinite(score) ? score.toFixed(1) : "NR";
+  }
+  return isCrewEstablished(player) ? getPlayerTierScore(player).toFixed(1) : "NR";
+}
+
 function playerCardOverallRating(player, players) {
   if (isPlayerUnscouted(player)) return "NR";
 
@@ -5104,6 +5123,7 @@ function playerCardComparisonDelta(value, opposingValue) {
 
 function playerCardComparisonCardMarkup(player, view, opposingView, players, data, sideLabel) {
   const tierMeta = playerCardTierMeta(player, players);
+  const ranking = playerCardCrewRanking(player);
   const archetype = getPlayerArchetypes(player).primary;
   const specialEdition = playerCardSpecialEdition(player, data);
   const specialClass = specialEdition
@@ -5122,14 +5142,14 @@ function playerCardComparisonCardMarkup(player, view, opposingView, players, dat
       class="tlpt-compare-card tlpt-player-card-${tierMeta.className}${specialClass}"
       data-compare-card-side="${sideLabel}"
       ${specialEdition ? `data-special-edition="${escapeHtmlAttr(specialEdition.id)}"` : ""}
-      aria-label="${escapeHtmlAttr(displayPlayerNamePlain(player))}, ${view.edition} rating ${view.overall}. ${overallDelta.description} than the opposing player.${specialEdition ? ` ${specialEdition.eyebrow}: ${specialEdition.label}.` : ""}"
+      aria-label="${escapeHtmlAttr(displayPlayerNamePlain(player))}, Crew Ranking ${ranking}, ${view.edition} Overall ${view.overall}. ${overallDelta.description} than the opposing player.${specialEdition ? ` ${specialEdition.eyebrow}: ${specialEdition.label}.` : ""}"
     >
       <div class="tlpt-compare-card-inner">
         <header class="tlpt-compare-card-head">
-          <div class="tlpt-compare-overall">
-            <strong>${view.overall}</strong>
+          <div class="tlpt-compare-ranking">
+            <strong>${ranking}</strong>
+            <small>Crew Ranking</small>
             <span>${tierMeta.code}</span>
-            <em class="is-${overallDelta.className}" title="${escapeHtmlAttr(overallDelta.description)} versus the opposing player">${overallDelta.label}</em>
           </div>
           <div class="tlpt-compare-edition">
             <span>TLPT</span>
@@ -5182,6 +5202,10 @@ function playerCardComparisonCardMarkup(player, view, opposingView, players, dat
           }).join("")}
         </div>
 
+        <div class="tlpt-compare-overall">
+          <strong>${view.overall}</strong> Overall
+          <em class="is-${overallDelta.className}" title="${escapeHtmlAttr(overallDelta.description)} versus the opposing player">${overallDelta.label}</em>
+        </div>
         <div class="tlpt-compare-card-context">
           <span>${view.context}</span>
           <strong>${rankText}</strong>
@@ -5419,6 +5443,7 @@ function playerCardExperienceMeta(player, tierMeta) {
 function playerCardMarkup(player, players, primaryArchetype, tierMeta, cardViews, specialEdition) {
   const careerView = cardViews?.career || playerCardViewData(player, players).career;
   const hasLastFive = Boolean(cardViews?.lastFive);
+  const ranking = playerCardCrewRanking(player);
   const overall = careerView.overall;
   const attributes = careerView.attributes;
   const experience = playerCardExperienceMeta(player, tierMeta);
@@ -5472,10 +5497,11 @@ function playerCardMarkup(player, players, primaryArchetype, tierMeta, cardViews
       <article
         class="tlpt-player-card tlpt-player-card-${tierMeta.className}${specialClass}"
         data-player-card
+        data-card-view="career"
         data-card-player-name="${escapeHtmlAttr(displayPlayerNamePlain(player))}"
         data-card-edition-aria="${specialEdition ? escapeHtmlAttr(` ${specialEdition.eyebrow}: ${specialEdition.label}. ${specialEdition.reason}`) : ""}"
         ${specialEdition ? `data-special-edition="${escapeHtmlAttr(specialEdition.id)}"` : ""}
-        aria-label="${displayPlayerNamePlain(player)} career player card. Overall rating ${overall}.${specialEdition ? ` ${specialEdition.eyebrow}: ${specialEdition.label}. ${specialEdition.reason}` : ""}"
+        aria-label="${displayPlayerNamePlain(player)} career player card. Crew Ranking ${ranking}. Overall rating ${overall}.${specialEdition ? ` ${specialEdition.eyebrow}: ${specialEdition.label}. ${specialEdition.reason}` : ""}"
       >
         <div class="tlpt-player-card-inner">
           <div class="tlpt-player-card-pattern" aria-hidden="true"></div>
@@ -5483,17 +5509,18 @@ function playerCardMarkup(player, players, primaryArchetype, tierMeta, cardViews
           <header class="tlpt-card-header">
             <button
               type="button"
-              class="tlpt-card-rating-block is-active"
+              class="tlpt-card-ranking"
               data-card-rating-control
-              data-rating-title="OVR — Overall"
-              data-rating-value="${overall}"
-              data-rating-raw="${escapeHtmlAttr(overallRaw)}"
-              data-rating-formula="${escapeHtmlAttr(overallFormula)}"
+              data-rating-title="Crew Ranking"
+              data-rating-value="${ranking}"
+              data-rating-raw="Career tier score • ${Number(player.buyIns || 0)} appearance${Number(player.buyIns) === 1 ? "" : "s"}"
+              data-rating-formula="${escapeHtmlAttr(playerCardRankingFormula(ranking))}"
               aria-controls="tlpt-card-rating-explainer"
-              aria-pressed="true"
-              title="Explain the Overall rating"
+              aria-pressed="false"
+              title="Explain Crew Ranking"
             >
-              <span class="tlpt-card-overall" data-card-overall>${overall}</span>
+              <strong data-card-ranking>${ranking}</strong>
+              <span>Crew Ranking</span>
               <span class="tlpt-card-tier-code">${tierMeta.code}</span>
             </button>
 
@@ -5554,6 +5581,22 @@ function playerCardMarkup(player, players, primaryArchetype, tierMeta, cardViews
             `).join("")}
           </div>
 
+          <button
+            type="button"
+            class="tlpt-card-rating-block is-active"
+            data-card-rating-control
+            data-rating-title="OVR — Overall"
+            data-rating-value="${overall}"
+            data-rating-raw="${escapeHtmlAttr(overallRaw)}"
+            data-rating-formula="${escapeHtmlAttr(overallFormula)}"
+            aria-controls="tlpt-card-rating-explainer"
+            aria-pressed="true"
+            title="Explain the Overall rating"
+          >
+            <span class="tlpt-card-overall" data-card-overall>${overall}</span>
+            <span>Overall</span>
+          </button>
+
           <div class="tlpt-card-footer-mark" aria-hidden="true">
             <span>♠</span><span>♥</span><span>♣</span><span>♦</span>
           </div>
@@ -5573,7 +5616,7 @@ function playerCardMarkup(player, players, primaryArchetype, tierMeta, cardViews
             <em
               data-card-special-earned
               ${playerCardEditionEarnedLabel(specialEdition) ? "" : "hidden"}
-            >${playerCardEditionEarnedLabel(specialEdition) ? `Historic Collectible • ${playerCardEditionEarnedLabel(specialEdition)}` : ""}</em>
+            >${playerCardEditionEarnedLabel(specialEdition) ? `Active Crew Skin • ${playerCardEditionEarnedLabel(specialEdition)}` : ""}</em>
           </div>
       </div>
 
@@ -5612,7 +5655,7 @@ function playerCardMarkup(player, players, primaryArchetype, tierMeta, cardViews
         </div>
         <p data-card-rating-raw>${overallRaw}</p>
         <small data-card-rating-formula>${overallFormula}</small>
-        <em>Choose the overall score or any attribute on the card to see its live calculation.</em>
+        <em>Select Crew Ranking, Overall or any attribute to see how it’s calculated.</em>
       </section>
     </div>
   `;
@@ -5635,6 +5678,7 @@ function playerCardCollectibleMarkup(
         status: snapshot.tierStatus || liveTierMeta.status
       }
     : liveTierMeta;
+  const ranking = playerCardCrewRanking(player, edition);
   const overall = snapshot?.overall ?? playerCardOverallRating(player, players);
   const attributes = snapshot?.attributes || playerCardAttributes(player, players);
   const collectible = edition || {
@@ -5659,7 +5703,7 @@ function playerCardCollectibleMarkup(
       data-card-edition-select="${escapeHtmlAttr(collectible.id)}"
       data-card-featured-on-crew="${isFeatured ? "true" : "false"}"
       aria-pressed="${isSelected ? "true" : "false"}"
-      aria-label="View ${escapeHtmlAttr(collectible.eyebrow)}, ${escapeHtmlAttr(collectible.label)}. ${earnedLabel ? `${escapeHtmlAttr(earnedLabel)}. ` : ""}${escapeHtmlAttr(collectible.reason)}"
+      aria-label="View ${escapeHtmlAttr(collectible.eyebrow)}, ${escapeHtmlAttr(collectible.label)}. Crew Ranking ${ranking}. Overall ${overall}. ${earnedLabel ? `${escapeHtmlAttr(earnedLabel)}. ` : ""}${escapeHtmlAttr(collectible.reason)}"
       title="${escapeHtmlAttr(collectible.reason)}"
     >
       <span class="tlpt-card-collectible-frame" aria-hidden="true">
@@ -5668,7 +5712,8 @@ function playerCardCollectibleMarkup(
 
           <span class="tlpt-card-collectible-head">
             <span class="tlpt-card-collectible-rating">
-              <strong>${overall}</strong>
+              <strong>${ranking}</strong>
+              <span>Crew Ranking</span>
               <small>${tierMeta.code}</small>
             </span>
             <span class="tlpt-card-collectible-edition">
@@ -5690,6 +5735,7 @@ function playerCardCollectibleMarkup(
             `).join("")}
           </span>
 
+          <span class="tlpt-card-collectible-overall"><strong>${overall}</strong> Overall</span>
           <span class="tlpt-card-collectible-stamp">
             <b>${collectible.icon}</b>
             <strong>${collectible.label}</strong>
@@ -5716,7 +5762,7 @@ function playerCardCollectionMarkup(player, players, editions, featuredId = "bas
       player,
       players,
       edition,
-      (edition?.id || "base") === featuredId,
+      !edition,
       (edition?.id || "base") === featuredId
     ))
     .join("");
@@ -5738,7 +5784,7 @@ function playerCardCollectionMarkup(player, players, editions, featuredId = "bas
 
       <p class="tlpt-card-collection-status" data-card-collection-status aria-live="polite">
         ${featuredEdition
-          ? `Viewing ${featuredEdition.eyebrow}: ${featuredEdition.label}. Active Crew Skin.`
+          ? `Viewing current career ratings. Active Crew Skin: ${featuredEdition.label}. Select a collectible for its historic ratings.`
           : `Viewing the Base Edition. Active Crew Skin.${collected.length ? " Select any collectible to preview its frozen historic ratings." : " Special editions unlock automatically as achievements are earned."}`}
       </p>
     </section>
@@ -5761,6 +5807,8 @@ function wirePlayerCardEditionCollection(
   const specialClasses = ["hall", "infamy", "leader", "heater", "milestone", "rookie"]
     .map(className => `tlpt-player-card-special-${className}`);
   const status = scope.querySelector("[data-card-collection-status]");
+  // The profile opens with current career scores in the active skin.
+  // Only selecting a collectible loads the historic scores.
   const activeCrewSkinId = initialEditionId;
   const activeCrewEdition = collection.find(edition => edition.id === activeCrewSkinId) || null;
   const activeCrewSkinLabel = activeCrewEdition
@@ -5775,6 +5823,15 @@ function wirePlayerCardEditionCollection(
   const overallControl = scope.querySelector(".tlpt-card-rating-block[data-card-rating-control]");
   const overall = scope.querySelector("[data-card-overall]");
   const tierCode = scope.querySelector(".tlpt-card-tier-code");
+  const rankingControl = card.querySelector(".tlpt-card-ranking");
+  const liveRankingRaw = rankingControl.dataset.ratingRaw;
+  const setRanking = (edition = null, raw = liveRankingRaw) => {
+    const ranking = playerCardCrewRanking(player, edition);
+    rankingControl.querySelector("[data-card-ranking]").textContent = ranking;
+    rankingControl.dataset.ratingValue = ranking;
+    rankingControl.dataset.ratingRaw = raw;
+    rankingControl.dataset.ratingFormula = playerCardRankingFormula(ranking);
+  };
   const liveTierCode = tierCode?.textContent || "—";
   const editionPeriod = scope.querySelector("[data-card-edition]");
   const movement = scope.querySelector("[data-card-movement]");
@@ -5796,6 +5853,7 @@ function wirePlayerCardEditionCollection(
 
     card.dataset.historicEdition = edition.id;
     card.dataset.cardView = "historic";
+    setRanking(edition, historicRaw);
     if (overall) overall.textContent = snapshot.overall;
     if (tierCode) tierCode.textContent = snapshot.tierCode || "—";
     if (editionPeriod) editionPeriod.textContent = "HISTORIC";
@@ -5902,7 +5960,11 @@ function wirePlayerCardEditionCollection(
     });
 
     const isHistoric = applyHistoricSnapshot(edition);
-    if (!isHistoric && tierCode) tierCode.textContent = liveTierCode;
+    if (!isHistoric) {
+      setRanking();
+      if (rankingControl.classList.contains("is-active")) rankingControl.click();
+      if (tierCode) tierCode.textContent = liveTierCode;
+    }
     if (!isHistoric && options.restoreView !== false) {
       ratingController?.applyView(card.dataset.liveCardView || "career");
     }
@@ -5913,7 +5975,7 @@ function wirePlayerCardEditionCollection(
     const overallValue = scope.querySelector("[data-card-overall]")?.textContent || "";
     card.setAttribute(
       "aria-label",
-      `${displayPlayerNamePlain(player)} ${viewLabel} player card. Overall rating ${overallValue}.${card.dataset.cardEditionAria}`
+      `${displayPlayerNamePlain(player)} ${viewLabel} player card. Crew Ranking ${rankingControl.dataset.ratingValue}. Overall rating ${overallValue}.${card.dataset.cardEditionAria}`
     );
     card.classList.remove("is-edition-changing");
     void card.offsetWidth;
@@ -5931,9 +5993,6 @@ function wirePlayerCardEditionCollection(
     });
   });
 
-  const validInitialEdition = initialEditionId === "base"
-    || collection.some(edition => edition.id === initialEditionId);
-  applyEdition(validInitialEdition ? initialEditionId : (collection.find(edition => edition.id !== "rookie")?.id || "base"));
 }
 
 function wirePlayerCardRatingControls(scope, cardViews, onViewChange) {
@@ -5963,6 +6022,7 @@ function wirePlayerCardRatingControls(scope, cardViews, onViewChange) {
     const view = cardViews?.[viewKey];
     if (!view) return;
 
+    const rankingControl = scope.querySelector(".tlpt-card-ranking");
     const activeControl = controls.find(control => control.classList.contains("is-active"));
     const activeAttributeCode = activeControl?.dataset.cardAttributeCode || null;
     const overallControl = scope.querySelector(".tlpt-card-rating-block[data-card-rating-control]");
@@ -5986,7 +6046,7 @@ function wirePlayerCardRatingControls(scope, cardViews, onViewChange) {
       card.classList.add("is-view-changing");
       card.setAttribute(
         "aria-label",
-        `${card.dataset.cardPlayerName || "Player"} ${viewKey === "career" ? "career" : "last five"} player card. Overall rating ${view.overall}.${card.dataset.cardEditionAria || ""}`
+        `${card.dataset.cardPlayerName || "Player"} ${viewKey === "career" ? "career" : "last five"} player card. Crew Ranking ${rankingControl.dataset.ratingValue}. Overall rating ${view.overall}.${card.dataset.cardEditionAria || ""}`
       );
     }
 
@@ -6030,7 +6090,7 @@ function wirePlayerCardRatingControls(scope, cardViews, onViewChange) {
 
     const nextActive = activeAttributeCode
       ? scope.querySelector(`[data-card-attribute-code="${activeAttributeCode}"]`)
-      : overallControl;
+      : (activeControl === rankingControl ? rankingControl : overallControl);
     if (nextActive) activate(nextActive);
     if (typeof onViewChange === "function") onViewChange(viewKey);
   };

@@ -55,6 +55,7 @@ function playerCardExperienceMeta(player, tierMeta) {
 function playerCardMarkup(player, players, primaryArchetype, tierMeta, cardViews, specialEdition) {
   const careerView = cardViews?.career || playerCardViewData(player, players).career;
   const hasLastFive = Boolean(cardViews?.lastFive);
+  const ranking = playerCardCrewRanking(player);
   const overall = careerView.overall;
   const attributes = careerView.attributes;
   const experience = playerCardExperienceMeta(player, tierMeta);
@@ -108,10 +109,11 @@ function playerCardMarkup(player, players, primaryArchetype, tierMeta, cardViews
       <article
         class="tlpt-player-card tlpt-player-card-${tierMeta.className}${specialClass}"
         data-player-card
+        data-card-view="career"
         data-card-player-name="${escapeHtmlAttr(displayPlayerNamePlain(player))}"
         data-card-edition-aria="${specialEdition ? escapeHtmlAttr(` ${specialEdition.eyebrow}: ${specialEdition.label}. ${specialEdition.reason}`) : ""}"
         ${specialEdition ? `data-special-edition="${escapeHtmlAttr(specialEdition.id)}"` : ""}
-        aria-label="${displayPlayerNamePlain(player)} career player card. Overall rating ${overall}.${specialEdition ? ` ${specialEdition.eyebrow}: ${specialEdition.label}. ${specialEdition.reason}` : ""}"
+        aria-label="${displayPlayerNamePlain(player)} career player card. Crew Ranking ${ranking}. Overall rating ${overall}.${specialEdition ? ` ${specialEdition.eyebrow}: ${specialEdition.label}. ${specialEdition.reason}` : ""}"
       >
         <div class="tlpt-player-card-inner">
           <div class="tlpt-player-card-pattern" aria-hidden="true"></div>
@@ -119,17 +121,18 @@ function playerCardMarkup(player, players, primaryArchetype, tierMeta, cardViews
           <header class="tlpt-card-header">
             <button
               type="button"
-              class="tlpt-card-rating-block is-active"
+              class="tlpt-card-ranking"
               data-card-rating-control
-              data-rating-title="OVR — Overall"
-              data-rating-value="${overall}"
-              data-rating-raw="${escapeHtmlAttr(overallRaw)}"
-              data-rating-formula="${escapeHtmlAttr(overallFormula)}"
+              data-rating-title="Crew Ranking"
+              data-rating-value="${ranking}"
+              data-rating-raw="Career tier score • ${Number(player.buyIns || 0)} appearance${Number(player.buyIns) === 1 ? "" : "s"}"
+              data-rating-formula="${escapeHtmlAttr(playerCardRankingFormula(ranking))}"
               aria-controls="tlpt-card-rating-explainer"
-              aria-pressed="true"
-              title="Explain the Overall rating"
+              aria-pressed="false"
+              title="Explain Crew Ranking"
             >
-              <span class="tlpt-card-overall" data-card-overall>${overall}</span>
+              <strong data-card-ranking>${ranking}</strong>
+              <span>Crew Ranking</span>
               <span class="tlpt-card-tier-code">${tierMeta.code}</span>
             </button>
 
@@ -190,6 +193,22 @@ function playerCardMarkup(player, players, primaryArchetype, tierMeta, cardViews
             `).join("")}
           </div>
 
+          <button
+            type="button"
+            class="tlpt-card-rating-block is-active"
+            data-card-rating-control
+            data-rating-title="OVR — Overall"
+            data-rating-value="${overall}"
+            data-rating-raw="${escapeHtmlAttr(overallRaw)}"
+            data-rating-formula="${escapeHtmlAttr(overallFormula)}"
+            aria-controls="tlpt-card-rating-explainer"
+            aria-pressed="true"
+            title="Explain the Overall rating"
+          >
+            <span class="tlpt-card-overall" data-card-overall>${overall}</span>
+            <span>Overall</span>
+          </button>
+
           <div class="tlpt-card-footer-mark" aria-hidden="true">
             <span>♠</span><span>♥</span><span>♣</span><span>♦</span>
           </div>
@@ -209,7 +228,7 @@ function playerCardMarkup(player, players, primaryArchetype, tierMeta, cardViews
             <em
               data-card-special-earned
               ${playerCardEditionEarnedLabel(specialEdition) ? "" : "hidden"}
-            >${playerCardEditionEarnedLabel(specialEdition) ? `Historic Collectible • ${playerCardEditionEarnedLabel(specialEdition)}` : ""}</em>
+            >${playerCardEditionEarnedLabel(specialEdition) ? `Active Crew Skin • ${playerCardEditionEarnedLabel(specialEdition)}` : ""}</em>
           </div>
       </div>
 
@@ -248,7 +267,7 @@ function playerCardMarkup(player, players, primaryArchetype, tierMeta, cardViews
         </div>
         <p data-card-rating-raw>${overallRaw}</p>
         <small data-card-rating-formula>${overallFormula}</small>
-        <em>Choose the overall score or any attribute on the card to see its live calculation.</em>
+        <em>Select Crew Ranking, Overall or any attribute to see how it’s calculated.</em>
       </section>
     </div>
   `;
@@ -271,6 +290,7 @@ function playerCardCollectibleMarkup(
         status: snapshot.tierStatus || liveTierMeta.status
       }
     : liveTierMeta;
+  const ranking = playerCardCrewRanking(player, edition);
   const overall = snapshot?.overall ?? playerCardOverallRating(player, players);
   const attributes = snapshot?.attributes || playerCardAttributes(player, players);
   const collectible = edition || {
@@ -295,7 +315,7 @@ function playerCardCollectibleMarkup(
       data-card-edition-select="${escapeHtmlAttr(collectible.id)}"
       data-card-featured-on-crew="${isFeatured ? "true" : "false"}"
       aria-pressed="${isSelected ? "true" : "false"}"
-      aria-label="View ${escapeHtmlAttr(collectible.eyebrow)}, ${escapeHtmlAttr(collectible.label)}. ${earnedLabel ? `${escapeHtmlAttr(earnedLabel)}. ` : ""}${escapeHtmlAttr(collectible.reason)}"
+      aria-label="View ${escapeHtmlAttr(collectible.eyebrow)}, ${escapeHtmlAttr(collectible.label)}. Crew Ranking ${ranking}. Overall ${overall}. ${earnedLabel ? `${escapeHtmlAttr(earnedLabel)}. ` : ""}${escapeHtmlAttr(collectible.reason)}"
       title="${escapeHtmlAttr(collectible.reason)}"
     >
       <span class="tlpt-card-collectible-frame" aria-hidden="true">
@@ -304,7 +324,8 @@ function playerCardCollectibleMarkup(
 
           <span class="tlpt-card-collectible-head">
             <span class="tlpt-card-collectible-rating">
-              <strong>${overall}</strong>
+              <strong>${ranking}</strong>
+              <span>Crew Ranking</span>
               <small>${tierMeta.code}</small>
             </span>
             <span class="tlpt-card-collectible-edition">
@@ -326,6 +347,7 @@ function playerCardCollectibleMarkup(
             `).join("")}
           </span>
 
+          <span class="tlpt-card-collectible-overall"><strong>${overall}</strong> Overall</span>
           <span class="tlpt-card-collectible-stamp">
             <b>${collectible.icon}</b>
             <strong>${collectible.label}</strong>
