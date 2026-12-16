@@ -196,6 +196,8 @@
   --card-line:rgba(255,227,154,.30);
   --card-glow:rgba(255,184,28,.28);
   width:min(100%, 380px);
+  min-height:550px;
+  container-type:inline-size;
   aspect-ratio:.655;
   padding:3px;
   background:var(--card-frame,linear-gradient(145deg,#fff4c2 0%,var(--card-edge) 32%,#916411 63%,#ffeaa5 100%));
@@ -219,7 +221,8 @@
   width:100%;
   height:100%;
   display:grid;
-  grid-template-rows:80px 210px 72px minmax(0,1fr) 22px;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:80px minmax(140px,1fr) 68px 144px 44px 22px;
   overflow:hidden;
   padding:32px 30px 31px;
   color:var(--card-ink);
@@ -328,12 +331,13 @@
 
 .player-page .tlpt-card-header{
   display:grid;
-  grid-template-columns:70px 1fr 62px;
+  grid-template-columns:70px minmax(0,1fr) 62px;
   align-items:start;
   gap:8px;
   padding:8px 24px 0;
 }
 
+.player-page .tlpt-card-ranking,
 .player-page .tlpt-card-rating-block{
   appearance:none;
   padding:2px;
@@ -353,6 +357,8 @@
   transition:background .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 
+.player-page .tlpt-card-ranking:hover,
+.player-page .tlpt-card-ranking.is-active,
 .player-page .tlpt-card-rating-block:hover,
 .player-page .tlpt-card-rating-block.is-active{
   background:rgba(255,255,255,.09);
@@ -360,15 +366,46 @@
   transform:translateY(-1px);
 }
 
+.player-page .tlpt-card-ranking:focus-visible,
 .player-page .tlpt-card-rating-block:focus-visible{
   outline:2px solid var(--card-edge);
   outline-offset:2px;
 }
 
+.player-page .tlpt-card-ranking{
+  margin:clamp(13px, 16cqi - 41px, 30px) -6px 0 -24px;
+  font-size:clamp(8px, 3.2cqi, 12px);
+  font-weight:900;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+.player-page .tlpt-card-ranking strong{
+  font-size:clamp(24px, 9.5cqi, 36px);
+  letter-spacing:-.05em;
+  margin-bottom:3px;
+}
+
+.player-page .tlpt-card-rating-block{
+  position:relative;
+  z-index:3;
+  flex-direction:row;
+  justify-content:center;
+  justify-self:center;
+  margin:0;
+  padding:0 16px;
+  gap:8px;
+  border-top:1px solid var(--card-line);
+  font-size:.82rem;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.055em;
+}
+
 .player-page .tlpt-card-overall{
-  font-size:2.95rem;
-  font-weight:500;
-  letter-spacing:-.075em;
+  font-size:1.42rem;
+  font-weight:900;
+  letter-spacing:0;
   text-shadow:0 1px 0 rgba(255,255,255,.10);
 }
 
@@ -399,11 +436,11 @@
 
 .player-page .tlpt-card-edition strong{
   color:var(--card-ink);
-  font-size:.78rem;
+  font-size:clamp(9px, 3.15cqi, .78rem);
   line-height:1.05;
-  letter-spacing:.12em;
+  letter-spacing:.09em;
   text-align:center;
-  white-space:nowrap;
+  text-wrap:balance;
 }
 
 .player-page .tlpt-card-edition small{
@@ -478,6 +515,8 @@
 
 .player-page .tlpt-card-portrait{
   --tlpt-profile-avatar-size:210px;
+  min-height:0;
+  pointer-events:none;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -486,8 +525,8 @@
 
 .player-page .tlpt-card-portrait .player-avatar-wrap{
   flex:0 0 auto;
-  width:min(100%, var(--tlpt-profile-avatar-size));
-  height:auto;
+  width:auto;
+  height:min(100%, var(--tlpt-profile-avatar-size));
   aspect-ratio:1 / 1;
 }
 
@@ -1466,6 +1505,7 @@
 }
 
 .player-page .tlpt-card-collectible-frame{
+  contain:size;
   display:block;
   width:100%;
   aspect-ratio:.655;
@@ -1490,7 +1530,7 @@
 .player-page .tlpt-card-collectible-inner{
   position:relative;
   display:grid;
-  grid-template-rows:17% 37% 12% 20% 14%;
+  grid-template-rows:19% 29% 11% 20% 8% 13%;
   width:100%;
   height:100%;
   padding:8% 9% 10%;
@@ -1637,8 +1677,8 @@
   line-height:1;
 }
 
-.player-page .tlpt-card-collectible-rating strong{
-  font-size:1.45rem;
+.player-page .tlpt-card-collectible-head .tlpt-card-collectible-rating strong{
+  font-size:1rem;
   font-weight:600;
   letter-spacing:-.075em;
 }
@@ -1694,7 +1734,7 @@
 }
 
 .player-page .tlpt-card-collectible-portrait .player-avatar-wrap{
-  width:min(58%,88px);
+  width:min(48%,78px);
   height:auto;
   aspect-ratio:1 / 1;
 }
@@ -2112,7 +2152,7 @@
   padding:12px 22px 0;
 }
 
-.player-page .tlpt-compare-overall{
+.player-page .tlpt-compare-ranking{
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -2121,13 +2161,54 @@
   line-height:1;
 }
 
-.player-page .tlpt-compare-overall > strong{
-  font-size:2.45rem;
+.player-page .tlpt-card-collectible-rating > span,
+.player-page .tlpt-compare-ranking > small{
+  font-size:6.5px;
+  font-weight:900;
+  white-space:nowrap;
+  text-transform:uppercase;
+}
+
+.player-page .tlpt-compare-ranking > small{
+  font-size:10px;
+  margin-top:3px;
+}
+
+.player-page .tlpt-card-collectible-overall,
+.player-page .tlpt-compare-overall{
+  position:relative;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  border-top:1px solid var(--card-line);
+  font-size:.54rem;
+  font-weight:900;
+  text-transform:uppercase;
+}
+
+.player-page .tlpt-card-collectible-overall strong{
+  font-size:.84rem;
+}
+
+.player-page .tlpt-compare-overall{
+  padding:5px 0;
+  font-size:.72rem;
+  gap:7px;
+}
+
+.player-page .tlpt-compare-overall strong{
+  font-size:1.15rem;
+}
+
+.player-page .tlpt-compare-ranking > strong{
+  font-size:1.85rem;
   font-weight:600;
   letter-spacing:-.07em;
 }
 
-.player-page .tlpt-compare-overall > span{
+.player-page .tlpt-compare-ranking > span{
   min-width:34px;
   margin-top:3px;
   padding-top:4px;
@@ -2788,6 +2869,7 @@
 
   .player-page .tlpt-player-card{
     width:100%;
+    min-height:482px;
     aspect-ratio:.655;
   }
 
@@ -2813,21 +2895,33 @@
   }
 
   .player-page .tlpt-player-card-inner{
-    grid-template-rows:68px 160px 60px minmax(0,1fr) 18px;
+    grid-template-rows:68px minmax(100px,1fr) 56px 144px 44px 18px;
     padding:18px 20px 24px;
   }
 
   .player-page .tlpt-card-header{
-    grid-template-columns:58px 1fr 50px;
-    padding:8px 14px 0;
+    grid-template-columns:54px minmax(0,1fr) 46px;
+    padding:10px 4px 0;
+    gap:4px;
   }
 
-  .player-page .tlpt-card-overall{
-    font-size:2.6rem;
+  .player-page .tlpt-card-ranking{
+    margin:clamp(19px, 18cqi - 30px, 42px) 0 0 -8px;
+    font-size:clamp(7px, 3cqi, 11px);
   }
 
   .player-page .tlpt-card-edition strong{
-    font-size:.60rem;
+    font-size:clamp(8px, 3cqi, 11px);
+    letter-spacing:.05em;
+  }
+
+  .player-page .tlpt-card-crest-wrap{
+    margin-top:clamp(19px, 18cqi - 30px, 42px);
+    margin-right:0;
+  }
+
+  .player-page .tlpt-card-overall{
+    font-size:1.2rem;
   }
 
   .player-page .tlpt-card-edition small{
@@ -2967,18 +3061,18 @@
   }
 
   .player-page .tlpt-card-collectible-head{
-    grid-template-columns:27px minmax(0,1fr) 24px;
+    grid-template-columns:31px minmax(0,1fr) 24px;
     padding-left:3px;
     padding-right:3px;
   }
 
   .player-page .tlpt-card-collectible-rating{
-    margin-top:11px;
-    margin-left:-4px;
+    margin-top:9px;
+    margin-left:-2px;
   }
 
-  .player-page .tlpt-card-collectible-rating strong{
-    font-size:1.22rem;
+  .player-page .tlpt-card-collectible-rating > span{
+    font-size:6px;
   }
 
   .player-page .tlpt-card-collectible-rating small{
@@ -3105,158 +3199,6 @@
     font-size:.52rem;
   }
 
-  .player-page .tlpt-card-compare-arena{
-    grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);
-    gap:3px;
-  }
-
-  .player-page .tlpt-card-compare-versus{
-    width:24px;
-    height:24px;
-    border-width:1px;
-    font-size:.49rem;
-  }
-
-  .player-page .tlpt-compare-card{
-    padding:1px;
-  }
-
-  .player-page .tlpt-compare-card-inner{
-    min-height:372px;
-    padding:19px 8px 16px;
-  }
-
-  .player-page .tlpt-compare-card-head{
-    grid-template-columns:42px minmax(0,1fr) 32px;
-    gap:2px;
-    padding:8px 14px 0;
-  }
-
-  .player-page .tlpt-compare-overall > strong{
-    font-size:1.67rem;
-  }
-
-  .player-page .tlpt-compare-overall > span{
-    min-width:25px;
-    font-size:.58rem;
-  }
-
-  .player-page .tlpt-compare-overall > em{
-    min-width:27px;
-    margin-top:4px;
-    padding:2px 4px;
-    font-size:.40rem;
-  }
-
-  .player-page .tlpt-compare-edition{
-    padding-top:4px;
-    font-size:.38rem;
-    letter-spacing:.08em;
-  }
-
-  .player-page .tlpt-compare-edition strong{
-    font-size:.45rem;
-  }
-
-  .player-page .tlpt-compare-edition small{
-    font-size:.32rem;
-  }
-
-  .player-page .tlpt-compare-crest{
-    width:31px;
-    height:31px;
-  }
-
-  .player-page .tlpt-compare-portrait{
-    margin-top:-2px;
-  }
-
-  .player-page .tlpt-compare-portrait .player-avatar-wrap{
-    width:84px;
-    height:84px;
-  }
-
-  .player-page .tlpt-compare-portrait .player-avatar.profile,
-  .player-page .tlpt-compare-portrait .player-avatar-fallback.profile{
-    border-width:2px;
-  }
-
-  .player-page .tlpt-compare-identity{
-    margin-top:5px;
-    padding:5px 1px;
-  }
-
-  .player-page .tlpt-compare-identity h3{
-    font-size:.85rem;
-  }
-
-  .player-page .tlpt-compare-identity > span{
-    margin-top:3px;
-    font-size:.37rem;
-  }
-
-  .player-page .tlpt-compare-special-tag{
-    grid-template-columns:17px minmax(0,1fr);
-    gap:1px 4px;
-    min-height:29px;
-    margin:4px 1px 0;
-    padding:3px 4px;
-    border-radius:7px;
-  }
-
-  .player-page .tlpt-compare-special-tag > span{
-    font-size:.62rem;
-  }
-
-  .player-page .tlpt-compare-special-tag > strong{
-    font-size:.33rem;
-    letter-spacing:.035em;
-  }
-
-  .player-page .tlpt-compare-special-tag > small{
-    font-size:.35rem;
-  }
-
-  .player-page .tlpt-compare-attributes{
-    gap:3px;
-    padding:6px 0 4px;
-  }
-
-  .player-page .tlpt-compare-attribute{
-    padding:3px 2px;
-  }
-
-  .player-page .tlpt-compare-attribute > div{
-    gap:2px;
-  }
-
-  .player-page .tlpt-compare-attribute > div strong{
-    font-size:.88rem;
-  }
-
-  .player-page .tlpt-compare-attribute > div span{
-    font-size:.49rem;
-  }
-
-  .player-page .tlpt-compare-attribute > small{
-    font-size:.32rem;
-  }
-
-  .player-page .tlpt-compare-attribute > em{
-    min-width:21px;
-    padding:2px 3px;
-    font-size:.34rem;
-  }
-
-  .player-page .tlpt-compare-card-context{
-    font-size:.35rem;
-  }
-
-  .player-page .tlpt-compare-profile-link{
-    padding:6px 3px;
-    font-size:.40rem;
-  }
-
   .player-page .player-page-links{
     display:grid;
     grid-template-columns:repeat(2, minmax(0,1fr));
@@ -3271,12 +3213,42 @@
   }
 }
 
+/* Keep the two scores and the edition name readable in a narrow dialog. */
+@media (max-width:680px){
+  .player-page .tlpt-card-compare-arena{
+    grid-template-columns:minmax(0,360px);
+    justify-content:center;
+  }
+
+  .player-page .tlpt-card-compare-versus{
+    justify-self:center;
+  }
+
+  .player-page .tlpt-compare-card-inner{
+    padding:38px 16px 38px;
+  }
+
+  .player-page .tlpt-compare-card-head{
+    grid-template-columns:60px minmax(0,1fr) 48px;
+    padding:12px 6px 0;
+  }
+
+  .player-page .tlpt-compare-ranking > strong{
+    font-size:1.6rem;
+  }
+
+  .player-page .tlpt-compare-ranking > small{
+    font-size:8px;
+  }
+}
+
 @media (prefers-reduced-motion:reduce){
   .player-page .tlpt-player-card,
   .player-page .tlpt-player-card-inner::after,
   .player-page .tlpt-card-view-switch button,
   .player-page .tlpt-card-compare-open,
   .player-page .tlpt-card-rating-block,
+  .player-page .tlpt-card-ranking,
   .player-page .tlpt-card-attribute,
   .player-page .tlpt-card-collectible-frame,
   .player-page .tlpt-card-collectible-inner::after,

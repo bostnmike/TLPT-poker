@@ -2,6 +2,57 @@ const {chromium}=require('playwright');
 const {mockRsvpFeed} = require('./browser-rsvp-fixture.cjs');
 const assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:8767';
+async function assertPlayerScores(page, player) {
+ const ranking = await page.evaluate(() => {
+  const current = window.siteData.players.find(p => p.slug === 'li-fo');
+  return {
+   score: getPlayerTierScore(current).toFixed(1),
+   overall: String(playerCardOverallRating(current, window.siteData.players))
+  };
+ });
+ const card = page.locator('#player-profile [data-player-card]');
+ const check = async (score, overall) => {
+  assert.equal(await card.locator('[data-card-ranking]').textContent(), score);
+  assert.equal(await card.locator('[data-card-overall]').textContent(), overall);
+  assert.equal(await card.locator('[data-card-attribute-code]').count(), 6);
+  assert.ok(await card.evaluate(el => {
+   const header = el.querySelector('.tlpt-card-ranking span');
+   const attributes = [...el.querySelectorAll('[data-card-attribute-code]')];
+   const bottom = el.querySelector('.tlpt-card-rating-block');
+   return header.textContent === 'Crew Ranking' && header.nextElementSibling.matches('.tlpt-card-tier-code')
+    && bottom.textContent.includes('Overall')
+    && attributes.every(a => a.getBoundingClientRect().bottom <= bottom.getBoundingClientRect().top + 1);
+  }), 'Crew Ranking above tier, Overall below all six attributes');
+ };
+ await check(ranking.score, ranking.overall);
+ await card.locator('.tlpt-card-ranking').click();
+ assert.equal(await page.locator('[data-card-rating-value]').textContent(), ranking.score);
+ const earned = player.cardCollection.find(e => Number.isFinite(player.cardTierScores[e.id]));
+ for (const edition of [earned, player.cardCollection.find(e => e.id === 'rookie')]) {
+  const miniature = page.locator(`[data-card-edition-select="${edition.id}"]`);
+  const score = player.cardTierScores[edition.id]?.toFixed(1) ?? 'NR';
+  const overall = String(edition.snapshot.overall);
+  assert.equal(await miniature.locator('.tlpt-card-collectible-rating strong').textContent(), score);
+  assert.equal(await miniature.locator('.tlpt-card-collectible-overall strong').textContent(), overall);
+  await miniature.click();
+  await check(score, overall);
+  assert.equal(await card.locator('.tlpt-card-tier-code').textContent(), edition.snapshot.tierCode);
+ }
+ await page.locator('[data-card-view-control="lastFive"]').click();
+ assert.equal(await card.locator('[data-card-ranking]').textContent(), ranking.score);
+ await page.locator('[data-card-view-control="career"]').click();
+ await check(ranking.score, ranking.overall);
+ await page.locator('[data-card-compare-open]').click();
+ const pair = page.locator('.tlpt-compare-card');
+ await pair.first().waitFor();
+ assert.equal(await pair.locator('.tlpt-compare-ranking strong').count(), 2);
+ assert.equal(await pair.first().locator('.tlpt-compare-ranking strong').textContent(), ranking.score);
+ assert.equal(await pair.first().locator('.tlpt-compare-overall strong').textContent(), ranking.overall);
+ await page.locator('[data-compare-view-control="lastFive"]').click();
+ assert.equal(await pair.first().locator('.tlpt-compare-ranking strong').textContent(), ranking.score);
+ await page.locator('[data-card-compare-close]').click();
+}
+
 (async()=>{
  const browser=await chromium.launch({...(process.env.CI?{}:{channel:'chrome'}),headless:true});
  const siteData=await(await fetch(base+'/data/generated/site-data.json')).json();
@@ -28,6 +79,7 @@ const base=process.argv[2]||'http://127.0.0.1:8767';
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
    }
    await page.locator('#player-profile [data-player-card]').screenshot({path:'/tmp/buttonman-card-'+width+'.png'});
+   await assertPlayerScores(page, expected);
    for (const alias of ['P', 'Piercen', 'Piercen Craig', 'Pushin Craig']) {
     await page.goto(base+'/player.html?name='+encodeURIComponent(alias)+'&from=crew#player-profile');
     const card = page.locator('#player-profile [data-player-card]');
@@ -119,6 +171,11 @@ const base=process.argv[2]||'http://127.0.0.1:8767';
    const counter=homeMetrics.nth(3);
    await counter.waitFor({state:'visible'});
    assert.equal(await homeMetrics.count(),4);
+   const featured = page.locator('.home-featured-card-stage');
+   await featured.waitFor();
+   assert.equal(await featured.locator('.crew-ranking-label').textContent(), 'Crew Ranking');
+   assert.equal(await page.locator('.home-featured-attribute').count(), 6);
+   assert.match(await page.locator('.home-featured-overall').textContent(), /Overall/);
    assert.equal(await counter.locator('.snapshot-label').textContent(),'Caffeination');
    assert.equal(await homeMetrics.getByText('Rebuys',{exact:true}).count(),0);
    const totalCoffee=Object.values(siteData.coffeeConsumption).reduce((sum,count)=>sum+count,0);
@@ -153,6 +210,11 @@ const base=process.argv[2]||'http://127.0.0.1:8767';
     if(section==='trophy-room'){
      await page.locator('#trophy-player-filter option[value="li-fo"]').waitFor({state:'attached'});
      await page.locator('#trophy-player-filter').selectOption('li-fo',{force:true});
+     const trophy = page.locator('.trophy-collection-item').first();
+     const id = await trophy.getAttribute('data-card-id');
+     const earned = expected.cardCollection.find(e => e.id === id);
+     assert.equal(await trophy.locator('.trophy-card-rating strong').textContent(), expected.cardTierScores[id]?.toFixed(1) ?? 'NR');
+     assert.equal(await trophy.locator('.trophy-card-overall strong').textContent(), String(earned.snapshot.overall));
     }
     const label=page.locator('.crew-ultimate-identity h3,.trophy-card-identity strong').filter({hasText:'ButtonMan'}).first();
     await label.waitFor();

@@ -84,8 +84,38 @@
   padding:4px 8px 0;
 }
 
-#home-snapshot .home-featured-ultimate-card .crew-ultimate-overall{
-  font-size:1.82rem;
+#home-snapshot .home-featured-ultimate-card .crew-ranking-score{
+  font-size:1.22rem;
+}
+
+#home-snapshot .home-featured-ultimate-card .crew-ultimate-rating-block{
+  margin-left:-12px;
+}
+
+#home-snapshot .home-featured-ultimate-card .crew-ranking-label{
+  font-size:7px;
+  white-space:nowrap;
+}
+
+#home-snapshot .home-featured-overall{
+  grid-column:1 / -1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border-top:1px solid rgba(255,184,28,.28);
+  padding-top:6px;
+  color:var(--gold);
+  text-transform:uppercase;
+  font-size:.75rem;
+  font-weight:900;
+  letter-spacing:.055em;
+}
+
+#home-snapshot .home-featured-overall .crew-ultimate-overall{
+  font-size:1.25rem;
+  font-weight:900;
+  letter-spacing:0;
 }
 
 #home-snapshot .home-featured-ultimate-card .crew-ultimate-tier-code{

@@ -6,7 +6,7 @@ function playerCardCollectionMarkup(player, players, editions, featuredId = "bas
       player,
       players,
       edition,
-      (edition?.id || "base") === featuredId,
+      !edition,
       (edition?.id || "base") === featuredId
     ))
     .join("");
@@ -28,7 +28,7 @@ function playerCardCollectionMarkup(player, players, editions, featuredId = "bas
 
       <p class="tlpt-card-collection-status" data-card-collection-status aria-live="polite">
         ${featuredEdition
-          ? `Viewing ${featuredEdition.eyebrow}: ${featuredEdition.label}. Active Crew Skin.`
+          ? `Viewing current career ratings. Active Crew Skin: ${featuredEdition.label}. Select a collectible for its historic ratings.`
           : `Viewing the Base Edition. Active Crew Skin.${collected.length ? " Select any collectible to preview its frozen historic ratings." : " Special editions unlock automatically as achievements are earned."}`}
       </p>
     </section>
@@ -51,6 +51,8 @@ function wirePlayerCardEditionCollection(
   const specialClasses = ["hall", "infamy", "leader", "heater", "milestone", "rookie"]
     .map(className => `tlpt-player-card-special-${className}`);
   const status = scope.querySelector("[data-card-collection-status]");
+  // The profile opens with current career scores in the active skin.
+  // Only selecting a collectible loads the historic scores.
   const activeCrewSkinId = initialEditionId;
   const activeCrewEdition = collection.find(edition => edition.id === activeCrewSkinId) || null;
   const activeCrewSkinLabel = activeCrewEdition
@@ -65,6 +67,15 @@ function wirePlayerCardEditionCollection(
   const overallControl = scope.querySelector(".tlpt-card-rating-block[data-card-rating-control]");
   const overall = scope.querySelector("[data-card-overall]");
   const tierCode = scope.querySelector(".tlpt-card-tier-code");
+  const rankingControl = card.querySelector(".tlpt-card-ranking");
+  const liveRankingRaw = rankingControl.dataset.ratingRaw;
+  const setRanking = (edition = null, raw = liveRankingRaw) => {
+    const ranking = playerCardCrewRanking(player, edition);
+    rankingControl.querySelector("[data-card-ranking]").textContent = ranking;
+    rankingControl.dataset.ratingValue = ranking;
+    rankingControl.dataset.ratingRaw = raw;
+    rankingControl.dataset.ratingFormula = playerCardRankingFormula(ranking);
+  };
   const liveTierCode = tierCode?.textContent || "—";
   const editionPeriod = scope.querySelector("[data-card-edition]");
   const movement = scope.querySelector("[data-card-movement]");
@@ -86,6 +97,7 @@ function wirePlayerCardEditionCollection(
 
     card.dataset.historicEdition = edition.id;
     card.dataset.cardView = "historic";
+    setRanking(edition, historicRaw);
     if (overall) overall.textContent = snapshot.overall;
     if (tierCode) tierCode.textContent = snapshot.tierCode || "—";
     if (editionPeriod) editionPeriod.textContent = "HISTORIC";
@@ -192,7 +204,11 @@ function wirePlayerCardEditionCollection(
     });
 
     const isHistoric = applyHistoricSnapshot(edition);
-    if (!isHistoric && tierCode) tierCode.textContent = liveTierCode;
+    if (!isHistoric) {
+      setRanking();
+      if (rankingControl.classList.contains("is-active")) rankingControl.click();
+      if (tierCode) tierCode.textContent = liveTierCode;
+    }
     if (!isHistoric && options.restoreView !== false) {
       ratingController?.applyView(card.dataset.liveCardView || "career");
     }
@@ -203,7 +219,7 @@ function wirePlayerCardEditionCollection(
     const overallValue = scope.querySelector("[data-card-overall]")?.textContent || "";
     card.setAttribute(
       "aria-label",
-      `${displayPlayerNamePlain(player)} ${viewLabel} player card. Overall rating ${overallValue}.${card.dataset.cardEditionAria}`
+      `${displayPlayerNamePlain(player)} ${viewLabel} player card. Crew Ranking ${rankingControl.dataset.ratingValue}. Overall rating ${overallValue}.${card.dataset.cardEditionAria}`
     );
     card.classList.remove("is-edition-changing");
     void card.offsetWidth;
@@ -221,9 +237,6 @@ function wirePlayerCardEditionCollection(
     });
   });
 
-  const validInitialEdition = initialEditionId === "base"
-    || collection.some(edition => edition.id === initialEditionId);
-  applyEdition(validInitialEdition ? initialEditionId : (collection.find(edition => edition.id !== "rookie")?.id || "base"));
 }
 
 function wirePlayerCardRatingControls(scope, cardViews, onViewChange) {
@@ -253,6 +266,7 @@ function wirePlayerCardRatingControls(scope, cardViews, onViewChange) {
     const view = cardViews?.[viewKey];
     if (!view) return;
 
+    const rankingControl = scope.querySelector(".tlpt-card-ranking");
     const activeControl = controls.find(control => control.classList.contains("is-active"));
     const activeAttributeCode = activeControl?.dataset.cardAttributeCode || null;
     const overallControl = scope.querySelector(".tlpt-card-rating-block[data-card-rating-control]");
@@ -276,7 +290,7 @@ function wirePlayerCardRatingControls(scope, cardViews, onViewChange) {
       card.classList.add("is-view-changing");
       card.setAttribute(
         "aria-label",
-        `${card.dataset.cardPlayerName || "Player"} ${viewKey === "career" ? "career" : "last five"} player card. Overall rating ${view.overall}.${card.dataset.cardEditionAria || ""}`
+        `${card.dataset.cardPlayerName || "Player"} ${viewKey === "career" ? "career" : "last five"} player card. Crew Ranking ${rankingControl.dataset.ratingValue}. Overall rating ${view.overall}.${card.dataset.cardEditionAria || ""}`
       );
     }
 
@@ -320,7 +334,7 @@ function wirePlayerCardRatingControls(scope, cardViews, onViewChange) {
 
     const nextActive = activeAttributeCode
       ? scope.querySelector(`[data-card-attribute-code="${activeAttributeCode}"]`)
-      : overallControl;
+      : (activeControl === rankingControl ? rankingControl : overallControl);
     if (nextActive) activate(nextActive);
     if (typeof onViewChange === "function") onViewChange(viewKey);
   };

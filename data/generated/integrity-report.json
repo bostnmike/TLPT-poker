@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T12:38:32.567572Z",
+  "generatedAt": "2026-12-16T13:21:42.261485Z",
   "status": "PASS",
   "scope": {
     "rawEvents": 62,
@@ -8,18 +8,18 @@
     "publicPages": 26,
     "collectibleCards": 108
   },
-  "checksRun": 69209,
+  "checksRun": 69463,
   "checksBySection": {
     "assets": 1054,
     "cardForm": 76,
-    "cards": 744,
+    "cards": 852,
     "eventFinancials": 52,
     "eventMath": 22423,
     "javascript": 27,
     "knockouts": 211,
     "leaderboards": 2,
     "optionalBounties": 6532,
-    "pageCalculations": 36467,
+    "pageCalculations": 36613,
     "pages": 51,
     "playerAggregates": 1522,
     "sources": 7,

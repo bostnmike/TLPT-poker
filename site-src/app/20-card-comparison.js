@@ -53,6 +53,7 @@ function playerCardComparisonDelta(value, opposingValue) {
 
 function playerCardComparisonCardMarkup(player, view, opposingView, players, data, sideLabel) {
   const tierMeta = playerCardTierMeta(player, players);
+  const ranking = playerCardCrewRanking(player);
   const archetype = getPlayerArchetypes(player).primary;
   const specialEdition = playerCardSpecialEdition(player, data);
   const specialClass = specialEdition
@@ -71,14 +72,14 @@ function playerCardComparisonCardMarkup(player, view, opposingView, players, dat
       class="tlpt-compare-card tlpt-player-card-${tierMeta.className}${specialClass}"
       data-compare-card-side="${sideLabel}"
       ${specialEdition ? `data-special-edition="${escapeHtmlAttr(specialEdition.id)}"` : ""}
-      aria-label="${escapeHtmlAttr(displayPlayerNamePlain(player))}, ${view.edition} rating ${view.overall}. ${overallDelta.description} than the opposing player.${specialEdition ? ` ${specialEdition.eyebrow}: ${specialEdition.label}.` : ""}"
+      aria-label="${escapeHtmlAttr(displayPlayerNamePlain(player))}, Crew Ranking ${ranking}, ${view.edition} Overall ${view.overall}. ${overallDelta.description} than the opposing player.${specialEdition ? ` ${specialEdition.eyebrow}: ${specialEdition.label}.` : ""}"
     >
       <div class="tlpt-compare-card-inner">
         <header class="tlpt-compare-card-head">
-          <div class="tlpt-compare-overall">
-            <strong>${view.overall}</strong>
+          <div class="tlpt-compare-ranking">
+            <strong>${ranking}</strong>
+            <small>Crew Ranking</small>
             <span>${tierMeta.code}</span>
-            <em class="is-${overallDelta.className}" title="${escapeHtmlAttr(overallDelta.description)} versus the opposing player">${overallDelta.label}</em>
           </div>
           <div class="tlpt-compare-edition">
             <span>TLPT</span>
@@ -131,6 +132,10 @@ function playerCardComparisonCardMarkup(player, view, opposingView, players, dat
           }).join("")}
         </div>
 
+        <div class="tlpt-compare-overall">
+          <strong>${view.overall}</strong> Overall
+          <em class="is-${overallDelta.className}" title="${escapeHtmlAttr(overallDelta.description)} versus the opposing player">${overallDelta.label}</em>
+        </div>
         <div class="tlpt-compare-card-context">
           <span>${view.context}</span>
           <strong>${rankText}</strong>

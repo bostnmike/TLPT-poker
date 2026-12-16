@@ -1079,6 +1079,9 @@ def audit_cards(audit, metadata, events, site_data):
             audit.check(checkpoint is not None, "cards", f"{slug}/{card_id}: card date is not an event date")
             if checkpoint:
                 expected_player = next(player for player in checkpoint if player["slug"] == slug)
+                score = player.get("cardTierScores", {}).get(card_id)
+                expected_score = tier_score(expected_player) if expected_player["buyIns"] >= ESTABLISHED_MIN else None
+                audit.check(deep_equal(score, expected_score), "cards", f"{slug}/{card_id}: historic Crew Ranking differs from the award checkpoint")
                 audit.check(deep_equal(record.get("snapshot"), card_snapshot(expected_player, checkpoint)), "cards", f"{slug}/{card_id}: frozen snapshot differs from its issuance checkpoint")
         if all(card_prestige_key(record) is not None for record in collection):
             expected_ids = [record["id"] for record in sorted(collection, key=card_prestige_key)]

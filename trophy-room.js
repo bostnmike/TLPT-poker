@@ -219,6 +219,7 @@
 
         cards.push({
           ...edition,
+          tierScore: player.cardTierScores?.[edition.id],
           player: {
             name: player.name,
             slug: player.slug,
@@ -275,6 +276,7 @@
 
   function cardMarkup(card) {
     const snapshot = card.snapshot || {};
+    const ranking = Number.isFinite(card.tierScore) ? card.tierScore.toFixed(1) : "NR";
     const attributes = snapshot.attributes || [];
     const editionClass = editionClassName(card.id);
     const playerUrl = `player.html?name=${encodeURIComponent(card.player.name)}`;
@@ -288,7 +290,7 @@
         <a
           class="trophy-card trophy-card-${escapeHtml(card.className)} trophy-card-edition-${editionClass}"
           href="${playerUrl}"
-          aria-label="${escapeHtml(card.player.name)}, ${escapeHtml(card.label)}, historic rating ${snapshot.overall}. ${escapeHtml(earnedLabel(card))}.${card.isFeatured ? " Active automatic Crew skin." : ""}"
+          aria-label="${escapeHtml(card.player.name)}, ${escapeHtml(card.label)}, historic Crew Ranking ${ranking}, Overall ${snapshot.overall}. ${escapeHtml(earnedLabel(card))}.${card.isFeatured ? " Active automatic Crew skin." : ""}"
           title="Open ${escapeHtml(card.player.name)}'s Player Profile"
         >
           <span class="trophy-card-inner">
@@ -296,7 +298,8 @@
 
             <span class="trophy-card-header">
               <span class="trophy-card-rating">
-                <strong>${Number(snapshot.overall || 0)}</strong>
+                <strong>${ranking}</strong>
+                <span>Crew Ranking</span>
                 <small>${escapeHtml(snapshot.tierCode || "—")}</small>
               </span>
 
@@ -325,6 +328,7 @@
               `).join("")}
             </span>
 
+            <span class="trophy-card-overall"><strong>${snapshot.overall}</strong> Overall</span>
             <span class="trophy-card-earned">${escapeHtml(earnedLabel(card))}</span>
             <span class="trophy-card-suits" aria-hidden="true">♠ <b>♥</b> ♣ <i>♦</i></span>
           </span>
