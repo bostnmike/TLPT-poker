@@ -2,6 +2,14 @@
   "note": "Paths relative to the TLPT Site Design workspace. Supplied production stills are copied byte-for-byte. Entries with frameSeconds identify uncropped frames extracted from approved video masters.",
   "assets": [
     {
+      "id": "two-christmas-miracles",
+      "source": "output/video/tlpt-he-knows-i-exist-2026-12-15/two-christmas-miracles-portrait.jpg",
+      "src": "images/norm-gallery/two-christmas-miracles.jpg",
+      "sha256": "8c51e5d209e76e2f3126cd582d747f98c313086340e212447094dff99b9d7176",
+      "width": 1080,
+      "height": 1920
+    },
+    {
       "id": "river-rats",
       "source": "output/video/tlpt-real-norm-greetings/river-rats-many-faces-of-norm.jpg",
       "src": "images/norm-gallery/river-rats.jpg",
