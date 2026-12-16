@@ -332,3 +332,11 @@ Linux comparisons from `fc3f3dbb` at 1440 and 820 show the changed score and
 internal spacing on the two visible cards. The narrower entrance views end
 above the cards. Only those two Crew references change. The Crew browser test
 also checks the labels, tier, attributes and footer down to 320px.
+
+The December 16, 2026 player card expansion updates the Trophy Room entrance
+at 1440 and its dropdown views at 1440, 390 and 320. Review of the pinned
+Linux differences from `750eb4e5` confirmed only the card ranking, portrait
+spacing and identity row moved. The fixed October fixture predates historical
+tier scores and exercises the NR fallback. The separate browser and integrity
+checks use the generated data to verify actual historic scores and Overall
+at issuance or upgrade. Fixtures, masks and thresholds are unchanged.
