@@ -325,3 +325,10 @@ path, decision labels, step reader, map markers and guide history. On smaller
 screens the reader precedes the illustrated stations. Only the corrected
 320px control row was accepted (PNG SHA-256 starts with b90841900c28). The original artwork,
 the other 56 comparisons, the fixtures and all tolerances are unchanged.
+
+The December 16, 2026 Crew board update shows the qualified tier score as
+Crew Ranking and places Overall below the six attributes. The reviewed
+Linux comparisons from `fc3f3dbb` at 1440 and 820 show the changed score and
+internal spacing on the two visible cards. The narrower entrance views end
+above the cards. Only those two Crew references change. The Crew browser test
+also checks the labels, tier, attributes and footer down to 320px.

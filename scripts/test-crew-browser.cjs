@@ -6,7 +6,34 @@ const base = process.argv[2] || 'http://127.0.0.1:8767';
 
 const tierChipValues = { S: 250000, A: 100000, B: 25000, C: 10000, D: 5000, PRO: 1000, RKI: 500, UNS: 100 };
 
-async function assertTierChips(page) {
+async function assertCareerCards(page) {
+  const errors = await page.locator('#players-grid .crew-ultimate-card').evaluateAll(cards => {
+    const problems = [];
+    for (const card of cards) {
+      const player = window.siteData.players.find(p => playerUrl(p) === card.getAttribute('href'));
+      const score = isCrewEstablished(player) ? getPlayerTierScore(player).toFixed(1) : 'NR';
+      const overall = String(playerCardOverallRating(player, window.siteData.players));
+      const top = card.querySelector('.crew-ultimate-rating-block');
+      const bottom = card.querySelector('.crew-ultimate-attributes + .crew-overall-row');
+      const label = top.querySelector('.crew-ranking-label');
+      const tier = top.querySelector('.crew-ultimate-tier-code');
+      const badge = card.querySelector('.crew-ultimate-edition em');
+      const scoreBox = top.firstElementChild.getBoundingClientRect();
+      const cardBox = card.getBoundingClientRect();
+      if (scoreBox.top - cardBox.top < cardBox.height * .105 ||
+          top.firstElementChild.textContent !== score || label.textContent !== 'Crew Ranking' ||
+          label.nextElementSibling !== tier || label.getBoundingClientRect().right > badge.getBoundingClientRect().left ||
+          !bottom.nextElementSibling.matches('.crew-ultimate-footer') ||
+          bottom.querySelector('.crew-ultimate-overall').textContent !== overall ||
+          bottom.lastElementChild.textContent !== 'Overall' ||
+          card.querySelectorAll('.crew-ultimate-attribute').length !== 6 ||
+          !card.getAttribute('aria-label').includes(`Crew Ranking ${score}. Overall rating ${overall}.`)) {
+        problems.push(player.slug);
+      }
+    }
+    return problems;
+  });
+  assert.deepEqual(errors, [], 'Crew Ranking, six attributes, Overall and footer must remain distinct');
   const cards = await page.locator('.crew-ultimate-card').evaluateAll(cards => cards.map(card => ({
     tier: card.querySelector('.crew-ultimate-tier-code').textContent,
     src: card.querySelector('.crew-ultimate-chip').getAttribute('src'),
@@ -18,7 +45,7 @@ async function assertTierChips(page) {
 (async () => {
   const browser = await chromium.launch({ ...(process.env.CI ? {} : {channel:'chrome'}), headless: true });
   try {
-    for (const width of [1440, 820, 390, 320]) {
+    for (const width of [1440, 820, 521, 390, 320]) {
       const page = await browser.newPage({ viewport: { width, height: 950 }, reducedMotion: 'reduce' });
       await mockRsvpFeed(page);
       const errors = [];
@@ -34,7 +61,7 @@ async function assertTierChips(page) {
       });
       const snapshot = await page.evaluate(() => JSON.stringify(window.siteData.players));
       assert.equal(await page.locator('.crew-ultimate-card').count(), expected.ranked);
-      await assertTierChips(page);
+      await assertCareerCards(page);
       assert.equal(await page.locator('#crew-tier-summary').evaluate(e => e.open), width >= 760);
       const firstCard = await page.locator('.crew-ultimate-card').first().boundingBox();
       console.log(`${width}px: first player card at ${Math.round(firstCard.y)}px`);
@@ -51,7 +78,7 @@ async function assertTierChips(page) {
         if (expected[category]) {
           await page.locator(`[data-crew-tier="${category}"]`).click();
           assert.equal(await page.locator('.crew-ultimate-card').count(), expected[category]);
-          await assertTierChips(page);
+          await assertCareerCards(page);
         }
       }
       await page.locator('[data-crew-tier="all"]').click();
@@ -100,6 +127,7 @@ async function assertTierChips(page) {
       await page.locator('[data-map-cards]').click();
       await page.locator('#crew-view-archetype').click();
       assert.equal(await page.locator('#players-visual').isVisible(), true);
+      await assertCareerCards(page);
       await page.locator('#crew-view-tier').click();
       assert.equal(await page.locator('.crew-ultimate-card').count(), expected.ranked);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
@@ -107,6 +135,6 @@ async function assertTierChips(page) {
       assert.deepEqual(errors, []);
       await page.close();
     }
-    console.log('PASS: Crew cards, tier counts, map, fixed ratings/medians, alumni, search, keyboard and dropdowns at four widths.');
+    console.log('PASS: Crew cards, tier counts, map, fixed ratings/medians, alumni, search, keyboard and dropdowns at five widths.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
