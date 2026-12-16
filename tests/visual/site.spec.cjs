@@ -49,6 +49,33 @@ async function snapshot(target, name, page) {
       const box = (portrait(img) ? img.closest('.player-avatar-wrap') || img : img).getBoundingClientRect();
       return box.width && box.height && box.top < innerHeight && box.bottom > 0;
     });
+    // An async image can be decoded while a thin strip at the viewport edge
+    // still shows only the card background. Bring that row fully on screen
+    // before capture. Never change the image, styling or comparison region.
+    if (dashboard) {
+      const partial = visible().filter(img => portrait(img) && img.getBoundingClientRect().bottom > innerHeight);
+      if (partial.length) {
+        const x = scrollX, y = scrollY;
+        const initial = partial.map(img => img.getBoundingClientRect().top);
+        const paintedFrame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        try {
+          partial[0].scrollIntoView({block:'center', behavior:'instant'});
+          await Promise.all(partial.map(img => img.decode()));
+          await paintedFrame();
+          for (const img of partial) {
+            const box = img.getBoundingClientRect();
+            if (!img.isConnected || !box.width || !box.height || box.top < 0 || box.bottom > innerHeight)
+              throw new Error('Dashboard portrait was never fully visible: ' + img.src);
+          }
+        } finally {
+          window.scrollTo({left:x, top:y, behavior:'instant'});
+          await paintedFrame();
+        }
+        if (scrollX !== x || scrollY !== y ||
+            partial.some((img, i) => !img.isConnected || img.getBoundingClientRect().top !== initial[i]))
+          throw new Error('Dashboard viewport changed during portrait preparation');
+      }
+    }
     const images = visible();
     const portraits = images.filter(portrait).map(img => ({img, src: img.currentSrc || img.src}));
     await Promise.all(images.map(async img => {
