@@ -48,7 +48,7 @@ for (const record of collection.records) {
   }
   const mapping = games.artifacts[record.key];
   if ([76,77].includes(record.inventoryId) && record.imageDisplay === false) {
-    assert.equal(views.length, 0); assert.equal(mapping, undefined); continue;
+    assert.equal(views.length,0); if (!mapping) continue;
   }
   assert.ok(mapping && mapping.inventoryId === record.inventoryId, `Wrong game owner: ${record.key}`);
   if (mapping.displaySelected) {

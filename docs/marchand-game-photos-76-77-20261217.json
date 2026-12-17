@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "inventoryId": 76,
+      "assetId": "2017020511-a76-game-photo",
+      "artifactDate": "2017-12-18",
+      "photoDate": "2017-12-18",
+      "displaySelected": true,
+      "galleryPosition": "last",
+      "collectionRecordKey": "goal-76",
+      "canonicalSheet": "Goals & Games",
+      "caption": "David Pastrnak, Patrice Bergeron and Brad Marchand during Boston’s 7–2 win over Columbus at TD Garden, December 18, 2017.",
+      "altText": "David Pastrnak, Patrice Bergeron and Brad Marchand during Boston’s 7–2 win over Columbus at TD Garden, December 18, 2017.",
+      "credit": "Steve Babineau/NHLI via Getty Images",
+      "sourceUrl": "https://www.gettyimages.com/detail/news-photo/david-pastrnak-patrice-bergeron-and-brad-marchand-of-the-news-photo/895162928",
+      "nativeSha256": "493fd479c634d207a9628fcb04d58a19935bae6195349206059cc5db5c92fcb2",
+      "url": "images/marchand-games/2017020511-a76-game-photo/game.jpg?v=493fd479c634",
+      "thumbnailUrl": "images/marchand-games/2017020511-a76-game-photo/game.jpg?v=493fd479c634",
+      "width": 1365,
+      "height": 2048,
+      "bytes": 1395683
+    },
+    {
+      "inventoryId": 77,
+      "assetId": "2015020837-a77-game-photo",
+      "artifactDate": "2016-02-14",
+      "photoDate": "2016-02-14",
+      "displaySelected": true,
+      "galleryPosition": "last",
+      "collectionRecordKey": "goal-77",
+      "canonicalSheet": "Goals & Games",
+      "caption": "Brad Marchand against the Detroit Red Wings at Joe Louis Arena, February 14, 2016.",
+      "altText": "Brad Marchand against the Detroit Red Wings at Joe Louis Arena, February 14, 2016.",
+      "credit": "Dave Reginek/NHLI via Getty Images",
+      "sourceUrl": "https://www.gettyimages.com/detail/news-photo/brad-marchand-of-the-boston-bruins-follows-the-play-during-news-photo/510899962",
+      "nativeSha256": "2a12a6057451568683e3d194907cd46cfeb8048a63a86e33720ff03f71cf3c7b",
+      "url": "images/marchand-games/2015020837-a77-game-photo/game.png?v=2a12a6057451",
+      "thumbnailUrl": "images/marchand-games/2015020837-a77-game-photo/game.png?v=2a12a6057451",
+      "width": 2048,
+      "height": 1638,
+      "bytes": 6411095
+    }
+  ]
+}

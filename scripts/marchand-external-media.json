@@ -23,6 +23,10 @@
     "bytes": 32336,
     "sha256": "7066807fd543ceb136665a98c610a2bcad892300c1303a39e179e0b8e571c04f"
   },
+  "images/marchand-games/2015020837-a77-game-photo/game.png": {
+    "bytes": 6411095,
+    "sha256": "2a12a6057451568683e3d194907cd46cfeb8048a63a86e33720ff03f71cf3c7b"
+  },
   "images/marchand-games/2016020331-a72-publishing/game-thumb.webp": {
     "bytes": 6864,
     "sha256": "5d81ac00e185c5ad2b34210609098cf8fa507a67af2c426a43173a89d36bf47c"
@@ -46,6 +50,10 @@
   "images/marchand-games/2017020072-a70-publishing/game.webp": {
     "bytes": 46378,
     "sha256": "775c9d0e70006542472258114f3ad12629f68341ca95d0ce200a5ce239582f19"
+  },
+  "images/marchand-games/2017020511-a76-game-photo/game.jpg": {
+    "bytes": 1395683,
+    "sha256": "493fd479c634d207a9628fcb04d58a19935bae6195349206059cc5db5c92fcb2"
   },
   "images/marchand-games/2017020732-a61-publishing/game-thumb.webp": {
     "bytes": 13848,
