@@ -94,7 +94,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
         await page.waitForFunction(count => document.querySelector('[data-stat-scope-summary]').textContent.includes(`${count} matching event`), events.length);
         assert.equal(await page.locator('[data-stat-reset]').getAttribute('aria-disabled'), 'true');
         let heaterColdBaseline;
-        const heaterBoard = () => page.locator('#pm-player-grid .pm-player-card').evaluateAll(cards => cards.map(card => ({
+        const heaterBoard = (id='pm-player-grid') => page.locator('#'+id+' .pm-player-card').evaluateAll(cards => cards.map(card => ({
           name:card.querySelector('.pm-player-heading strong').textContent,
           rank:card.querySelector('.pm-player-subhead').textContent,
           arrow:card.querySelector('.pm-rank-badge').textContent.trim(),
@@ -107,6 +107,10 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
           // A narrower grid can overflow its own shell without overflowing the viewport.
           for (const mode of ['momentum','cold','consistent','volatile']) {
             await page.locator('.pm-btn[data-sort="'+mode+'"]').click();
+            const expectedLeaders = (await heaterBoard()).filter(card =>
+              siteData.players.find(player => player.name === card.name).rosterStatus !== 'alumni').slice(0, 5);
+            assert.deepEqual(await heaterBoard('pm-top-movers'), expectedLeaders,
+              mode+' shows the first five active players with original rank, score and arrow');
             for (const id of ['pm-top-movers','pm-player-grid']) {
               const layout = await page.locator('#'+id).evaluate(grid => {
                 const cards = [...grid.querySelectorAll('.pm-player-card')];
