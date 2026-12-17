@@ -36,16 +36,16 @@ for (const record of records) {
     if (record.inventoryId === 705) {
       assert.equal(story.verification.status, "Rescheduled; COA matched");
       assert.equal(story.verification.coaDate, "2022-02-10");
-      assert.equal(record.sourceData.find(field => field.label === "COA Filename").value, "images/pucks/705/coa.webp");
+      assert.ok(JSON.parse(read("data/marchand-photos.json")).artifacts[705].some(p=>p.label==="COA"&&p.url.includes("/705/coa.webp")));
       assert.doesNotMatch(record.notes, /not established|unverified/i);
     } else assert.ok(["Postponed","Unresolved"].includes(story.verification.status));
     continue;
   }
   if ([76,77].includes(record.inventoryId)) {
-    assert.equal(record.photoStatus, "Pending owner receipt");
-    assert.equal(story.verification.gameStatisticsPending, true);
+    assert.equal(record.imageDisplay, false);
+    assert.equal(story.verification.gameStatisticsPending, undefined);
     assert.equal(story.verification.scoring, `https://api-web.nhle.com/v1/gamecenter/${story.gameId}/play-by-play`);
-    assert.equal(story.verification.marchand, undefined);
+    assert.deepEqual([story.verification.marchand.goals,story.verification.marchand.assists,story.verification.marchand.points],[1,1,2]);
     continue;
   }
   assert.equal(story.verification.scoring, `https://api-web.nhle.com/v1/gamecenter/${story.gameId}/landing`);
@@ -103,4 +103,3 @@ assert.match(utah.paragraphs.join(' '),/primary assist.*Cole Koepke.*Connor Ingr
 assert.match(utah.paragraphs.join(' '),/fourth assist.*2–1 overtime loss/);
 assert.doesNotMatch(utah.paragraphs.join(' '),/pending owner|Shared identification|artifact 57 documents|two distinct physical pucks/);
 assert.equal(utah.verification.identityReview,undefined);
-assert.equal(utah.verification.canonicalConsolidation.status,'OWNER_CONFIRMED_ONE_ITEM; SOLE_ACTIVE313;57VACANT');

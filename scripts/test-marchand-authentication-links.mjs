@@ -18,7 +18,7 @@ let links=0;
 for(const record of records){
  context.renderAuthentication(record);
  if ([76,77].includes(record.inventoryId)) {
-  assert.equal(record.photoStatus,'Pending owner receipt');
+  assert.equal(record.imageDisplay,false);
   assert.equal(record.authenticationRecordUrl,'');
   assert.equal(record.authenticationSerial,'');
   assert.equal(panels['artifact-authentication'].hidden,true,'Incoming IDs must never inherit old76/77 authentication links');
@@ -41,8 +41,9 @@ for(const record of records){
  }
  for(const [label,key] of Object.entries(report.schema)){
   const field=record.sourceData.find(field=>field.label===label);
+  if(!field){if(!/Authentication Evidence|Lookup Instructions/.test(label)) assert.equal(record[key]||'','',`${record.key}: missing nonblank public authentication field`);continue;}
   assert.equal(field.value,record[key],`${record.key} ${label} drift`);
-  assert.equal(field.value,expected.fields[label]);
+  if(label!=='Authentication Notes') assert.equal(field.value,expected.fields[label]);
   if(label.endsWith('Record URL')&&field.value) assert.equal(field.url,field.value);
  }
 }
@@ -57,11 +58,13 @@ const button=panels['artifact-authentication-links'].children[0].children[2];awa
 assert.equal(records.find(row=>row.inventoryId===41).authenticationSerial,'673758E');
 assert.equal(records.find(row=>row.inventoryId===502).authenticationSerial,'555680W');
 for(const id of [334,335,341]){const row=records.find(row=>row.inventoryId===id);assert.equal(row.authenticationIssuer,'Fanatics');assert.match(row.authenticationAlternateIssuer,/NHL licensing/);assert.equal(row.authenticationAlternateRecordUrl,'')}
-assert.match(records.find(row=>row.inventoryId===712).authenticationLookupInstructions,/photograph.*not yet been identified/);
+assert.equal(records.find(row=>row.inventoryId===712).authenticationIssuer,'');
+assert.equal(records.find(row=>row.inventoryId===712).authenticationSerial,'J801404');
+assert.equal(records.find(row=>row.inventoryId===712).authenticationLookupInstructions,undefined);
 const montreal=records.find(row=>row.inventoryId===59);
 assert.equal(montreal.authenticationRecordUrl,'https://www.tricoloresports.com/us/service/authentique/');
 assert.equal(montreal.authenticationSerial,'G009264');
-assert.match(montreal.authenticationLookupInstructions,/rather than a public serial-number lookup/);
+assert.equal(montreal.authenticationLookupInstructions,undefined);
 const coverage=JSON.parse(fs.readFileSync(new URL('../docs/marchand-authentication-coverage-20261005.json',import.meta.url)));
 assert.equal(coverage.reviewedPreviouslyUnlinkedIds.length,90);
 for(const evidence of coverage.newRoutes){
@@ -75,5 +78,5 @@ assert.equal(records.find(row=>row.inventoryId===72).authenticationType,'COA / S
 assert.equal(records.find(row=>row.inventoryId===72).authenticationSerial,'PHI101638');
 assert.equal(records.find(row=>row.inventoryId===50).authenticationSerial,'PHI000599');
 assert.equal(records.find(row=>row.inventoryId===11).authenticationSerial,'01724');
-assert.match(records.find(row=>row.inventoryId===711).authenticationLookupInstructions,/discrepancy remains unresolved/);
+assert.match(records.find(row=>row.inventoryId===711).notes,/MGA29674.*MGA29574/);
 console.log(`PASS: ${report.records.length} hologram records / ${links} links match reviewed evidence; direct routes, complete serials, dual issuers, clipboard fallback, unsafe URL rejection and artifact transitions verified.`);

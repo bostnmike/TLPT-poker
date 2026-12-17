@@ -6,6 +6,7 @@ import json
 import re
 from datetime import date, datetime
 from pathlib import Path
+from marchand_public_projection import project_payload
 from urllib.parse import parse_qs, urlparse
 
 from openpyxl import load_workbook
@@ -311,8 +312,9 @@ def synchronize_record(record, workbook_values, workbook_formulas):
         record.pop("scorerCode", None)
         if record["category"] == "Assist":
             scorer = re.search(r"\bon ([A-Za-z]{1,3}\d{1,2}) goal\b", record["notes"], re.I)
-            if scorer:
-                record["scorerCode"] = scorer.group(1)
+            scorer_code = scorer.group(1) if scorer else next((code for code, player in json.loads((ROOT / "data/marchand-players.json").read_text())["players"].items() if player["name"].casefold() == str(values.get("Recorded Scorer", "")).casefold()), "")
+            if scorer_code:
+                record["scorerCode"] = scorer_code
                 record["playerCodes"] = player_codes(
                     record["scorerCode"], record["primaryAssist"], record["secondaryAssist"]
                 )
@@ -451,6 +453,8 @@ def main():
         sourceSheets=counts,
     )
 
+    source_sha256 = payload["meta"]["sourceSha256"]
+    project_payload(payload)
     data_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(
         json.dumps(
@@ -458,7 +462,7 @@ def main():
                 "data": str(data_path),
                 "records": record_count,
                 "videos": payload["meta"]["videos"],
-                "sourceSha256": payload["meta"]["sourceSha256"],
+                "sourceSha256": source_sha256,
             },
             indent=2,
         )

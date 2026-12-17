@@ -47,7 +47,7 @@ for (const [id, photos] of Object.entries(manifest)) {
       const stableFolder = photoData.stableAssetFolders?.[id] || `images/pucks/${id}/`;
       const record = records.find((record) => String(record.inventoryId) === id);
       if (photoData.stableAssetFolders?.[id]) {
-        assert.equal(record.sourceData.find((field) => field.label === 'Front Image Filename').value, `${stableFolder}front.webp`, 'Stable asset folder must match the canonical object');
+        assert.ok(photos.find(p=>p.label==='Front').url.includes(`${stableFolder}front.webp`), 'Stable asset folder must match the actual public Front view');
       }
       assert.ok(url.startsWith(stableFolder) && !url.includes('..'), `Wrong object folder: ${url}`);
       if (external) {

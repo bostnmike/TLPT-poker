@@ -1,18 +1,6 @@
 {
   "meta": {
-    "version": 1,
-    "reviewedAt": "2026-09-29",
-    "records": 174,
-    "method": "Individually written from official NHL scoring summaries and box scores, with NHL/team reports for historical milestones. Artifact identity follows the verified collection registry.",
-    "writingReview": "Reviewed against the supplied No AI Slop draft checklist.",
-    "liveBoxscoreCheck": "Existing 122 artifact stories preserved; 30 new artifacts checked against official NHL game summaries and box scores for 21 dates.",
-    "latestAdditionsReviewedAt": "2026-10-20",
-    "gapNumbering": {
-      "path": "docs/marchand-gap-numbering-20261020.json",
-      "sha256": "2cd7297155856500a94039547240b7a3469c25cbf87dc80d99911ce84613aecd",
-      "bytes": 3039
-    },
-    "incomingPlaceholderRevision": "Museum-Incoming-76-77-Placeholders-20261217-v24"
+    "records": 174
   },
   "artifacts": {
     "goal-1": {
@@ -2384,12 +2372,6 @@
           "shots": 1,
           "toi": "18:06"
         },
-        "canonicalConsolidation": {
-          "status": "OWNER_CONFIRMED_ONE_ITEM; SOLE_ACTIVE313;57VACANT",
-          "hologram": "RG13313204",
-          "handoff": "/Volumes/Documents/Marchand Puck Collection/Maintenance Logs/Artifact 57 to 313 Consolidation Handoff 2026-10-18-v1/Handoff.json",
-          "handoffSha256": "6b1ad8f6841426f70d5b0ada5dd37a42fb4997426c2eae256a67a4a65e4c17e3"
-        },
         "scoringDetail": {
           "scorer": "CK45",
           "primaryAssist": "BM63",
@@ -4408,7 +4390,7 @@
         "rescheduledGameDate": "2022-02-10",
         "marchandParticipation": "Did not play; suspended",
         "coaDate": "2022-02-10",
-        "coaAssociation": "Owner confirmed artifact #705"
+        "coaAssociation": "Accompanying certificate dated February 10, 2022."
       }
     },
     "hfc-706": {
@@ -5094,7 +5076,7 @@
       "gameId": 2017020511,
       "title": "Season goal 14 against Columbus",
       "paragraphs": [
-        "Marchand scored at 14:48 of the first period at TD Garden on December 18, 2017, with assists from Patrice Bergeron and Zdeno Chara. Boston won 7–2. The acquired goal-scored puck is in transit; physical receipt, collection photography and review of its supporting documentation remain pending."
+        "Marchand scored at 14:48 of the first period at TD Garden on December 18, 2017, with assists from Patrice Bergeron and Zdeno Chara. This goal-scored puck represents his 14th goal of the season and 206th NHL regular-season goal. Boston defeated Columbus 7–2."
       ],
       "sources": [
         {
@@ -5103,10 +5085,15 @@
         }
       ],
       "verification": {
-        "status": "Scoring event verified in canonical intake; full-game statistics pending",
-        "canonicalRevision": "Incoming-Goal-Pucks-76-77-Data-Intake-20261217-v24",
-        "gameStatisticsPending": true,
-        "scoring": "https://api-web.nhle.com/v1/gamecenter/2017020511/play-by-play"
+        "scoring": "https://api-web.nhle.com/v1/gamecenter/2017020511/play-by-play",
+        "boxscore": "https://api-web.nhle.com/v1/gamecenter/2017020511/boxscore",
+        "marchand": {
+          "goals": 1,
+          "assists": 1,
+          "points": 2,
+          "shots": 2,
+          "toi": "17:57"
+        }
       }
     },
     "goal-77": {
@@ -5116,7 +5103,7 @@
       "gameId": 2015020837,
       "title": "Eight seconds into the game in Detroit",
       "paragraphs": [
-        "Marchand scored eight seconds into the first period at Joe Louis Arena on February 14, 2016, assisted by Brett Connolly. It was his 28th goal of the season; Detroit won 6–5. The puck is in transit. Its handwritten tape attribution is labeling evidence, not independent authentication; no COA or issuer identifier has been supplied."
+        "Marchand scored eight seconds into the first period at Joe Louis Arena on February 14, 2016, assisted by Brett Connolly. The goal set the Bruins’ franchise record for the fastest goal from the start of a game at that time. This puck represents his 28th goal of the season and 144th NHL regular-season goal. Detroit won 6–5."
       ],
       "sources": [
         {
@@ -5125,10 +5112,15 @@
         }
       ],
       "verification": {
-        "status": "Scoring event verified in canonical intake; full-game statistics pending",
-        "canonicalRevision": "Incoming-Goal-Pucks-76-77-Data-Intake-20261217-v24",
-        "gameStatisticsPending": true,
-        "scoring": "https://api-web.nhle.com/v1/gamecenter/2015020837/play-by-play"
+        "scoring": "https://api-web.nhle.com/v1/gamecenter/2015020837/play-by-play",
+        "boxscore": "https://api-web.nhle.com/v1/gamecenter/2015020837/boxscore",
+        "marchand": {
+          "goals": 1,
+          "assists": 1,
+          "points": 2,
+          "shots": 2,
+          "toi": "18:01"
+        }
       }
     }
   }

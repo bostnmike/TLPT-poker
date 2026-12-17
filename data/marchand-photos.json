@@ -75,7 +75,6 @@
         "url": "https://media.tlpt.org/images/pucks/2/coa.webp?v=710074cd60eb",
         "rotation": 0,
         "caption": "Certificate of Authenticity",
-        "sourceFile": "IMG_9762.JPG",
         "authenticationScope": "specific puck"
       }
     ],
@@ -116,7 +115,6 @@
         "url": "https://media.tlpt.org/images/pucks/3/coa.webp?v=af2d93181856",
         "rotation": 0,
         "caption": "Certificate of Authenticity",
-        "sourceFile": "IMG_9761.JPG",
         "authenticationScope": "specific puck"
       }
     ],
@@ -179,17 +177,7 @@
         "label": "COA",
         "url": "images/pucks/5/coa.webp?v=523a73d1d878",
         "rotation": 0,
-        "provenance": {
-          "originalFilename": "IMG_9468.JPG",
-          "matchingFields": [
-            "Dallas Stars issuer",
-            "Exact serial 11789 on certificate and puck back"
-          ],
-          "discrepancies": "Undated certificate; canonical date retained.",
-          "associationBasis": "Owner-approved: at least two identifying data points; canonical game facts take precedence over certificate errors.",
-          "reviewedOn": "2026-09-28",
-          "processing": "Full-resolution WebP format conversion at quality 94; no crop, retouching or rewriting of the certificate."
-        }
+        "caption": "The certificate is undated; it does not independently establish the game date."
       }
     ],
     "6": [
@@ -384,7 +372,6 @@
         "url": "https://media.tlpt.org/images/pucks/11/coa-02.webp?v=bc47b574641e",
         "rotation": 0,
         "caption": "Certificate of Authenticity",
-        "sourceFile": "IMG_9760.JPG",
         "authenticationScope": "specific puck"
       }
     ],
@@ -825,20 +812,7 @@
         "label": "COA",
         "url": "images/pucks/24/coa.webp?v=dc8f24e083d6",
         "rotation": 0,
-        "provenance": {
-          "originalFilename": "IMG_9499.JPG",
-          "matchingFields": [
-            "Game date",
-            "Scorer Brad Marchand",
-            "Boston Bruins",
-            "Opponent New Jersey Devils",
-            "Goal-scored puck",
-            "Final score 8–1"
-          ],
-          "discrepancies": "COA lists career goal 348, season goal 29 and DeBrusk/Grzelcyk assists. Verified artifact record retains career goal 349, season goal 30 and Reilly/Bergeron assists.",
-          "associationBasis": "Owner-approved rule: more than two matching data points; printed discrepancies retained without changing verified game facts.",
-          "approvedOn": "2026-09-28"
-        }
+        "caption": "COA lists career goal 348, season goal 29 and DeBrusk/Grzelcyk assists. The catalogue identifies career goal 349, season goal 30 and Reilly/Bergeron assists."
       }
     ],
     "25": [
@@ -1151,17 +1125,7 @@
         "label": "COA",
         "url": "images/pucks/34/coa.webp?v=803ef4839d7a",
         "rotation": 0,
-        "provenance": {
-          "originalFilename": "IMG_9518.JPG",
-          "matchingFields": [
-            "Dallas Stars issuer",
-            "Exact serial 31849 on certificate and puck back"
-          ],
-          "discrepancies": "Undated certificate; canonical date retained.",
-          "associationBasis": "Owner-approved: at least two identifying data points; canonical game facts take precedence over certificate errors.",
-          "reviewedOn": "2026-09-28",
-          "processing": "Full-resolution WebP format conversion at quality 94; no crop, retouching or rewriting of the certificate."
-        }
+        "caption": "The certificate is undated; it does not independently establish the game date."
       }
     ],
     "35": [
@@ -1289,19 +1253,7 @@
         "label": "COA",
         "url": "images/pucks/38/coa.webp?v=514aed8e0fc9",
         "rotation": 0,
-        "provenance": {
-          "originalFilename": "IMG_9519.JPG",
-          "matchingFields": [
-            "Game date",
-            "Scorer Brad Marchand",
-            "Boston Bruins",
-            "Opponent St. Louis Blues",
-            "Goal-scored puck"
-          ],
-          "discrepancies": "COA lists period 3 at 7:43 and Pastrnak/Van Riemsdyk assists. Verified artifact record retains period 1 at 5:02 and Coyle assist.",
-          "associationBasis": "Owner-approved rule: more than two matching data points; printed discrepancies retained without changing verified game facts.",
-          "approvedOn": "2026-09-28"
-        }
+        "caption": "COA lists period 3 at 7:43 and Pastrnak/Van Riemsdyk assists. The catalogue identifies period 1 at 5:02 and Coyle assist."
       }
     ],
     "39": [
@@ -1354,7 +1306,6 @@
         "url": "https://media.tlpt.org/images/pucks/40/coa.webp?v=54ca612b7c51",
         "rotation": 0,
         "caption": "Certificate of Authenticity",
-        "sourceFile": "IMG_9758.JPG",
         "authenticationScope": "specific puck"
       }
     ],
@@ -1394,19 +1345,7 @@
         "label": "COA",
         "url": "images/pucks/41/coa.webp?v=ff8b7dc6f292",
         "rotation": 0,
-        "provenance": {
-          "originalFilename": "041-coa",
-          "previousFilename": "IMG_9501.JPG",
-          "driveFileId": "1KuSH2J0WejI9D1SjTs1T02cJebL8xaFY",
-          "matchingFields": [
-            "Owner-assigned artifact number in updated Drive filename",
-            "Pittsburgh Penguins certificate issuer"
-          ],
-          "discrepancies": "Undated certificate; owner supplied the artifact mapping. Verified game details retained.",
-          "associationBasis": "Owner-confirmed filename mapping and certificate issuer/type; canonical game facts retained.",
-          "reviewedOn": "2026-09-28",
-          "processing": "Full-resolution WebP format conversion at quality 94; no crop, retouching or rewriting of the certificate."
-        }
+        "caption": "The certificate is undated; it does not independently establish the game date."
       }
     ],
     "42": [
@@ -1473,18 +1412,7 @@
         "label": "COA",
         "url": "images/pucks/43/coa.webp?v=92ed47a5f812",
         "rotation": 0,
-        "provenance": {
-          "originalFilename": "IMG_9522.JPG",
-          "matchingFields": [
-            "Exact serial 89573 on certificate and puck edge 4",
-            "Scorer Marchand #63",
-            "Assisters #52 and #88"
-          ],
-          "discrepancies": "Certificate says November 29, 2024. Verified November 23, 2024 date retained.",
-          "associationBasis": "Owner-approved: at least two identifying data points; canonical game facts take precedence over certificate errors.",
-          "reviewedOn": "2026-09-28",
-          "processing": "Full-resolution WebP format conversion at quality 94; no crop, retouching or rewriting of the certificate."
-        }
+        "caption": "Certificate says November 29, 2024. Verified November 23, 2024 date retained."
       }
     ],
     "44": [
@@ -1631,7 +1559,6 @@
         "url": "https://media.tlpt.org/images/pucks/48/coa.webp?v=f9977f8a8508",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9792.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -1667,7 +1594,6 @@
         "url": "https://media.tlpt.org/images/pucks/50/coa.webp?v=2c3475b709c4",
         "rotation": 0,
         "caption": "Certificate of Authenticity",
-        "sourceFile": "IMG_9759.JPG",
         "authenticationScope": "specific puck"
       },
       {
@@ -1675,7 +1601,6 @@
         "url": "https://media.tlpt.org/images/pucks/50/coa-02.webp?v=8807414c4fa4",
         "rotation": 0,
         "caption": "Provenance label — supporting game and scoring details.",
-        "sourceFile": "IMG_9809.JPG",
         "authenticationScope": "supporting provenance"
       }
     ],
@@ -1715,19 +1640,7 @@
         "label": "COA",
         "url": "images/pucks/51/coa.webp?v=5a1a234f221f",
         "rotation": 0,
-        "provenance": {
-          "originalFilename": "051-coa",
-          "previousFilename": "IMG_9466.JPG",
-          "driveFileId": "1GoYoO6SmMBobEuPC7WBMF7zIF85yvmXc",
-          "matchingFields": [
-            "Owner-assigned artifact number in updated Drive filename",
-            "Ottawa Senators certificate issuer"
-          ],
-          "discrepancies": "Ottawa certificate serial 2494052; owner resolved previously uncertain mapping.",
-          "associationBasis": "Owner-confirmed filename mapping and certificate issuer/type; canonical game facts retained.",
-          "reviewedOn": "2026-09-28",
-          "processing": "Full-resolution WebP format conversion at quality 94; no crop, retouching or rewriting of the certificate."
-        }
+        "caption": "Ottawa certificate serial 2494052."
       }
     ],
     "52": [
@@ -1947,7 +1860,6 @@
         "url": "https://media.tlpt.org/images/pucks/58/coa.webp?v=125d656b8be2",
         "rotation": 0,
         "caption": "Fanatics goal-puck authentication label — Brad Marchand, Canada vs. Sweden, February 12, 2025.",
-        "sourceFile": "IMG_9793.JPG",
         "authenticationScope": "named scorer and game"
       }
     ],
@@ -2279,19 +2191,7 @@
         "label": "COA 2",
         "url": "images/pucks/71/coa-02.webp?v=ca611de9aca2",
         "rotation": 0,
-        "provenance": {
-          "originalFilename": "IMG_9477.JPG",
-          "matchingFields": [
-            "January 19, 2019 game date",
-            "Marchand scorer",
-            "Pastrnak and Bergeron assists",
-            "Rangers 3, Bruins 2 score"
-          ],
-          "discrepancies": "Erroneous Heinen career-goal sentence retained in this alternate certificate. Existing IMG_9476 remains the primary COA; canonical Marchand goal 245 unchanged.",
-          "associationBasis": "Owner-approved: at least two identifying data points; canonical game facts take precedence over certificate errors.",
-          "reviewedOn": "2026-09-28",
-          "processing": "Full-resolution WebP format conversion at quality 94; no crop, retouching or rewriting of the certificate."
-        }
+        "caption": "This alternate certificate includes an erroneous Heinen career-goal sentence. The primary certificate identifies Marchand career goal 245."
       }
     ],
     "72": [
@@ -2326,7 +2226,6 @@
         "url": "https://media.tlpt.org/images/pucks/72/coa.webp?v=e01bb1b6d9b7",
         "rotation": 0,
         "caption": "Provenance label — supporting game and scoring details.",
-        "sourceFile": "IMG_9810.JPG",
         "authenticationScope": "supporting provenance"
       }
     ],
@@ -2395,72 +2294,21 @@
         "url": "https://media.tlpt.org/images/pucks/74/coa-02.webp?v=8601ec47493c",
         "rotation": 0,
         "caption": "Your Sports Memorabilia Store autograph ticket — Perfection Line: Brad Marchand, Patrice Bergeron and David Pastrnak.",
-        "sourceFile": "IMG_9887.jpeg",
-        "authenticationScope": "autograph",
-        "autographDocument": {
-          "issuer": "Your Sports Memorabilia Store",
-          "printedPlayers": [
-            "Brad Marchand",
-            "Patrice Bergeron",
-            "David Pastrnak"
-          ],
-          "sourceCompositeSha256": "c1d237180f6a80e193cca6a64e8692087f41d307c9b26fdf56bc05f5f1cfe4ed",
-          "sourceCompositeRegion": [
-            0,
-            0,
-            2749,
-            989
-          ],
-          "sourceOriginalFilename": "IMG_9887.jpeg",
-          "scope": "Supporting autograph ticket; no unique serial-to-puck match asserted."
-        }
+        "authenticationScope": "autograph"
       },
       {
         "label": "COA 3",
         "url": "https://media.tlpt.org/images/pucks/74/coa-03.webp?v=6b468326caaf",
         "rotation": 0,
         "caption": "Your Sports Memorabilia Store autograph ticket — Brad Marchand and Patrice Bergeron.",
-        "sourceFile": "IMG_9887.jpeg",
-        "authenticationScope": "autograph",
-        "autographDocument": {
-          "issuer": "Your Sports Memorabilia Store",
-          "printedPlayers": [
-            "Brad Marchand",
-            "Patrice Bergeron"
-          ],
-          "sourceCompositeSha256": "c1d237180f6a80e193cca6a64e8692087f41d307c9b26fdf56bc05f5f1cfe4ed",
-          "sourceCompositeRegion": [
-            45,
-            1025,
-            2748,
-            2018
-          ],
-          "sourceOriginalFilename": "IMG_9887.jpeg",
-          "scope": "Supporting autograph ticket; no unique serial-to-puck match asserted."
-        }
+        "authenticationScope": "autograph"
       },
       {
         "label": "COA 4",
         "url": "https://media.tlpt.org/images/pucks/74/coa-04.webp?v=a3b18491cf0a",
         "rotation": 0,
         "caption": "Your Sports Memorabilia Store autograph ticket — David Pastrnak.",
-        "sourceFile": "IMG_9887.jpeg",
-        "authenticationScope": "autograph",
-        "autographDocument": {
-          "issuer": "Your Sports Memorabilia Store",
-          "printedPlayers": [
-            "David Pastrnak"
-          ],
-          "sourceCompositeSha256": "c1d237180f6a80e193cca6a64e8692087f41d307c9b26fdf56bc05f5f1cfe4ed",
-          "sourceCompositeRegion": [
-            40,
-            2054,
-            2752,
-            3081
-          ],
-          "sourceOriginalFilename": "IMG_9887.jpeg",
-          "scope": "Supporting autograph ticket; no unique serial-to-puck match asserted."
-        }
+        "authenticationScope": "autograph"
       }
     ],
     "75": [
@@ -2533,7 +2381,6 @@
         "url": "https://media.tlpt.org/images/pucks/302/coa.webp?v=83e8b7150da9",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9767.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -2574,7 +2421,6 @@
         "url": "https://media.tlpt.org/images/pucks/303/coa.webp?v=3c3d817a0abc",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9768.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -2605,9 +2451,8 @@
         "url": "https://media.tlpt.org/images/pucks/304/coa.webp?v=306a2c300607",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9769.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram.",
-        "assignmentBasis": "Owner-authorized one-label-per-puck assignment within the matching game/SKU group. The packaging label does not print a unique puck hologram, so this is not a serial-matched certificate assignment. The puck’s own hologram identifies its digital COA."
+        "assignmentBasis": "Associated same-game packaging; not a serial-matched certificate."
       }
     ],
     "305": [
@@ -2637,9 +2482,8 @@
         "url": "https://media.tlpt.org/images/pucks/305/coa-02.webp?v=798000bb1c59",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9770.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram.",
-        "assignmentBasis": "Owner-authorized one-label-per-puck assignment within the matching game/SKU group. The packaging label does not print a unique puck hologram, so this is not a serial-matched certificate assignment. The puck’s own hologram identifies its digital COA."
+        "assignmentBasis": "Associated same-game packaging; not a serial-matched certificate."
       }
     ],
     "306": [
@@ -2669,7 +2513,6 @@
         "url": "https://media.tlpt.org/images/pucks/306/coa.webp?v=1ed2bdffb261",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9771.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -2700,7 +2543,6 @@
         "url": "https://media.tlpt.org/images/pucks/307/coa.webp?v=702ee8804c4d",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9772.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -2731,7 +2573,6 @@
         "url": "https://media.tlpt.org/images/pucks/308/coa.webp?v=94e70c9cd7ac",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9773.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -2762,7 +2603,6 @@
         "url": "https://media.tlpt.org/images/pucks/309/coa.webp?v=81276380c448",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9776.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -2793,7 +2633,6 @@
         "url": "https://media.tlpt.org/images/pucks/310/coa.webp?v=e74c6fdbe039",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9777.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -2824,7 +2663,6 @@
         "url": "https://media.tlpt.org/images/pucks/311/coa.webp?v=7c56942817b9",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9778.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -2855,7 +2693,6 @@
         "url": "https://media.tlpt.org/images/pucks/312/coa.webp?v=0b086c881f1b",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9779.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -2886,7 +2723,6 @@
         "url": "https://media.tlpt.org/images/pucks/313/coa.webp?v=2fa41c462637",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9780.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -2917,9 +2753,8 @@
         "url": "https://media.tlpt.org/images/pucks/314/coa.webp?v=6b2b9fd5f176",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9781.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram.",
-        "assignmentBasis": "Owner-authorized one-label-per-puck assignment within the matching game/SKU group. The packaging label does not print a unique puck hologram, so this is not a serial-matched certificate assignment. The puck’s own hologram identifies its digital COA."
+        "assignmentBasis": "Associated same-game packaging; not a serial-matched certificate."
       }
     ],
     "315": [
@@ -2949,9 +2784,8 @@
         "url": "https://media.tlpt.org/images/pucks/315/coa-02.webp?v=d59e19eca8ab",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9782.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram.",
-        "assignmentBasis": "Owner-authorized one-label-per-puck assignment within the matching game/SKU group. The packaging label does not print a unique puck hologram, so this is not a serial-matched certificate assignment. The puck’s own hologram identifies its digital COA."
+        "assignmentBasis": "Associated same-game packaging; not a serial-matched certificate."
       }
     ],
     "316": [
@@ -2981,7 +2815,6 @@
         "url": "https://media.tlpt.org/images/pucks/316/coa.webp?v=dba736ad7f38",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9783.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -3012,7 +2845,6 @@
         "url": "https://media.tlpt.org/images/pucks/317/coa.webp?v=55dd0e03bbdf",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9784.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -3043,7 +2875,6 @@
         "url": "https://media.tlpt.org/images/pucks/318/coa.webp?v=059a8e6108fd",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9785.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -3073,10 +2904,9 @@
         "label": "COA",
         "url": "https://media.tlpt.org/images/pucks/319/coa.webp?v=6072d959fd75",
         "rotation": 0,
-        "caption": "Fanatics packaging label — game date and matchup. The owner assigned this same-date/SKU label; it does not print a unique puck hologram. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9786.JPG",
+        "caption": "Fanatics packaging label identifies the game date and matchup, but carries no unique puck hologram. The puck’s hologram identifies its digital COA.",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram.",
-        "assignmentBasis": "Owner assigned one same-date/SKU packaging label to each artifact; the printed label does not identify a unique puck hologram."
+        "assignmentBasis": "Associated same-game packaging; not a serial-matched certificate."
       }
     ],
     "320": [
@@ -3105,10 +2935,9 @@
         "label": "COA",
         "url": "https://media.tlpt.org/images/pucks/320/coa-02.webp?v=89713778cc52",
         "rotation": 0,
-        "caption": "Fanatics packaging label — game date and matchup. The owner assigned this same-date/SKU label; it does not print a unique puck hologram. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9787.JPG",
+        "caption": "Fanatics packaging label identifies the game date and matchup, but carries no unique puck hologram. The puck’s hologram identifies its digital COA.",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram.",
-        "assignmentBasis": "Owner assigned one same-date/SKU packaging label to each artifact; the printed label does not identify a unique puck hologram."
+        "assignmentBasis": "Associated same-game packaging; not a serial-matched certificate."
       }
     ],
     "321": [
@@ -3148,7 +2977,6 @@
         "url": "https://media.tlpt.org/images/pucks/321/coa.webp?v=631a98b5a689",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9791.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -3174,9 +3002,8 @@
         "url": "https://media.tlpt.org/images/pucks/322/coa-02.webp?v=309293a0d2dc",
         "rotation": 0,
         "caption": "Fanatics packaging label for Chicago vs. Boston, December 4, 2024. Shared product code GUHKPU1365; the unique digital COA hologram is visible on the puck’s back.",
-        "sourceFile": "IMG_9790.JPG",
-        "authenticationScope": "Game date and matchup only. Owner-assigned packaging photograph; no unique hologram is visible on this label. The puck’s back photograph identifies its digital COA.",
-        "assignmentBasis": "Owner-authorized one-to-one assignment; not a serial-matched certificate."
+        "authenticationScope": "Game date and matchup only; no unique hologram is printed on this label. The puck’s hologram identifies its digital COA.",
+        "assignmentBasis": "Associated same-game packaging; not a serial-matched certificate."
       }
     ],
     "323": [
@@ -3211,7 +3038,6 @@
         "url": "https://media.tlpt.org/images/pucks/323/coa.webp?v=c0b8d928424f",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9794.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -3246,20 +3072,7 @@
         "label": "COA",
         "url": "images/pucks/324/coa.webp?v=3890edbe279a",
         "rotation": 0,
-        "provenance": {
-          "originalFilename": "IMG_9525.JPG",
-          "matchingFields": [
-            "February 27, 2025 date",
-            "Palmieri identified on puck edge",
-            "NYI #21 scorer",
-            "Period 2 at 4:21",
-            "NYI #29 and #3 assists"
-          ],
-          "discrepancies": "Owner confirmed Palmieri goal puck. Artifact 324 reclassified within Milestones; no Marchand goal/assist added.",
-          "associationBasis": "Owner-approved: at least two identifying data points; canonical game facts take precedence over certificate errors.",
-          "reviewedOn": "2026-09-28",
-          "processing": "Full-resolution WebP format conversion at quality 94; no crop, retouching or rewriting of the certificate."
-        }
+        "caption": "This is a Kyle Palmieri goal puck; it does not represent a Marchand goal or assist."
       }
     ],
     "325": [
@@ -3289,9 +3102,8 @@
         "url": "https://media.tlpt.org/images/pucks/325/coa.webp?v=231ac7648112",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9795.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram.",
-        "assignmentBasis": "Owner-authorized one-label-per-puck assignment within the matching game/SKU group. The packaging label does not print a unique puck hologram, so this is not a serial-matched certificate assignment. The puck’s own hologram identifies its digital COA."
+        "assignmentBasis": "Associated same-game packaging; not a serial-matched certificate."
       }
     ],
     "326": [
@@ -3321,9 +3133,8 @@
         "url": "https://media.tlpt.org/images/pucks/326/coa-02.webp?v=e43f499d3131",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9796.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram.",
-        "assignmentBasis": "Owner-authorized one-label-per-puck assignment within the matching game/SKU group. The packaging label does not print a unique puck hologram, so this is not a serial-matched certificate assignment. The puck’s own hologram identifies its digital COA."
+        "assignmentBasis": "Associated same-game packaging; not a serial-matched certificate."
       }
     ],
     "327": [
@@ -3353,9 +3164,8 @@
         "url": "https://media.tlpt.org/images/pucks/327/coa-03.webp?v=ec8a674841bb",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9797.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram.",
-        "assignmentBasis": "Owner-authorized one-label-per-puck assignment within the matching game/SKU group. The packaging label does not print a unique puck hologram, so this is not a serial-matched certificate assignment. The puck’s own hologram identifies its digital COA."
+        "assignmentBasis": "Associated same-game packaging; not a serial-matched certificate."
       }
     ],
     "328": [
@@ -3395,9 +3205,8 @@
         "url": "https://media.tlpt.org/images/pucks/328/coa.webp?v=1d582fe7d599",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9798.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram.",
-        "assignmentBasis": "Owner-authorized one-label-per-puck assignment within the matching game/SKU group. The packaging label does not print a unique puck hologram, so this is not a serial-matched certificate assignment. The puck’s own hologram identifies its digital COA."
+        "assignmentBasis": "Associated same-game packaging; not a serial-matched certificate."
       }
     ],
     "329": [
@@ -3437,9 +3246,8 @@
         "url": "https://media.tlpt.org/images/pucks/329/coa-02.webp?v=12a9b017e0aa",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9799.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram.",
-        "assignmentBasis": "Owner-authorized one-label-per-puck assignment within the matching game/SKU group. The packaging label does not print a unique puck hologram, so this is not a serial-matched certificate assignment. The puck’s own hologram identifies its digital COA."
+        "assignmentBasis": "Associated same-game packaging; not a serial-matched certificate."
       }
     ],
     "330": [
@@ -3479,7 +3287,6 @@
         "url": "https://media.tlpt.org/images/pucks/330/coa.webp?v=0053b8c1dd82",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9800.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -3505,9 +3312,8 @@
         "url": "https://media.tlpt.org/images/pucks/331/coa.webp?v=b1d9c5841a5b",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9801.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram.",
-        "assignmentBasis": "Owner-authorized one-label-per-puck assignment within the matching game/SKU group. The packaging label does not print a unique puck hologram, so this is not a serial-matched certificate assignment. The puck’s own hologram identifies its digital COA."
+        "assignmentBasis": "Associated same-game packaging; not a serial-matched certificate."
       }
     ],
     "332": [
@@ -3532,7 +3338,6 @@
         "url": "https://media.tlpt.org/images/pucks/332/coa.webp?v=862eab03616d",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9803.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -3563,7 +3368,6 @@
         "url": "https://media.tlpt.org/images/pucks/334/coa.webp?v=1d22642735f3",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9806.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -3604,7 +3408,6 @@
         "url": "https://media.tlpt.org/images/pucks/335/coa.webp?v=619241ac991f",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9807.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -3664,9 +3467,8 @@
         "url": "https://media.tlpt.org/images/pucks/339/coa-02.webp?v=ac0ea9dad119",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9802.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram.",
-        "assignmentBasis": "Owner-authorized one-label-per-puck assignment within the matching game/SKU group. The packaging label does not print a unique puck hologram, so this is not a serial-matched certificate assignment. The puck’s own hologram identifies its digital COA."
+        "assignmentBasis": "Associated same-game packaging; not a serial-matched certificate."
       }
     ],
     "340": [
@@ -3695,7 +3497,6 @@
         "label": "COA",
         "url": "https://media.tlpt.org/images/pucks/340/coa.webp?v=076c6a7283ac",
         "rotation": 0,
-        "sourceFile": "IMG_9788.JPG",
         "caption": "Fanatics packaging label — Boston at Montreal, December 1, 2024. The puck’s hologram identifies its digital COA.",
         "authenticationScope": "Game date, opponents and game-used designation on packaging; digital COA identified by the puck’s hologram."
       }
@@ -3732,12 +3533,7 @@
         "url": "https://media.tlpt.org/images/pucks/341/coa.webp?v=963a1d4c6c72",
         "rotation": 0,
         "caption": "Fanatics game-used puck label — Minnesota Wild vs. Florida Panthers, January 24, 2026.",
-        "sourceFile": "IMG_9808.JPG",
-        "authenticationScope": "game-level",
-        "provenance": {
-          "associationBasis": "Owner correction: reassigned from artifact 68 COA 2 to game-used artifact 341. Date, teams and GU puck designation match.",
-          "reviewedOn": "2026-09-28"
-        }
+        "authenticationScope": "game-level"
       }
     ],
     "333": [
@@ -3766,7 +3562,6 @@
         "label": "COA",
         "url": "https://media.tlpt.org/images/pucks/342/coa.webp?v=4f58024bf16d",
         "rotation": 0,
-        "sourceFile": "IMG_9774.JPG",
         "caption": "Fanatics packaging label — Toronto at Boston, March 7, 2024. The puck’s hologram identifies its digital COA.",
         "authenticationScope": "Game date, opponents and game-used designation on packaging; digital COA identified by the puck’s hologram."
       }
@@ -3797,7 +3592,6 @@
         "label": "COA",
         "url": "https://media.tlpt.org/images/pucks/343/coa.webp?v=5daa97578813",
         "rotation": 0,
-        "sourceFile": "IMG_9775.JPG",
         "caption": "Fanatics packaging label — Toronto at Boston, March 7, 2024. The puck’s hologram identifies its digital COA.",
         "authenticationScope": "Game date, opponents and game-used designation on packaging; digital COA identified by the puck’s hologram."
       }
@@ -3834,7 +3628,6 @@
         "url": "https://media.tlpt.org/images/pucks/501/coa.webp?v=d2c2057b16d8",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9763.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -3874,19 +3667,7 @@
         "label": "COA",
         "url": "images/pucks/502/coa.webp?v=96ae1b4864e6",
         "rotation": 0,
-        "provenance": {
-          "originalFilename": "502-coa",
-          "previousFilename": "IMG_9508.JPG",
-          "driveFileId": "1cey6yuu1m0TkbMBGjx3pIH2j-oWzwK4m",
-          "matchingFields": [
-            "Owner-assigned artifact number in updated Drive filename",
-            "Pittsburgh Penguins certificate issuer"
-          ],
-          "discrepancies": "Undated certificate; owner supplied the artifact mapping. Verified game details retained.",
-          "associationBasis": "Owner-confirmed filename mapping and certificate issuer/type; canonical game facts retained.",
-          "reviewedOn": "2026-09-28",
-          "processing": "Full-resolution WebP format conversion at quality 94; no crop, retouching or rewriting of the certificate."
-        }
+        "caption": "The certificate is undated; it does not independently establish the game date."
       }
     ],
     "503": [
@@ -3961,7 +3742,6 @@
         "url": "https://media.tlpt.org/images/pucks/505/coa.webp?v=4c5f97947ddd",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9764.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -4020,7 +3800,6 @@
         "url": "https://media.tlpt.org/images/pucks/507/coa.webp?v=54b414777ee9",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9765.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -4083,7 +3862,6 @@
         "url": "https://media.tlpt.org/images/pucks/509/coa.webp?v=6ef928b47862",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9766.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -4170,20 +3948,7 @@
         "label": "COA",
         "url": "images/pucks/604/coa.webp?v=2530469acd10",
         "rotation": 0,
-        "provenance": {
-          "originalFilename": "604-coa",
-          "previousFilename": "IMG_9510.JPG",
-          "driveFileId": "1SuHfFxgra3a2VZaIPceMTRzLU5_8ZVfi",
-          "matchingFields": [
-            "Owner-assigned artifact number in updated Drive filename",
-            "Toronto Maple Leafs certificate issuer",
-            "Warm-up puck type"
-          ],
-          "discrepancies": "Undated certificate; owner supplied the artifact mapping. Verified game details retained.",
-          "associationBasis": "Owner-confirmed filename mapping and certificate issuer/type; canonical game facts retained.",
-          "reviewedOn": "2026-09-28",
-          "processing": "Full-resolution WebP format conversion at quality 94; no crop, retouching or rewriting of the certificate."
-        }
+        "caption": "The certificate is undated; it does not independently establish the game date."
       }
     ],
     "605": [
@@ -4311,22 +4076,7 @@
         "label": "COA",
         "url": "images/pucks/613/coa.webp?v=e9cadee5fede",
         "rotation": 0,
-        "provenance": {
-          "originalFilename": "613-coa.JPG",
-          "previousFilename": "IMG_9530.JPG",
-          "driveFileId": "1xTp1G9xdFZys1ndjpz9fX2nnimUb_6lf",
-          "matchingFields": [
-            "Owner-assigned artifact number in updated Drive filename",
-            "Carolina Hurricanes certificate issuer",
-            "Warm-up puck type",
-            "May 28, 2025 game date",
-            "Carolina vs Florida at Lenovo Center"
-          ],
-          "discrepancies": "Owner confirmed shared certificate applies to both artifacts 613 and 614.",
-          "associationBasis": "Owner-confirmed filename mapping and certificate issuer/type; canonical game facts retained.",
-          "reviewedOn": "2026-09-28",
-          "processing": "Full-resolution WebP format conversion at quality 94; no crop, retouching or rewriting of the certificate."
-        }
+        "caption": "The same-game certificate accompanies artifacts 613 and 614."
       }
     ],
     "614": [
@@ -4345,22 +4095,7 @@
         "label": "COA",
         "url": "images/pucks/614/coa.webp?v=e9cadee5fede",
         "rotation": 0,
-        "provenance": {
-          "originalFilename": "614-coa.JPG",
-          "previousFilename": null,
-          "driveFileId": "1Ha7lacuszt-5A6-OaZRvIrCwr97lKyem",
-          "matchingFields": [
-            "Owner-assigned artifact number in updated Drive filename",
-            "Carolina Hurricanes certificate issuer",
-            "Warm-up puck type",
-            "May 28, 2025 game date",
-            "Carolina vs Florida at Lenovo Center"
-          ],
-          "discrepancies": "Owner confirmed shared certificate applies to both artifacts 613 and 614.",
-          "associationBasis": "Owner-confirmed filename mapping and certificate issuer/type; canonical game facts retained.",
-          "reviewedOn": "2026-09-28",
-          "processing": "Full-resolution WebP format conversion at quality 94; no crop, retouching or rewriting of the certificate."
-        }
+        "caption": "The same-game certificate accompanies artifacts 613 and 614."
       }
     ],
     "615": [
@@ -4463,7 +4198,6 @@
         "url": "https://media.tlpt.org/images/pucks/621/coa.webp?v=386ae100aebc",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9804.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -4530,7 +4264,6 @@
         "url": "https://media.tlpt.org/images/pucks/624/coa.webp?v=d3adbb3c1f45",
         "rotation": 0,
         "caption": "Fanatics packaging label — game date and matchup. The puck’s hologram identifies its digital COA.",
-        "sourceFile": "IMG_9805.JPG",
         "authenticationScope": "Game date and matchup on packaging; digital COA identified by the puck’s hologram."
       }
     ],
@@ -4560,19 +4293,7 @@
         "label": "COA",
         "url": "images/pucks/625/coa.webp?v=b090e43a4e07",
         "rotation": 0,
-        "provenance": {
-          "originalFilename": "IMG_9532.JPG",
-          "matchingFields": [
-            "May 28, 2025 date",
-            "Carolina opponent",
-            "Florida team",
-            "Only non-warm-up puck in collection for this game"
-          ],
-          "discrepancies": "Owner confirmed Lundell goal puck with Marchand assist. COA time 8:01 is remaining in period 2, equivalent to official elapsed time 11:59. Career playoff point 152 and assist 92 verified against NHL season totals and the 2025 playoff game log.",
-          "associationBasis": "Owner-approved: at least two identifying data points; canonical game facts take precedence over certificate errors.",
-          "reviewedOn": "2026-09-28",
-          "processing": "Full-resolution WebP format conversion at quality 94; no crop, retouching or rewriting of the certificate."
-        }
+        "caption": "Lundell goal puck with Marchand assist. COA time 8:01 remaining in period 2 is equivalent to 11:59 elapsed. Marchand career playoff point 152 and assist 92."
       }
     ],
     "626": [
@@ -4604,7 +4325,6 @@
         "label": "COA",
         "url": "https://media.tlpt.org/images/pucks/700/coa.webp?v=433609dfd276",
         "rotation": 0,
-        "sourceFile": "IMG_9514.JPG",
         "caption": "Dated warm-up certificate — game date and puck type.",
         "authenticationScope": "event and puck type"
       }
@@ -4625,7 +4345,6 @@
         "label": "COA",
         "url": "https://media.tlpt.org/images/pucks/701/coa.webp?v=0c95f8bd1e49",
         "rotation": 0,
-        "sourceFile": "IMG_9515.JPG",
         "caption": "Dated warm-up certificate — game date and puck type.",
         "authenticationScope": "event and puck type"
       }
@@ -4646,7 +4365,6 @@
         "label": "COA",
         "url": "https://media.tlpt.org/images/pucks/702/coa.webp?v=a0081bfa7860",
         "rotation": 0,
-        "sourceFile": "IMG_9493.JPG",
         "caption": "Dated warm-up Certificate of Authenticity",
         "authenticationScope": "event and puck type"
       }
@@ -4694,8 +4412,7 @@
         "url": "https://media.tlpt.org/images/pucks/705/coa.webp?v=1dac406ab0df",
         "rotation": 0,
         "caption": "Certificate of Authenticity · February 10, 2022 · Rescheduled HFC Game",
-        "sourceFile": "IMG_9497.JPG",
-        "authenticationScope": "Warm-up use; owner-confirmed artifact association"
+        "authenticationScope": "Game date and matchup only; no unique hologram is printed on this label. The puck’s hologram identifies its digital COA."
       }
     ],
     "706": [
@@ -4727,7 +4444,6 @@
         "label": "COA",
         "url": "https://media.tlpt.org/images/pucks/707/coa.webp?v=352a31125f14",
         "rotation": 0,
-        "sourceFile": "IMG_9535.JPG",
         "caption": "Dated warm-up Certificate of Authenticity",
         "authenticationScope": "event and puck type"
       }
@@ -4761,7 +4477,6 @@
         "label": "COA",
         "url": "https://media.tlpt.org/images/pucks/710/coa.webp?v=cc546534dbc3",
         "rotation": 0,
-        "sourceFile": "IMG_9495.JPG",
         "caption": "Dated warm-up Certificate of Authenticity",
         "authenticationScope": "event and puck type"
       }
@@ -4782,7 +4497,6 @@
         "label": "COA",
         "url": "https://media.tlpt.org/images/pucks/711/coa.webp?v=029b450c175c",
         "rotation": 0,
-        "sourceFile": "IMG_9507.JPG",
         "caption": "Seattle warm-up certificate — serial MGA29674 conflicts with the puck’s apparent MGA29574 marking.",
         "authenticationScope": "team/type match; serial conflict"
       }
@@ -4874,9 +4588,8 @@
         "url": "https://media.tlpt.org/images/pucks/49/coa.webp?v=d7c65477735e",
         "rotation": 0,
         "caption": "Fanatics packaging label for Chicago vs. Boston, December 4, 2024. Shared product code GUHKPU1365; the unique digital COA hologram is visible on the puck’s back.",
-        "sourceFile": "IMG_9789.JPG",
-        "authenticationScope": "Game date and matchup only. Owner-assigned packaging photograph; no unique hologram is visible on this label. The puck’s back photograph identifies its digital COA.",
-        "assignmentBasis": "Owner-authorized one-to-one assignment; not a serial-matched certificate."
+        "authenticationScope": "Game date and matchup only; no unique hologram is printed on this label. The puck’s hologram identifies its digital COA.",
+        "assignmentBasis": "Associated same-game packaging; not a serial-matched certificate."
       }
     ],
     "31": [
@@ -4901,7 +4614,6 @@
         "url": "https://media.tlpt.org/images/pucks/31/coa.webp?v=bb9c59209b06",
         "rotation": 0,
         "caption": "MeiGray certificate of authenticity — matching puck hologram MGA37970.",
-        "sourceFile": "IMG_9927.JPG",
         "authenticationScope": "Serial-matched certificate and puck-back hologram."
       }
     ],
@@ -4937,7 +4649,6 @@
         "url": "https://media.tlpt.org/images/pucks/49-20220506/coa.webp?v=3f186c53243a",
         "rotation": 0,
         "caption": "MeiGray certificate of authenticity — matching puck hologram MGA37776.",
-        "sourceFile": "IMG_9921.JPG",
         "authenticationScope": "Serial-matched certificate and puck-back hologram."
       }
     ],
@@ -4968,7 +4679,6 @@
         "url": "https://media.tlpt.org/images/pucks/61-20180123/coa.webp?v=c52eb008389b",
         "rotation": 0,
         "caption": "MeiGray certificate of authenticity — matching puck hologram MGA11235.",
-        "sourceFile": "IMG_9931.JPG",
         "authenticationScope": "Serial-matched certificate and puck-back hologram."
       }
     ],
@@ -5137,20 +4847,6 @@
       }
     ]
   },
-  "orientationReview": {
-    "date": "2026-09-27",
-    "views": 107,
-    "method": "Individually measured and visually reviewed exported pixels. Rotation baked into full-resolution files; runtime rotation is zero. Original files preserved in private audit backup. Perspective and wear unchanged.",
-    "latestBatch": "2026-09-28: New artifact 713 front and back processed from full-resolution originals with approved Adobe tone/crop treatment, transparent background, individually checked leveling; front corrected +3 degrees. Lossless WebP masters."
-  },
-  "photoLibrary": {
-    "baseUrl": "https://media.tlpt.org/",
-    "inventory": "data/marchand-photo-library.json",
-    "batch": "2026-09-28-batch3",
-    "viewsAdded": 239,
-    "viewsReplaced": 1,
-    "method": "Non-generative Photoshop edits and reviewed pixel leveling; original photos and lossless masters retained. High-quality WebP compression independently checked for unchanged dimensions and alpha, with detailed images retained when quality or size checks fail. Front thumbnails remain lossless."
-  },
   "stableAssetFolders": {
     "301": "images/pucks/343/",
     "333": "images/pucks/342/",
@@ -5162,151 +4858,5 @@
     "300": "images/pucks/59/",
     "500": "images/pucks/510/",
     "709": "images/pucks/717/"
-  },
-  "ownerAuthorizedCOAAssignment": {
-    "path": "docs/marchand-coa-assignments-20261019.json",
-    "sha256": "29c1e5d07d71af5840a27ecd947ec770549039c856b632b1043a10e8fa01658f",
-    "revision": "Museum-COA-Assignments-20261019-v1",
-    "date": "2026-10-19",
-    "inventoryIds": [
-      304,
-      305,
-      314,
-      315,
-      325,
-      326,
-      327,
-      328,
-      329,
-      331,
-      339
-    ],
-    "canonicalDataAndBookStatus": "CANONICAL COA DATA AND BOOK CONTENT/INDEX SYNCHRONIZED; MATCHING240PAGE COVER PENDING",
-    "canonicalDataStatus": "COMPLETE; NATIVE EXCEL PASS",
-    "bookStatus": "CONTENT AND INDEX SYNCHRONIZED; PREMIUM LUSTRE PAGE COUNT FITS; ONLY MATCHING COVER PENDING",
-    "canonicalHandoff": {
-      "path": "/Volumes/Documents/Marchand Puck Collection/Maintenance Logs/COA Assignment Canonical Handoff 2026-10-19-v1/Handoff.json",
-      "sha256": "51521db7d115082a8bf2ce06b64b175203b04760557a3e21996ff72ec8c4caec",
-      "bytes": 28053
-    },
-    "canonicalMasters": {
-      "Marchand_Puck_Collection_FullIngest.xlsx": {
-        "path": "/Volumes/Documents/Marchand Puck Collection/Marchand_Puck_Collection_FullIngest.xlsx",
-        "sha256": "f867496b36eaf13baae8f49883d9b632926395d09b90e1f65ae59238e21869b9",
-        "bytes": 102120
-      },
-      "BM63-Goal-Puck-List.docx": {
-        "path": "/Volumes/Documents/Marchand Puck Collection/BM63-Goal-Puck-List.docx",
-        "sha256": "befc97676e769c887c5838dd721784b5f9fa0712897854968ccd3e0a967c1197",
-        "bytes": 31810
-      }
-    },
-    "nativeExcelVerificationReceipt": {
-      "path": "/Volumes/Documents/Marchand Puck Collection/Maintenance Logs/Artifact074 Three Ticket Canonical Handoff 2026-10-19-v14/Native-Excel-verification.json",
-      "sha256": "c11f1cbbb6b05a8b1c95e7794ea63a83a5666ea0a0a2e64cbcb165c6b60e282c",
-      "bytes": 3475
-    },
-    "canonicalMetadataReconciliation": {
-      "path": "docs/marchand-coa-canonical-metadata-20261019.json",
-      "sha256": "84b4ab0531fa095380bf248ca8490616e70764db4ed98cd17d9d1ae92aafa19a",
-      "revision": "Museum-COA-Canonical-Metadata-20261019-v1"
-    },
-    "bookMetadataReconciliation": {
-      "path": "docs/marchand-book-v14-metadata-20261019.json",
-      "sha256": "494cb3cee49ccdb6cfa234d5c3c6be3f075627491be3714c6fef9d4698709ed0",
-      "revision": "Three-Autograph-COAs-240page-Edition-20261019-v14"
-    },
-    "currentCanonicalMediaUpdate": {
-      "path": "/Volumes/Documents/Marchand Puck Collection/Maintenance Logs/Artifact074 Three Ticket Canonical Handoff 2026-10-19-v14/Handoff.json",
-      "sha256": "2cc997bfc79a2953e84e0100151db961fd190b18eadef107a6d8e1184011fb5f",
-      "bytes": 14086
-    },
-    "statusScope": "HISTORICAL_SOURCE_ERA_RECEIPT_ONLY",
-    "scope": "October19,2026 COA assignment proof and source-era master/status snapshot. Owner assignments remain in force. Current canonical/Book/cover status is currentCanonicalMaster and currentMediaAndBookPublication, bound to the later GapFree release."
-  },
-  "coaDocumentCrops": {
-    "path": "docs/marchand-coa074-three-tickets-20261019-v14.json",
-    "sha256": "335b3f8022a8973314d5a85505f1b79becee02bc5b6ee18f623f215751bb4753",
-    "revision": "Museum-COA074-Three-Tickets-20261019-v14"
-  },
-  "historicalV13COAAssignmentProvenance": {
-    "path": "docs/marchand-coa-assignments-20261019.json",
-    "sha256": "29c1e5d07d71af5840a27ecd947ec770549039c856b632b1043a10e8fa01658f",
-    "revision": "Museum-COA-Assignments-20261019-v1",
-    "date": "2026-10-19",
-    "inventoryIds": [
-      304,
-      305,
-      314,
-      315,
-      325,
-      326,
-      327,
-      328,
-      329,
-      331,
-      339
-    ],
-    "canonicalDataAndBookStatus": "CANONICAL COA DATA AND BOOK CONTENT/INDEX SYNCHRONIZED; MATCHING240PAGE COVER PENDING",
-    "canonicalDataStatus": "COMPLETE; NATIVE EXCEL PASS",
-    "bookStatus": "CONTENT AND INDEX SYNCHRONIZED; PREMIUM LUSTRE PAGE COUNT FITS; ONLY MATCHING COVER PENDING",
-    "canonicalHandoff": {
-      "path": "/Volumes/Documents/Marchand Puck Collection/Maintenance Logs/COA Assignment Canonical Handoff 2026-10-19-v1/Handoff.json",
-      "sha256": "51521db7d115082a8bf2ce06b64b175203b04760557a3e21996ff72ec8c4caec",
-      "bytes": 28053
-    },
-    "canonicalMasters": {
-      "Marchand_Puck_Collection_FullIngest.xlsx": {
-        "path": "/Volumes/Documents/Marchand Puck Collection/Marchand_Puck_Collection_FullIngest.xlsx",
-        "sha256": "947bca4ed97a78322c772eb6cc42469bcadc4f4b6fa1304fb142b13b1ede7697",
-        "bytes": 102025
-      },
-      "BM63-Goal-Puck-List.docx": {
-        "path": "/Volumes/Documents/Marchand Puck Collection/BM63-Goal-Puck-List.docx",
-        "sha256": "befc97676e769c887c5838dd721784b5f9fa0712897854968ccd3e0a967c1197",
-        "bytes": 31810
-      }
-    },
-    "nativeExcelVerificationReceipt": {
-      "path": "/Volumes/Documents/Marchand Puck Collection/Maintenance Logs/COA Assignment Canonical Handoff 2026-10-19-v1/Native-Excel-verification.json",
-      "sha256": "3d6ddebd4752fe14658b147064d2498ddecffa4eac5e5017cc3a189a142956dd",
-      "bytes": 5868
-    },
-    "canonicalMetadataReconciliation": {
-      "path": "docs/marchand-coa-canonical-metadata-20261019.json",
-      "sha256": "84b4ab0531fa095380bf248ca8490616e70764db4ed98cd17d9d1ae92aafa19a",
-      "revision": "Museum-COA-Canonical-Metadata-20261019-v1"
-    },
-    "bookMetadataReconciliation": {
-      "path": "docs/marchand-book-v13-metadata-20261019.json",
-      "sha256": "c31f642d76490fe94c2461b1e65cb39cc248050d5228ced573ffa351ea94164d",
-      "revision": "COA-Bottom-Crop-240page-Edition-20261019-v13"
-    }
-  },
-  "approvedThreePuckIntake": {
-    "date": "2026-10-20",
-    "ids": [
-      31,
-      49,
-      61
-    ],
-    "viewsAdded": 15,
-    "ownerApprovedProofSha256": "f60bd15622fbc21124e28d3d7e1606458f265535adedc2d46c1b8e7d564e18d4",
-    "noSeparateHologramViews": true
-  },
-  "currentMediaAndBookPublication": {
-    "path": "docs/marchand-book-v20-metadata-20261020.json",
-    "sha256": "4048360c44e343faff5827426af5c7b52026b326671b0e59d7923f13d254827e",
-    "revision": "Canonical-Hygiene-240page-Edition-20261020-v20"
-  },
-  "gapNumbering": {
-    "path": "docs/marchand-gap-numbering-20261020.json",
-    "sha256": "2cd7297155856500a94039547240b7a3469c25cbf87dc80d99911ce84613aecd",
-    "bytes": 3039
-  },
-  "historicalPublicationBeforeDatabaseHygiene": {
-    "path": "docs/marchand-book-v19-metadata-20261020.json",
-    "sha256": "54fe47b8a2f84b32c06d6f782b7fb9f678fb10af7b87bb5313ec965ceb5169f6",
-    "revision": "Gap-Free-Numbering-240page-Edition-20261020-v19"
   }
 }
