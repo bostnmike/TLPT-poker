@@ -442,9 +442,17 @@
       : normalize(record.imageUrl) ? [{ label: "Front", url: record.imageUrl }] : [];
     const mapping = state.gamePhotos.artifacts?.[record.key];
     const gamePhoto = mapping?.displaySelected !== false && mapping?.inventoryId === record.inventoryId ? state.gamePhotos.assets?.[mapping.assetId] : null;
-    return gamePhoto?.role === "game_reference" && normalize(gamePhoto.url)
+    const photos = gamePhoto?.role === "game_reference" && normalize(gamePhoto.url)
       ? [...physical, { ...gamePhoto, artifactDate: mapping.artifactDate, photoDate: mapping.photoDate }]
       : physical;
+    // Only the apex host redirects these two historical photo paths to R2.
+    // Keep the registered paths intact and resolve copies for www visitors.
+    if (globalThis.location?.hostname !== "www.tlpt.org") return photos;
+    const mediaUrl = path => path?.startsWith("images/pucks/") || path?.startsWith("images/marchand-games/")
+      ? "https://media.tlpt.org/" + path : path;
+    return photos.map(photo => ({
+      ...photo, url: mediaUrl(photo.url), thumbnailUrl: mediaUrl(photo.thumbnailUrl)
+    }));
   }
 
   function renderRows(records) {
