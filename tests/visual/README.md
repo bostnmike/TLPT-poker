@@ -348,3 +348,11 @@ entrance (four categories, metric buttons, qualifications and ROI podium),
 Dashboard help (new Performance rules and comparison instructions) and
 Norm inline (Performance portrait and caption). These 12 references reflect
 the approved redesign. No fixture, threshold or masking changes.
+
+The December 16 Dashboard qualification correction applies the two-event
+career minimum to every view. Reviewed Ubuntu run 49957398515 at d5e4f2f7.
+At 1440, 820, 390 and 320 only the Dashboard entrance and help changed.
+The field count, average, podium, qualification and guide text reflect
+the new minimum on the fixed historical fixture. All other 52 comparisons
+passed unchanged. Both Heater Meter boards have independent browser bounds
+checks for Hot, Cold, Consistent and Volatile.
