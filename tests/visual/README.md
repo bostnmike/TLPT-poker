@@ -340,3 +340,11 @@ spacing and identity row moved. The fixed October fixture predates historical
 tier scores and exercises the NR fallback. The separate browser and integrity
 checks use the generated data to verify actual historic scores and Overall
 at issuance or upgrade. Fixtures, masks and thresholds are unchanged.
+
+On December 16, 2026 the Dashboard moved to Performance Analytics. In Ubuntu
+run 49951699442 on e6008710 the 48 unrelated images matched. Reviewed the
+old, actual and difference images at 1440, 820, 390 and 320 for Dashboard
+entrance (four categories, metric buttons, qualifications and ROI podium),
+Dashboard help (new Performance rules and comparison instructions) and
+Norm inline (Performance portrait and caption). These 12 references reflect
+the approved redesign. No fixture, threshold or masking changes.
