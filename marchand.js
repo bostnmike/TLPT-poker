@@ -724,7 +724,7 @@
     const name = document.createElement("strong");
     name.textContent = player?.name || code;
     const detail = document.createElement("span");
-    detail.textContent = player ? `${code} · #${player.sourceNumber}${player.position ? ` · ${player.position}` : ""}` : "Recorded in source workbook";
+    detail.textContent = player ? `${code} · #${player.sourceNumber}${player.position ? ` · ${player.position}` : ""}` : "Recorded player";
     copy.append(roleLabel, name, detail);
     card.append(portrait, copy);
     return card;
@@ -1034,10 +1034,10 @@
   function renderGameStory(record) {
     const story = state.stories[record.key];
     renderGameStats(story?.gameId);
-    elements.storyTitle.textContent = story?.title || "Game story coming soon";
+    elements.storyTitle.textContent = story?.title || "Game details";
     elements.storyCopy.replaceChildren();
     elements.storySources.replaceChildren();
-    for (const copy of story?.paragraphs || ["The verified artifact details are listed below. A researched game narrative has not yet been added for this puck."]) {
+    for (const copy of story?.paragraphs || ["Explore this artifact’s game and collection details below."]) {
       const paragraph = document.createElement("p");
       paragraph.textContent = copy;
       elements.storyCopy.append(paragraph);
