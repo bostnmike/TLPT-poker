@@ -1,9 +1,9 @@
 const {chromium}=require('playwright');
 const {mockRsvpFeed} = require('./browser-rsvp-fixture.cjs');
 const assert=require('node:assert/strict');
-const dashboard=[['results',40.91],['bankroll',41.95],['rates',43.55],['player-dna',47.96],['coffee',19.15]];
+const dashboard=[['performance',17.95],['bounties',18.36],['player-dna',18.29],['coffee',18.52]];
 const guides={standings:['standings',50.83],'form-lab':['form-lab',53.24],'player-movement':['heater-meter',52.85],streaks:['streaks',51.80],knockouts:['knockouts',50.44],bounties:['bounty-hunters',60.53],players:['meet-the-crew',52.35],player:['player-profile',58.51]};
-const characters={results:'referee',bankroll:'hotline',rates:'classic','player-dna':'detective',coffee:'classic',standings:'classic','form-lab':'detective','player-movement':'weather',streaks:'clock',knockouts:'hockey',bounties:'explorer',players:'explorer',player:'host'};
+const characters={performance:'classic','player-dna':'detective',coffee:'classic',standings:'classic','form-lab':'detective','player-movement':'weather',streaks:'clock',knockouts:'hockey',bounties:'explorer',players:'explorer',player:'host'};
 
 async function assertSwitch(page,card,opener,on,width){
  const toggle=page.getByRole('switch',{name:'Norm Narrates',exact:true});
@@ -91,7 +91,7 @@ module.exports=async function run(kind,base){
     page.on('request',onRequest);page.on('pageerror',onError);
     await page.goto(base+'/'+name+'.html'+(name==='player'?'?name=Wild%20Bill':''));
     if(isDashboard){
-     await page.locator('#dashboard-metric-select-trigger').waitFor();
+     await page.locator('[data-metric-choice="roi"]').waitFor();
      // The shared shell creates the select before async data/bootstrap finishes.
      // Wait for real dashboard output before testing tabs and their narration.
      await page.locator('#dashboard-grid .dashboard-card').first().waitFor();
@@ -113,7 +113,7 @@ module.exports=async function run(kind,base){
     await toggle.press('Space');
     for(const [index,view] of views.entries()){
      await selectView(view);
-     const [file,duration]=isDashboard?['dashboard-'+view,dashboard.find(x=>x[0]===view)[1]]:guides[view];
+     const [file,duration]=isDashboard?['dashboard-'+view+'-analytics',dashboard.find(x=>x[0]===view)[1]]:guides[view];
      const src='media/norm-narrates/norm-'+file+'.mp3';
      await page.waitForFunction(src=>document.querySelector('.norm-page-guide audio').getAttribute('src')===src,src);
      await assertSwitch(page,card,opener,true,width);
@@ -123,8 +123,8 @@ module.exports=async function run(kind,base){
      assert.equal(await page.locator('dialog audio').count(),0,'Audio belongs on the actual page');
      const portrait=card.locator('.norm-headshot'),portraitImage=portrait.locator('img');
      await portraitImage.evaluate(e=>e.decode());
-     assert.equal(await portrait.getAttribute('data-norm-character'),characters[view],'Stable character matches the current guide');
-     const hockey=characters[view]==='hockey';
+     assert.equal(await portrait.getAttribute('data-norm-character'),(isDashboard && view==='bounties' ? 'hotline' : characters[view]),'Stable character matches the current guide');
+     const hockey=(isDashboard && view==='bounties' ? 'hotline' : characters[view])==='hockey';
      assert.equal(await portraitImage.getAttribute('src'),hockey?'images/site/norm-hockey-headshot.webp':'images/site/norm-many-faces.jpg');
      assert.deepEqual(await portraitImage.evaluate(e=>[e.naturalWidth,e.naturalHeight]),hockey?[512,512]:[1983,793]);
      assert.ok((await portraitImage.boundingBox()).width > (await portrait.boundingBox()).width, 'Rendered image covers the frame after repeated view changes');
@@ -166,7 +166,7 @@ module.exports=async function run(kind,base){
     }
     if(views.length>1){
      const nextView=views.find(view=>view!==views.at(-1));
-     const nextFile=isDashboard?'dashboard-'+nextView:guides[nextView][0];
+     const nextFile=isDashboard?'dashboard-'+nextView+'-analytics':guides[nextView][0];
      const nextSrc='media/norm-narrates/norm-'+nextFile+'.mp3';
      await toggle.click();
      await selectView(nextView);

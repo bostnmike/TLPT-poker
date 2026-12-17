@@ -110,32 +110,25 @@ function renderSiteLoadFailure() {
 }
 
 const DEFAULT_STANDINGS_SORT = "totalWinnings";
-const DEFAULT_DASHBOARD_SORT = "hits";
+const DEFAULT_DASHBOARD_SORT = "roi";
 let standingsStatSelection = DEFAULT_STANDINGS_SORT;
 let dashboardStatSelection = DEFAULT_DASHBOARD_SORT;
 const DASHBOARD_CATEGORY_DEFAULTS = Object.freeze({
-  results: "hits",
-  bankroll: "profit",
-  rates: "roi",
+  performance: "roi",
+  bounties: "bountiesWon",
   "player-dna": "trueSkillScore",
   coffee: "coffeeConsumed"
 });
 const DASHBOARD_METRICS_BY_CATEGORY = Object.freeze({
-  results: Object.freeze([
-    { key: "hits", icon: "💥", label: "Knockouts (Hits)" },
-    { key: "bountiesWon", icon: "🏷️", label: "Bounties won" },
-    { key: "timesPlaced", icon: "💵", label: "Cashes" },
-    { key: "bubbles", icon: "🫧", label: "Bubbles" }
-  ]),
-  bankroll: Object.freeze([
-    { key: "profit", icon: "💰", label: "Profit" },
-    { key: "bountyNet", icon: "🧾", label: "Bounty profit / loss" }
-  ]),
-  rates: Object.freeze([
+  performance: Object.freeze([
     { key: "roi", icon: "📈", label: "Return on investment (ROI)" },
-    { key: "hitRate", icon: "💥", label: "Knockouts per entry" },
     { key: "cashRate", icon: "💵", label: "Cash Rate" },
+    { key: "hitRate", icon: "💥", label: "Knockouts per entry" },
     { key: "bubbleRate", icon: "🫧", label: "Bubble Rate" }
+  ]),
+  bounties: Object.freeze([
+    { key: "bountiesWon", icon: "🏷️", label: "Bounties won" },
+    { key: "bountyNet", icon: "🧾", label: "Bounty profit / loss" }
   ]),
   "player-dna": Object.freeze([
     { key: "trueSkillScore", icon: "💪🏼", label: "Power" },
@@ -847,16 +840,24 @@ function dashboardIncludesZero(sortKey) {
   return getStatConfig(sortKey)?.type === "money" || sortKey === "roi";
 }
 
+// One initial buy-in per tournament. Rebuys affect entry-based calculations only.
+function dashboardNeedsTwoAppearances(sortKey, filtered) {
+  return DASHBOARD_METRICS_BY_CATEGORY["player-dna"].some(metric => metric.key === sortKey) ||
+    (!filtered && ["cashRate", "hitRate", "bubbleRate", "bountiesWon"].includes(sortKey));
+}
+
 function dashboardPlayersForMetric(players, sortKey, filtered = false, events = []) {
   const includeZero = dashboardIncludesZero(sortKey);
+  const twoAppearances = dashboardNeedsTwoAppearances(sortKey, filtered);
   const bountyParticipants = sortKey === "bountyNet"
     ? new Set(events.filter(event => event.bounty).flatMap(event =>
       event.players.filter(player => player.buyIns > 0).map(player => player.slug)))
     : null;
   return (players || []).filter(player => {
     const metricValue = player?.[sortKey];
-    const participated = includeZero || filtered
-      ? Number(player?.buyIns ?? 0) > 0
+    const appearances = Number(player?.buyIns ?? 0);
+    const participated = twoAppearances ? appearances >= 2
+      : includeZero || filtered ? appearances > 0
       : Number(player?.entries ?? 0) >= 2;
     return participated &&
       (!bountyParticipants || bountyParticipants.has(player.slug)) &&
@@ -2469,21 +2470,9 @@ function renderDashboardStudioStrip(sortKey, sortedPlayers) {
 }
 
 function ensureDashboardHeadline(sortKey) {
-  const topShell = document.querySelector(".dashboard-top-shell");
-  const studioStrip = document.getElementById("dashboard-studio-strip");
-  const metaShell = document.getElementById("dashboard-meta-shell");
   const headline = document.getElementById("dashboard-current-stat");
   const formulaBox = document.getElementById("dashboard-formula-display");
-
-  if (!topShell || !metaShell || !headline) return;
-
-  if (studioStrip && studioStrip.parentNode === topShell) {
-    if (metaShell.parentNode !== topShell || metaShell.previousElementSibling !== studioStrip) {
-      topShell.insertBefore(metaShell, studioStrip.nextSibling);
-    }
-  } else if (metaShell.parentNode !== topShell) {
-    topShell.appendChild(metaShell);
-  }
+  if (!headline) return;
 
   const meta = DASHBOARD_META[sortKey] || {
     label: formatStatLabel(sortKey),
@@ -3568,6 +3557,7 @@ function renderDashboard(sortKey = DEFAULT_DASHBOARD_SORT) {
     renderDashboardStudioStrip(sortKey, []);
 
     grid.innerHTML = '<p class="muted">No bounty results match these filters. Try With Bounties or Reset to All.</p>';
+    window.TLPTField?.render(grid, [], sortKey);
     setActiveSortButton("dashboard", sortKey);
     return;
   }
@@ -3578,6 +3568,7 @@ function renderDashboard(sortKey = DEFAULT_DASHBOARD_SORT) {
 
   if (!sorted.length) {
     grid.innerHTML = dashboardMetricEmptyMarkup(sortKey);
+    window.TLPTField?.render(grid, [], sortKey);
     setActiveSortButton("dashboard", sortKey);
     return;
   }
@@ -3586,6 +3577,7 @@ function renderDashboard(sortKey = DEFAULT_DASHBOARD_SORT) {
   grid.innerHTML = coffeeMetric
     ? sorted.map(renderCard).join("")
     : window.TLPTRoster.sections(sorted, renderCard, { ranked: true });
+  window.TLPTField?.render(grid, sorted, sortKey);
   initAnimatedCounters(grid);
   setActiveSortButton("dashboard", sortKey);
 }
@@ -7227,7 +7219,7 @@ function syncDashboardSelector(sortKey) {
 
   if (metricPanel) {
     metricPanel.dataset.dashboardMetricGroup = category;
-    metricPanel.setAttribute("aria-labelledby", activeTab?.id || "dashboard-category-results");
+    metricPanel.setAttribute("aria-labelledby", activeTab?.id || "dashboard-category-performance");
   }
 
   if (metricSelect) {

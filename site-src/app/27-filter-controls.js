@@ -47,7 +47,7 @@ function syncDashboardSelector(sortKey) {
 
   if (metricPanel) {
     metricPanel.dataset.dashboardMetricGroup = category;
-    metricPanel.setAttribute("aria-labelledby", activeTab?.id || "dashboard-category-results");
+    metricPanel.setAttribute("aria-labelledby", activeTab?.id || "dashboard-category-performance");
   }
 
   if (metricSelect) {

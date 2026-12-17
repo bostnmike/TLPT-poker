@@ -120,19 +120,50 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
           assert.equal(await profileCoffee.locator('.player-stat-metric').textContent(), expectedCups);
         }
         if (file.startsWith('dashboard')) {
+          const field = page.locator('#dashboard-grid');
+          assert.equal(await field.locator('.field-card:visible').count(), 8);
+          await field.locator('.field-more').click();
+          assert.equal(await field.locator('.field-card:visible').count(), await field.locator('.field-card').count());
+          await field.locator('.field-more').click();
+          await field.locator('.field-card').first().click();
+          assert.equal(await page.locator('#field-detail[open] a').getAttribute('href'),
+            await field.locator('.field-card').first().evaluate(node => node.href));
+          await page.keyboard.press('Escape');
+          for (const group of ['performance','bounties','player-dna']) {
+            await page.locator('[data-dashboard-category="'+group+'"]').click();
+            for (const button of await page.locator('[data-metric-choice]').all()) {
+              await button.click();
+              const key = await button.getAttribute('data-metric-choice');
+              assert.ok(!['profit','hits','timesPlaced','bubbles'].includes(key));
+              const all = await field.locator('.field-card').evaluateAll(cards => cards.map(card => {
+                const r = card.getBoundingClientRect();
+                const shell = card.closest('.dashboard-cards-shell').getBoundingClientRect();
+                return {name:new URL(card.href).searchParams.get('name'),
+                  inside:card.hidden || (r.left >= shell.left && r.right <= shell.right && card.scrollWidth <= card.clientWidth+1)};
+              }));
+              assert.ok(all.every(c => c.inside), key+' cards must fit their shell');
+              if (key !== 'roi' && key !== 'bountyNet') {
+                const eligible = siteData.players.filter(p => p.buyIns >= 2 && Number.isFinite(p[key]) && p[key] !== 0);
+                assert.deepEqual(all.map(c => c.name).sort(),eligible.map(p => p.name).sort(),key+' distinct appearances');
+              }
+              assert.match(await page.locator('#field-mean').innerText(),/Field average/);
+            }
+          }
+          await page.locator('[data-dashboard-category="performance"]').click();
+          await page.locator('[data-metric-choice="roi"]').click();
           for (const format of ['all','single','mtt']) for (const bounty of ['all','with','without']) {
             await choose('format', format);
             await choose('bounty', bounty);
             const selected = events.filter(e => (format === 'all' || e.format === format)
               && (bounty === 'all' || e.bounty === (bounty === 'with')));
-            for (const metric of ['profit','bountyNet','roi']) {
-              await page.locator(`[data-dashboard-category="${metric === 'roi' ? 'rates' : 'bankroll'}"]`).click();
-              await page.locator('#dashboard-metric-select-trigger').click();
-              await page.locator(`#dashboard-metric-select-menu [data-value="${metric}"]`).click();
+            assert.equal(await page.locator('[data-metric-choice="profit"]').count(), 0);
+            for (const metric of ['bountyNet','roi']) {
+              await page.locator(`[data-dashboard-category="${metric === 'roi' ? 'performance' : 'bounties'}"]`).click();
+              await page.locator(`[data-metric-choice="${metric}"]`).click();
               await assertFinancialParticipants(selected, metric);
             }
           }
-          await page.locator('[data-dashboard-category="results"]').click();
+          await page.locator('[data-dashboard-category="performance"]').click();
           await page.locator('[data-stat-reset]').click();
         }
         await choose('format', 'mtt');
@@ -174,7 +205,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
           'Coffee ranks active and alumni with positive counts across all events');
           await dnaTab.click();
           assert.equal(await page.locator('#dashboard-career-note').isVisible(), true);
-          await page.locator('[data-dashboard-category="results"]').click();
+          await page.locator('[data-dashboard-category="performance"]').click();
         }
         if (file.startsWith('standings')) assert.equal(await page.locator('#standings-table tbody .standings-row-link').count(), mttPlayers.size);
         if (file.startsWith('player.html')) {

@@ -52,7 +52,7 @@
   <link rel="stylesheet" href="roster-display.css?v=5029a36e2448d66a" />
   <link rel="stylesheet" href="stats-scope.css?v=a095eee0468e71ed" />
   <link rel="stylesheet" href="control-deck.css?v=c84d2121db02e910" />
-  <link rel="stylesheet" href="dashboard-controls.css?v=3a34f2a32ac96257" />
+  <link rel="stylesheet" href="dashboard-controls.css?v=2696f62d6d01134e" />
   <link rel="stylesheet" href="stats-help.css?v=60367c753ecf5452" />
   <link rel="stylesheet" href="mobile-density.css?v=ec1914edb33813da" />
 </head>
@@ -131,9 +131,9 @@
     <section class="dashboard-page-stack">
       <section class="section dashboard-top-shell mobile-compact-hero site-page-hero site-page-hero-orange site-page-hero-chip-10000" aria-labelledby="dashboard-page-title">
         <div class="site-page-hero-copy">
-          <span class="site-page-hero-kicker">Performance Dashboard</span>
+          <span class="site-page-hero-kicker">Performance Analytics</span>
           <h1 id="dashboard-page-title" class="site-page-title site-page-hero-title">The Dashboard</h1>
-          <p class="site-page-hero-description"><span class="hero-desktop-copy">Sort the board by any stat to reshuffle the field &amp; see who’s running the hottest.</span><span class="hero-mobile-copy">Pick a stat. See who’s running hot.</span></p>
+          <p class="site-page-hero-description"><span class="hero-desktop-copy">Compare players with the field, explore career ratings and see who’s keeping the coffee pot busy.</span><span class="hero-mobile-copy">Pick a metric and compare the field.</span></p>
         </div>
 
         <div class="site-page-hero-brand" aria-hidden="true">
@@ -147,22 +147,22 @@
           <div class="dashboard-buttons-shell">
             <div class="dashboard-button-groups" data-sort-scope="dashboard" role="group" aria-label="Dashboard metric">
               <div class="dashboard-category-tabs" role="tablist" aria-label="Dashboard metric category">
-                <button class="dashboard-category-tab active" id="dashboard-category-results" data-dashboard-category="results" type="button" role="tab" aria-selected="true" aria-controls="dashboard-metric-panel"><span aria-hidden="true">🏆</span><span>Results</span></button>
-                <button class="dashboard-category-tab" id="dashboard-category-bankroll" data-dashboard-category="bankroll" type="button" role="tab" aria-selected="false" aria-controls="dashboard-metric-panel" tabindex="-1"><span aria-hidden="true">💰</span><span>Bankroll</span></button>
-                <button class="dashboard-category-tab" id="dashboard-category-rates" data-dashboard-category="rates" type="button" role="tab" aria-selected="false" aria-controls="dashboard-metric-panel" tabindex="-1"><span aria-hidden="true">📈</span><span>Rates</span></button>
+                <button class="dashboard-category-tab active" id="dashboard-category-performance" data-dashboard-category="performance" type="button" role="tab" aria-selected="true" aria-controls="dashboard-metric-panel"><span aria-hidden="true">📈</span><span>Performance</span></button>
+                <button class="dashboard-category-tab" id="dashboard-category-bounties" data-dashboard-category="bounties" type="button" role="tab" aria-selected="false" aria-controls="dashboard-metric-panel" tabindex="-1"><span aria-hidden="true">💰</span><span>Bounties</span></button>
                 <button class="dashboard-category-tab" id="dashboard-category-player-dna" data-dashboard-category="player-dna" type="button" role="tab" aria-selected="false" aria-controls="dashboard-metric-panel" tabindex="-1"><span aria-hidden="true">🧬</span><span>Player DNA</span></button>
                 <button class="dashboard-category-tab" id="dashboard-category-coffee" data-dashboard-category="coffee" type="button" role="tab" aria-selected="false" aria-controls="dashboard-metric-panel" tabindex="-1"><span aria-hidden="true"><i class="coffee-icon" aria-hidden="true"><i class="coffee-icon-cup"></i></i></span><span>Caffeination</span></button>
               </div>
 
-              <div class="dashboard-metric-selector" id="dashboard-metric-panel" data-dashboard-metric-group="results" role="tabpanel" aria-labelledby="dashboard-category-results">
-                <label for="dashboard-metric-select">Show me</label>
+              <div class="dashboard-metric-selector" id="dashboard-metric-panel" data-dashboard-metric-group="performance" role="tabpanel" aria-labelledby="dashboard-category-performance">
+                <div id="metric-choices" role="group" aria-label="Choose a metric"></div>
+                <label for="dashboard-metric-select">Metric</label>
                 <div class="dashboard-metric-select-wrap">
-                  <span class="dashboard-metric-icon" id="dashboard-metric-icon" aria-hidden="true">💥</span>
-                  <select id="dashboard-metric-select" aria-label="Results metric" aria-controls="dashboard-current-stat dashboard-formula-display dashboard-grid">
-                    <option value="hits" selected>Knockouts (Hits)</option>
-                    <option value="bountiesWon">Bounties won</option>
-                    <option value="timesPlaced">Cashes</option>
-                    <option value="bubbles">Bubbles</option>
+                  <span class="dashboard-metric-icon" id="dashboard-metric-icon" aria-hidden="true">📈</span>
+                  <select id="dashboard-metric-select" aria-label="Performance metric" aria-controls="dashboard-current-stat dashboard-formula-display dashboard-grid">
+                    <option value="roi" selected>Return on investment (ROI)</option>
+                    <option value="cashRate">Cash Rate</option>
+                    <option value="hitRate">Knockouts per entry</option>
+                    <option value="bubbleRate">Bubble Rate</option>
                   </select>
                 </div>
               </div>
@@ -193,7 +193,12 @@
 
       <section class="section dashboard-cards-shell">
 
+        <div class="field-key">
+          <p id="qualifier"></p>
+          <p id="field-mean"></p>
+        </div>
         <div id="dashboard-grid"></div>
+        <dialog id="field-detail" aria-labelledby="field-player"></dialog>
       </section>
     </section>
   </main>
@@ -220,9 +225,9 @@
   <script src="site-shell.js?v=b3d8fa495a53dd44"></script>
   <script src="roster-display.js?v=f5998bc5fc1c8388"></script>
   <script src="stats-scope.js?v=fac5e28ccf29edd7"></script>
-  <script src="app.js?v=9789555197146483"></script>
-  <script src="dashboard-controls.js?v=666e72e736187593"></script>
+  <script src="app.js?v=d4cbc286c0601801"></script>
+  <script src="dashboard-controls.js?v=72c429f810cde8d2"></script>
   <script src="stats-help.js?v=1db8cb2dbc63c22c"></script>
-  <script src="dashboard-help.js?v=98fe7b3baae708e9"></script>
+  <script src="dashboard-help.js?v=0841d9010f00daf1"></script>
 </body>
 </html>
