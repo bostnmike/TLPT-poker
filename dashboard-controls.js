@@ -72,10 +72,10 @@ window.TLPTField = (() => {
     return node;
   };
   const qualification = key => {
-    const minimum = 'Two distinct career events. Rebuys don’t count. ';
+    const minimum = 'Three distinct career events. Rebuys don’t count. ';
     if (key === 'coffeeConsumed') return minimum + 'At least one confirmed cup, including decaf.';
     const scope = window.TLPTStats?.active() && dashboardCategoryForSort(key) !== 'player-dna'
-      ? 'One matching game is enough. ' : '';
+      ? 'Only matching games count here, even if there’s just one. ' : '';
     if (key === 'roi') return minimum + scope + 'Break-even results and losses count.';
     if (key === 'bountyNet') return minimum + 'One matching bounty game, including opt-outs, zeroes and losses.';
     return minimum + scope + 'A nonzero result is required.';

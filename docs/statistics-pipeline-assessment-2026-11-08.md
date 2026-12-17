@@ -100,3 +100,12 @@ bounty game and includes opt-outs, zeroes and losses. The other rankings
 require a nonzero result, including at least one confirmed cup for coffee.
 The podium, field average and expanded rankings use this same field.
 Profiles, Standings and the home coffee total retain their own rules.
+
+## Dashboard qualification update, December 17, 2026
+
+All 13 Dashboard rankings now require three distinct career tournaments across
+all formats. This supersedes the two-event threshold above. A rebuy or reload
+adds no appearance. One matching game is enough after qualification. For
+example, two single-table games and one MTT qualify a player, and the MTT
+filter then uses only that MTT. DNA and Caffeination remain career-wide.
+The metric-specific rules above and all other pages are unchanged.

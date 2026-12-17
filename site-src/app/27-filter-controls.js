@@ -94,11 +94,11 @@ function dashboardMetricEmptyMarkup(sortKey) {
   };
 
   if (sortKey === "bountyNet") {
-    return '<div class="dashboard-empty-state" role="status"><h3>No bounty results in this view</h3><p>Players need two distinct career events and a matching bounty game. Recorded $0 results remain visible for those players. Try With Bounties or Reset to All.</p></div>';
+    return '<div class="dashboard-empty-state" role="status"><h3>No bounty results in this view</h3><p>Players need three distinct career events and a matching bounty game. Recorded $0 results remain visible for those players. Try With Bounties or Reset to All.</p></div>';
   }
 
   if (dashboardIncludesZero(sortKey)) {
-    return '<div class="dashboard-empty-state" role="status"><h3>No recorded results in this view</h3><p>Players need two distinct career events and one matching game. Recorded $0 and 0% results remain visible.</p></div>';
+    return '<div class="dashboard-empty-state" role="status"><h3>No recorded results in this view</h3><p>Players need three distinct career events and one matching game. Recorded $0 and 0% results remain visible.</p></div>';
   }
 
   return `
