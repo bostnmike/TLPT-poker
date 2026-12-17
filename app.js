@@ -847,7 +847,7 @@ function dashboardPlayersForMetric(players, sortKey, filtered = false, events = 
   const includeZero = dashboardIncludesZero(sortKey);
   const ranked = Object.values(DASHBOARD_METRICS_BY_CATEGORY).some(group =>
     group.some(metric => metric.key === sortKey));
-  const qualified = new Set(career.filter(p => p.buyIns >= 2).map(p => p.slug));
+  const qualified = new Set(career.filter(p => p.buyIns >= 3).map(p => p.slug));
   const bountyParticipants = sortKey === "bountyNet"
     ? new Set(events.filter(event => event.bounty).flatMap(event =>
       event.players.filter(player => player.buyIns > 0).map(player => player.slug)))
@@ -7266,11 +7266,11 @@ function dashboardMetricEmptyMarkup(sortKey) {
   };
 
   if (sortKey === "bountyNet") {
-    return '<div class="dashboard-empty-state" role="status"><h3>No bounty results in this view</h3><p>Players need two distinct career events and a matching bounty game. Recorded $0 results remain visible for those players. Try With Bounties or Reset to All.</p></div>';
+    return '<div class="dashboard-empty-state" role="status"><h3>No bounty results in this view</h3><p>Players need three distinct career events and a matching bounty game. Recorded $0 results remain visible for those players. Try With Bounties or Reset to All.</p></div>';
   }
 
   if (dashboardIncludesZero(sortKey)) {
-    return '<div class="dashboard-empty-state" role="status"><h3>No recorded results in this view</h3><p>Players need two distinct career events and one matching game. Recorded $0 and 0% results remain visible.</p></div>';
+    return '<div class="dashboard-empty-state" role="status"><h3>No recorded results in this view</h3><p>Players need three distinct career events and one matching game. Recorded $0 and 0% results remain visible.</p></div>';
   }
 
   return `

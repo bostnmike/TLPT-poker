@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 const {mockRsvpFeed} = require('./browser-rsvp-fixture.cjs');
 const assert=require('node:assert/strict');
-const dashboard=[['performance',13.41],['bounties',14.31],['player-dna',18.29],['coffee',18.21]];
+const dashboard=[['performance',18.29],['bounties',17.79],['player-dna',18.44],['coffee',16.51]];
 function guideAudioPath(file, isDashboard) {
  const path='media/norm-narrates/norm-'+file+'.mp3';
  if (!isDashboard) return path;
@@ -161,6 +161,12 @@ module.exports=async function run(kind,base){
      const position=await audio.evaluate(e=>e.currentTime);
      await checkWrittenGuide(page,opener,dialog,width,height,index,async()=>{
       assert.equal(await audio.evaluate(e=>e.paused),true,'Opening the written guide pauses narration');
+      if(isDashboard){
+       const guide=await dialog.innerText();
+       assert.match(guide,/Three distinct career events. Rebuys don’t count/);
+       assert.doesNotMatch(guide,/two (distinct|separate) career (events|tournaments)/i);
+       if(view==='performance'||view==='bounties')assert.match(guide,/one matching/i);
+      }
      });
      assert.equal(await audio.evaluate(e=>e.paused),true,'Closing the written guide never auto-resumes');
      assert.ok(await audio.evaluate(e=>e.currentTime)>=position);

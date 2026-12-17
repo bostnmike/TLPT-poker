@@ -148,7 +148,7 @@ function dashboardPlayersForMetric(players, sortKey, filtered = false, events = 
   const includeZero = dashboardIncludesZero(sortKey);
   const ranked = Object.values(DASHBOARD_METRICS_BY_CATEGORY).some(group =>
     group.some(metric => metric.key === sortKey));
-  const qualified = new Set(career.filter(p => p.buyIns >= 2).map(p => p.slug));
+  const qualified = new Set(career.filter(p => p.buyIns >= 3).map(p => p.slug));
   const bountyParticipants = sortKey === "bountyNet"
     ? new Set(events.filter(event => event.bounty).flatMap(event =>
       event.players.filter(player => player.buyIns > 0).map(player => player.slug)))

@@ -8,7 +8,7 @@
     bounties: {
       title: 'Bounties', portrait: 'hotline',
       intro: 'Compare bounty wins and the money players kept after paying for bounties.',
-      tip: 'Wins count opponent bounties. Profit / loss includes your retained bounty too. After two distinct career events, one matching game is enough. A rebuy adds no appearance.',
+      tip: 'Wins count opponent bounties. Profit / loss includes your retained bounty too. Play three distinct career events in any format. One matching bounty game is enough. Rebuys add no appearances.',
       metrics: {
         bountiesWon: 'Opponent bounties collected. Keeping your own bounty and winner-only forfeitures do not count.',
         bountyNet: 'Collected and retained bounty returns minus bounty money posted. This includes recorded zeroes and opt-outs from the first matching bounty event.'
@@ -17,7 +17,7 @@
     performance: {
       title: 'Performance', portrait: 'classic',
       intro: 'Compare efficiency and frequency. Find raw totals and overall profit on Standings.',
-      tip: 'Play two distinct career events to qualify. A rebuy stays in the same event. Filters then need only one matching game. Zero ROI and losses count. The other three rates require a nonzero result.',
+      tip: 'Play three distinct career events in any format. Rebuys stay in the same event. With two single-table games and one MTT, the MTT filter uses just that one MTT. Zero ROI and losses count. The other three rates require a nonzero result.',
       metrics: {
         roi: 'Profit divided by total cost, including bounty purchases. This is a percentage, not total winnings.',
         hitRate: 'Knockouts divided by all entries: initial buy-ins plus rebuys and reloads. It is shown as a percentage; 100% means one knockout per entry, not a guaranteed elimination.',
@@ -28,7 +28,7 @@
     'player-dna': {
       title: 'Player DNA', portrait: 'detective',
       intro: 'Explore career-wide statistical ratings. These describe recorded results—not a scientific personality assessment.',
-      tip: 'Choose a career rating above the rankings. Event filters are hidden because they do not change these ratings. Your event selections are kept for when you return to another view.',
+      tip: 'Play three distinct career events in any format. Rebuys add no appearances. Choose a rating with a nonzero score. DNA always uses your whole career. Your filters are saved for when you switch back.',
       metrics: {
         trueSkillScore: 'The combined Power Index blends normalized performance measures and an appearance bonus using fixed benchmarks.',
         luckIndex: 'Actual profit compared with modeled expected profit. It is a statistical comparison, not evidence that the deck has a personal agenda.',
@@ -41,12 +41,12 @@
     coffee: {
       title: 'Caffeination', portrait: 'classic', description: 'How the coffee tally works.',
       intro: 'See how many confirmed cups each player has had.',
-      tip: 'Players need two distinct career events. All their dated tallies count, including decaf. Event filters do not apply.',
+      tip: 'Players need three distinct career events in any format. Rebuys add no appearances. All their dated tallies count, including decaf. Event filters do not apply.',
       metrics: { coffeeConsumed: 'Cups served from the league’s dated coffee tallies.' }
     }
   };
   const currentCategory = () => document.getElementById('dashboard-metric-panel')?.dataset.dashboardMetricGroup || 'performance';
-  const versions = {"performance": "be7d17e9495c4a80", "bounties": "c5b8b5b93beb7e98", "coffee": "ed3621b9b879a769", "player-dna": "f542457c617893d2"};
+  const versions = {"performance": "e3c2e845381eb97b", "bounties": "3aa7a68392644119", "player-dna": "0142dfc0db19d862", "coffee": "c0dd7683ed42a793"};
   const syncNarration = window.TLPTGuide.mount(opener, () => {
     const category = currentCategory();
     const view = views[category] || views.performance;
@@ -96,7 +96,7 @@
     }
     if (eventRanked) {
       add('h3', 'What the event filters do');
-      add('p', 'Event format selects single-table / Sit & Go, multi-table, or both. Bounties selects events with bounties, without bounties, or both—not whether an individual player opted in. ' + (selected.key === 'bountyNet' ? 'This bounty ranking requires a matching bounty-game appearance, including opt-outs. Without Bounties has no bounty results.' : 'The qualification rules above still apply.'));
+      add('p', 'Event format selects single-table / Sit & Go, multi-table, or both. Bounties selects events with bounties, without bounties, or both—not whether an individual player opted in. ' + (selected.key === 'bountyNet' ? 'This bounty ranking requires a matching bounty-game appearance, including opt-outs. Without Bounties has no bounty results.' : 'After three career tournaments, one matching game is enough. Only matching games contribute to the selected stat.'));
       add('p', 'Filters start at All. Reset clears only event filters, not your chosen stat. Career ratings, cards and awards never change. Small samples deserve caution, even when they make you look terrific.');
     }
     priorOverflow = document.body.style.overflow;

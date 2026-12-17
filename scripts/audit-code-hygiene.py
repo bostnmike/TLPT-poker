@@ -1402,8 +1402,8 @@ def audit_javascript(path: Path) -> list[str]:
                 "Unfiltered raw results must preserve the two-entry threshold",
             ),
             (
-                "career.filter(p => p.buyIns >= 2)",
-                "All Dashboard rankings require two distinct career tournaments",
+                "career.filter(p => p.buyIns >= 3)",
+                "All Dashboard rankings require three distinct career tournaments",
             ),
             (
                 "Number.isFinite(metricValue)",

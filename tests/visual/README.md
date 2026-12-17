@@ -356,3 +356,10 @@ The field count, average, podium, qualification and guide text reflect
 the new minimum on the fixed historical fixture. All other 52 comparisons
 passed unchanged. Both Heater Meter boards have independent browser bounds
 checks for Hot, Cold, Consistent and Volatile.
+
+December 17, 2026. Reviewed the eight Dashboard comparisons from Linux run
+50051007267 at 86843eff for the three-tournament minimum. At 1440, 820, 390
+and 320 px, the entrance now reflects the eligibility copy and the updated
+field, average and podium on the 56-event fixture. Help shows the three-game
+rule and single-match MTT example with the resulting text reflow. All other
+52 comparisons passed. Fixtures, masks and tolerances remain unchanged.

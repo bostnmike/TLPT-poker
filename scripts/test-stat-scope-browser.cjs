@@ -5,7 +5,7 @@ const {mockRsvpFeed} = require('./browser-rsvp-fixture.cjs');
 const events = require('../data/generated/stat-events.json').events;
 const siteData = require('../data/generated/site-data.json');
 const qualified = new Set(siteData.players.filter(p => new Set(events.filter(e =>
-  e.players.some(row => row.slug === p.slug && row.buyIns > 0)).map(e => e.eventId)).size >= 2).map(p => p.slug));
+  e.players.some(row => row.slug === p.slug && row.buyIns > 0)).map(e => e.eventId)).size >= 3).map(p => p.slug));
 const coffeePlayers = siteData.players
   .filter(p => qualified.has(p.slug))
   .filter(player => siteData.coffeeConsumption[player.slug] > 0)
@@ -172,7 +172,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
                   inside:card.hidden || (r.left >= shell.left && r.right <= shell.right && card.scrollWidth <= card.clientWidth+1)};
               }));
               assert.ok(all.every(c => c.inside), key+' cards must fit their shell');
-              assert.match(await page.locator('#qualifier').innerText(), /Two distinct career events/);
+              assert.match(await page.locator('#qualifier').innerText(), /Three distinct career events/);
               if (key !== 'bountyNet') {
                 const eligible = siteData.players.filter(p => qualified.has(p.slug) && Number.isFinite(p[key]) && (key === "roi" || p[key] !== 0));
                 assert.deepEqual(all.map(c => c.name).sort(),eligible.map(p => p.name).sort(),key+' distinct appearances');

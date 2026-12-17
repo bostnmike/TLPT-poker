@@ -185,7 +185,7 @@ async function assertPlayerScores(page, player) {
    const coffeeTab=page.getByRole('tab',{name:'Caffeination'});
    await coffeeTab.waitFor({state:'visible'});
    await page.waitForFunction(()=>document.getElementById('dashboard-category-coffee').getAttribute('aria-selected')==='true');
-   const rankedDrinkers=siteData.players.filter(p=>p.buyIns>=2 && siteData.coffeeConsumption[p.slug]>0);
+   const rankedDrinkers=siteData.players.filter(p=>p.buyIns>=3 && siteData.coffeeConsumption[p.slug]>0);
    assert.equal(await page.locator('#dashboard-grid .dashboard-card').count(),rankedDrinkers.length);
    const icon = await coffeeTab.locator('.coffee-icon').boundingBox();
    const label = await coffeeTab.locator('span').last().boundingBox();
