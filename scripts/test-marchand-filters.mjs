@@ -482,9 +482,16 @@ for (const id of [76,77]) {
   assert.equal(element("artifact-puck-placeholder").hidden, false);
   assert.equal(element("artifact-puck-image").hidden, true);
   assert.equal(photoManifest.artifacts[id], undefined);
-  assert.equal(element("artifact-puck-views").children.length, 0);
+  assert.equal(element("artifact-puck-views").children.length, 1);
   assert.equal(element("artifact-puck-caption").textContent, `Artifact No. ${id}`);
   assert.doesNotMatch(element("artifact-dialog-facts").textContent, /Incoming — not yet in hand/);
+  const game=gamePhotoFor(id);
+  element("artifact-puck-views").children[0].click();
+  assert.equal(element("artifact-puck-image").src,game.url);
+  assert.equal(element("artifact-puck-image").alt,game.altText);
+  assert.equal(element("artifact-puck-placeholder").hidden,true);
+  assert.equal(element("artifact-game-photo-credit").hidden,false);
+  assert.doesNotMatch(element("artifact-puck-caption").textContent,/pending|transit|approval/i);
   element("artifact-dialog-close").click();
   change("collection-search", String(id), "input");
 }

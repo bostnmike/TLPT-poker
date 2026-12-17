@@ -902,7 +902,7 @@
       elements.puckImage.classList.toggle("is-game-reference", isGameReference);
       elements.puckCaption.classList.toggle("is-game-reference", isGameReference);
       elements.puckImage.alt = isGameReference
-        ? `Artifact ${record.inventoryId} — game reference — ${photo.caption}`
+        ? (photo.altText || `Artifact ${record.inventoryId} — game reference — ${photo.caption}`)
         : `Artifact ${record.inventoryId} — ${puckTypeLabel(record.puckType)} — ${photo.label}`;
       const photoDate = isGameReference ? ` · ${displayDate(photo.photoDate)}` : "";
       const rescheduled = isGameReference && photo.photoDate !== photo.artifactDate

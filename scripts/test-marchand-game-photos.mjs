@@ -5,21 +5,21 @@ const read=name=>fs.readFileSync(new URL(`../${name}`,import.meta.url));
 const collection=JSON.parse(read('data/marchand-pucks.json'));
 const photos=JSON.parse(read('data/marchand-game-photos.json'));
 const indexData=JSON.parse(read('docs/marchand-game-photo-index-20261017.json'));
-const index=indexData.records;
+const additions=JSON.parse(read('docs/marchand-game-photos-76-77-20261217.json')).records;
+const index=[...indexData.records,...additions];
 assert.equal(collection.records.length,174);
-assert.equal(index.length,172);
-assert.equal(Object.keys(photos.artifacts).length,172);
-assert.equal(Object.keys(photos.assets).length,172);
-assert.equal(photos.meta.artifacts,172);
-assert.equal(photos.meta.assets,172);
-assert.equal(photos.meta.selectedGameImages,172);
+assert.equal(index.length,174);
+assert.equal(Object.keys(photos.artifacts).length,174);
+assert.equal(Object.keys(photos.assets).length,174);
+assert.equal(photos.meta.artifacts,174);
+assert.equal(photos.meta.assets,174);
+assert.equal(photos.meta.selectedGameImages,174);
 assert.equal(photos.meta.withheldGameImages,0);
 assert.equal(photos.meta.uniqueImagePerSelectedArtifact,true);
 assert.equal(photos.meta.physicalPhotographySeparate,true);
 let selectedCount=0,withheldCount=0;
 const nonBrad=[];
 for(const record of collection.records){
- if ([76,77].includes(record.inventoryId)) { assert.equal(record.imageDisplay,false); assert.equal(photos.artifacts[record.key],undefined); assert.equal(index.find(row=>row.collectionRecordKey===record.key),undefined); continue; }
  const mapping=photos.artifacts[record.key];
  const joined=index.find(row=>row.collectionRecordKey===record.key);
  assert.ok(mapping&&joined,`Missing decision/join for ${record.key}`);
@@ -53,10 +53,10 @@ for(const record of collection.records){
  if(mapping.photoDate!==record.date)assert.equal(record.inventoryId,705);
  for(const field of ['caption','credit','sourceUrl','nativeSha256','url','thumbnailUrl'])assert.equal(joined[field],photo[field]);
 }
-assert.equal(selectedCount,172);
+assert.equal(selectedCount,174);
 assert.equal(withheldCount,0);
 assert.ok(nonBrad.every(id=>[703,705].includes(id)));
-for(const field of ['nativeSha256','originalAssetSha256','sha256'])assert.equal(new Set(Object.values(photos.assets).map(p=>p[field])).size,172,`Selected images/originals must be distinct: ${field}`);
+for(const field of ['nativeSha256','originalAssetSha256','sha256'])assert.equal(new Set(Object.values(photos.assets).map(p=>p[field])).size,174,`Selected images/originals must be distinct: ${field}`);
 for(const [id,photo]of Object.entries(photos.assets)){
  assert.ok(photo.caption&&photo.originalCaption&&photo.credit);
  assert.match(photo.sourceUrl,/^https:\/\//);
@@ -116,7 +116,7 @@ assert.equal(photos.artifacts['warmup-713'].photoDate,'2025-12-30');
 assert.match(selected('warmup-713').caption,/Kevin/);
 assert.match(byId(713).notes,/reached November 13, 2025/);
 assert.deepEqual(JSON.parse(read('data/marchand-photos.json')).artifacts['30'].filter(p=>p.label.startsWith('Edge')).map(p=>p.url.split('?')[0].split('/').at(-1)),['edge-01.webp','edge-02.webp','edge-03.webp','edge-05.webp']);
-console.log('PASS:172 distinct singular gallery tails;all172 native assets retained;prior708 JPEG and source credits preserved;correct19/27 links;713 ceremony;Excel PASS;current57/59 and historical313 consolidation distinct.');
+console.log('PASS:174 distinct singular gallery tails;all172 prior native assets retained;prior708 JPEG and source credits preserved;correct19/27 links;713 ceremony;Excel PASS;current57/59 and historical313 consolidation distinct.');
 
 // Owner-approved v2 context must be visible, not only implicit in image type.
 for(const id of [2,36,56,303,305,506,601,702]){const r=byId(id),a=selected(r.key);assert.equal(a.label,a.displayLabel);assert.ok(a.displayLabel);assert.match(a.url,/targeted-v2-20261018-/);assert.equal(a.sha256,a.nativeSha256);if(a.imageKind==='photograph')assert.equal(a.videoSource,undefined);}
@@ -131,7 +131,7 @@ assert.match(selected('goal-36').displayLabel,/PREGAME/);
 assert.match(selected('goal-2').displayLabel,/POSTGAME/);
 assert.match(selected('repeat-601').displayLabel,/GAME ACTION/);
 assert.match(selected('hfc-702').displayLabel,/SHOOTOUT WIN/);
-assert.equal(photos.meta.photographs,93);assert.equal(photos.meta.videoStills,79);
+assert.equal(photos.meta.photographs,95);assert.equal(photos.meta.videoStills,79);
 
 assert.equal(photos.artifacts['goal-57'].assetId,'2018020838-a76-publishing');
 assert.equal(photos.assets['2024020086-a57-publishing'],undefined);
@@ -160,3 +160,5 @@ assert.equal(owner708.caption,'Marchand and Malkin at Consol Energy Center.');
 assert.equal(owner708.credit,'Gregory Shamus / NHLI via Getty Images');assert.equal(owner708.sourceUrl,'https://www.gettyimages.com/detail/187101132');
 assert.equal(byId(708).videoUrl,'https://www.youtube.com/watch?v=thyZzfvmliU');
 assert.equal(index.find(r=>r.inventoryId===300).bookPage,101);
+
+await import('./test-marchand-game-photos-76-77.mjs');
