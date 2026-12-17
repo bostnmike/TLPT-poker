@@ -113,6 +113,7 @@ function renderDashboard(sortKey = DEFAULT_DASHBOARD_SORT) {
     renderDashboardStudioStrip(sortKey, []);
 
     grid.innerHTML = '<p class="muted">No bounty results match these filters. Try With Bounties or Reset to All.</p>';
+    window.TLPTField?.render(grid, [], sortKey);
     setActiveSortButton("dashboard", sortKey);
     return;
   }
@@ -123,6 +124,7 @@ function renderDashboard(sortKey = DEFAULT_DASHBOARD_SORT) {
 
   if (!sorted.length) {
     grid.innerHTML = dashboardMetricEmptyMarkup(sortKey);
+    window.TLPTField?.render(grid, [], sortKey);
     setActiveSortButton("dashboard", sortKey);
     return;
   }
@@ -131,6 +133,7 @@ function renderDashboard(sortKey = DEFAULT_DASHBOARD_SORT) {
   grid.innerHTML = coffeeMetric
     ? sorted.map(renderCard).join("")
     : window.TLPTRoster.sections(sorted, renderCard, { ranked: true });
+  window.TLPTField?.render(grid, sorted, sortKey);
   initAnimatedCounters(grid);
   setActiveSortButton("dashboard", sortKey);
 }

@@ -1,30 +1,23 @@
 const DEFAULT_STANDINGS_SORT = "totalWinnings";
-const DEFAULT_DASHBOARD_SORT = "hits";
+const DEFAULT_DASHBOARD_SORT = "roi";
 let standingsStatSelection = DEFAULT_STANDINGS_SORT;
 let dashboardStatSelection = DEFAULT_DASHBOARD_SORT;
 const DASHBOARD_CATEGORY_DEFAULTS = Object.freeze({
-  results: "hits",
-  bankroll: "profit",
-  rates: "roi",
+  performance: "roi",
+  bounties: "bountiesWon",
   "player-dna": "trueSkillScore",
   coffee: "coffeeConsumed"
 });
 const DASHBOARD_METRICS_BY_CATEGORY = Object.freeze({
-  results: Object.freeze([
-    { key: "hits", icon: "💥", label: "Knockouts (Hits)" },
-    { key: "bountiesWon", icon: "🏷️", label: "Bounties won" },
-    { key: "timesPlaced", icon: "💵", label: "Cashes" },
-    { key: "bubbles", icon: "🫧", label: "Bubbles" }
-  ]),
-  bankroll: Object.freeze([
-    { key: "profit", icon: "💰", label: "Profit" },
-    { key: "bountyNet", icon: "🧾", label: "Bounty profit / loss" }
-  ]),
-  rates: Object.freeze([
+  performance: Object.freeze([
     { key: "roi", icon: "📈", label: "Return on investment (ROI)" },
-    { key: "hitRate", icon: "💥", label: "Knockouts per entry" },
     { key: "cashRate", icon: "💵", label: "Cash Rate" },
+    { key: "hitRate", icon: "💥", label: "Knockouts per entry" },
     { key: "bubbleRate", icon: "🫧", label: "Bubble Rate" }
+  ]),
+  bounties: Object.freeze([
+    { key: "bountiesWon", icon: "🏷️", label: "Bounties won" },
+    { key: "bountyNet", icon: "🧾", label: "Bounty profit / loss" }
   ]),
   "player-dna": Object.freeze([
     { key: "trueSkillScore", icon: "💪🏼", label: "Power" },

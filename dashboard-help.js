@@ -5,30 +5,19 @@
   const content = document.getElementById('dashboard-help-content');
   if (!dialog || !opener || !content) return;
   const views = {
-    results: {
-      title: 'Results', portrait: 'referee',
-      intro: 'See what happened at the tables: eliminations, bounty wins, cashes and bubbles.',
-      tip: 'Choose a stat under Show me, then narrow the events if you want. Select a player card to open their profile.',
+    bounties: {
+      title: 'Bounties', portrait: 'hotline',
+      intro: 'Compare bounty wins and the money players kept after paying for bounties.',
+      tip: 'Wins count opponent bounties. Profit / loss includes your retained bounty too. A single filtered game can qualify for wins. The full board needs two separate games and a win.',
       metrics: {
-        hits: 'Every recorded elimination counts, whether or not a bounty was attached. Busting a player who later rebuys still counts; a live-stack reload is not a knockout.',
-        bountiesWon: 'Qualifying opponent-entry bounties collected—not dollars. Keeping your own bounty and winner-only forfeitures do not add bounty wins.',
-        timesPlaced: 'Tournament appearances that finished in the money. Collecting a bounty alone is not a tournament cash.',
-        bubbles: 'Finishes exactly one position outside the money. More bubbles is not better. It is just more material for the group chat.'
+        bountiesWon: 'Opponent bounties collected. Keeping your own bounty and winner-only forfeitures do not count.',
+        bountyNet: 'Collected and retained bounty returns minus bounty money posted. This includes recorded zeroes and opt-outs from the first matching bounty event.'
       }
     },
-    bankroll: {
-      title: 'Bankroll', portrait: 'hotline',
-      intro: 'Compare money earned or lost, not just who collected the biggest payout.',
-      tip: 'Use Profit for the complete result, or Bounty profit / loss for the bounty component alone. Choose an event format or bounty type to narrow the comparison.',
-      metrics: {
-        profit: 'Total take-home minus tournament entry costs and bounty money posted. Take-home includes tournament prizes, collected and retained bounty returns, and confirmed settlement adjustments.',
-        bountyNet: 'Collected plus retained bounty returns, minus bounty money posted. This is already included in overall profit—do not add it a second time.'
-      }
-    },
-    rates: {
-      title: 'Rates', portrait: 'classic',
-      intro: 'Compare frequency and efficiency rather than raw totals. Always keep the sample size in mind.',
-      tip: 'Pick a rate under Show me. Filtering changes both the result and its denominator to the matching events; a short hot streak is not a lifetime guarantee.',
+    performance: {
+      title: 'Performance', portrait: 'classic',
+      intro: 'Compare efficiency and frequency. Find raw totals and overall profit on Standings.',
+      tip: 'ROI counts from the first game. The other three rates require two separate games and a non-zero rate. Filtering reduces that minimum to one matching game. A rebuy adds an entry, never an appearance.',
       metrics: {
         roi: 'Profit divided by total cost, including bounty purchases. This is a percentage, not total winnings.',
         hitRate: 'Knockouts divided by all entries: initial buy-ins plus rebuys and reloads. It is shown as a percentage; 100% means one knockout per entry, not a guaranteed elimination.',
@@ -39,7 +28,7 @@
     'player-dna': {
       title: 'Player DNA', portrait: 'detective',
       intro: 'Explore career-wide statistical ratings. These describe recorded results—not a scientific personality assessment.',
-      tip: 'Choose a career rating under Show me. Event filters are hidden because they do not change these ratings. Your event selections are kept for when you return to another view.',
+      tip: 'Choose a career rating above the rankings. Event filters are hidden because they do not change these ratings. Your event selections are kept for when you return to another view.',
       metrics: {
         trueSkillScore: 'The combined Power Index blends normalized performance measures and an appearance bonus using fixed benchmarks.',
         luckIndex: 'Actual profit compared with modeled expected profit. It is a statistical comparison, not evidence that the deck has a personal agenda.',
@@ -52,15 +41,15 @@
     coffee: {
       title: 'Caffeination', portrait: 'classic', description: 'How the coffee tally works.',
       intro: 'See how many confirmed cups each player has had.',
-      tip: 'Select a player card to open their career snapshot.',
+      tip: 'All dated tallies count, including decaf. Event filters do not apply.',
       metrics: { coffeeConsumed: 'Cups served from the league’s dated coffee tallies.' }
     }
   };
-  const currentCategory = () => document.getElementById('dashboard-metric-panel')?.dataset.dashboardMetricGroup || 'results';
+  const currentCategory = () => document.getElementById('dashboard-metric-panel')?.dataset.dashboardMetricGroup || 'performance';
   const syncNarration = window.TLPTGuide.mount(opener, () => {
     const category = currentCategory();
-    const view = views[category] || views.results;
-    return {title:view.title, portrait:view.portrait, description:view.description, audio:'media/norm-narrates/norm-dashboard-' + category + '.mp3'};
+    const view = views[category] || views.performance;
+    return {title:view.title, portrait:view.portrait, description:view.description, audio:'media/norm-narrates/norm-dashboard-' + category + '-analytics.mp3'};
   });
   const panel = document.getElementById('dashboard-metric-panel');
   if (panel) new MutationObserver(syncNarration).observe(panel, {attributes:true,attributeFilter:['data-dashboard-metric-group']});
@@ -73,9 +62,9 @@
   let priorOverflow = '';
   opener.addEventListener('click', () => {
     const select = document.getElementById('dashboard-metric-select');
-    const category = document.getElementById('dashboard-metric-panel')?.dataset.dashboardMetricGroup || 'results';
-    const view = views[category] || views.results;
-    const metrics = DASHBOARD_METRICS_BY_CATEGORY[category] || DASHBOARD_METRICS_BY_CATEGORY.results;
+    const category = document.getElementById('dashboard-metric-panel')?.dataset.dashboardMetricGroup || 'performance';
+    const view = views[category] || views.performance;
+    const metrics = DASHBOARD_METRICS_BY_CATEGORY[category] || DASHBOARD_METRICS_BY_CATEGORY.performance;
     const selected = metrics.find(metric => metric.key === select?.value) || metrics[0];
     document.getElementById('dashboard-help-title').textContent = view.title + ' · How to use this view';
     content.replaceChildren();
@@ -93,6 +82,7 @@
     add('summary', selected.label + ' · Calculation', calculation);
     add('p', STAT_FORMULAS[selected.key] || 'See the metric definition above.', calculation);
     add('h3', 'Reading the ranking');
+    add('p', 'The podium shows the top three. The dashed line marks the average of all qualifying players, with each player counted once. Bars start at zero. Expand the list for the full field or select a player to compare their numbers and open their profile.');
     const keepZero = dashboardIncludesZero(selected.key);
     add('p', category === 'coffee'
       ? 'Players are ranked by cups served, with alphabetical tie-breaks.'
@@ -105,15 +95,17 @@
       ? 'Bounty profit / loss includes players with a recorded appearance in a bounty-enabled event within this view, including first-time players and recorded $0 results. Players who have not played a matching bounty game are excluded.'
       : keepZero
       ? 'Financial rankings include everyone with a recorded tournament appearance in this view, including first-time players and players with a zero result. Never-played players and missing results are excluded.'
+      : dashboardNeedsTwoAppearances(selected.key, scoped)
+      ? 'Players must have played in at least two separate tournaments over their career and have a non-zero result for this metric. A rebuy in the same tournament does not add an appearance.'
       : scoped
       ? 'This filtered view includes players with a matching tournament appearance and a non-zero value for the selected metric.'
       : 'This view includes players with at least two career entries (initial buy-ins plus rebuys) and a non-zero value for the selected metric.');
     if (category !== 'coffee') {
-      add('p', 'Active players and alumni are grouped separately, but their league-wide ranks are retained. Select any player card for their profile.');
+      add('p', 'Below the podium, active players and alumni keep their original ranks within separate groups.');
     }
     if (eventRanked) {
       add('h3', 'What the event filters do');
-      add('p', 'Event format selects single-table / Sit & Go, multi-table, or both. Bounties selects events with bounties, without bounties, or both—not whether an individual player opted in. ' + (selected.key === 'bountyNet' ? 'This bounty ranking requires a matching bounty-game appearance, including opt-outs. Without Bounties has no bounty results.' : 'Everyone at a matching event is included.'));
+      add('p', 'Event format selects single-table / Sit & Go, multi-table, or both. Bounties selects events with bounties, without bounties, or both—not whether an individual player opted in. ' + (selected.key === 'bountyNet' ? 'This bounty ranking requires a matching bounty-game appearance, including opt-outs. Without Bounties has no bounty results.' : 'The qualification rules above still apply.'));
       add('p', 'Filters start at All. Reset clears only event filters, not your chosen stat. Career ratings, cards and awards never change. Small samples deserve caution, even when they make you look terrific.');
     }
     priorOverflow = document.body.style.overflow;

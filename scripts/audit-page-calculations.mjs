@@ -1017,13 +1017,22 @@ const compactEvents = readJson('data/generated/stat-events.json').events;
 const bountyParticipants = new Set(compactEvents.filter(e=>e.bounty).flatMap(e=>e.players.filter(p=>p.buyIns>0).map(p=>p.slug)));
 groupedApp.context.window.TLPTStats = {active:()=>false,isFactual:()=>true,players:p=>p,selectedEvents:()=>compactEvents};
 for (const name of ["syncDashboardSelector", "ensureDashboardHeadline", "renderDashboardStudioStrip", "initAnimatedCounters", "setActiveSortButton", "ensureStandingsHeadline", "renderStandingsRaceStrip", "wireMobileJumpNavCues"]) groupedApp.set(name, () => {});
-for (const metric of ["hits", "profit", "roi", "bountyNet"]) {
+const dnaMetrics = ["trueSkillScore", "luckIndex", "clutchIndex", "aggressionIndex", "survivorIndex", "tiltIndex"];
+const scopedRateAndWinMetrics = ["cashRate", "hitRate", "bubbleRate", "bountiesWon"];
+const twoAppearanceMetrics = [...dnaMetrics, ...scopedRateAndWinMetrics];
+const dashboardAppearances = new Map(data.players.map(p => [p.slug, new Set(compactEvents
+  .filter(e => e.players.some(row => row.slug === p.slug && row.buyIns > 0))
+  .map(e => e.eventId)).size]));
+for (const p of data.players) {
+  check(dashboardAppearances.get(p.slug) === p.buyIns, `${p.slug}: initial buy-ins must equal distinct tournament appearances`);
+}
+for (const metric of ["hits", "timesPlaced", "bubbles", "profit", "roi", "bountyNet", ...twoAppearanceMetrics]) {
   groupedApp.get("renderDashboard")(metric);
   // Independent membership oracle: never derive the expected set with the
   // production filter under test (that previously hid the zero-result defect).
   const financial = ["profit", "roi", "bountyNet"].includes(metric);
   const expected = data.players.filter(p => Number.isFinite(p[metric]) &&
-    (financial ? p.buyIns > 0 : p.entries >= 2 && p[metric] !== 0) &&
+    (financial ? p.buyIns > 0 : (twoAppearanceMetrics.includes(metric) ? dashboardAppearances.get(p.slug) : p.entries) >= 2 && p[metric] !== 0) &&
     (metric !== 'bountyNet' || bountyParticipants.has(p.slug)))
     .sort((a,b) => b[metric] - a[metric] || a.name.localeCompare(b.name));
   check((groupedGrid.innerHTML.match(/class="player-card player-card-rich dashboard-card /g) || []).length === expected.length,
@@ -1035,6 +1044,18 @@ for (const metric of ["hits", "profit", "roi", "bountyNet"]) {
   for (const player of expected) {
     const cardAt = groupedGrid.innerHTML.indexOf(`href="${groupedApp.get("playerUrl")(player)}"`);
     check(alumniStart < 0 || (player.rosterStatus === "alumni" ? cardAt > alumniStart : cardAt < alumniStart), `${metric}/${player.slug}: Dashboard membership subsection is wrong`);
+  }
+}
+// Identical entry totals must not turn one rebuy into a second tournament.
+for (const metric of [...twoAppearanceMetrics, "hits", "timesPlaced", "bubbles"]) {
+  const once = {slug:"one-rebuy", entries:2, buyIns:1, rebuys:1, [metric]:1};
+  const twice = {slug:"two-games", entries:2, buyIns:2, rebuys:0, [metric]:1};
+  for (const filtered of [false, true]) {
+    const admitted = groupedApp.get("dashboardPlayersForMetric")(
+      [once, twice, {...twice,slug:"zero",[metric]:0}], metric, filtered);
+    const requireTwo = dnaMetrics.includes(metric) || (!filtered && scopedRateAndWinMetrics.includes(metric));
+    check(admitted.map(p => p.slug).join(",") === (requireTwo ? "two-games" : "one-rebuy,two-games"),
+      `${metric}/filtered=${filtered}: preserve the appropriate appearance, entry and nonzero rules`);
   }
 }
 // Financial zero is a valid recorded result, including a player's first game.

@@ -1399,7 +1399,11 @@ def audit_javascript(path: Path) -> list[str]:
         for fragment, message in (
             (
                 "Number(player?.entries ?? 0) >= 2",
-                "Dashboard metric filtering must preserve the qualified-field threshold",
+                "Unfiltered raw results must preserve the two-entry threshold",
+            ),
+            (
+                "dashboardNeedsTwoAppearances(sortKey, filtered)",
+                "Dashboard must apply the distinct tournament rule only to its designated metrics",
             ),
             (
                 "Number.isFinite(metricValue)",
@@ -3712,7 +3716,7 @@ def main() -> int:
                 parser.errors.append("Dashboard must expose one contextual metric select")
             else:
                 select_attrs = metric_selects[0]["attrs"]
-                if select_attrs.get("aria-label") != "Results metric":
+                if select_attrs.get("aria-label") != "Performance metric":
                     parser.errors.append("Dashboard metric select must name its default category")
                 if select_attrs.get("aria-controls") != EXPECTED_CONTROLLED_RESULTS[page.name]:
                     parser.errors.append("Dashboard metric select controls differ from the page contract")
@@ -3731,26 +3735,26 @@ def main() -> int:
                 and record["attrs"].get("value")
             ]
             if [attrs.get("value") for attrs in metric_options] != [
-                "hits", "bountiesWon", "timesPlaced", "bubbles"
+                "roi", "cashRate", "hitRate", "bubbleRate"
             ]:
-                parser.errors.append("Dashboard initial Results metric menu differs from the contract")
-            elif [attrs.get("value") for attrs in metric_options if "selected" in attrs] != ["hits"]:
-                parser.errors.append("Dashboard metric select must default to Hits")
+                parser.errors.append("Dashboard initial Performance metric menu differs from the contract")
+            elif [attrs.get("value") for attrs in metric_options if "selected" in attrs] != ["roi"]:
+                parser.errors.append("Dashboard metric select must default to ROI")
 
             category_tabs = [
                 record["attrs"] for record in parser.button_records
                 if record["attrs"].get("data-dashboard-category")
             ]
             if [attrs.get("data-dashboard-category") for attrs in category_tabs] != [
-                "results", "bankroll", "rates", "player-dna", "coffee"
+                "performance", "bounties", "player-dna", "coffee"
             ]:
                 parser.errors.append("Dashboard categories must end with Caffeination after Player DNA")
             elif any(attrs.get("aria-controls") != "dashboard-metric-panel" for attrs in category_tabs):
                 parser.errors.append("Dashboard categories must control the contextual metric panel")
             elif [attrs.get("aria-selected") for attrs in category_tabs] != [
-                "true", "false", "false", "false", "false"
+                "true", "false", "false", "false"
             ]:
-                parser.errors.append("Dashboard categories must default to Results")
+                parser.errors.append("Dashboard categories must default to Performance")
 
             if any(
                 record["attrs"].get("data-dashboard-sort")

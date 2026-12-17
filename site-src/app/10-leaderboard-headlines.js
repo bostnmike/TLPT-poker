@@ -96,21 +96,9 @@ function renderDashboardStudioStrip(sortKey, sortedPlayers) {
 }
 
 function ensureDashboardHeadline(sortKey) {
-  const topShell = document.querySelector(".dashboard-top-shell");
-  const studioStrip = document.getElementById("dashboard-studio-strip");
-  const metaShell = document.getElementById("dashboard-meta-shell");
   const headline = document.getElementById("dashboard-current-stat");
   const formulaBox = document.getElementById("dashboard-formula-display");
-
-  if (!topShell || !metaShell || !headline) return;
-
-  if (studioStrip && studioStrip.parentNode === topShell) {
-    if (metaShell.parentNode !== topShell || metaShell.previousElementSibling !== studioStrip) {
-      topShell.insertBefore(metaShell, studioStrip.nextSibling);
-    }
-  } else if (metaShell.parentNode !== topShell) {
-    topShell.appendChild(metaShell);
-  }
+  if (!headline) return;
 
   const meta = DASHBOARD_META[sortKey] || {
     label: formatStatLabel(sortKey),
