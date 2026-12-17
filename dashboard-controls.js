@@ -72,13 +72,13 @@ window.TLPTField = (() => {
     return node;
   };
   const qualification = key => {
-    if (key === 'coffeeConsumed') return 'One confirmed cup, including decaf. All players rank together.';
-    if (key === 'roi') return 'One matching tournament. Break-even results and losses count.';
-    if (key === 'bountyNet') return 'One matching bounty event, including opt-outs, zeroes and losses.';
-    if (dashboardNeedsTwoAppearances(key, window.TLPTStats?.active())) {
-      return 'Two separate tournaments and a nonzero result. Rebuys count only as entries.';
-    }
-    return 'One matching tournament and a nonzero result.';
+    const minimum = 'Two distinct career events. Rebuys don’t count. ';
+    if (key === 'coffeeConsumed') return minimum + 'At least one confirmed cup, including decaf.';
+    const scope = window.TLPTStats?.active() && dashboardCategoryForSort(key) !== 'player-dna'
+      ? 'One matching game is enough. ' : '';
+    if (key === 'roi') return minimum + scope + 'Break-even results and losses count.';
+    if (key === 'bountyNet') return minimum + 'One matching bounty game, including opt-outs, zeroes and losses.';
+    return minimum + scope + 'A nonzero result is required.';
   };
   function switchMetric(key) {
     const select = document.getElementById('dashboard-metric-select');
@@ -216,5 +216,5 @@ window.TLPTField = (() => {
       }
     }
   }
-  return {render};
+  return {render, qualification};
 })();

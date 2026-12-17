@@ -1,7 +1,13 @@
 const {chromium}=require('playwright');
 const {mockRsvpFeed} = require('./browser-rsvp-fixture.cjs');
 const assert=require('node:assert/strict');
-const dashboard=[['performance',17.95],['bounties',18.36],['player-dna',18.29],['coffee',18.52]];
+const dashboard=[['performance',13.41],['bounties',14.31],['player-dna',18.29],['coffee',18.21]];
+function guideAudioPath(file, isDashboard) {
+ const path='media/norm-narrates/norm-'+file+'.mp3';
+ if (!isDashboard) return path;
+ const bytes=require('node:fs').readFileSync(require('node:path').join(__dirname,'..',path));
+ return path+'?v='+require('node:crypto').createHash('sha256').update(bytes).digest('hex').slice(0,16);
+}
 const guides={standings:['standings',50.83],'form-lab':['form-lab',53.24],'player-movement':['heater-meter',52.85],streaks:['streaks',51.80],knockouts:['knockouts',50.44],bounties:['bounty-hunters',60.53],players:['meet-the-crew',52.35],player:['player-profile',58.51]};
 const characters={performance:'classic','player-dna':'detective',coffee:'classic',standings:'classic','form-lab':'detective','player-movement':'weather',streaks:'clock',knockouts:'hockey',bounties:'explorer',players:'explorer',player:'host'};
 
@@ -114,7 +120,7 @@ module.exports=async function run(kind,base){
     for(const [index,view] of views.entries()){
      await selectView(view);
      const [file,duration]=isDashboard?['dashboard-'+view+'-analytics',dashboard.find(x=>x[0]===view)[1]]:guides[view];
-     const src='media/norm-narrates/norm-'+file+'.mp3';
+     const src=guideAudioPath(file,isDashboard);
      await page.waitForFunction(src=>document.querySelector('.norm-page-guide audio').getAttribute('src')===src,src);
      await assertSwitch(page,card,opener,true,width);
      assert.equal(await audio.evaluate(e=>e.paused),true,'Changing view stops the previous audio');
@@ -167,7 +173,7 @@ module.exports=async function run(kind,base){
     if(views.length>1){
      const nextView=views.find(view=>view!==views.at(-1));
      const nextFile=isDashboard?'dashboard-'+nextView+'-analytics':guides[nextView][0];
-     const nextSrc='media/norm-narrates/norm-'+nextFile+'.mp3';
+     const nextSrc=guideAudioPath(nextFile,isDashboard);
      await toggle.click();
      await selectView(nextView);
      await assertSwitch(page,card,opener,false,width);

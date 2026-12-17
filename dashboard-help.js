@@ -8,7 +8,7 @@
     bounties: {
       title: 'Bounties', portrait: 'hotline',
       intro: 'Compare bounty wins and the money players kept after paying for bounties.',
-      tip: 'Wins count opponent bounties. Profit / loss includes your retained bounty too. A single filtered game can qualify for wins. The full board needs two separate games and a win.',
+      tip: 'Wins count opponent bounties. Profit / loss includes your retained bounty too. After two distinct career events, one matching game is enough. A rebuy adds no appearance.',
       metrics: {
         bountiesWon: 'Opponent bounties collected. Keeping your own bounty and winner-only forfeitures do not count.',
         bountyNet: 'Collected and retained bounty returns minus bounty money posted. This includes recorded zeroes and opt-outs from the first matching bounty event.'
@@ -17,7 +17,7 @@
     performance: {
       title: 'Performance', portrait: 'classic',
       intro: 'Compare efficiency and frequency. Find raw totals and overall profit on Standings.',
-      tip: 'ROI counts from the first game. The other three rates require two separate games and a non-zero rate. Filtering reduces that minimum to one matching game. A rebuy adds an entry, never an appearance.',
+      tip: 'Play two distinct career events to qualify. A rebuy stays in the same event. Filters then need only one matching game. Zero ROI and losses count. The other three rates require a nonzero result.',
       metrics: {
         roi: 'Profit divided by total cost, including bounty purchases. This is a percentage, not total winnings.',
         hitRate: 'Knockouts divided by all entries: initial buy-ins plus rebuys and reloads. It is shown as a percentage; 100% means one knockout per entry, not a guaranteed elimination.',
@@ -41,15 +41,16 @@
     coffee: {
       title: 'Caffeination', portrait: 'classic', description: 'How the coffee tally works.',
       intro: 'See how many confirmed cups each player has had.',
-      tip: 'All dated tallies count, including decaf. Event filters do not apply.',
+      tip: 'Players need two distinct career events. All their dated tallies count, including decaf. Event filters do not apply.',
       metrics: { coffeeConsumed: 'Cups served from the league’s dated coffee tallies.' }
     }
   };
   const currentCategory = () => document.getElementById('dashboard-metric-panel')?.dataset.dashboardMetricGroup || 'performance';
+  const versions = {"performance": "be7d17e9495c4a80", "bounties": "c5b8b5b93beb7e98", "coffee": "ed3621b9b879a769", "player-dna": "f542457c617893d2"};
   const syncNarration = window.TLPTGuide.mount(opener, () => {
     const category = currentCategory();
     const view = views[category] || views.performance;
-    return {title:view.title, portrait:view.portrait, description:view.description, audio:'media/norm-narrates/norm-dashboard-' + category + '-analytics.mp3'};
+    return {title:view.title, portrait:view.portrait, description:view.description, audio:'media/norm-narrates/norm-dashboard-' + category + '-analytics.mp3?v=' + versions[category]};
   });
   const panel = document.getElementById('dashboard-metric-panel');
   if (panel) new MutationObserver(syncNarration).observe(panel, {attributes:true,attributeFilter:['data-dashboard-metric-group']});
@@ -88,18 +89,8 @@
       ? 'Players are ranked by cups served, with alphabetical tie-breaks.'
       : 'Players are ordered from highest value to lowest, with alphabetical tie-breaks. Higher is not always better—for example, bubbles. ' + (keepZero ? 'Recorded $0 and 0% results remain visible, between positive and negative results.' : 'Zero values are omitted; negative financial results remain visible.'));
     const eventRanked = category !== 'player-dna' && category !== 'coffee';
-    const scoped = eventRanked && window.TLPTStats?.active();
-    add('p', category === 'coffee'
-      ? 'Players enter this ranking when they have at least one recorded cup.'
-      : selected.key === 'bountyNet'
-      ? 'Bounty profit / loss includes players with a recorded appearance in a bounty-enabled event within this view, including first-time players and recorded $0 results. Players who have not played a matching bounty game are excluded.'
-      : keepZero
-      ? 'Financial rankings include everyone with a recorded tournament appearance in this view, including first-time players and players with a zero result. Never-played players and missing results are excluded.'
-      : dashboardNeedsTwoAppearances(selected.key, scoped)
-      ? 'Players must have played in at least two separate tournaments over their career and have a non-zero result for this metric. A rebuy in the same tournament does not add an appearance.'
-      : scoped
-      ? 'This filtered view includes players with a matching tournament appearance and a non-zero value for the selected metric.'
-      : 'This view includes players with at least two career entries (initial buy-ins plus rebuys) and a non-zero value for the selected metric.');
+    add('h3', 'Who qualifies?');
+    add('p', window.TLPTField.qualification(selected.key));
     if (category !== 'coffee') {
       add('p', 'Below the podium, active players and alumni keep their original ranks within separate groups.');
     }

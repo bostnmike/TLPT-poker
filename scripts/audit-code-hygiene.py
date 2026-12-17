@@ -1402,8 +1402,8 @@ def audit_javascript(path: Path) -> list[str]:
                 "Unfiltered raw results must preserve the two-entry threshold",
             ),
             (
-                "dashboardNeedsTwoAppearances(sortKey, filtered)",
-                "Dashboard must apply the distinct tournament rule only to its designated metrics",
+                "career.filter(p => p.buyIns >= 2)",
+                "All Dashboard rankings require two distinct career tournaments",
             ),
             (
                 "Number.isFinite(metricValue)",
@@ -1418,6 +1418,8 @@ def audit_javascript(path: Path) -> list[str]:
                 errors.append(message)
 
         dashboard_render_source = function_source("renderDashboard")
+        if "qualified.has(player.slug) && appearances > 0" not in dashboard_metric_filter_source:
+            errors.append("Dashboard must check both career and matching participation")
         if "dashboardPlayersForMetric(scopedPlayers, sortKey," not in dashboard_render_source or "scopedPlayers.filter(" in dashboard_render_source:
             errors.append("Dashboard must share financial participation rules across career and filtered views")
         if 'bountyParticipants.has(player.slug)' not in dashboard_metric_filter_source or 'window.TLPTStats?.selectedEvents()' not in dashboard_render_source:

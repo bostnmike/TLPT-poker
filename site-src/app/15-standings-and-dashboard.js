@@ -101,11 +101,12 @@ function renderDashboard(sortKey = DEFAULT_DASHBOARD_SORT) {
 
   const coffeeMetric = sortKey === "coffeeConsumed";
   const careerMetric = coffeeMetric || (window.TLPTStats && !window.TLPTStats.isFactual(sortKey));
-  const scopedPlayers = careerMetric ? window.siteData.players : (window.TLPTStats?.players(window.siteData.players) || window.siteData.players);
-  const eligiblePlayers = coffeeMetric
-    ? scopedPlayers.map(player => ({ ...player, coffeeConsumed: window.siteData.coffeeConsumption?.[player.slug] ?? 0 }))
-      .filter(player => player.coffeeConsumed > 0)
-    : dashboardPlayersForMetric(scopedPlayers, sortKey, !careerMetric && !!window.TLPTStats?.active(), window.TLPTStats?.selectedEvents() || []);
+  const career = window.siteData.players;
+  const scopedPlayers = coffeeMetric
+    ? career.map(player => ({ ...player, coffeeConsumed: window.siteData.coffeeConsumption?.[player.slug] ?? 0 }))
+    : careerMetric ? career : (window.TLPTStats?.players(career) || career);
+  const eligiblePlayers = dashboardPlayersForMetric(scopedPlayers, sortKey,
+    !careerMetric && !!window.TLPTStats?.active(), window.TLPTStats?.selectedEvents() || [], career);
   const careerNote = document.getElementById('dashboard-career-note');
   if (careerNote) careerNote.hidden = !careerMetric || coffeeMetric;
 

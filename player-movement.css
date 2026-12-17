@@ -102,14 +102,6 @@
   color: #777;
 }
 
-/* GRID */
-.pm-player-grid,
-.pm-movers-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 18px;
-}
-
 /* CARD */
 .pm-player-card {
   position: relative;
@@ -284,14 +276,6 @@
   font-size: 13px;
   color: rgba(255,255,255,.72);
   font-weight: 700;
-}
-
-.pm-page .pm-card-metrics {
-  display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  gap: 14px;
-  margin-top: 10px;
 }
 
 .pm-page .pm-metric-list {
@@ -713,12 +697,7 @@
     border: 1px solid rgba(255,255,255,.08);
   }
 
-  .pm-page .pm-movers-grid,
-  .pm-page .pm-player-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
-
 
 /* Large phones / narrow tablets */
 @media (max-width: 720px) {
@@ -763,65 +742,13 @@
     line-height: 1.1;
   }
 
-  .pm-page .pm-movers-grid,
-  .pm-page .pm-player-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
   .pm-page .pm-player-card {
     min-height: unset;
     padding: 16px 16px 48px;
   }
 
-  .pm-page .pm-player-header {
-    gap: 12px;
-  }
-
-  .pm-page .pm-avatar {
-    width: 54px;
-    height: 54px;
-  }
-
   .pm-page .pm-player-heading strong {
     font-size: 17px;
-  }
-
-  .pm-page .pm-sparkline {
-    width: 100%;
-    max-width: 180px;
-    height: 44px;
-  }
-
-  .pm-page .pm-card-metrics {
-    gap: 10px;
-  }
-
-  .pm-page .pm-metric-row {
-    font-size: 14px;
-    gap: 8px;
-  }
-
-  .pm-page .pm-metric-value {
-    font-size: 15px;
-  }
-
-  .pm-page .pm-rank-change-wrap {
-    min-width: 70px;
-  }
-
-  .pm-page .pm-rank-badge {
-    min-width: 64px;
-    padding: 10px 9px;
-    border-radius: 13px;
-  }
-
-  .pm-page .pm-rank-arrow {
-    font-size: 27px;
-  }
-
-  .pm-page .pm-rank-number {
-    font-size: 18px;
   }
 
   .pm-page .pm-finish-history {
@@ -846,7 +773,6 @@
     font-size: 14px;
   }
 }
-
 
 /* Small phones */
 @media (max-width: 480px) {
@@ -887,32 +813,8 @@
     padding: 15px 14px 50px;
   }
 
-  .pm-page .pm-avatar {
-    width: 48px;
-    height: 48px;
-  }
-
   .pm-page .pm-player-heading strong {
     font-size: 16px;
-  }
-
-  .pm-page .pm-card-metrics {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-
-  .pm-page .pm-rank-change-wrap {
-    justify-content: flex-start;
-    min-width: 0;
-  }
-
-  .pm-page .pm-rank-badge {
-    min-width: 76px;
-  }
-
-  .pm-page .pm-metric-row {
-    justify-content: space-between;
   }
 
   .pm-page .pm-card-badges {
@@ -935,3 +837,72 @@ main.wrap .pm-page {
 .pm-page .pm-header-shell {
   margin-top: 0 !important;
 }
+
+/* Let the available space in each board determine the column count. */
+.pm-page .pm-section-shell { container-type: inline-size; }
+.pm-page .pm-movers-grid,
+.pm-page .pm-player-grid {
+  --tile: 210px;
+  gap: 14px;
+}
+.pm-page .pm-player-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tile)), 1fr));
+}
+.pm-page .pm-movers-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.pm-page .pm-movers-grid > .pm-player-card {
+  flex: 1 1 var(--tile);
+  max-width: 380px;
+}
+.pm-page .pm-movers-grid > .roster-section-heading,
+.pm-page .pm-movers-grid > .muted,
+.pm-page .pm-player-grid > .muted {
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+}
+/* Balance five leaders as three plus two between desktop and tablet. */
+@container (min-width: 658px) and (max-width: 1105px) {
+  .pm-page .pm-movers-grid:not(:has(.roster-section-heading)) > .pm-player-card {
+    flex-basis: 30%;
+    max-width: none;
+  }
+}
+
+/* Put movement alongside the graph. Give every metric the full row. */
+.pm-page .pm-player-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 10px;
+  min-width: 0;
+  padding: 14px 13px 50px;
+  font-variant-numeric: tabular-nums;
+}
+.pm-page .pm-player-header,
+.pm-page .pm-metric-list,
+.pm-page .pm-stats { grid-column: 1 / -1; }
+.pm-page .pm-player-header { gap: 8px; min-height: 62px; }
+.pm-page .pm-avatar { flex: none; width: 46px; height: 46px; }
+.pm-page .pm-player-heading { min-width: 0; overflow-wrap: anywhere; }
+.pm-page .pm-sparkline { grid-area: 2 / 1; display: block; width: 100%; max-width: 150px; min-width: 0; height: 40px; }
+.pm-page .pm-card-metrics { display: contents; }
+.pm-page .pm-rank-change-wrap { grid-area: 2 / 2; min-width: 0; justify-content: end; }
+.pm-page .pm-rank-badge { min-width: 62px; padding: 8px; border-radius: 11px; }
+.pm-page .pm-rank-arrow { font-size: 24px; }
+.pm-page .pm-rank-number { font-size: 17px; }
+.pm-page .pm-metric-list { gap: 7px; min-width: 0; }
+.pm-page .pm-metric-row { gap: 6px; font-size: 14px; }
+.pm-page .pm-metric-value { text-align: right; font-size: 15px; }
+.pm-page .pm-stats { font-size: 14px; overflow-wrap: anywhere; }
+.pm-page .pm-finish-history {
+  margin-top: 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+.pm-page .pm-finish-history-label { display: block; margin: 0 0 3px; }

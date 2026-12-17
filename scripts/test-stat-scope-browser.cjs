@@ -4,7 +4,10 @@ const assert = require('node:assert/strict');
 const {mockRsvpFeed} = require('./browser-rsvp-fixture.cjs');
 const events = require('../data/generated/stat-events.json').events;
 const siteData = require('../data/generated/site-data.json');
+const qualified = new Set(siteData.players.filter(p => new Set(events.filter(e =>
+  e.players.some(row => row.slug === p.slug && row.buyIns > 0)).map(e => e.eventId)).size >= 2).map(p => p.slug));
 const coffeePlayers = siteData.players
+  .filter(p => qualified.has(p.slug))
   .filter(player => siteData.coffeeConsumption[player.slug] > 0)
   .sort((a, b) => siteData.coffeeConsumption[b.slug] - siteData.coffeeConsumption[a.slug] || a.name.localeCompare(b.name));
 const mttBounty = events.filter(e => e.format === 'mtt' && e.bounty);
@@ -41,7 +44,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
         const participants = new Map();
         for (const event of selected) for (const row of event.players) {
           if (metric === 'bountyNet' && !event.bounty) continue;
-          if (!(row.buyIns > 0)) continue;
+          if (!(row.buyIns > 0) || !qualified.has(row.slug)) continue;
           const total = participants.get(row.name) || {profit:0, cost:0, bountyNet:0};
           total.profit += Math.round(row.profit * 100);
           total.cost += Math.round(row.totalCost * 100);
@@ -54,7 +57,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
           value:el.querySelector('.dashboard-card-value').dataset.targetValue,
           neutral:el.querySelector('.dashboard-card-value').classList.contains('neutral')
         })));
-        assert.deepEqual(cards.map(c => c.name).sort(), [...participants.keys()].sort(), `${metric}: every participant, including zero and first appearances`);
+        assert.deepEqual(cards.map(c => c.name).sort(), [...participants.keys()].sort(), `${metric}: career-qualified participants, including zero and a single matching appearance`);
         if (metric === 'bountyNet') {
           if (!participants.has('BuffaloMike')) assert.equal(cards.some(c => c.name === 'BuffaloMike'), false, 'No bounty-game appearance: exclude BuffaloMike');
           if (selected.length === events.length && participants.get('BostnMike')?.bountyNet === 0) {
@@ -101,6 +104,29 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
         })));
         if (file.startsWith('player-movement')) {
           await page.locator('#pm-player-grid .pm-player-card').first().waitFor();
+          // A narrower grid can overflow its own shell without overflowing the viewport.
+          for (const mode of ['momentum','cold','consistent','volatile']) {
+            await page.locator('.pm-btn[data-sort="'+mode+'"]').click();
+            for (const id of ['pm-top-movers','pm-player-grid']) {
+              const layout = await page.locator('#'+id).evaluate(grid => {
+                const cards = [...grid.querySelectorAll('.pm-player-card')];
+                const bounds = grid.getBoundingClientRect();
+                const inside = (box, parent) => box.left >= parent.left-1 && box.right <= parent.right+1
+                  && box.top >= parent.top-1 && box.bottom <= parent.bottom+1;
+                return {count: cards.length, fits: cards.every(card => {
+                  const rect = card.getBoundingClientRect();
+                  const chart = card.querySelector('canvas').getBoundingClientRect();
+                  const badge = card.querySelector('.pm-rank-badge').getBoundingClientRect();
+                  const items = card.querySelectorAll('strong,canvas,.pm-rank-badge,.pm-metric-value,.pm-card-badges,.pm-stats');
+                  return inside(rect,bounds) && chart.right <= badge.left
+                    && Math.abs(chart.top + chart.height/2 - badge.top - badge.height/2) < 2
+                    && [...items].every(item => inside(item.getBoundingClientRect(),rect));
+                })};
+              });
+              assert.ok(layout.count > 0 && layout.fits, mode+' '+id+' must contain all cards and metrics at '+width);
+            }
+          }
+          await page.locator('.pm-btn[data-sort="momentum"]').click();
           const hot = await heaterBoard();
           assert.ok(hot.every(row => row.metric === 'Heat Score'));
           assert.ok(hot.every(row => /latest matching event|qualif/.test(row.comparison)));
@@ -142,8 +168,9 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
                   inside:card.hidden || (r.left >= shell.left && r.right <= shell.right && card.scrollWidth <= card.clientWidth+1)};
               }));
               assert.ok(all.every(c => c.inside), key+' cards must fit their shell');
-              if (key !== 'roi' && key !== 'bountyNet') {
-                const eligible = siteData.players.filter(p => p.buyIns >= 2 && Number.isFinite(p[key]) && p[key] !== 0);
+              assert.match(await page.locator('#qualifier').innerText(), /Two distinct career events/);
+              if (key !== 'bountyNet') {
+                const eligible = siteData.players.filter(p => qualified.has(p.slug) && Number.isFinite(p[key]) && (key === "roi" || p[key] !== 0));
                 assert.deepEqual(all.map(c => c.name).sort(),eligible.map(p => p.name).sort(),key+' distinct appearances');
               }
               assert.match(await page.locator('#field-mean').innerText(),/Field average/);

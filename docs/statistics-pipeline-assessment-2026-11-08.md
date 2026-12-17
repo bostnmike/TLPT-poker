@@ -87,3 +87,16 @@ This assessment requires no Cashier/RSVP production database changes. Their
 existing joint producer/consumer contract runs in the root suite. Publication
 uses the normal PR, pinned browser/visual gates and exact-artifact production
 workflow. No screenshot reference, tolerance or failed assertion is bypassed.
+
+## Dashboard qualification update, December 16, 2026
+
+The first-appearance policy above is historical. All 13 Dashboard rankings
+now require two distinct career events. The audit reconciles each player's
+initial buy-ins against unique event IDs. Rebuys and reloads never add events.
+After qualification, one matching game suffices when filtering. The selected
+events determine the values, while DNA and Caffeination stay career-wide.
+ROI includes zeroes and losses. Bounty profit and loss requires a matching
+bounty game and includes opt-outs, zeroes and losses. The other rankings
+require a nonzero result, including at least one confirmed cup for coffee.
+The podium, field average and expanded rankings use this same field.
+Profiles, Standings and the home coffee total retain their own rules.

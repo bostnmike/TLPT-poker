@@ -142,14 +142,13 @@ function dashboardIncludesZero(sortKey) {
 }
 
 // One initial buy-in per tournament. Rebuys affect entry-based calculations only.
-function dashboardNeedsTwoAppearances(sortKey, filtered) {
-  return DASHBOARD_METRICS_BY_CATEGORY["player-dna"].some(metric => metric.key === sortKey) ||
-    (!filtered && ["cashRate", "hitRate", "bubbleRate", "bountiesWon"].includes(sortKey));
-}
-
-function dashboardPlayersForMetric(players, sortKey, filtered = false, events = []) {
+// The data audit checks career buyIns against distinct event IDs. Never take
+// the career count from an aggregate restricted by an active event filter.
+function dashboardPlayersForMetric(players, sortKey, filtered = false, events = [], career = players) {
   const includeZero = dashboardIncludesZero(sortKey);
-  const twoAppearances = dashboardNeedsTwoAppearances(sortKey, filtered);
+  const ranked = Object.values(DASHBOARD_METRICS_BY_CATEGORY).some(group =>
+    group.some(metric => metric.key === sortKey));
+  const qualified = new Set(career.filter(p => p.buyIns >= 2).map(p => p.slug));
   const bountyParticipants = sortKey === "bountyNet"
     ? new Set(events.filter(event => event.bounty).flatMap(event =>
       event.players.filter(player => player.buyIns > 0).map(player => player.slug)))
@@ -157,13 +156,13 @@ function dashboardPlayersForMetric(players, sortKey, filtered = false, events = 
   return (players || []).filter(player => {
     const metricValue = player?.[sortKey];
     const appearances = Number(player?.buyIns ?? 0);
-    const participated = twoAppearances ? appearances >= 2
+    const participated = ranked ? qualified.has(player.slug) && appearances > 0
       : includeZero || filtered ? appearances > 0
       : Number(player?.entries ?? 0) >= 2;
     return participated &&
       (!bountyParticipants || bountyParticipants.has(player.slug)) &&
       Number.isFinite(metricValue) &&
-      (includeZero || metricValue !== 0);
+      (includeZero || metricValue !== 0) && (sortKey !== "coffeeConsumed" || metricValue > 0);
   });
 }
 

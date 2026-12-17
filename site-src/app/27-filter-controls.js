@@ -85,7 +85,7 @@ function dashboardBountyEmptyMarkup() {
 
 function dashboardMetricEmptyMarkup(sortKey) {
   if (sortKey === "coffeeConsumed") {
-    return '<div class="dashboard-empty-state" role="status"><h3>No coffee recorded yet</h3></div>';
+    return '<div class="dashboard-empty-state" role="status"><h3>No qualifying players with recorded coffee</h3></div>';
   }
 
   const meta = DASHBOARD_META[sortKey] || {
@@ -94,11 +94,11 @@ function dashboardMetricEmptyMarkup(sortKey) {
   };
 
   if (sortKey === "bountyNet") {
-    return '<div class="dashboard-empty-state" role="status"><h3>No bounty results in this view</h3><p>Players need a matching bounty-game appearance and a numeric result. Recorded $0 results remain visible for those players. Try With Bounties or Reset to All.</p></div>';
+    return '<div class="dashboard-empty-state" role="status"><h3>No bounty results in this view</h3><p>Players need two distinct career events and a matching bounty game. Recorded $0 results remain visible for those players. Try With Bounties or Reset to All.</p></div>';
   }
 
   if (dashboardIncludesZero(sortKey)) {
-    return '<div class="dashboard-empty-state" role="status"><h3>No recorded results in this view</h3><p>Players need a matching tournament appearance and a numeric result. Recorded $0 and 0% results remain visible.</p></div>';
+    return '<div class="dashboard-empty-state" role="status"><h3>No recorded results in this view</h3><p>Players need two distinct career events and one matching game. Recorded $0 and 0% results remain visible.</p></div>';
   }
 
   return `
