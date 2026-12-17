@@ -61,3 +61,35 @@ for(const [id,date,career,season,arena] of [[76,'2017-12-18',206,14,'TD Garden']
 assert.equal(byId(77).authenticationType,'Not Yet Documented');
 assert.match(byId(77).authenticationNotes,/not independent authentication/);
 console.log('PASS: prior172 record/story objects and all media inventories unchanged; incoming76/77 remain explicitly unreceived and image-free.');
+
+// Old physical folders 76/77 still belong to 57/59. Check the actual
+// browser resolver on both hosts without rewriting either media inventory.
+const photoSource = js.slice(js.indexOf('  function artifactPhotos('),js.indexOf('  function renderRows('));
+const mediaState = { photos: physical.artifacts, gamePhotos: games };
+const beforeMedia = JSON.stringify(mediaState);
+const resolvePhotos = hostname => vm.runInNewContext(photoSource + '\nartifactPhotos', {
+  state: mediaState, normalize: value => String(value || '').trim(), location: { hostname }
+});
+const apexPhotos = resolvePhotos('tlpt.org');
+const wwwPhotos = resolvePhotos('www.tlpt.org');
+for (const record of records) {
+  const original = apexPhotos(record);
+  const served = wwwPhotos(record);
+  assert.equal(served.length, original.length);
+  if ([76,77].includes(record.inventoryId)) assert.equal(served.length, 0);
+  original.forEach((photo, i) => {
+    for (const field of ['url', 'thumbnailUrl']) {
+      const path = photo[field];
+      const expected = path && /^images\/(pucks|marchand-games)\//.test(path)
+        ? new URL(path, 'https://media.tlpt.org/').href : path;
+      assert.equal(served[i][field], expected, record.key + ' ' + field);
+    }
+  });
+}
+for (const id of [57,59]) {
+  const source = physical.artifacts[id][0];
+  assert.equal(apexPhotos(byId(id))[0].url, source.url);
+  assert.equal(wwwPhotos(byId(id))[0].url, 'https://media.tlpt.org/' + source.url);
+}
+assert.equal(JSON.stringify(mediaState), beforeMedia);
+console.log('PASS: Museum www resolves legacy photos and thumbnails without altering associations or inventories.');
