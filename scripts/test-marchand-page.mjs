@@ -53,8 +53,8 @@ const payload = JSON.parse(fs.readFileSync(path.join(root, "data", "marchand-puc
 const decoder = JSON.parse(fs.readFileSync(path.join(root, "data", "marchand-players.json"), "utf8"));
 assert.deepEqual(payload.records.filter(labels.perfectionLine).map((r) => r.inventoryId), [6, 51, 71, 74]);
 
-assert.equal(payload.meta.records, 172, "collection total must match the authoritative populated rows");
-assert.equal(payload.meta.goalsAndGames, 75, "goals and games count drifted");
+assert.equal(payload.meta.records, 174, "collection total must match the authoritative populated rows");
+assert.equal(payload.meta.goalsAndGames, 77, "goals and games count drifted");
 assert.equal(payload.meta.milestones, 43, "milestone count drifted");
 assert.equal(payload.meta.roadToHistory, 10, "Road to History count drifted");
 assert.equal(payload.meta.roadToRepeat, 27, "Road to Repeat count drifted");
@@ -80,7 +80,7 @@ const scoringArtifacts = payload.records.filter((record) => {
   return /goal|gwg|assist|point|20\+|multi-goal/i.test(record.description || "") || record.puckType === "Goal Scored Puck";
 });
 assert.ok(scoringArtifacts.length > payload.meta.goalsAndGames, "scoring-event audit must include milestone and record-run pucks");
-assert.deepEqual(scoringArtifacts.filter((record) => !record.videoUrl), [], "every scoring-event puck needs a video");
+assert.deepEqual(scoringArtifacts.filter((record) => !record.videoUrl).map(record => record.inventoryId), [76,77], "Only the two incoming pucks lack supplied videos; never invent a link");
 assert.deepEqual([...new Set(payload.records.map((record) => record.puckType))].sort(), ["Game Used Puck", "Goal Scored Puck", "Warm-Up Puck", "Warm-Up Used Puck"], "puck types must use the normalized Goal Scored Puck label");
 assert.equal(payload.records.some((record) => record.sourceData?.some((field) => field.label === "Puck Type" && field.value === "Goal Scored")), false, "source records still contain the retired Goal Scored label");
 
@@ -167,7 +167,7 @@ assert.equal(exhibit334?.videoId, "SdPYYLtnm5E", "Exhibit 334 must use the ESPN 
 assert.equal(exhibit335?.date, "2025-11-13", "Exhibit 335 must preserve its corrected 2025 date for chronological sorting");
 assert.equal(exhibit335?.team, "Florida Panthers", "The 1,000-point milestone belongs to Florida");
 assert.equal(exhibit335?.sourceData.find((field) => field.label === "Marchand Team")?.value, "Florida Panthers");
-for (const [team, count] of [["Boston Bruins", 121], ["Florida Panthers", 50], ["Canada", 1]]) {
+for (const [team, count] of [["Boston Bruins", 123], ["Florida Panthers", 50], ["Canada", 1]]) {
   assert.equal(payload.records.filter((record) => record.team === team).length, count, `${team} audited total`);
 }
 assert.equal(exhibit1?.careerStat, 127, "Exhibit 1 must remain career goal #127");
@@ -227,10 +227,10 @@ assert.match(html, /property="og:image:width" content="1200"/, "social image wid
 assert.match(html, /property="og:image:height" content="630"/, "social image height metadata drifted");
 assert.match(html, /name="twitter:card" content="summary_large_image"/, "social preview must use the large image card");
 assert.doesNotMatch(html, /chip-T-500\.png|TLPT 500 tournament poker chip/, "Marchand social metadata must not use TLPT poker artwork");
-assert.match(html, /marchand\.css\?v=20261017-visual-qa/, "Marchand stylesheet cache key drifted");
+assert.match(html, /marchand\.css\?v=[a-f0-9]{16}/, "Marchand stylesheet cache key drifted");
 assert.equal(html.match(/marchand\.js\?v=([a-f0-9]{16})/)?.[1], createHash("sha256").update(script).digest("hex").slice(0,16), "Marchand script cache key must match the actual delivered bytes");
-assert.match(vaultHtml, /marchand\.css\?v=20261017-visual-qa/, "vault stylesheet cache key drifted");
-assert.match(vaultHtml, /marchand-vault\.js\?v=20261020-database-hygiene-v20/, "vault script cache key drifted");
+assert.match(vaultHtml, /marchand\.css\?v=[a-f0-9]{16}/, "vault stylesheet cache key drifted");
+assert.match(vaultHtml, /marchand-vault\.js\?v=[a-f0-9]{16}/, "vault script cache key drifted");
 assert.match(html, /id="artifact-coa-full-size"[^>]*target="_blank"[^>]*rel="noopener noreferrer"[^>]*hidden/, "full-size COA link must start hidden and open safely in a new tab");
 assert.doesNotMatch(html, /Names behind the codes/i, "removed deep-dive label returned");
 assert.doesNotMatch(sitemap, /marchand\.html/, "hidden page must not appear in the sitemap");
@@ -364,10 +364,10 @@ assert.match(css, /\.marchand-watch-dialog/, "standalone video dialog styling is
 const exhibit46 = payload.records.find((record) => record.inventoryId === 46);
 assert.equal(exhibit46?.goalType, "PS", "Exhibit #46 must be flagged as a penalty shot");
 assert.equal(exhibit46?.sourceData.find((field) => field.label === "Goal Type")?.value, "PS", "Exhibit #46 source Goal Type must be PS");
-assert.equal(payload.records.filter((record) => record.sourceSheet === "Goals & Games" && record.goalieScoredAgainst).length, 75, "scoring records retain researched goalies; commemorative artifact 342 has no attributed scoring play");
+assert.equal(payload.records.filter((record) => record.sourceSheet === "Goals & Games" && record.goalieScoredAgainst).length, 77, "scoring records retain researched goalies; commemorative artifact 342 has no attributed scoring play");
 assert.equal(payload.records.find(record => record.inventoryId === 342).category, "Milestone");
 assert.equal(payload.records.find(record => record.inventoryId === 342).careerStat, null);
-assert.deepEqual(payload.records.filter(record => !record.videoUrl).map(r => r.inventoryId), [], "Every artifact retains its canonical video or game recap source");
+assert.deepEqual(payload.records.filter(record => !record.videoUrl).map(r => r.inventoryId), [76,77], "Only the two incoming records have no supplied video; their official event links remain in source notes");
 assert.equal(payload.records.find(r => r.inventoryId === 713).videoId, "6387090130112", "Use the playable official recap, not the withdrawn NHL clip");
 assert.equal(payload.records.find(r => r.inventoryId === 705).videoId, "6336358911112", "HFC puck uses the February 10 rescheduled game recap");
 assert.match(payload.records.find(r => r.inventoryId === 705).videoLabel, /February 10, 2022/);

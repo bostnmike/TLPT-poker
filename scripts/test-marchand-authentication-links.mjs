@@ -17,6 +17,13 @@ vm.runInContext(script.slice(script.indexOf('  function renderAuthentication(rec
 let links=0;
 for(const record of records){
  context.renderAuthentication(record);
+ if ([76,77].includes(record.inventoryId)) {
+  assert.equal(record.photoStatus,'Pending owner receipt');
+  assert.equal(record.authenticationRecordUrl,'');
+  assert.equal(record.authenticationSerial,'');
+  assert.equal(panels['artifact-authentication'].hidden,true,'Incoming IDs must never inherit old76/77 authentication links');
+  continue;
+ }
  // Immutable authentication reviews retain the original IDs; current IDs join through the approved migration.
  const reviewedInventoryId=({57:76,59:77,300:59,500:510,709:717})[record.inventoryId]??record.inventoryId;
  const expected=report.records.find(row=>row.inventoryId===reviewedInventoryId);

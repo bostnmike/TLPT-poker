@@ -240,14 +240,14 @@ gamePhotoManifest.artifacts[noPhotoKey] = savedReference;
 photoManifest.artifacts[noPhotoId] = savedPhysicalPhotos;
 assert.equal(element("artifact-puck-image").hidden, true);
 assert.equal(statButtons.length, 7);
-assert.equal(rows().length, 172);
+assert.equal(rows().length, 174);
 assert.equal(element("sheet-filter").children.find((option) => option.value === "Goals & Games").textContent, "Goals");
 assert.equal(element("puck-filter").children.find((option) => option.value === "Warm-Up Puck").textContent, "Warm-Up Puck");
 change("team-filter", "Florida Panthers");
 assert.equal(rows().length, 50);
 assert.ok(shownIds().includes(335));
 change("team-filter", "Boston Bruins");
-assert.equal(rows().length, 121);
+assert.equal(rows().length, 123);
 assert.ok(!shownIds().includes(335));
 change("team-filter", "");
 assert.equal(element("artifact-dialog").open, true, "vault artifact links should open the requested deep dive on page load");
@@ -274,13 +274,13 @@ assert.deepEqual(shownIds().sort((a,b) => a-b), [6, 51, 71, 74]);
 change("team-filter", "Florida Panthers");
 assert.equal(rows().length, 0, "Perfection Line must combine with the selected team");
 element("clear-filters").click();
-assert.equal(rows().length, 172);
+assert.equal(rows().length, 174);
 assert.equal(element("category-filter").value, "");
 change("category-filter", "PO Goal");
 assert.ok(shownIds().includes(51), "Perfection Line pucks must retain their original category");
 change("category-filter", "");
 
-for (const [filter, expected] of [["Goals & Games", 75], ["Milestones", 43], ["Road to History", 10], ["Road to Repeat", 27], ["Hockey Fights Cancer", 10], ["Warm-Up Pucks", 8], ["all", 172]]) {
+for (const [filter, expected] of [["Goals & Games", 77], ["Milestones", 43], ["Road to History", 10], ["Road to Repeat", 27], ["Hockey Fights Cancer", 10], ["Warm-Up Pucks", 8], ["all", 174]]) {
   change("team-filter", "Florida Panthers");
   element("collection-search").value = "conflicting search";
   pressStat(filter);
@@ -302,7 +302,7 @@ change("category-filter", "Road to History");
 assert.equal(rows().length, 10);
 assert.equal(element("road-to-history-story").hidden, false);
 element("clear-filters").click();
-assert.equal(rows().length, 172);
+assert.equal(rows().length, 174);
 assert.equal(element("road-to-history-story").hidden, true);
 assert.equal(statButtons[0].getAttribute("aria-pressed"), "true");
 
@@ -470,3 +470,22 @@ change("team-filter", "Canada");
 assert.equal(rows().length, 1);
 checkNavigation();
 console.log("PASS: Filters, deep-dive details, photo views, and previous/next puck navigation including sort order, filters and boundaries.");
+
+// Actual incoming records must stay reachable without borrowing historic 76/77 media.
+for (const id of [76,77]) {
+  element("clear-filters").click();
+  const row = rows().find(entry => Number(entry.children[0].textContent) === id);
+  assert.ok(row);
+  assert.match(row.children[1].textContent, /Photography pending — puck in transit/);
+  row.children[1].children[0].click();
+  assert.equal(element("artifact-dialog-number").textContent, `Artifact No. ${id}`);
+  assert.equal(element("artifact-puck-placeholder").hidden, false);
+  assert.equal(element("artifact-puck-image").hidden, true);
+  assert.equal(photoManifest.artifacts[id], undefined);
+  assert.equal(element("artifact-puck-views").children.length, 0);
+  assert.equal(element("artifact-puck-caption").textContent, "Photography pending — puck in transit");
+  assert.match(element("artifact-dialog-facts").textContent, /Incoming — not yet in hand/);
+  element("artifact-dialog-close").click();
+  change("collection-search", String(id), "input");
+}
+console.log("PASS: both incoming pucks have honest card/dialog placeholders and no borrowed or dummy images.");

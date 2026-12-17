@@ -140,6 +140,7 @@
       link.href = `../marchand.html?${params}`;
       link.setAttribute("aria-label", `Open deep dive for artifact ${record.inventoryId}: ${artifactLabel(record)}`);
       card.append(link, node("p", `${dateLabel(record.date)} · ${record.opponent} · ${record.arena}`));
+      if (record.photoPlaceholder) card.append(node("p", record.photoPlaceholder, "marchand-incoming-status"));
       if (perfectionLine(record)) card.append(node("p", perfectionLine(record), "marchand-line-badge"));
       const point = ["Assist", "RS Point"].includes(record.category);
       const emoji = point ? "🍎" : record.puckType === "Goal Scored Puck" ? "🍪" : "🏒";

@@ -47,6 +47,9 @@ for (const record of collection.records) {
     for (const relative of paths) assert.ok(fullPaths.has(relative), `Canonical ${record.key} has obsolete image reference: ${relative}`);
   }
   const mapping = games.artifacts[record.key];
+  if ([76,77].includes(record.inventoryId) && record.photoStatus === "Pending owner receipt") {
+    assert.equal(views.length, 0); assert.equal(mapping, undefined); continue;
+  }
   assert.ok(mapping && mapping.inventoryId === record.inventoryId, `Wrong game owner: ${record.key}`);
   if (mapping.displaySelected) {
     const asset = games.assets[mapping.assetId];

@@ -1,0 +1,54 @@
+{
+  "revision": "Museum-Incoming-76-77-Placeholders-20261217-v24",
+  "canonicalRevision": "Incoming-Goal-Pucks-76-77-Data-Intake-20261217-v24",
+  "canonicalRecordContentSha256": "7ceeae855ccc997bd0e9430a5edd13a6f5b96dd6121e0886c68721016a3ff3cd",
+  "portableSha256": "8b424f4db6f5485e9f444a4b4017b92d9ba449d19a8b773b691b47ab67b6e782",
+  "priorRecordsSha256": "c075395ea0dff4bcc0aea03285d973e679ca46e24741de907e70acff787ff771",
+  "counts": {
+    "record_count": 174,
+    "unique_ids": 174,
+    "chapter_counts": {
+      "Goals & Games": 77,
+      "Milestones": 43,
+      "Road to History": 10,
+      "Road to Repeat": 27,
+      "Hockey Fights Cancer": 9,
+      "Warm-Up Pucks": 8
+    },
+    "physical_counts": {
+      "goal_scored": 83,
+      "game_used": 48,
+      "warm_up": 43
+    },
+    "Marchand_goal_pucks": 76,
+    "Marchand_goal_flags": {
+      "ESG": 47,
+      "ENG": 7,
+      "PPG": 18,
+      "SHG": 3,
+      "PS": 1,
+      "GWG": 14,
+      "OT": 1
+    },
+    "arena_labels": 39,
+    "physical_venues": 35,
+    "official_game_keys": 173,
+    "scoring_contexts": 85
+  },
+  "placeholderIds": [
+    76,
+    77
+  ],
+  "physicalPhotoArtifacts": 172,
+  "selectedGameImages": 172,
+  "mediaUnchanged": true,
+  "publicPhotoPolicy": "Use clear typographic placeholders for both newly added pucks. Do not process the pre-arrival evidence photographs, invent puck photos, insert unrelated images, or make broken/dummy image URLs. Existing media remains unchanged. Physical receipt and real collection photography remain pending.",
+  "preservedMediaSha256": {
+    "data/marchand-photos.json": "e385dca2d4e7539e493a7b3286278513736200b6b69b191e55bcf4d591e03b8c",
+    "data/marchand-game-photos.json": "ba37ff4313813b6f2d1469b8bc20086ef4015fb7cda8a4e81667043fc2c18b1b",
+    "data/marchand-photo-library.json": "2456f4474b4642a0337725ab8c0e81cfe52c42a869db86ee6b6e9a20b4e0c180",
+    "data/marchand-image-optimization.json": "827ead2b4f501c4f4d4f1c20b8804342e1bf51d2c92c8ae493d8854241855309",
+    "docs/marchand-game-photo-index-20261017.json": "d4b2cf2114d4945d0051f9c746371c6ecbecf6af7cf3620f096f4412510df686"
+  },
+  "priorStoriesSha256": "32b51e30d5369d7e5934805f6e127ef27be8e498ae0962857e2281280fb80534"
+}

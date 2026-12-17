@@ -100,6 +100,7 @@
     "Scotiabank Saddledome": "Calgary, Alberta, Canada",
     "T-Mobile Arena": "Las Vegas, Nevada",
     "TD Garden": "Boston, Massachusetts",
+    "Joe Louis Arena": "Detroit, Michigan",
     "Unverified": "Location Unverified",
     "UBS Arena": "Elmont, New York",
     "United Center": "Chicago, Illinois",
@@ -481,6 +482,12 @@
       }
       deepDive.addEventListener("click", () => openArtifact(record));
       deepDiveCell.append(deepDive);
+      if (record.photoPlaceholder) {
+        const status = document.createElement("small");
+        status.textContent = record.photoPlaceholder;
+        status.className = "marchand-incoming-status";
+        deepDiveCell.append(status);
+      }
       row.append(deepDiveCell);
 
       row.append(cell(displayDate(record.date), "marchand-date"));
@@ -845,7 +852,7 @@
     elements.puckPlaceholder.hidden = false;
     elements.puckPhotoId.textContent = `Artifact No. ${record.inventoryId}`;
     elements.puckCaption.textContent = record.photoStatus === "Pending owner receipt"
-      ? "Incoming purchase · Photos pending receipt."
+      ? (record.photoPlaceholder || "Incoming purchase · Photos pending receipt.")
       : "Reserved for the authenticated puck photograph.";
   }
 
