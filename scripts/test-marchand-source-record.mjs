@@ -47,13 +47,13 @@ assert.equal(fields[5].children[1].children[0].children[0].src, 'https://assets.
 assert.equal(fields[5].children[1].children[1].textContent, 'New York Islanders');
 assert.equal(context.opponentIdentity({opponent:'Sweden'}).children[0].children[0].src, context.SWEDEN_CREST);
 const html = fs.readFileSync(new URL('../marchand.html', import.meta.url), 'utf8');
-assert.match(html, /id="complete-record-title">Complete Database Record Detail<\/h4>/);
+assert.match(html, /id="complete-record-title">Collection Record<\/h4>/);
 assert.match(script, /addFact\("Final Result", record\.score\)/);
 const {records} = JSON.parse(fs.readFileSync(new URL('../data/marchand-pucks.json', import.meta.url)));
 for (const record of records) {
   context.renderSourceRecord(record);
   fields = context.elements.sourceGrid.children[0].children;
-  const populated = record.sourceData.filter(f=> !/image|filename|authentication evidence/i.test(f.label) && (String(f.url??'').trim() || (String(f.value??'').trim() && !/^[-–—]+$/.test(String(f.value).trim()))));
+  const populated = record.sourceData.filter(f=> !/image|filename|authentication evidence|workflow|intake date|last updated/i.test(f.label) && (String(f.url??'').trim() || (String(f.value??'').trim() && !/^[-–—]+$/.test(String(f.value).trim()))));
   assert.deepEqual(fields.map(f=>f.children[0].textContent), populated.map(f=>f.label === 'Score' ? 'Final Result' : f.label), record.key);
   for (const field of fields.filter(field => /Authentication Record URL$/.test(field.children[0].textContent))) {
     assert.equal(field.children[1].textContent, 'Look Up Authentication Record', record.key);
@@ -87,8 +87,8 @@ for (const record of records) {
     assert.match(record.authenticationEvidence, /\/(back|edge-0[14])\.(?:webp|png|jpe?g)/, record.key);
   }
 }
-for (const id of [20, 21, 24, 38, 43, 71, 711]) assert.match(byId.get(id).notes, /discrepancy|conflict|erroneous/i, `Artifact ${id}: actual evidence conflict must remain`);
-assert.match(byId.get(62).notes, /Marking discrepancy/);
+for (const id of [20, 21, 24, 38, 43, 71, 711]) assert.match([byId.get(id).notes,byId.get(id).authenticationNotes].join(" "), /discrepancy|conflict|erroneous|certificate.*(?:prints|identifies)|differ/i, `Artifact ${id}: actual evidence conflict must remain`);
+assert.match(byId.get(62).notes, /2024.*2025.*91638/);
 const photos = JSON.parse(fs.readFileSync(new URL('../data/marchand-photos.json', import.meta.url))).artifacts;
 for (const [id, views] of Object.entries(photos)) {
   for (const view of views) assert.doesNotMatch(view.caption ?? '', /not a formal certificate|no individual serial/i, `Artifact ${id} caption`);
@@ -98,7 +98,8 @@ console.log('PASS: digital COAs appear in database detail; packaging identifiers
 for (const id of [31,49,61]) {
  const record=byId.get(id);context.renderSourceRecord(record);
  const shown=context.elements.sourceGrid.children[0].children.find(field=>field.children[0].textContent==='Notes');
- assert.equal(shown.children[1].textContent,record.publicNotes);
+ assert.equal(shown.children[1].textContent,record.notes);
  assert.doesNotMatch(shown.children[1].textContent,/images\/pucks|namespace|approval|source_sha/i);
- assert.ok(record.sourceData.find(field=>field.label==='Notes').value.length>record.publicNotes.length,'Full canonical notes remain stored');
+ assert.equal(record.sourceData.find(field=>field.label==='Notes').value,record.notes,'Only approved collection commentary is public');
+ assert.ok(!record.sourceData.some(field=>/Filename|Workflow|Lookup Instructions|Intake Date|Research Sources/.test(field.label)));
 }

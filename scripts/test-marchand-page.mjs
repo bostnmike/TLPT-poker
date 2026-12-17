@@ -92,8 +92,9 @@ for (const record of payload.records) {
   assert.ok(record.opponent, `${record.key} needs an opponent`);
   assert.ok(record.arena, `${record.key} needs an arena`);
   if (record.inventoryId !== 708) assert.match(record.date, /^\d{4}-\d{2}-\d{2}$/, `${record.key} needs a sortable ISO date`);
-  const schema = JSON.parse(fs.readFileSync(path.join(root, "docs/marchand-database-schema-20261020.json"), "utf8"));
-  assert.deepEqual(record.sourceData?.map((field) => field.label), schema.record_tables[record.sourceSheet].headers, `${record.key} must expose every named-table source column`);
+  assert.equal(record.sourceData[0].label,"Artifact No.");
+  assert.equal(record.sourceData[0].value,String(record.inventoryId));
+  assert.ok(!record.sourceData.some(f=>/Filename|Workflow|Lookup Instructions|Research Sources|Intake Date|Last Updated/.test(f.label)),`${record.key} must expose only approved public fields`);
   const sourceFields = Object.fromEntries(record.sourceData.map((field) => [field.label, field.value]));
   assert.ok(sourceFields.Opponent, `${record.key} must expose its opponent in the complete record`);
   assert.ok(sourceFields.Arena, `${record.key} must expose its arena in the complete record`);
@@ -131,7 +132,7 @@ for (const record of roadToHistory) {
   assert.equal(record.seasonRecord, seasonRecord, `${record.key} season record drifted`);
   assert.equal(record.points, points, `${record.key} points drifted`);
   const sourceFields = Object.fromEntries(record.sourceData.map((field) => [field.label, field.value]));
-  assert.equal(sourceFields.OTL, "5", `${record.key} must preserve overtime losses in the canonical record`);
+  assert.equal(record.overtimeLosses, 5, `${record.key} must preserve overtime losses in the canonical record`);
 }
 assert.equal(roadToHistory.find((record) => record.inventoryId === 503)?.puckType, "Warm-Up Used Puck", "Game 77 warm-up puck is missing");
 assert.equal(roadToHistory.find((record) => record.inventoryId === 509)?.puckType, "Game Used Puck", "Game 77 game-used puck is missing");
@@ -151,8 +152,8 @@ const usedPlayerCodes = new Set(payload.records.flatMap((record) => record.playe
 const missingCodes = [...usedPlayerCodes].filter((code) => !decoder.players[code]);
 assert.deepEqual(missingCodes, [], "every player code used by the workbook must be decoded");
 
-const row58 = payload.records.find((record) => record.sourceSheet === "Goals & Games" && record.sourceRow === 58);
-const row60 = payload.records.find((record) => record.sourceSheet === "Goals & Games" && record.sourceRow === 60);
+const row58 = payload.records.find((record) => record.inventoryId === 57);
+const row60 = payload.records.find((record) => record.inventoryId === 59);
 const exhibit334 = payload.records.find((record) => record.inventoryId === 334);
 const exhibit335 = payload.records.find((record) => record.inventoryId === 335);
 const exhibit1 = payload.records.find((record) => record.inventoryId === 1);
@@ -377,7 +378,7 @@ assert.equal(payload.records.find(r => r.inventoryId === 713).date, "2025-12-30"
 assert.equal(payload.records.find(r => r.inventoryId === 713).sourceSheet, "Warm-Up Pucks");
 assert.equal(payload.records.find(r => r.inventoryId === 50).seasonStat, 4);
 assert.match(payload.records.find(r => r.inventoryId === 50).notes, /Double Goal/);
-assert.match(payload.records.find(r => r.inventoryId === 74).notes, /Signed by all three/);
+assert.match(payload.records.find(r => r.inventoryId === 74).notes, /signed by all three/i);
 assert.match(css, /\.marchand-page\[data-hfc="true"\]/);
 assert.equal(payload.records.find(r => r.inventoryId === 708).date, "2013-10-30");
 assert.equal(payload.records.find(r => r.inventoryId === 707).videoId, "6383485603112");
@@ -406,11 +407,11 @@ for (const [id, date, career, season, period, time, goalie, primary, secondary] 
 ]) {
   const record = payload.records.find((entry) => entry.inventoryId === id);
   assert.deepEqual([record.date, record.careerStat, record.seasonStat, record.period, record.time, record.goalieScoredAgainst, record.primaryAssist, record.secondaryAssist], [date, career, season, period, time, goalie, primary, secondary]);
-  assert.equal(record.receiptStatus, "Received — photographed");
-  assert.equal(record.photoStatus, "Owner-approved photographs");
+  assert.equal(record.receiptStatus, undefined);
+  assert.equal(record.photoStatus, undefined);
   assert.equal(record.imageUrl, undefined);
   assert.equal(record.authenticationSerial, id === 31 ? "MGA37970" : "MGA11235");
-  assert.ok(record.sourceData.find(field => field.label === "Front Image Filename").value);
+  assert.ok(JSON.parse(fs.readFileSync(path.join(root,"data/marchand-photos.json"))).artifacts[id].some(p=>p.label==="Front"));
   assert.ok(JSON.parse(fs.readFileSync(path.join(root, "data/marchand-photos.json"))).artifacts[id].length >= 4);
 }
 assert.equal(payload.records.find((record) => record.inventoryId === 31).videoId, "6335868297112");

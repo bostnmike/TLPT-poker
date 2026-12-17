@@ -44,23 +44,8 @@ assert.equal(context.resolveArtifact('goal-76').inventoryId,76,'Future active ID
 console.log('PASS:174 continuous IDs;five exact physical identities/game joins;retired cards absent;57/59 safe from historical aliases;stable native namespaces preserved.');
 
 
-// Preserve all prior curated records and media while adding only incoming placeholders.
-const crypto = await import('node:crypto');
-const proof = JSON.parse(read('docs/marchand-incoming-76-77-20261217.json'));
-const canonical = value => Array.isArray(value) ? value.map(canonical) : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])) : value;
-const digest = value => crypto.createHash('sha256').update(JSON.stringify(canonical(value))).digest('hex');
-assert.equal(digest(records.filter(r=>![76,77].includes(r.inventoryId))),proof.priorRecordsSha256);
-assert.equal(digest(Object.fromEntries(Object.entries(stories).filter(([k])=>!['goal-76','goal-77'].includes(k)))),proof.priorStoriesSha256);
-for(const [name,sha] of Object.entries(proof.preservedMediaSha256)) assert.equal(crypto.createHash('sha256').update(read(name)).digest('hex'),sha,name);
-for(const [id,date,career,season,arena] of [[76,'2017-12-18',206,14,'TD Garden'],[77,'2016-02-14',144,28,'Joe Louis Arena']]) {
- const record=byId(id); assert.equal(record.date,date); assert.equal(record.careerStat,career); assert.equal(record.seasonStat,season); assert.equal(record.arena,arena);
- assert.equal(record.photoPlaceholder,'Photography pending — puck in transit'); assert.equal(record.photoStatus,'Pending owner receipt');
- assert.equal(record.authenticationSerial,''); assert.equal(record.authenticationRecordUrl,''); assert.equal(record.videoUrl,''); assert.equal(physical.artifacts[id],undefined); assert.equal(games.artifacts[record.key],undefined);
- for(const field of record.sourceData.filter(f=>/Image Filename|COA Filename|Authentication Evidence/.test(f.label))) assert.equal(field.value,'');
-}
-assert.equal(byId(77).authenticationType,'Not Yet Documented');
-assert.match(byId(77).authenticationNotes,/not independent authentication/);
-console.log('PASS: prior172 record/story objects and all media inventories unchanged; incoming76/77 remain explicitly unreceived and image-free.');
+// Public-copy and media-preservation safeguards are checked independently.
+await import('./test-marchand-public-copy.mjs');
 
 // Old physical folders 76/77 still belong to 57/59. Check the actual
 // browser resolver on both hosts without rewriting either media inventory.

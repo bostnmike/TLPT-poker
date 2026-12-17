@@ -117,8 +117,8 @@ for (const id of [31, 61]) {
   const record = payload.records.find((entry) => entry.inventoryId === id);
   // Simulate a future incoming record; restore the approved photos after this guard check.
   const approvedPhotos = photoManifest.artifacts[id];
-  const approvedReceiptStatus = record.receiptStatus, approvedPhotoStatus = record.photoStatus;
-  record.receiptStatus = "Incoming — not yet in hand"; record.photoStatus = "Pending owner receipt";
+  const approvedImageDisplay = record.imageDisplay;
+  record.imageDisplay = false;
   photoManifest.artifacts[id] = [{label: "Front", url: `old-object-${id}.webp`}];
   record.imageUrl = `old-object-${id}.webp`;
   element("clear-filters").click();
@@ -130,16 +130,16 @@ for (const id of [31, 61]) {
   assert.equal(element("artifact-puck-image").hidden, true);
   assert.equal(element("artifact-puck-views").children.length, 1, "Incoming pucks can expose an explicitly separate game reference");
   assert.equal(element("artifact-puck-views").hidden, false);
-  assert.match(element("artifact-puck-caption").textContent, /Incoming purchase.*Photos pending receipt/);
+  assert.equal(element("artifact-puck-caption").textContent, `Artifact No. ${id}`);
   element("artifact-puck-views").children[0].click();
   assert.equal(element("artifact-puck-image").src, gamePhotoFor(id).url);
   assert.match(element("artifact-puck-image").alt, /game reference/);
-  assert.match(element("artifact-puck-caption").textContent, /Physical puck photos pending receipt/);
+  assert.doesNotMatch(element("artifact-puck-caption").textContent, /pending|receipt|transit/i);
   assert.equal(element("artifact-coa-full-size").hidden, true);
-  assert.match(element("artifact-dialog-facts").textContent, /Incoming — not yet in hand/);
+  assert.doesNotMatch(element("artifact-dialog-facts").textContent, /Incoming — not yet in hand/);
   assert.equal(row.children[8].children[0].disabled, false);
   photoManifest.artifacts[id] = approvedPhotos;
-  record.receiptStatus = approvedReceiptStatus; record.photoStatus = approvedPhotoStatus;
+  if (approvedImageDisplay === undefined) delete record.imageDisplay; else record.imageDisplay = approvedImageDisplay;
   delete record.imageUrl;
 }
 element("clear-filters").click();
@@ -476,15 +476,15 @@ for (const id of [76,77]) {
   element("clear-filters").click();
   const row = rows().find(entry => Number(entry.children[0].textContent) === id);
   assert.ok(row);
-  assert.match(row.children[1].textContent, /Photography pending — puck in transit/);
+  assert.doesNotMatch(row.children[1].textContent, /pending|transit/i);
   row.children[1].children[0].click();
   assert.equal(element("artifact-dialog-number").textContent, `Artifact No. ${id}`);
   assert.equal(element("artifact-puck-placeholder").hidden, false);
   assert.equal(element("artifact-puck-image").hidden, true);
   assert.equal(photoManifest.artifacts[id], undefined);
   assert.equal(element("artifact-puck-views").children.length, 0);
-  assert.equal(element("artifact-puck-caption").textContent, "Photography pending — puck in transit");
-  assert.match(element("artifact-dialog-facts").textContent, /Incoming — not yet in hand/);
+  assert.equal(element("artifact-puck-caption").textContent, `Artifact No. ${id}`);
+  assert.doesNotMatch(element("artifact-dialog-facts").textContent, /Incoming — not yet in hand/);
   element("artifact-dialog-close").click();
   change("collection-search", String(id), "input");
 }

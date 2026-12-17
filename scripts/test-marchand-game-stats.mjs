@@ -6,7 +6,7 @@ const {meta,games}=read('marchand-game-stats.json');
 const sec=t=>t.split(':').reduce((a,b)=>a*60+Number(b),0);
 assert.equal(meta.games,Object.keys(games).length);
 for(const story of Object.values(stories)){
- if ([76,77].includes(story.inventoryId)) { assert.equal(story.verification.gameStatisticsPending,true); assert.equal(games[story.gameId],undefined); continue; }
+
  if (!story.gameId) {
   if (story.inventoryId === 705) {
    assert.equal(story.verification.status, "Rescheduled; COA matched");
@@ -31,3 +31,16 @@ for(const story of Object.values(stories)){
 assert.equal(games['2018020514'].stats.powerPlayToi,'03:32');
 assert.equal(games['2018020514'].stats.shortHandedToi,'00:35');
 console.log(`PASS: all 13 statistics verified for ${meta.games} games / ${Object.keys(stories).length} artifacts.`);
+
+// Complete supplied official game lines must retain nulls and strength splits.
+for(const r of read('marchand-public-collection.json').records.filter(r=>[76,77].includes(r.id))){
+ const g=Object.values(games).find(g=>g.date===r.date);
+ assert.equal(Object.keys(g.extraStats).length,18);
+ for(const [key,value]of Object.entries(g.extraStats))assert.equal(value,r.game_statistics[key],`${r.id}: ${key}`);
+ for(const [key,source]of Object.entries({shots:'sog',totalToi:'toi',evenStrengthToi:'even_strength_time',powerPlayToi:'power_play_time',shortHandedToi:'shorthanded_time',penaltyMinutes:'pim'}))assert.equal(g.stats[key],r.game_statistics[source]);
+}
+assert.equal(games['2017020511'].extraStats.faceoff_percentage,null);
+assert.equal(games['2017020511'].extraStats.faceoff_attempts,0);
+assert.equal(games['2015020837'].extraStats.shorthanded_assists,1);
+assert.equal(games['2015020837'].extraStats.even_strength_assists,0);
+console.log('PASS: all18 additional statistics per new game, null faceoff rate and short-handed assist.');

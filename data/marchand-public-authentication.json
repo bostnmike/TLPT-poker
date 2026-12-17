@@ -1,0 +1,1311 @@
+{
+  "records": [
+    {
+      "id": 1,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 2,
+      "authentication_facts": {
+        "Authentication Issuer": "New York Islanders",
+        "Hologram Number": "01452",
+        "Authentication Record URL": "https://bostnmike.github.io/marchand-puck-images/images/pucks/2/coa.webp?v=9d9a9525bd57",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 3,
+      "authentication_facts": {
+        "Authentication Issuer": "New York Islanders",
+        "Hologram Number": "01486",
+        "Authentication Record URL": "https://bostnmike.github.io/marchand-puck-images/images/pucks/3/coa.webp?v=2d1377750f93",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 4,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA12128",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA12128",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 5,
+      "authentication_facts": {
+        "Authentication Issuer": "Dallas Stars Authentic Collection",
+        "Hologram Number": "11789",
+        "Authentication Record URL": "https://tlpt.org/images/pucks/5/coa.webp?v=4e7d62c0c0f1",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 6,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA21535",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA21535",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 7,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 8,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 9,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA14775",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA14775",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 10,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "AA0045680",
+        "Authentication Record URL": "https://www.fanatics.com/fansecure?id=AA0045680",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 11,
+      "authentication_facts": {
+        "Authentication Issuer": "Vegas Golden Knights Authentics",
+        "Hologram Number": "01724",
+        "Authentication Record URL": "https://www.nhl.com/goldenknights/info/authentics?holo_num=1724",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 12,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "AA0057605",
+        "Authentication Record URL": "https://www.fanatics.com/fansecure?id=AA0057605",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 13,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA28264",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA28264",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 14,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 15,
+      "authentication_facts": {
+        "Authentication Issuer": "Ottawa Senators",
+        "Hologram Number": "2415215",
+        "Authentication Record URL": "https://tlpt.org/images/pucks/15/coa.webp?v=20260928-coa",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 16,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA28183",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA28183",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 17,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA007182",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA007182",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 18,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 19,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA24621",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA24621",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 20,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA007841",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA007841",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 21,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA36931",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA36931",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 22,
+      "authentication_facts": {}
+    },
+    {
+      "id": 23,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 24,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA24905",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA24905",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 25,
+      "authentication_facts": {}
+    },
+    {
+      "id": 26,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 27,
+      "authentication_facts": {
+        "Authentication Issuer": "Tampa Bay Lightning",
+        "Hologram Number": "603990",
+        "Authentication Record URL": "https://tlpt.org/images/pucks/27/coa.webp?v=20260928-coa",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 28,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA59756",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA59756",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 29,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA59740",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA59740",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 30,
+      "authentication_facts": {
+        "Authentication Issuer": "Vancouver Canucks",
+        "Hologram Number": "144115",
+        "Authentication Record URL": "https://tlpt.org/images/pucks/30/coa.webp?v=20260928-coa",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 31,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA37970",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA37970",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 32,
+      "authentication_facts": {
+        "Authentication Issuer": "LA Kings Game-Used",
+        "Hologram Number": "df66614b",
+        "Authentication Record URL": "https://lakingsgameused.com/pages/how-to-authenticate-your-la-kings-game-used-merchandise",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 33,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 34,
+      "authentication_facts": {
+        "Authentication Issuer": "Dallas Stars Authentic Collection",
+        "Hologram Number": "31849",
+        "Authentication Record URL": "https://tlpt.org/images/pucks/34/coa.webp?v=ba7d1854a8c6",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 35,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 36,
+      "authentication_facts": {}
+    },
+    {
+      "id": 37,
+      "authentication_facts": {}
+    },
+    {
+      "id": 38,
+      "authentication_facts": {
+        "Authentication Issuer": "St. Louis Blues / Rinkside Reserve",
+        "Hologram Number": "STL23240752",
+        "Authentication Record URL": "https://www.nhl.com/blues/fans/game-used",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 39,
+      "authentication_facts": {
+        "Authentication Issuer": "Bruins Authentics",
+        "Hologram Number": "BB01019",
+        "Authentication Record URL": "https://tdgardenapps.com/bruins-authentics/authenticator/index.html?validationCode=MJM&identifierCode=BB01019",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 40,
+      "authentication_facts": {
+        "Authentication Issuer": "Edmonton Oilers Authentic",
+        "Hologram Number": "24342",
+        "Authentication Record URL": "https://bostnmike.github.io/marchand-puck-images/images/pucks/40/coa.webp?v=48413a1b548c",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 41,
+      "authentication_facts": {
+        "Authentication Issuer": "Penguins Authentics",
+        "Hologram Number": "673758E",
+        "Authentication Record URL": "https://authentics.penscloud.com/?authentication_number=673758E",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 42,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 43,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 44,
+      "authentication_facts": {}
+    },
+    {
+      "id": 45,
+      "authentication_facts": {}
+    },
+    {
+      "id": 46,
+      "authentication_facts": {
+        "Authentication Issuer": "Seattle Kraken Authentics",
+        "Hologram Number": "BB01628",
+        "Authentication Record URL": "https://seattlehockeyteamstore.com/pages/seattle-kraken-authentics",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 47,
+      "authentication_facts": {
+        "Authentication Issuer": "Bruins Authentics",
+        "Hologram Number": "BB17656",
+        "Authentication Record URL": "https://tdgardenapps.com/bruins-authentics/authenticator/index.html?validationCode=GHX&identifierCode=BB17656",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 48,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "NR81047105",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=NR81047105",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 49,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA37776",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA37776",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 50,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "PHI000599",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=PHI000599",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 51,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 52,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 53,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA007234",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA007234",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 54,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA007242",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA007242",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 55,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA008597",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA008597",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 56,
+      "authentication_facts": {}
+    },
+    {
+      "id": 57,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA21933",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA21933",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 58,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "CR96739786",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=CR96739786",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 59,
+      "authentication_facts": {
+        "Authentication Issuer": "Montreal Canadiens / TS Authentics",
+        "Hologram Number": "G009264",
+        "Authentication Record URL": "https://www.tricoloresports.com/us/service/authentique/",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 60,
+      "authentication_facts": {
+        "Authentication Issuer": "Bruins Authentics",
+        "Hologram Number": "BB00209",
+        "Authentication Record URL": "https://tdgardenapps.com/bruins-authentics/authenticator/index.html?validationCode=KVH&identifierCode=BB00209",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 61,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA11235",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA11235",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 62,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 63,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 64,
+      "authentication_facts": {
+        "Authentication Issuer": "LA Kings Game-Used",
+        "Hologram Number": "8e1064f1",
+        "Authentication Record URL": "https://lakingsgameused.com/pages/how-to-authenticate-your-la-kings-game-used-merchandise",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 65,
+      "authentication_facts": {}
+    },
+    {
+      "id": 66,
+      "authentication_facts": {
+        "Authentication Issuer": "Tampa Bay Lightning",
+        "Hologram Number": "607692",
+        "Authentication Record URL": "https://tlpt.org/images/pucks/66/coa.webp?v=20260928-coa",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 67,
+      "authentication_facts": {
+        "Authentication Issuer": "Real Sports Authentics",
+        "Hologram Number": "BB26298",
+        "Authentication Record URL": "https://auctions.realsports.ca/iSynApp/authenticateCode.action?identifierCode=BB26298&validationCode=NMP",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 68,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA97176",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA97176",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 69,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA13998",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA13998",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 70,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "AA0016994",
+        "Authentication Record URL": "https://www.fanatics.com/fansecure?id=AA0016994",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 71,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA98979",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA98979",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 72,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "PHI101638",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=PHI101638",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 73,
+      "authentication_facts": {
+        "Authentication Issuer": "Ottawa Senators",
+        "Hologram Number": "2497697",
+        "Authentication Record URL": "https://tlpt.org/images/pucks/73/coa.webp?v=20260928-coa",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 74,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA21566",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA21566",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 75,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA28276",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA28276",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 76,
+      "authentication_facts": {
+        "Authentication Issuer": "Boston Bruins / MeiGray",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 77,
+      "authentication_facts": {}
+    },
+    {
+      "id": 300,
+      "authentication_facts": {
+        "Authentication Issuer": "Bruins Authentics",
+        "Hologram Number": "BB25087",
+        "Authentication Record URL": "https://tdgardenapps.com/bruins-authentics/authenticator/index.html?validationCode=RNZ&identifierCode=BB25087",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 301,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "RG13316479",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=RG13316479",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 302,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "RG13317512",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=RG13317512",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 303,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "NR81052332",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=NR81052332",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 304,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "RG13333047",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=RG13333047",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 305,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "RG13333048",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=RG13333048",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 306,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "RG13333037",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=RG13333037",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 307,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "RG13333663",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=RG13333663",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 308,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "RG13335045",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=RG13335045",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 309,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "RG13316381",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=RG13316381",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 310,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "XJ05534841",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=XJ05534841",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 311,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "XJ05534813",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=XJ05534813",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 312,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "XJ05534817",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=XJ05534817",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 313,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "RG13313204",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=RG13313204",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 314,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "RG13313187",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=RG13313187",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 315,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "RG13313186",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=RG13313186",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 316,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "RG13313430",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=RG13313430",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 317,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "XJ05531552",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=XJ05531552",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 318,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "XJ05531888",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=XJ05531888",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 319,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "XJ05531458",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=XJ05531458",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 320,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "XJ05531457",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=XJ05531457",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 321,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "NR81050039",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=NR81050039",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 322,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "XJ05532094",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=XJ05532094",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 323,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "NR81045902",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=NR81045902",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 324,
+      "authentication_facts": {
+        "Authentication Issuer": "Bruins Authentics",
+        "Hologram Number": "BB17986",
+        "Authentication Record URL": "https://tdgardenapps.com/bruins-authentics/authenticator/index.html?validationCode=JGC&identifierCode=BB17986",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 325,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "NR81048595",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=NR81048595",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 326,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "NR81048596",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=NR81048596",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 327,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "NR81048593",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=NR81048593",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 328,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "NR81045793",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=NR81045793",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 329,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "NR81045797",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=NR81045797",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 330,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "NR81046584",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=NR81046584",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 331,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "NR81046869",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=NR81046869",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 332,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "HH98507804",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=HH98507804",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 333,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "RG13316480",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=RG13316480",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 334,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "HH98516979",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=HH98516979",
+        "Additional Authentication Issuer": "NHL licensing hologram (not the COA issuer)",
+        "Additional Hologram Number": "BB00143",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 335,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "NF70452915",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=NF70452915",
+        "Additional Authentication Issuer": "NHL licensing hologram (not the COA issuer)",
+        "Additional Hologram Number": "BB01062",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 336,
+      "authentication_facts": {}
+    },
+    {
+      "id": 337,
+      "authentication_facts": {}
+    },
+    {
+      "id": 338,
+      "authentication_facts": {}
+    },
+    {
+      "id": 339,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "NR81046867",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=NR81046867",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 340,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "NR81049481",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=NR81049481",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 341,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "NF70442310",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=NF70442310",
+        "Additional Authentication Issuer": "NHL licensing hologram (not the COA issuer)",
+        "Additional Hologram Number": "BB09462",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 342,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "XJ05532097",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=XJ05532097",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 500,
+      "authentication_facts": {}
+    },
+    {
+      "id": 501,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "RG13330144",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=RG13330144",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 502,
+      "authentication_facts": {
+        "Authentication Issuer": "Penguins Authentics",
+        "Hologram Number": "555680W",
+        "Authentication Record URL": "https://authentics.penscloud.com/?authentication_number=555680W",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 503,
+      "authentication_facts": {}
+    },
+    {
+      "id": 504,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA60135",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA60135",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 505,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "RG13330096",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=RG13330096",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 506,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Hologram Number": "MGA55196",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action?searchTerm=MGA55196",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 507,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "RG13330145",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=RG13330145",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 508,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 509,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "AA0124186",
+        "Authentication Record URL": "https://www.fanatics.com/fansecure?id=AA0124186",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 600,
+      "authentication_facts": {
+        "Authentication Issuer": "Tampa Bay Lightning",
+        "Hologram Number": "605629",
+        "Authentication Record URL": "https://tlpt.org/images/pucks/600/coa.webp?v=20260928-coa",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 601,
+      "authentication_facts": {
+        "Authentication Issuer": "Tampa Bay Lightning",
+        "Hologram Number": "605663",
+        "Authentication Record URL": "https://tlpt.org/images/pucks/601/coa.webp?v=20260928-coa",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 602,
+      "authentication_facts": {}
+    },
+    {
+      "id": 603,
+      "authentication_facts": {
+        "Authentication Issuer": "Tampa Bay Lightning",
+        "Hologram Number": "605758",
+        "Authentication Record URL": "https://tlpt.org/images/pucks/603/coa.webp?v=20260928-coa",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 604,
+      "authentication_facts": {
+        "Authentication Issuer": "Real Sports Authentics",
+        "Hologram Number": "BB34039",
+        "Authentication Record URL": "https://auctions.realsports.ca/iSynApp/authenticateCode.action?identifierCode=BB34039&validationCode=SRX",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 605,
+      "authentication_facts": {}
+    },
+    {
+      "id": 606,
+      "authentication_facts": {}
+    },
+    {
+      "id": 607,
+      "authentication_facts": {}
+    },
+    {
+      "id": 608,
+      "authentication_facts": {
+        "Authentication Issuer": "Real Sports Authentics",
+        "Hologram Number": "BB34275",
+        "Authentication Record URL": "https://auctions.realsports.ca/iSynApp/authenticateCode.action?identifierCode=BB34275&validationCode=QZW",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 609,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 610,
+      "authentication_facts": {}
+    },
+    {
+      "id": 611,
+      "authentication_facts": {}
+    },
+    {
+      "id": 612,
+      "authentication_facts": {}
+    },
+    {
+      "id": 613,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 614,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 615,
+      "authentication_facts": {}
+    },
+    {
+      "id": 616,
+      "authentication_facts": {}
+    },
+    {
+      "id": 617,
+      "authentication_facts": {}
+    },
+    {
+      "id": 618,
+      "authentication_facts": {}
+    },
+    {
+      "id": 619,
+      "authentication_facts": {}
+    },
+    {
+      "id": 620,
+      "authentication_facts": {}
+    },
+    {
+      "id": 621,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "HH98507826",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=HH98507826",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 622,
+      "authentication_facts": {
+        "Authentication Issuer": "Real Sports Authentics",
+        "Hologram Number": "BB24846",
+        "Authentication Record URL": "https://auctions.realsports.ca/iSynApp/authenticateCode.action?identifierCode=BB24846&validationCode=HVW",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 623,
+      "authentication_facts": {
+        "Authentication Issuer": "Real Sports Authentics",
+        "Hologram Number": "BB25343",
+        "Authentication Record URL": "https://auctions.realsports.ca/iSynApp/authenticateCode.action?identifierCode=BB25343&validationCode=NJP",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 624,
+      "authentication_facts": {
+        "Authentication Issuer": "Fanatics",
+        "Hologram Number": "HH98508411",
+        "Authentication Record URL": "https://fanatics.com/fansecure?id=HH98508411",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 625,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 626,
+      "authentication_facts": {}
+    },
+    {
+      "id": 700,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 701,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 702,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 703,
+      "authentication_facts": {}
+    },
+    {
+      "id": 704,
+      "authentication_facts": {}
+    },
+    {
+      "id": 705,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 706,
+      "authentication_facts": {}
+    },
+    {
+      "id": 708,
+      "authentication_facts": {}
+    },
+    {
+      "id": 709,
+      "authentication_facts": {}
+    },
+    {
+      "id": 707,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 710,
+      "authentication_facts": {
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 711,
+      "authentication_facts": {
+        "Authentication Issuer": "MeiGray",
+        "Authentication Record URL": "https://meigrayauctions.com/iSynApp/authenticateProdAttr.action",
+        "Authentication Type": "COA / Supporting Document"
+      }
+    },
+    {
+      "id": 712,
+      "authentication_facts": {
+        "Hologram Number": "J801404",
+        "Authentication Record URL": "https://bostnmike.github.io/marchand-puck-images/images/pucks/712/back.webp?v=70701cdaa0b6",
+        "Authentication Type": "Digital COA / Hologram"
+      }
+    },
+    {
+      "id": 713,
+      "authentication_facts": {}
+    },
+    {
+      "id": 714,
+      "authentication_facts": {}
+    },
+    {
+      "id": 715,
+      "authentication_facts": {}
+    },
+    {
+      "id": 716,
+      "authentication_facts": {}
+    }
+  ]
+}

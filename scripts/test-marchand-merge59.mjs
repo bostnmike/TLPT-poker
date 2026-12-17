@@ -11,18 +11,19 @@ assert.equal(keep.puckType,'Goal Scored Puck');assert.equal(keep.primaryAssist,'
 assert.match(keep.notes,/return to Boston/);assert.match(keep.videoUrl,/6383495592112$/);
 assert.equal(JSON.parse(read('data/marchand-stories.json')).artifacts['milestone-333'].gameId,2023020993);
 assert.doesNotMatch(read('marchand.js'),/requestedArtifact === "milestone-333" \? "goal-59"/);
-assert.match(keep.notes,/historical number retired.*unrelated to current artifact 333/);
+assert.notEqual(keep.key,records.find(r=>r.inventoryId===333).key);
+assert.notEqual(keep.date,records.find(r=>r.inventoryId===333).date);
 assert.deepEqual(photos[313].slice(0,4).map(p=>p.label),['Front','Back','Edge 1','Edge 2']);
 assert.ok(photos[313][0].thumbnailUrl);
-for(const [id,views] of Object.entries(photos))for(const p of views.filter(p=>p.sourceFile)){
+for(const [id,views] of Object.entries(photos))for(const p of views.filter(p=>p.authenticationScope)){
  assert.ok(p.caption);assert.ok(p.authenticationScope);
  if(p.authenticationScope==='game-level')assert.match(p.caption,/not a specific scoring play|does not identify an individual|game-used puck label/);
- if(Number(id)===333)assert.equal(p.sourceFile,'IMG_9774.JPG');
+
 }
-assert.match(photos[58].find(p=>p.sourceFile==='IMG_9793.JPG').caption,/goal-puck/);
+assert.match(photos[58].find(p=>p.label==='COA').caption,/goal-puck/);
 console.log('PASS: #59 merge preserves goal video; #313 gallery and provenance distinctions verified.');
 
-assert.equal(keep.key,'milestone-300');assert.equal(keep.sourceSheet,'Milestones');assert.equal(keep.sourceRow,2);
+assert.equal(keep.key,'milestone-300');assert.equal(keep.sourceSheet,'Milestones');
 assert.equal(keep.scorerCode,'EL27');assert.equal(keep.careerStat,988);assert.equal(keep.seasonStat,5);
 assert.equal(keep.authenticationSerial,'BB25087');assert.equal(keep.category,'RS Point');
 assert.ok(photos[300].every(v=>v.url.includes('/59/')));
@@ -31,5 +32,6 @@ assert.equal(records.find(r=>r.inventoryId===59).authenticationSerial,'G009264')
 assert.ok(photos[59].every(v=>v.url.includes('/77/')));
 assert.equal(records.find(r=>r.inventoryId===57).authenticationSerial,'MGA21933');
 assert.ok(photos[57].every(v=>v.url.includes('/76/')));
-assert.match(keep.notes,/now artifact 300; formerly 59, then 343/);
+assert.equal(keep.inventoryId,300);
+assert.ok(photos[300].every(v=>v.url.includes("/59/")));
 console.log('PASS: historical59/343 identity now300;fresh57/59 separate;313consolidation and protected301namespace preserved.');

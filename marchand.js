@@ -437,7 +437,7 @@
 
   function artifactPhotos(record) {
     const registeredPhotos = state.photos[record.inventoryId];
-    const physical = record.photoStatus === "Pending owner receipt" ? [] : Array.isArray(registeredPhotos)
+    const physical = record.imageDisplay === false ? [] : Array.isArray(registeredPhotos)
       ? registeredPhotos.filter((photo) => normalize(photo.url) && normalize(photo.label))
       : normalize(record.imageUrl) ? [{ label: "Front", url: record.imageUrl }] : [];
     const mapping = state.gamePhotos.artifacts?.[record.key];
@@ -490,12 +490,6 @@
       }
       deepDive.addEventListener("click", () => openArtifact(record));
       deepDiveCell.append(deepDive);
-      if (record.photoPlaceholder) {
-        const status = document.createElement("small");
-        status.textContent = record.photoPlaceholder;
-        status.className = "marchand-incoming-status";
-        deepDiveCell.append(status);
-      }
       row.append(deepDiveCell);
 
       row.append(cell(displayDate(record.date), "marchand-date"));
@@ -809,10 +803,10 @@
   }
 
   function renderSourceRecord(record) {
-    elements.provenance.textContent = `${collectionWing(record.sourceSheet)} · spreadsheet row ${record.sourceRow} · Inventory ID ${record.inventoryId}`;
+    elements.provenance.textContent = `${collectionWing(record.sourceSheet)} · Artifact No. ${record.inventoryId}`;
     const fragment = document.createDocumentFragment();
     for (const field of record.sourceData || []) {
-      if (/image|filename|authentication evidence/i.test(field.label)) continue;
+      if (/image|filename|authentication evidence|workflow|intake date|last updated/i.test(field.label)) continue;
       const sourceValue = String(field.value ?? "").trim();
       if ((!sourceValue || /^[-–—]+$/.test(sourceValue)) && !String(field.url ?? "").trim()) continue;
       const item = document.createElement("div");
@@ -859,9 +853,7 @@
     elements.puckImage.alt = "";
     elements.puckPlaceholder.hidden = false;
     elements.puckPhotoId.textContent = `Artifact No. ${record.inventoryId}`;
-    elements.puckCaption.textContent = record.photoStatus === "Pending owner receipt"
-      ? (record.photoPlaceholder || "Incoming purchase · Photos pending receipt.")
-      : "Reserved for the authenticated puck photograph.";
+    elements.puckCaption.textContent = `Artifact No. ${record.inventoryId}`;
   }
 
   function renderGamePhotoCredit(photo) {
@@ -915,9 +907,8 @@
       const photoDate = isGameReference ? ` · ${displayDate(photo.photoDate)}` : "";
       const rescheduled = isGameReference && photo.photoDate !== photo.artifactDate
         ? ` Rescheduled game; original collection date ${displayDate(photo.artifactDate)}.` : "";
-      const pending = isGameReference && record.photoStatus === "Pending owner receipt"
-        ? " Physical puck photos pending receipt." : "";
-      elements.puckCaption.textContent = `Artifact No. ${record.inventoryId} · ${photo.label} · ${index + 1} of ${photos.length}${photoDate}${photo.caption ? ` — ${photo.caption}` : ""}${rescheduled}${pending}`;
+
+      elements.puckCaption.textContent = `Artifact No. ${record.inventoryId} · ${photo.label} · ${index + 1} of ${photos.length}${photoDate}${photo.caption ? ` — ${photo.caption}` : ""}${rescheduled}`;
       renderGamePhotoCredit(photo);
       for (const [buttonIndex, button] of buttons.entries()) button.setAttribute("aria-pressed", String(buttonIndex === index));
       elements.puckImage.onerror = () => {
@@ -1077,7 +1068,7 @@
     const source = document.getElementById("artifact-game-stats-source");
     const game = state.gameStats[gameId];
     rows.replaceChildren();
-    section.hidden = false;
+    section.hidden = !game;
     status.textContent = !game ? "Game stats unavailable." : game.status === "Did Not Play" ? "Did Not Play" : "Full-game totals · Brad Marchand";
     source.hidden = !game?.sources?.length;
     if (game?.sources?.length) source.href = game.sources.at(-1).url;
@@ -1087,6 +1078,14 @@
       [["Total TOI", "totalToi"], ["Even Strength", "evenStrengthToi"], ["Power Play", "powerPlayToi"], ["Short-Handed", "shortHandedToi"]],
       [["Shifts", "shifts"], ["+/−", "plusMinus"], ["Hits", "hits"], ["Blocks", "blockedShots"], ["PIM", "penaltyMinutes"]],
     ];
+    if (game.extraStats) groups.push(
+      [["Average shift", "average_shift"], ["Shot attempts", "total_shot_attempts"], ["Attempts blocked", "shot_attempts_blocked"], ["Missed shots", "missed_shots"]],
+      [["Shooting %", "shooting_percentage"], ["Giveaways", "giveaways"], ["Takeaways", "takeaways"], ["Penalties", "penalties"]],
+      [["Faceoff wins", "faceoffs_won"], ["Faceoff losses", "faceoffs_lost"], ["Faceoff attempts", "faceoff_attempts"], ["Faceoff win %", "faceoff_percentage"]],
+      [["EV goals", "even_strength_goals"], ["PP goals", "powerPlayGoals"], ["SH goals", "shorthanded_goals"]],
+      [["EV assists", "even_strength_assists"], ["PP assists", "power_play_assists"], ["SH assists", "shorthanded_assists"]]
+    );
+    const allStats = { ...game.stats, ...game.extraStats };
     for (const group of groups) {
       const list = document.createElement("dl");
       list.className = "marchand-boxscore-row";
@@ -1095,7 +1094,7 @@
         const term = document.createElement("dt");
         const value = document.createElement("dd");
         term.textContent = label;
-        const stat = game.stats[key];
+        const stat = allStats[key];
         value.textContent = stat == null ? "—" : key === "plusMinus" && stat > 0 ? `+${stat}` : String(stat).replace(/^0(?=\d:)/, "");
         if (stat == null) value.setAttribute("aria-label", "Unavailable");
         cell.append(term, value);
@@ -1144,7 +1143,6 @@
     addFact("Line Combination", perfectionLine(record));
     addFact("Goalie Scored Against", goalieLabel(record));
     addFact("Final Result", record.score);
-    addFact("Collection Status", record.receiptStatus);
     addFact("Authentication", record.authenticationType === "Not Yet Documented" ? "" : record.authenticationType);
 
     renderAuthentication(record);

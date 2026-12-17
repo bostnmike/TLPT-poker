@@ -13,9 +13,9 @@ for (const r of records) {
   else if (/^Warm-Up (?:Used )?Puck$/.test(r.puckType)) counts.warmup++;
   else assert.fail(`Unknown physical type ${r.inventoryId}`);
   const raw=Object.fromEntries(r.sourceData.map(f=>[f.label,f.value]));
-  assert.deepEqual(r.sourceData.map(f=>f.label),schema.record_tables[r.sourceSheet].headers);
-  for(const [field,key] of Object.entries({'Career Stat Basis':'careerStatBasis','Season Stat Basis':'seasonStatBasis','Goal Strength':'goalStrength','Recorded Scorer':'recordedScorer','NHL Game ID':'nhlGameId','NHL Goal Event ID':'nhlGoalEventId'})) assert.equal(r[key],raw[field]??'',`${r.inventoryId}:${field}`);
-  for(const [field,key] of [['Game-Winning Goal','gameWinningGoal'],['Overtime Goal','overtimeGoal']]) assert.equal(r[key],raw[field]===''?null:raw[field]==='1',`${r.inventoryId}:${field}`);
+  assert.ok(!r.sourceData.some(f=>/filename|workflow|lookup instructions|intake/i.test(f.label)));
+  for(const [field,key] of Object.entries({'Career Stat Basis':'careerStatBasis','Season Stat Basis':'seasonStatBasis','Goal Strength':'goalStrength','Recorded Scorer':'recordedScorer'})) assert.equal(r[key],raw[field]??'',`${r.inventoryId}:${field}`);
+  for(const [field,key] of [['Game-Winning Goal','gameWinningGoal'],['Overtime Goal','overtimeGoal']]) assert.equal(r[key],(raw[field]??'')===''?null:raw[field]==='1',`${r.inventoryId}:${field}`);
   assert.match(r.venueKey,/^VEN\d{3}$/);
   assert.ok(r.venueName);
   if(r.nhlGameId) assert.match(r.nhlGameId,/^\d{10}$/);
