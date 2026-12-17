@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const read = name => JSON.parse(fs.readFileSync(new URL('../' + name, import.meta.url), 'utf8'));
-const context = vm.createContext({console});
+const context = vm.createContext({console, window:{}});
+vm.runInContext(fs.readFileSync(new URL('../roster-display.js', import.meta.url),'utf8'), context);
 vm.runInContext(fs.readFileSync(new URL('../player-movement.js', import.meta.url), 'utf8')
   .replace(/\ninit\(\);\s*$/, ''), context);
 const get = name => vm.runInContext(name, context);
@@ -70,6 +71,14 @@ assert.match(get('rankArrowMarkup')(newlyQualified), /Newly qualified/);
 assert.equal(newlyQualified.rankChange,null);
 
 // Exercise every public scope and independently recompute scores and movement.
+const featured = get('featuredActivePlayers');
+const mixed = Array.from({length:8}, (_, i) => ({
+  rank:i+1, rosterStatus:[1,5].includes(i+1) ? 'alumni' : 'active'
+}));
+assert.deepEqual(featured(mixed).map(p=>p.rank), [2,3,4,6,7]);
+assert.deepEqual(featured(mixed.slice(0,3)).map(p=>p.rank), [2,3]);
+assert.deepEqual(featured(mixed.slice(0,1)), []);
+assert.deepEqual(featured([]), []);
 const career = read('data/generated/site-data.json');
 const history = read('data/generated/event-history.json').events;
 const compact = read('data/generated/stat-events.json').events;
@@ -98,7 +107,10 @@ for (const format of ['all','single','mtt']) for (const bounty of ['all','with',
   }
   for (const mode of ['momentum','consistent','cold','volatile']) {
     const prior = sort(view.previous,mode).map(p=>p.slug);
-    for (const p of rank(view.current,mode,view.previous,view.comparisonEventId)) {
+    const ranked = rank(view.current,mode,view.previous,view.comparisonEventId);
+    const expected = ranked.filter(p => career.players.find(row => row.slug === p.slug).rosterStatus !== 'alumni').slice(0,5);
+    assert.deepEqual(plain(featured(ranked)), plain(expected), mode+' active leaders retain league rank and movement');
+    for (const p of ranked) {
       const oldRank=prior.indexOf(p.slug)+1;
       assert.equal(p.previousRank,oldRank||null);
       assert.equal(p.rankChange,oldRank?oldRank-p.rank:null);

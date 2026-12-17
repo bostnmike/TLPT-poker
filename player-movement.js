@@ -605,8 +605,12 @@ function applyRanking(players, mode, previousPlayers = [], comparisonEventId = "
 function bindControls(players, previousPlayers = [], comparisonEventId = "") {
   const buttons = document.querySelectorAll(".pm-btn");
   const selectedMode = document.querySelector('.pm-btn.active')?.dataset.sort || 'momentum';
-  const modes = { momentum: ['5 Biggest Heaters', '🔥'], cold: ['5 Coldest Decks', '❄️'],
-    consistent: ['5 Steadiest Grinders', '🟢'], volatile: ['5 Chaos Engines', '🎢'] };
+  const modes = {
+    momentum: ['🔥', 'Biggest Heater'],
+    cold: ['❄️', 'Coldest Deck'],
+    consistent: ['🟢', 'Steadiest Grinder'],
+    volatile: ['🎢', 'Chaos Engine']
+  };
 
   const setActiveButton = activeButton => {
     buttons.forEach(button => {
@@ -616,15 +620,17 @@ function bindControls(players, previousPlayers = [], comparisonEventId = "") {
     });
   };
 
-  const update = (mode, label, emoji) => {
+  const update = mode => {
     const ranked = applyRanking(players, mode, previousPlayers, comparisonEventId);
-
+    const featured = featuredActivePlayers(ranked);
+    const [emoji, label] = modes[mode];
     const title = document.getElementById("pm-top-title");
     if (title) {
-      title.innerHTML = `${emoji} ${label}`;
+      const count = featured.length;
+      title.textContent = emoji + " " + (count ? count + " " : "") + label + (count === 1 ? "" : "s");
     }
 
-    renderTopMovers(ranked);
+    renderTopMovers(featured);
     renderAllPlayers(ranked);
     drawAllSparklines();
   };
@@ -633,12 +639,7 @@ function bindControls(players, previousPlayers = [], comparisonEventId = "") {
     button.onclick = () => {
       setActiveButton(button);
 
-      const type = button.dataset.sort;
-
-      if (type === "momentum") update(type, "5 Biggest Heaters", "🔥");
-      if (type === "cold") update(type, "5 Coldest Decks", "❄️");
-      if (type === "consistent") update(type, "5 Steadiest Grinders", "🟢");
-      if (type === "volatile") update(type, "5 Chaos Engines", "🎢");
+      update(button.dataset.sort);
     };
   });
 
@@ -647,7 +648,7 @@ function bindControls(players, previousPlayers = [], comparisonEventId = "") {
     setActiveButton(hotButton);
   }
 
-  update(selectedMode, ...modes[selectedMode]);
+  update(selectedMode);
 }
 
 /* =========================================
@@ -810,16 +811,20 @@ function drawAllSparklines() {
    🧱 RENDER TARGETS
 ========================================= */
 
+// Select after ranking so the featured cards retain the full board's ranks and arrows.
+function featuredActivePlayers(ranked) {
+  return ranked.filter(player => !window.TLPTRoster.isAlumni(player)).slice(0, 5);
+}
+
 function renderTopMovers(players) {
   const el = document.getElementById("pm-top-movers");
   if (!el) return;
   if (!players.length) {
-    el.innerHTML = '<p class="muted">Not enough matching results yet. Heater Meter requires four matching appearances per player. Change the filters or Reset to All.</p>';
+    el.innerHTML = '<p class="muted">No active players qualify. Heater Meter requires four matching appearances per player. Change the filters or Reset to All.</p>';
     return;
   }
 
-  el.innerHTML = window.TLPTRoster.sections(players.slice(0, 5),
-    player => createCard(player, { imageLoading: "eager" }), { ranked: true });
+  el.innerHTML = players.map(player => createCard(player, { imageLoading: "eager" })).join("");
 }
 
 function renderAllPlayers(players) {
