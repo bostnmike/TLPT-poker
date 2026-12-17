@@ -79,8 +79,8 @@ function renderDashboardStudioStrip(sortKey, sortedPlayers) {
   strip.setAttribute("role", "status");
   strip.setAttribute("aria-live", "polite");
   if (sortKey === "coffeeConsumed") {
-    const cups = totalCoffeeConsumed(window.siteData).toLocaleString("en-US");
-    strip.textContent = `${cups} cups recorded across the league.`;
+    const cups = sortedPlayers.reduce((sum, player) => sum + player.coffeeConsumed, 0).toLocaleString("en-US");
+    strip.textContent = `${cups} cups recorded by qualifying players.`;
     return;
   }
 

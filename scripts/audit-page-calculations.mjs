@@ -1019,20 +1019,23 @@ groupedApp.context.window.TLPTStats = {active:()=>false,isFactual:()=>true,playe
 for (const name of ["syncDashboardSelector", "ensureDashboardHeadline", "renderDashboardStudioStrip", "initAnimatedCounters", "setActiveSortButton", "ensureStandingsHeadline", "renderStandingsRaceStrip", "wireMobileJumpNavCues"]) groupedApp.set(name, () => {});
 const dnaMetrics = ["trueSkillScore", "luckIndex", "clutchIndex", "aggressionIndex", "survivorIndex", "tiltIndex"];
 const scopedRateAndWinMetrics = ["cashRate", "hitRate", "bubbleRate", "bountiesWon"];
-const twoAppearanceMetrics = [...dnaMetrics, ...scopedRateAndWinMetrics];
+const twoAppearanceMetrics = [...dnaMetrics, ...scopedRateAndWinMetrics, "roi", "bountyNet", "coffeeConsumed"];
 const dashboardAppearances = new Map(data.players.map(p => [p.slug, new Set(compactEvents
   .filter(e => e.players.some(row => row.slug === p.slug && row.buyIns > 0))
   .map(e => e.eventId)).size]));
 for (const p of data.players) {
   check(dashboardAppearances.get(p.slug) === p.buyIns, `${p.slug}: initial buy-ins must equal distinct tournament appearances`);
 }
-for (const metric of ["hits", "timesPlaced", "bubbles", "profit", "roi", "bountyNet", ...twoAppearanceMetrics]) {
+for (const metric of ["hits", "timesPlaced", "bubbles", "profit", ...twoAppearanceMetrics]) {
   groupedApp.get("renderDashboard")(metric);
   // Independent membership oracle: never derive the expected set with the
   // production filter under test (that previously hid the zero-result defect).
   const financial = ["profit", "roi", "bountyNet"].includes(metric);
-  const expected = data.players.filter(p => Number.isFinite(p[metric]) &&
-    (financial ? p.buyIns > 0 : (twoAppearanceMetrics.includes(metric) ? dashboardAppearances.get(p.slug) : p.entries) >= 2 && p[metric] !== 0) &&
+  const source = metric === 'coffeeConsumed'
+    ? data.players.map(p => ({...p,coffeeConsumed:data.coffeeConsumption[p.slug] || 0})) : data.players;
+  const expected = source.filter(p => Number.isFinite(p[metric]) &&
+    (twoAppearanceMetrics.includes(metric) ? dashboardAppearances.get(p.slug) >= 2 :
+      financial ? p.buyIns > 0 : p.entries >= 2) && (financial || p[metric] !== 0) &&
     (metric !== 'bountyNet' || bountyParticipants.has(p.slug)))
     .sort((a,b) => b[metric] - a[metric] || a.name.localeCompare(b.name));
   check((groupedGrid.innerHTML.match(/class="player-card player-card-rich dashboard-card /g) || []).length === expected.length,
@@ -1051,24 +1054,32 @@ for (const metric of [...twoAppearanceMetrics, "hits", "timesPlaced", "bubbles"]
   const once = {slug:"one-rebuy", entries:2, buyIns:1, rebuys:1, [metric]:1};
   const twice = {slug:"two-games", entries:2, buyIns:2, rebuys:0, [metric]:1};
   for (const filtered of [false, true]) {
-    const admitted = groupedApp.get("dashboardPlayersForMetric")(
-      [once, twice, {...twice,slug:"zero",[metric]:0}], metric, filtered);
-    const requireTwo = dnaMetrics.includes(metric) || (!filtered && scopedRateAndWinMetrics.includes(metric));
-    check(admitted.map(p => p.slug).join(",") === (requireTwo ? "two-games" : "one-rebuy,two-games"),
-      `${metric}/filtered=${filtered}: preserve the appropriate appearance, entry and nonzero rules`);
+    const career = [once, twice, {...twice,slug:"zero",[metric]:0}, {...twice,slug:"no-match"}];
+    const view = career.map(p => ({...p, buyIns:p.slug === 'no-match' ? 0 : filtered ? 1 : p.buyIns,
+      entries:p.slug === 'no-match' ? 0 : p.entries}));
+    const admitted = groupedApp.get("dashboardPlayersForMetric")(view, metric, filtered,
+      [{bounty:true,players:view}], career);
+    const keepZero = ['roi','bountyNet'].includes(metric);
+    const wanted = twoAppearanceMetrics.includes(metric)
+      ? keepZero ? 'two-games,zero' : 'two-games' : 'one-rebuy,two-games';
+    check(admitted.map(p => p.slug).join(",") === wanted,
+      metric + ': two career events, one match sufficient, rebuys excluded, preserve zero policy');
   }
 }
-// Financial zero is a valid recorded result, including a player's first game.
+// Test first-event exclusion independently of recorded zero and invalid values.
 const sampleZero = {...data.players.find(p => p.slug === 'bostnmike'),
   slug:'zero-first',name:'Zero First Game',buyIns:1,entries:1,
   profit:0,roi:0,bountyNet:0,bountyPaid:0,bountyCollected:0,bountyRetained:0,bountyWinnings:0,bountiesWon:0};
 for (const metric of ['profit','roi','bountyNet','totalWinnings','tournamentProfit']) {
   const samples = [sampleZero, {...sampleZero,slug:'never-played',buyIns:0,entries:0},
     ...[null,undefined,'', '0', NaN, Infinity].map((value,i)=>({...sampleZero,slug:'invalid-'+i,[metric]:value}))];
-  const admitted = groupedApp.get('dashboardPlayersForMetric')(samples,metric,false,[{bounty:true,players:samples}]);
-  check(admitted.length === 1 && admitted[0].slug === 'zero-first',
-    `${metric}: include first-game zero, exclude never-played/missing/non-numeric`);
+  const filter = rows => groupedApp.get('dashboardPlayersForMetric')(rows,metric,false,[{bounty:true,players:rows}]);
+  const ranked = ['roi','bountyNet'].includes(metric);
+  check(filter(samples).length === (ranked ? 0 : 1), metric + ': first game eligibility');
+  const admitted = filter(samples.map(p=>p.buyIns ? {...p,buyIns:2,entries:2} : p));
+  check(admitted.length === 1 && admitted[0].slug === 'zero-first', metric + ': eligible zero versus invalid');
 }
+sampleZero.buyIns = sampleZero.entries = 2;
 groupedApp.context.window.siteData = {...data,players:[sampleZero]};
 groupedApp.context.window.TLPTStats.selectedEvents = () => [{bounty:true,players:[sampleZero]}];
 groupedApp.get('renderDashboard')('bountyNet');
@@ -1098,7 +1109,10 @@ for (const format of ['all','single','mtt']) for (const bounty of ['all','with',
   for (const metric of ['profit','roi','bountyNet']) {
     const metricParticipants = metric === 'bountyNet'
       ? new Set(selected.filter(e=>e.bounty).flatMap(e=>e.players.filter(p=>p.buyIns>0).map(p=>p.slug)))
-      : participants;
+      : new Set(participants);
+    if (metric !== 'profit') for (const slug of metricParticipants) {
+      if (dashboardAppearances.get(slug) < 2) metricParticipants.delete(slug);
+    }
     groupedApp.get('renderDashboard')(metric);
     check((groupedGrid.innerHTML.match(/class="player-card player-card-rich dashboard-card /g)||[]).length === metricParticipants.size,
       `${format}/${bounty}/${metric}: rendered membership must equal actual participants in applicable events`);

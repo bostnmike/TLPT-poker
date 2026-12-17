@@ -841,14 +841,13 @@ function dashboardIncludesZero(sortKey) {
 }
 
 // One initial buy-in per tournament. Rebuys affect entry-based calculations only.
-function dashboardNeedsTwoAppearances(sortKey, filtered) {
-  return DASHBOARD_METRICS_BY_CATEGORY["player-dna"].some(metric => metric.key === sortKey) ||
-    (!filtered && ["cashRate", "hitRate", "bubbleRate", "bountiesWon"].includes(sortKey));
-}
-
-function dashboardPlayersForMetric(players, sortKey, filtered = false, events = []) {
+// The data audit checks career buyIns against distinct event IDs. Never take
+// the career count from an aggregate restricted by an active event filter.
+function dashboardPlayersForMetric(players, sortKey, filtered = false, events = [], career = players) {
   const includeZero = dashboardIncludesZero(sortKey);
-  const twoAppearances = dashboardNeedsTwoAppearances(sortKey, filtered);
+  const ranked = Object.values(DASHBOARD_METRICS_BY_CATEGORY).some(group =>
+    group.some(metric => metric.key === sortKey));
+  const qualified = new Set(career.filter(p => p.buyIns >= 2).map(p => p.slug));
   const bountyParticipants = sortKey === "bountyNet"
     ? new Set(events.filter(event => event.bounty).flatMap(event =>
       event.players.filter(player => player.buyIns > 0).map(player => player.slug)))
@@ -856,13 +855,13 @@ function dashboardPlayersForMetric(players, sortKey, filtered = false, events = 
   return (players || []).filter(player => {
     const metricValue = player?.[sortKey];
     const appearances = Number(player?.buyIns ?? 0);
-    const participated = twoAppearances ? appearances >= 2
+    const participated = ranked ? qualified.has(player.slug) && appearances > 0
       : includeZero || filtered ? appearances > 0
       : Number(player?.entries ?? 0) >= 2;
     return participated &&
       (!bountyParticipants || bountyParticipants.has(player.slug)) &&
       Number.isFinite(metricValue) &&
-      (includeZero || metricValue !== 0);
+      (includeZero || metricValue !== 0) && (sortKey !== "coffeeConsumed" || metricValue > 0);
   });
 }
 
@@ -2453,8 +2452,8 @@ function renderDashboardStudioStrip(sortKey, sortedPlayers) {
   strip.setAttribute("role", "status");
   strip.setAttribute("aria-live", "polite");
   if (sortKey === "coffeeConsumed") {
-    const cups = totalCoffeeConsumed(window.siteData).toLocaleString("en-US");
-    strip.textContent = `${cups} cups recorded across the league.`;
+    const cups = sortedPlayers.reduce((sum, player) => sum + player.coffeeConsumed, 0).toLocaleString("en-US");
+    strip.textContent = `${cups} cups recorded by qualifying players.`;
     return;
   }
 
@@ -3545,11 +3544,12 @@ function renderDashboard(sortKey = DEFAULT_DASHBOARD_SORT) {
 
   const coffeeMetric = sortKey === "coffeeConsumed";
   const careerMetric = coffeeMetric || (window.TLPTStats && !window.TLPTStats.isFactual(sortKey));
-  const scopedPlayers = careerMetric ? window.siteData.players : (window.TLPTStats?.players(window.siteData.players) || window.siteData.players);
-  const eligiblePlayers = coffeeMetric
-    ? scopedPlayers.map(player => ({ ...player, coffeeConsumed: window.siteData.coffeeConsumption?.[player.slug] ?? 0 }))
-      .filter(player => player.coffeeConsumed > 0)
-    : dashboardPlayersForMetric(scopedPlayers, sortKey, !careerMetric && !!window.TLPTStats?.active(), window.TLPTStats?.selectedEvents() || []);
+  const career = window.siteData.players;
+  const scopedPlayers = coffeeMetric
+    ? career.map(player => ({ ...player, coffeeConsumed: window.siteData.coffeeConsumption?.[player.slug] ?? 0 }))
+    : careerMetric ? career : (window.TLPTStats?.players(career) || career);
+  const eligiblePlayers = dashboardPlayersForMetric(scopedPlayers, sortKey,
+    !careerMetric && !!window.TLPTStats?.active(), window.TLPTStats?.selectedEvents() || [], career);
   const careerNote = document.getElementById('dashboard-career-note');
   if (careerNote) careerNote.hidden = !careerMetric || coffeeMetric;
 
@@ -7257,7 +7257,7 @@ function dashboardBountyEmptyMarkup() {
 
 function dashboardMetricEmptyMarkup(sortKey) {
   if (sortKey === "coffeeConsumed") {
-    return '<div class="dashboard-empty-state" role="status"><h3>No coffee recorded yet</h3></div>';
+    return '<div class="dashboard-empty-state" role="status"><h3>No qualifying players with recorded coffee</h3></div>';
   }
 
   const meta = DASHBOARD_META[sortKey] || {
@@ -7266,11 +7266,11 @@ function dashboardMetricEmptyMarkup(sortKey) {
   };
 
   if (sortKey === "bountyNet") {
-    return '<div class="dashboard-empty-state" role="status"><h3>No bounty results in this view</h3><p>Players need a matching bounty-game appearance and a numeric result. Recorded $0 results remain visible for those players. Try With Bounties or Reset to All.</p></div>';
+    return '<div class="dashboard-empty-state" role="status"><h3>No bounty results in this view</h3><p>Players need two distinct career events and a matching bounty game. Recorded $0 results remain visible for those players. Try With Bounties or Reset to All.</p></div>';
   }
 
   if (dashboardIncludesZero(sortKey)) {
-    return '<div class="dashboard-empty-state" role="status"><h3>No recorded results in this view</h3><p>Players need a matching tournament appearance and a numeric result. Recorded $0 and 0% results remain visible.</p></div>';
+    return '<div class="dashboard-empty-state" role="status"><h3>No recorded results in this view</h3><p>Players need two distinct career events and one matching game. Recorded $0 and 0% results remain visible.</p></div>';
   }
 
   return `
