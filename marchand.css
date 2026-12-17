@@ -2158,3 +2158,5 @@ select option[value="Hockey Fights Cancer"]{color:#c5a6df;background:#24172f}
 .marchand-game-photo-credit[hidden]{display:none}
 .marchand-game-photo-credit a{color:#f4e7cc;text-underline-offset:3px}
 .marchand-dialog[data-team="florida"] .marchand-puck-views button.marchand-game-reference-view[aria-pressed="true"]{color:#fff}
+
+.marchand-incoming-status{display:block;margin-top:6px;max-width:180px;font-size:.7rem;line-height:1.4;color:var(--museum-accent)}

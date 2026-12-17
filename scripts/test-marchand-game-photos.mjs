@@ -6,7 +6,7 @@ const collection=JSON.parse(read('data/marchand-pucks.json'));
 const photos=JSON.parse(read('data/marchand-game-photos.json'));
 const indexData=JSON.parse(read('docs/marchand-game-photo-index-20261017.json'));
 const index=indexData.records;
-assert.equal(collection.records.length,172);
+assert.equal(collection.records.length,174);
 assert.equal(index.length,172);
 assert.equal(Object.keys(photos.artifacts).length,172);
 assert.equal(Object.keys(photos.assets).length,172);
@@ -19,6 +19,7 @@ assert.equal(photos.meta.physicalPhotographySeparate,true);
 let selectedCount=0,withheldCount=0;
 const nonBrad=[];
 for(const record of collection.records){
+ if ([76,77].includes(record.inventoryId)) { assert.equal(record.photoStatus,"Pending owner receipt"); assert.equal(photos.artifacts[record.key],undefined); assert.equal(index.find(row=>row.collectionRecordKey===record.key),undefined); continue; }
  const mapping=photos.artifacts[record.key];
  const joined=index.find(row=>row.collectionRecordKey===record.key);
  assert.ok(mapping&&joined,`Missing decision/join for ${record.key}`);

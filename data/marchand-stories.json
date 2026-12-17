@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "reviewedAt": "2026-09-29",
-    "records": 172,
+    "records": 174,
     "method": "Individually written from official NHL scoring summaries and box scores, with NHL/team reports for historical milestones. Artifact identity follows the verified collection registry.",
     "writingReview": "Reviewed against the supplied No AI Slop draft checklist.",
     "liveBoxscoreCheck": "Existing 122 artifact stories preserved; 30 new artifacts checked against official NHL game summaries and box scores for 21 dates.",
@@ -11,7 +11,8 @@
       "path": "docs/marchand-gap-numbering-20261020.json",
       "sha256": "2cd7297155856500a94039547240b7a3469c25cbf87dc80d99911ce84613aecd",
       "bytes": 3039
-    }
+    },
+    "incomingPlaceholderRevision": "Museum-Incoming-76-77-Placeholders-20261217-v24"
   },
   "artifacts": {
     "goal-1": {
@@ -5084,6 +5085,50 @@
         "gameWinningGoal": false,
         "careerPlayoffGoal": 46,
         "seasonPlayoffGoal": 1
+      }
+    },
+    "goal-76": {
+      "inventoryId": 76,
+      "date": "2017-12-18",
+      "team": "Boston Bruins",
+      "gameId": 2017020511,
+      "title": "Season goal 14 against Columbus",
+      "paragraphs": [
+        "Marchand scored at 14:48 of the first period at TD Garden on December 18, 2017, with assists from Patrice Bergeron and Zdeno Chara. Boston won 7–2. The acquired goal-scored puck is in transit; physical receipt, collection photography and review of its supporting documentation remain pending."
+      ],
+      "sources": [
+        {
+          "label": "Official NHL scoring event",
+          "url": "https://api-web.nhle.com/v1/gamecenter/2017020511/play-by-play"
+        }
+      ],
+      "verification": {
+        "status": "Scoring event verified in canonical intake; full-game statistics pending",
+        "canonicalRevision": "Incoming-Goal-Pucks-76-77-Data-Intake-20261217-v24",
+        "gameStatisticsPending": true,
+        "scoring": "https://api-web.nhle.com/v1/gamecenter/2017020511/play-by-play"
+      }
+    },
+    "goal-77": {
+      "inventoryId": 77,
+      "date": "2016-02-14",
+      "team": "Boston Bruins",
+      "gameId": 2015020837,
+      "title": "Eight seconds into the game in Detroit",
+      "paragraphs": [
+        "Marchand scored eight seconds into the first period at Joe Louis Arena on February 14, 2016, assisted by Brett Connolly. It was his 28th goal of the season; Detroit won 6–5. The puck is in transit. Its handwritten tape attribution is labeling evidence, not independent authentication; no COA or issuer identifier has been supplied."
+      ],
+      "sources": [
+        {
+          "label": "Official NHL scoring event",
+          "url": "https://api-web.nhle.com/v1/gamecenter/2015020837/play-by-play"
+        }
+      ],
+      "verification": {
+        "status": "Scoring event verified in canonical intake; full-game statistics pending",
+        "canonicalRevision": "Incoming-Goal-Pucks-76-77-Data-Intake-20261217-v24",
+        "gameStatisticsPending": true,
+        "scoring": "https://api-web.nhle.com/v1/gamecenter/2015020837/play-by-play"
       }
     }
   }

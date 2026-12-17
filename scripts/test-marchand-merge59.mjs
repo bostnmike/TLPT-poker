@@ -6,7 +6,7 @@ const {records,meta}=JSON.parse(read('data/marchand-pucks.json'));
 const photos=JSON.parse(read('data/marchand-photos.json')).artifacts;
 const keep=records.find(r=>r.inventoryId===300);
 assert.ok(keep);assert.equal(records.find(r=>r.inventoryId===333).authenticationSerial,"RG13316480");
-assert.equal(meta.records,172);assert.equal(meta.milestones, 43);
+assert.equal(meta.records,174);assert.equal(meta.milestones, 43);
 assert.equal(keep.puckType,'Goal Scored Puck');assert.equal(keep.primaryAssist,'BM63');
 assert.match(keep.notes,/return to Boston/);assert.match(keep.videoUrl,/6383495592112$/);
 assert.equal(JSON.parse(read('data/marchand-stories.json')).artifacts['milestone-333'].gameId,2023020993);

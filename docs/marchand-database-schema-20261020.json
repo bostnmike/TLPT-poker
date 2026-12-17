@@ -1328,6 +1328,10 @@
           "Wells Fargo Center",
           "VEN034",
           "Existing collection arena label; physical identity unchanged."
+        ],
+        [
+          "Joe Louis Arena",
+          "VEN035"
         ]
       ]
     },
@@ -1474,6 +1478,10 @@
         [
           "VEN034",
           "Wells Fargo Center"
+        ],
+        [
+          "VEN035",
+          "Joe Louis Arena"
         ]
       ]
     },
@@ -1751,10 +1759,10 @@
     "behavior": "Capacity checks become Review before unmapped records can be silently omitted. Source register counts use entire expanding tables, not helper capacities."
   },
   "current_verified_metrics": {
-    "record_count": 172,
-    "unique_ids": 172,
+    "record_count": 174,
+    "unique_ids": 174,
     "chapter_counts": {
-      "Goals & Games": 75,
+      "Goals & Games": 77,
       "Milestones": 43,
       "Road to History": 10,
       "Road to Repeat": 27,
@@ -1762,13 +1770,13 @@
       "Warm-Up Pucks": 8
     },
     "physical_counts": {
-      "goal_scored": 81,
+      "goal_scored": 83,
       "game_used": 48,
       "warm_up": 43
     },
-    "Marchand_goal_pucks": 74,
+    "Marchand_goal_pucks": 76,
     "Marchand_goal_flags": {
-      "ESG": 45,
+      "ESG": 47,
       "ENG": 7,
       "PPG": 18,
       "SHG": 3,
@@ -1776,10 +1784,10 @@
       "GWG": 14,
       "OT": 1
     },
-    "arena_labels": 38,
-    "physical_venues": 34,
-    "official_game_keys": 171,
-    "scoring_contexts": 83
+    "arena_labels": 39,
+    "physical_venues": 35,
+    "official_game_keys": 173,
+    "scoring_contexts": 85
   },
   "known_qualifications": [
     "48Buffalo game-used under300 is deliberate and excluded from Marchand physicalgoal flags.",

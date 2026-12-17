@@ -6,6 +6,7 @@ const {meta,games}=read('marchand-game-stats.json');
 const sec=t=>t.split(':').reduce((a,b)=>a*60+Number(b),0);
 assert.equal(meta.games,Object.keys(games).length);
 for(const story of Object.values(stories)){
+ if ([76,77].includes(story.inventoryId)) { assert.equal(story.verification.gameStatisticsPending,true); assert.equal(games[story.gameId],undefined); continue; }
  if (!story.gameId) {
   if (story.inventoryId === 705) {
    assert.equal(story.verification.status, "Rescheduled; COA matched");

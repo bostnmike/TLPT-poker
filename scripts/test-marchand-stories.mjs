@@ -41,6 +41,13 @@ for (const record of records) {
     } else assert.ok(["Postponed","Unresolved"].includes(story.verification.status));
     continue;
   }
+  if ([76,77].includes(record.inventoryId)) {
+    assert.equal(record.photoStatus, "Pending owner receipt");
+    assert.equal(story.verification.gameStatisticsPending, true);
+    assert.equal(story.verification.scoring, `https://api-web.nhle.com/v1/gamecenter/${story.gameId}/play-by-play`);
+    assert.equal(story.verification.marchand, undefined);
+    continue;
+  }
   assert.equal(story.verification.scoring, `https://api-web.nhle.com/v1/gamecenter/${story.gameId}/landing`);
   assert.equal(story.verification.boxscore, `https://api-web.nhle.com/v1/gamecenter/${story.gameId}/boxscore`);
   const stats = story.verification.marchand;

@@ -1,9 +1,9 @@
 {
   "meta": {
     "source": "Marchand_Puck_Collection_FullIngest.xlsx",
-    "sourceSha256": "aafa996e674e0e39c561be1644936eb6acd651b4826699b3f1446948e71f6bed",
-    "records": 172,
-    "goalsAndGames": 75,
+    "sourceSha256": "07601d3193987ee9c1cdd65bb67567552c518b4189c81f4f211cd406c6582755",
+    "records": 174,
+    "goalsAndGames": 77,
     "milestones": 43,
     "roadToHistory": 10,
     "videos": 172,
@@ -29,14 +29,15 @@
       "scope": "Add owner-approved May6,2022 playoff goal as49 using a fresh physical namespace; all169 unrelated existing record objects preserved."
     },
     "latestCanonicalUpdate": {
-      "date": "2026-11-06",
+      "date": "2026-12-17",
       "inventoryIds": [
-        64
+        76,
+        77
       ],
-      "sourceSha256": "9a7223be0d9e906645d4bc37f2daef222786c100a6745022ae3adf4adb88147e",
-      "wordSha256": "7f8d710b3deaeb3c6109376ecf1592612d145d96abdf8ceac105575ed68463ee",
-      "wordChanged": true,
-      "scope": "Six Artifact 64 physical views and the LA Kings Game-Used digital authentication route."
+      "revision": "Incoming-Goal-Pucks-76-77-Data-Intake-20261217-v24",
+      "sourceSha256": "07601d3193987ee9c1cdd65bb67567552c518b4189c81f4f211cd406c6582755",
+      "wordSha256": "6d8e55b381b15919b1bd11b16ee0fb57823f404455cd4f7874b1085904436eab",
+      "scope": "Two acquired goal pucks in transit; typographic photography placeholders only."
     },
     "canonicalUpdateHistory": [
       {
@@ -145,22 +146,22 @@
       }
     ],
     "sourceSha256Scope": "Historical extraction hash retained from the preceding catalog. The current authoritative workbook hash is currentCanonicalMasterSha256.",
-    "currentCanonicalMasterSha256": "9a7223be0d9e906645d4bc37f2daef222786c100a6745022ae3adf4adb88147e",
+    "currentCanonicalMasterSha256": "07601d3193987ee9c1cdd65bb67567552c518b4189c81f4f211cd406c6582755",
     "currentCanonicalMaster": {
       "path": "/Volumes/Documents/Marchand Puck Collection/Marchand_Puck_Collection_FullIngest.xlsx",
-      "bytes": 327560,
-      "sha256": "9a7223be0d9e906645d4bc37f2daef222786c100a6745022ae3adf4adb88147e",
+      "sha256": "07601d3193987ee9c1cdd65bb67567552c518b4189c81f4f211cd406c6582755",
+      "bytes": 337110,
       "nativeExcelAppTest": "PASS",
       "nativeExcelVerificationReceipt": {
-        "path": "/Users/michaelblanchette/.codex/.chatgpt-projects/g-p-6a689bee5b888191b6c30f4b973a900b/outputs/artifact64-canonical-intake-20261106/qa/Native-Saved-QA.json",
-        "bytes": 3075,
-        "sha256": "c23936154913788ec5650b1aaa8f111bfdb00221112e1cb6490b5ea86c4a8c27"
+        "path": "/Volumes/Documents/Marchand Puck Collection/Maintenance Logs/Incoming Goal Pucks 76-77 Data Intake 2026-12-17-v24/Handoff.json",
+        "sha256": "2d891071be56511f1ba353ee8a6bfd44df0fa5ec93cc177343d21292a89876a4",
+        "bytes": 4932
       }
     },
     "nativeExcelCompletionReceipt": {
-      "path": "/Volumes/Documents/Marchand Puck Collection/Maintenance Logs/Canonical Database Hygiene 2026-10-20-v20/Source Save Equivalence 2026-10-20-v20/Native-Excel-Current-Save-Verification.json",
-      "sha256": "bffd5528d43dd840301873e8eb41a834a99aa4b3dd928040fe9062040e081b5a",
-      "bytes": 1136
+      "path": "/Volumes/Documents/Marchand Puck Collection/Maintenance Logs/Incoming Goal Pucks 76-77 Data Intake 2026-12-17-v24/Handoff.json",
+      "sha256": "2d891071be56511f1ba353ee8a6bfd44df0fa5ec93cc177343d21292a89876a4",
+      "bytes": 4932
     },
     "canonicalVerificationHistory": [
       {
@@ -795,14 +796,14 @@
     },
     "databaseSchema": {
       "path": "docs/marchand-database-schema-20261020.json",
-      "sha256": "adc2a7099d8fd7627d9e6c04d98f52fc432f04d294bddb3b8aeabf9366beac93",
+      "sha256": "14e319a78b317251fd5b97e502a0dde3f75b1fe98e0daeed147d432b58bcf5a5",
       "revision": "Canonical-Database-Hygiene-20261020-v20"
     },
     "normalizedStatistics": {
-      "record_count": 172,
-      "unique_ids": 172,
+      "record_count": 174,
+      "unique_ids": 174,
       "chapter_counts": {
-        "Goals & Games": 75,
+        "Goals & Games": 77,
         "Milestones": 43,
         "Road to History": 10,
         "Road to Repeat": 27,
@@ -810,13 +811,13 @@
         "Warm-Up Pucks": 8
       },
       "physical_counts": {
-        "goal_scored": 81,
+        "goal_scored": 83,
         "game_used": 48,
         "warm_up": 43
       },
-      "Marchand_goal_pucks": 74,
+      "Marchand_goal_pucks": 76,
       "Marchand_goal_flags": {
-        "ESG": 45,
+        "ESG": 47,
         "ENG": 7,
         "PPG": 18,
         "SHG": 3,
@@ -824,10 +825,10 @@
         "GWG": 14,
         "OT": 1
       },
-      "arena_labels": 38,
-      "physical_venues": 34,
-      "official_game_keys": 171,
-      "scoring_contexts": 83
+      "arena_labels": 39,
+      "physical_venues": 35,
+      "official_game_keys": 173,
+      "scoring_contexts": 85
     },
     "awaitingApprovedBookIndex": false,
     "hygieneSourceAtBuild": {
@@ -908,6 +909,79 @@
           "bytes": 12418
         }
       }
+    },
+    "historicalBeforeIncoming76And77": {
+      "sourceSha256": "aafa996e674e0e39c561be1644936eb6acd651b4826699b3f1446948e71f6bed",
+      "currentCanonicalMasterSha256": "9a7223be0d9e906645d4bc37f2daef222786c100a6745022ae3adf4adb88147e",
+      "latestCanonicalUpdate": {
+        "date": "2026-11-06",
+        "inventoryIds": [
+          64
+        ],
+        "sourceSha256": "9a7223be0d9e906645d4bc37f2daef222786c100a6745022ae3adf4adb88147e",
+        "wordSha256": "7f8d710b3deaeb3c6109376ecf1592612d145d96abdf8ceac105575ed68463ee",
+        "wordChanged": true,
+        "scope": "Six Artifact 64 physical views and the LA Kings Game-Used digital authentication route."
+      },
+      "normalizedStatistics": {
+        "record_count": 172,
+        "unique_ids": 172,
+        "chapter_counts": {
+          "Goals & Games": 75,
+          "Milestones": 43,
+          "Road to History": 10,
+          "Road to Repeat": 27,
+          "Hockey Fights Cancer": 9,
+          "Warm-Up Pucks": 8
+        },
+        "physical_counts": {
+          "goal_scored": 81,
+          "game_used": 48,
+          "warm_up": 43
+        },
+        "Marchand_goal_pucks": 74,
+        "Marchand_goal_flags": {
+          "ESG": 45,
+          "ENG": 7,
+          "PPG": 18,
+          "SHG": 3,
+          "PS": 1,
+          "GWG": 14,
+          "OT": 1
+        },
+        "arena_labels": 38,
+        "physical_venues": 34,
+        "official_game_keys": 171,
+        "scoring_contexts": 83
+      },
+      "currentCanonicalMaster": {
+        "path": "/Volumes/Documents/Marchand Puck Collection/Marchand_Puck_Collection_FullIngest.xlsx",
+        "bytes": 327560,
+        "sha256": "9a7223be0d9e906645d4bc37f2daef222786c100a6745022ae3adf4adb88147e",
+        "nativeExcelAppTest": "PASS",
+        "nativeExcelVerificationReceipt": {
+          "path": "/Users/michaelblanchette/.codex/.chatgpt-projects/g-p-6a689bee5b888191b6c30f4b973a900b/outputs/artifact64-canonical-intake-20261106/qa/Native-Saved-QA.json",
+          "bytes": 3075,
+          "sha256": "c23936154913788ec5650b1aaa8f111bfdb00221112e1cb6490b5ea86c4a8c27"
+        }
+      },
+      "nativeExcelCompletionReceipt": {
+        "path": "/Volumes/Documents/Marchand Puck Collection/Maintenance Logs/Canonical Database Hygiene 2026-10-20-v20/Source Save Equivalence 2026-10-20-v20/Native-Excel-Current-Save-Verification.json",
+        "sha256": "bffd5528d43dd840301873e8eb41a834a99aa4b3dd928040fe9062040e081b5a",
+        "bytes": 1136
+      }
+    },
+    "incomingPlaceholderHandoff": {
+      "revision": "Incoming-Goal-Pucks-76-77-Data-Intake-20261217-v24",
+      "portableSha256": "8b424f4db6f5485e9f444a4b4017b92d9ba449d19a8b773b691b47ab67b6e782",
+      "canonicalRecordContentSha256": "7ceeae855ccc997bd0e9430a5edd13a6f5b96dd6121e0886c68721016a3ff3cd",
+      "inventoryIds": [
+        76,
+        77
+      ],
+      "physicalReceipt": "pending",
+      "newPhotos": 0,
+      "priorMediaArtifacts": 172
     }
   },
   "records": [
@@ -20623,6 +20697,537 @@
       "overtimeGoal": false,
       "venueKey": "VEN031",
       "venueName": "TD Garden"
+    },
+    {
+      "key": "goal-76",
+      "sourceSheet": "Goals & Games",
+      "sourceRow": 77,
+      "game": null,
+      "wins": null,
+      "losses": null,
+      "points": null,
+      "sourceData": [
+        {
+          "label": "ID",
+          "value": "76",
+          "url": ""
+        },
+        {
+          "label": "Home/Road",
+          "value": "Home",
+          "url": ""
+        },
+        {
+          "label": "Marchand Team",
+          "value": "Boston Bruins",
+          "url": ""
+        },
+        {
+          "label": "Category",
+          "value": "RS Goal",
+          "url": ""
+        },
+        {
+          "label": "Career Stat",
+          "value": "206",
+          "url": ""
+        },
+        {
+          "label": "Season Stat",
+          "value": "14",
+          "url": ""
+        },
+        {
+          "label": "Date",
+          "value": "2017-12-18",
+          "url": ""
+        },
+        {
+          "label": "Arena",
+          "value": "TD Garden",
+          "url": ""
+        },
+        {
+          "label": "Opponent",
+          "value": "Columbus Blue Jackets",
+          "url": ""
+        },
+        {
+          "label": "Period",
+          "value": "1",
+          "url": ""
+        },
+        {
+          "label": "Time",
+          "value": "14:48",
+          "url": ""
+        },
+        {
+          "label": "Goal Type",
+          "value": "ESG",
+          "url": ""
+        },
+        {
+          "label": "Primary Assist",
+          "value": "PB37",
+          "url": ""
+        },
+        {
+          "label": "Secondary Assist",
+          "value": "ZC33",
+          "url": ""
+        },
+        {
+          "label": "Score",
+          "value": "Columbus 2 @ Boston 7",
+          "url": ""
+        },
+        {
+          "label": "Puck Type",
+          "value": "Goal Scored Puck",
+          "url": ""
+        },
+        {
+          "label": "Goal Video",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Notes",
+          "value": "In transit as of December 17, 2026; owner confirms acquisition and goal-scored puck identity. Data-only intake; physical receipt, collection photography and documentation review pending. No image files processed or added. Official NHL play-by-play confirms the scoring event.\n\nSources: https://www.nhl.com/news/columbus-blue-jackets-boston-bruins-game-recap-294156196\nhttps://plainhockey.com/games/2017-12-18/cbj-bos\nhttps://insidetherink.com/stats/nhl/games/2017-12-18-blue-jackets-at-bruins-2017020511/\nhttps://api-web.nhle.com/v1/gamecenter/2017020511/play-by-play",
+          "url": ""
+        },
+        {
+          "label": "Goalie Scored Against",
+          "value": "Sergei Bobrovsky",
+          "url": ""
+        },
+        {
+          "label": "Front Image Filename",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Back Image Filename",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Detail Image Filenames",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "COA Filename",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Authentication Type",
+          "value": "COA / Supporting Document",
+          "url": ""
+        },
+        {
+          "label": "Authentication Evidence",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Authentication Notes",
+          "value": "Owner-supplied pre-arrival photograph shows a Boston Bruins–MeiGray goal-puck certificate identifying December 18, 2017, Marchand season goal 14 and career goal 206, assisted by Bergeron and Chara. Certificate partially obscured by bubble wrap. No serial or hologram number is readable; no issuer lookup performed. Physical documentation review pending arrival.",
+          "url": ""
+        },
+        {
+          "label": "Authentication Issuer",
+          "value": "Boston Bruins / MeiGray",
+          "url": ""
+        },
+        {
+          "label": "Hologram Number",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Authentication Record URL",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Additional Authentication Issuer",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Additional Hologram Number",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Additional Authentication Record URL",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Authentication Lookup Instructions",
+          "value": "Physical documentation and any issuer identifiers to be reviewed after arrival.",
+          "url": ""
+        },
+        {
+          "label": "Career Stat Basis",
+          "value": "NHL regular-season goals",
+          "url": ""
+        },
+        {
+          "label": "Season Stat Basis",
+          "value": "NHL regular-season goals",
+          "url": ""
+        },
+        {
+          "label": "Goal Strength",
+          "value": "ESG",
+          "url": ""
+        },
+        {
+          "label": "Game-Winning Goal",
+          "value": "0",
+          "url": ""
+        },
+        {
+          "label": "Overtime Goal",
+          "value": "0",
+          "url": ""
+        },
+        {
+          "label": "Recorded Scorer",
+          "value": "Brad Marchand",
+          "url": ""
+        },
+        {
+          "label": "NHL Game ID",
+          "value": "2017020511",
+          "url": ""
+        },
+        {
+          "label": "NHL Goal Event ID",
+          "value": "257",
+          "url": ""
+        }
+      ],
+      "inventoryId": 76,
+      "homeRoad": "Home",
+      "team": "Boston Bruins",
+      "category": "RS Goal",
+      "careerStat": 206,
+      "seasonStat": 14,
+      "description": "",
+      "date": "2017-12-18",
+      "arena": "TD Garden",
+      "opponent": "Columbus Blue Jackets",
+      "period": "1",
+      "time": "14:48",
+      "goalType": "ESG",
+      "primaryAssist": "PB37",
+      "secondaryAssist": "ZC33",
+      "score": "Columbus 2 @ Boston 7",
+      "puckType": "Goal Scored Puck",
+      "notes": "In transit as of December 17, 2026; owner confirms acquisition and goal-scored puck identity. Data-only intake; physical receipt, collection photography and documentation review pending. No image files processed or added. Official NHL play-by-play confirms the scoring event.\n\nSources: https://www.nhl.com/news/columbus-blue-jackets-boston-bruins-game-recap-294156196\nhttps://plainhockey.com/games/2017-12-18/cbj-bos\nhttps://insidetherink.com/stats/nhl/games/2017-12-18-blue-jackets-at-bruins-2017020511/\nhttps://api-web.nhle.com/v1/gamecenter/2017020511/play-by-play",
+      "goalieScoredAgainst": "Sergei Bobrovsky",
+      "playerCodes": [
+        "PB37",
+        "ZC33"
+      ],
+      "videoLabel": "",
+      "videoUrl": "",
+      "videoProvider": "",
+      "videoId": "",
+      "authenticationType": "COA / Supporting Document",
+      "authenticationEvidence": "",
+      "authenticationNotes": "Owner-supplied pre-arrival photograph shows a Boston Bruins–MeiGray goal-puck certificate identifying December 18, 2017, Marchand season goal 14 and career goal 206, assisted by Bergeron and Chara. Certificate partially obscured by bubble wrap. No serial or hologram number is readable; no issuer lookup performed. Physical documentation review pending arrival.",
+      "authenticationIssuer": "Boston Bruins / MeiGray",
+      "authenticationSerial": "",
+      "authenticationRecordUrl": "",
+      "authenticationAlternateIssuer": "",
+      "authenticationAlternateSerial": "",
+      "authenticationAlternateRecordUrl": "",
+      "authenticationLookupInstructions": "Physical documentation and any issuer identifiers to be reviewed after arrival.",
+      "careerStatBasis": "NHL regular-season goals",
+      "seasonStatBasis": "NHL regular-season goals",
+      "goalStrength": "ESG",
+      "recordedScorer": "Brad Marchand",
+      "nhlGameId": "2017020511",
+      "nhlGoalEventId": "257",
+      "gameWinningGoal": false,
+      "overtimeGoal": false,
+      "venueKey": "VEN031",
+      "venueName": "TD Garden",
+      "receiptStatus": "Incoming — not yet in hand",
+      "photoStatus": "Pending owner receipt",
+      "photoPlaceholder": "Photography pending — puck in transit"
+    },
+    {
+      "key": "goal-77",
+      "sourceSheet": "Goals & Games",
+      "sourceRow": 78,
+      "game": null,
+      "wins": null,
+      "losses": null,
+      "points": null,
+      "sourceData": [
+        {
+          "label": "ID",
+          "value": "77",
+          "url": ""
+        },
+        {
+          "label": "Home/Road",
+          "value": "Road",
+          "url": ""
+        },
+        {
+          "label": "Marchand Team",
+          "value": "Boston Bruins",
+          "url": ""
+        },
+        {
+          "label": "Category",
+          "value": "RS Goal",
+          "url": ""
+        },
+        {
+          "label": "Career Stat",
+          "value": "144",
+          "url": ""
+        },
+        {
+          "label": "Season Stat",
+          "value": "28",
+          "url": ""
+        },
+        {
+          "label": "Date",
+          "value": "2016-02-14",
+          "url": ""
+        },
+        {
+          "label": "Arena",
+          "value": "Joe Louis Arena",
+          "url": ""
+        },
+        {
+          "label": "Opponent",
+          "value": "Detroit Red Wings",
+          "url": ""
+        },
+        {
+          "label": "Period",
+          "value": "1",
+          "url": ""
+        },
+        {
+          "label": "Time",
+          "value": "00:08",
+          "url": ""
+        },
+        {
+          "label": "Goal Type",
+          "value": "ESG",
+          "url": ""
+        },
+        {
+          "label": "Primary Assist",
+          "value": "BC14",
+          "url": ""
+        },
+        {
+          "label": "Secondary Assist",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Score",
+          "value": "Boston 5 @ Detroit 6",
+          "url": ""
+        },
+        {
+          "label": "Puck Type",
+          "value": "Goal Scored Puck",
+          "url": ""
+        },
+        {
+          "label": "Goal Video",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Notes",
+          "value": "In transit as of December 17, 2026; owner confirms acquisition and goal-scored puck identity. Data-only intake; physical receipt, collection photography and documentation review pending. No image files processed or added. Scored eight seconds into the first period, setting the Bruins franchise record for fastest goal from the start of a game at that time. Career regular-season goal 144 is calculated from 116 prior-season goals plus season goal 28. Official NHL play-by-play confirms the scoring event.\n\nSources: https://insidetherink.com/stats/nhl/games/2016-02-14-bruins-at-red-wings-2015020837/\nhttps://www.cbsnews.com/boston/news/red-wings-beat-bruins-6-5/\nhttps://www.nbcsports.com/nhl/news/video-marchand-scores-fastest-goal-in-bruins-history\nhttps://www.nhl.com/panthers/player/brad-marchand-8473419/stats\nhttps://api-web.nhle.com/v1/gamecenter/2015020837/play-by-play",
+          "url": ""
+        },
+        {
+          "label": "Goalie Scored Against",
+          "value": "Petr Mrazek",
+          "url": ""
+        },
+        {
+          "label": "Front Image Filename",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Back Image Filename",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Detail Image Filenames",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "COA Filename",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Authentication Type",
+          "value": "Not Yet Documented",
+          "url": ""
+        },
+        {
+          "label": "Authentication Evidence",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Authentication Notes",
+          "value": "Owner-supplied pre-arrival photograph shows handwritten tape identifying Boston at Detroit, February 14, 2016, goal #63 B. Marchand (28), assist #14 B. Connolly and 0:08 first period. Tape attribution is evidence of labeling, not independent authentication. No COA, issuer, serial or hologram number supplied; physical documentation review pending arrival.",
+          "url": ""
+        },
+        {
+          "label": "Authentication Issuer",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Hologram Number",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Authentication Record URL",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Additional Authentication Issuer",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Additional Hologram Number",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Additional Authentication Record URL",
+          "value": "",
+          "url": ""
+        },
+        {
+          "label": "Authentication Lookup Instructions",
+          "value": "Physical documentation and any issuer identifiers to be reviewed after arrival.",
+          "url": ""
+        },
+        {
+          "label": "Career Stat Basis",
+          "value": "NHL regular-season goals",
+          "url": ""
+        },
+        {
+          "label": "Season Stat Basis",
+          "value": "NHL regular-season goals",
+          "url": ""
+        },
+        {
+          "label": "Goal Strength",
+          "value": "ESG",
+          "url": ""
+        },
+        {
+          "label": "Game-Winning Goal",
+          "value": "0",
+          "url": ""
+        },
+        {
+          "label": "Overtime Goal",
+          "value": "0",
+          "url": ""
+        },
+        {
+          "label": "Recorded Scorer",
+          "value": "Brad Marchand",
+          "url": ""
+        },
+        {
+          "label": "NHL Game ID",
+          "value": "2015020837",
+          "url": ""
+        },
+        {
+          "label": "NHL Goal Event ID",
+          "value": "108",
+          "url": ""
+        }
+      ],
+      "inventoryId": 77,
+      "homeRoad": "Road",
+      "team": "Boston Bruins",
+      "category": "RS Goal",
+      "careerStat": 144,
+      "seasonStat": 28,
+      "description": "",
+      "date": "2016-02-14",
+      "arena": "Joe Louis Arena",
+      "opponent": "Detroit Red Wings",
+      "period": "1",
+      "time": "00:08",
+      "goalType": "ESG",
+      "primaryAssist": "BC14",
+      "secondaryAssist": "",
+      "score": "Boston 5 @ Detroit 6",
+      "puckType": "Goal Scored Puck",
+      "notes": "In transit as of December 17, 2026; owner confirms acquisition and goal-scored puck identity. Data-only intake; physical receipt, collection photography and documentation review pending. No image files processed or added. Scored eight seconds into the first period, setting the Bruins franchise record for fastest goal from the start of a game at that time. Career regular-season goal 144 is calculated from 116 prior-season goals plus season goal 28. Official NHL play-by-play confirms the scoring event.\n\nSources: https://insidetherink.com/stats/nhl/games/2016-02-14-bruins-at-red-wings-2015020837/\nhttps://www.cbsnews.com/boston/news/red-wings-beat-bruins-6-5/\nhttps://www.nbcsports.com/nhl/news/video-marchand-scores-fastest-goal-in-bruins-history\nhttps://www.nhl.com/panthers/player/brad-marchand-8473419/stats\nhttps://api-web.nhle.com/v1/gamecenter/2015020837/play-by-play",
+      "goalieScoredAgainst": "Petr Mrazek",
+      "playerCodes": [
+        "BC14"
+      ],
+      "videoLabel": "",
+      "videoUrl": "",
+      "videoProvider": "",
+      "videoId": "",
+      "authenticationType": "Not Yet Documented",
+      "authenticationEvidence": "",
+      "authenticationNotes": "Owner-supplied pre-arrival photograph shows handwritten tape identifying Boston at Detroit, February 14, 2016, goal #63 B. Marchand (28), assist #14 B. Connolly and 0:08 first period. Tape attribution is evidence of labeling, not independent authentication. No COA, issuer, serial or hologram number supplied; physical documentation review pending arrival.",
+      "authenticationIssuer": "",
+      "authenticationSerial": "",
+      "authenticationRecordUrl": "",
+      "authenticationAlternateIssuer": "",
+      "authenticationAlternateSerial": "",
+      "authenticationAlternateRecordUrl": "",
+      "authenticationLookupInstructions": "Physical documentation and any issuer identifiers to be reviewed after arrival.",
+      "careerStatBasis": "NHL regular-season goals",
+      "seasonStatBasis": "NHL regular-season goals",
+      "goalStrength": "ESG",
+      "recordedScorer": "Brad Marchand",
+      "nhlGameId": "2015020837",
+      "nhlGoalEventId": "108",
+      "gameWinningGoal": false,
+      "overtimeGoal": false,
+      "venueKey": "VEN035",
+      "venueName": "Joe Louis Arena",
+      "receiptStatus": "Incoming — not yet in hand",
+      "photoStatus": "Pending owner receipt",
+      "photoPlaceholder": "Photography pending — puck in transit"
     },
     {
       "key": "milestone-300",

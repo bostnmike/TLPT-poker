@@ -20,15 +20,15 @@ for (const r of records) {
   assert.ok(r.venueName);
   if(r.nhlGameId) assert.match(r.nhlGameId,/^\d{10}$/);
 }
-assert.deepEqual(counts,{goal:81,used:48,warmup:43});
+assert.deepEqual(counts,{goal:83,used:48,warmup:43});
 const bm=records.filter(r=>r.puckType==='Goal Scored Puck'&&r.recordedScorer==='Brad Marchand');
-assert.equal(bm.length,74);
+assert.equal(bm.length,76);
 assert.equal(records.filter(r=>r.puckType==='Goal Scored Puck'&&r.recordedScorer!=='Brad Marchand').length,7);
-for(const [code,n] of Object.entries({ESG:45,PPG:18,SHG:3,ENG:7,PS:1,GWG:14,OT:1})) assert.equal(bm.filter(r=>labels.goalCodes(r).includes(code)).length,n,code);
-assert.equal(records.filter(r=>r.nhlGameId).length,171);
-assert.equal(records.filter(r=>r.nhlGoalEventId).length,83);
-assert.equal(new Set(records.map(r=>r.arena)).size,38);
-assert.equal(new Set(records.map(r=>r.venueKey)).size,34);
+for(const [code,n] of Object.entries({ESG:47,PPG:18,SHG:3,ENG:7,PS:1,GWG:14,OT:1})) assert.equal(bm.filter(r=>labels.goalCodes(r).includes(code)).length,n,code);
+assert.equal(records.filter(r=>r.nhlGameId).length,173);
+assert.equal(records.filter(r=>r.nhlGoalEventId).length,85);
+assert.equal(new Set(records.map(r=>r.arena)).size,39);
+assert.equal(new Set(records.map(r=>r.venueKey)).size,35);
 const id=(n)=>records.find(r=>r.inventoryId===n);
 assert.equal(id(48).puckType,'Game Used Puck');
 assert.equal(id(50).careerStat,4);assert.equal(id(50).seasonStat,4);
@@ -41,4 +41,4 @@ for(const n of [502,504,506,508]) for(const k of ['goalStrength','period','time'
 // Explicit fields must win over contradictory legacy strings, including false flags.
 assert.deepEqual([...labels.goalCodes({goalType:'PPG & GWG & OT',goalStrength:'ESG',gameWinningGoal:false,overtimeGoal:false})],['ESG']);
 assert.equal(labels.statLabel('Season',id(300).seasonStatBasis),'Season assists');
-console.log('PASS:172 structured records;81/48/43 physical types;74 Marchand goal pucks and independent flag totals;38 labels/34 venues;stat units,83 scoring contexts and171 game IDs.');
+console.log('PASS:174 structured records;83/48/43 physical types;76 Marchand goal pucks and independent flag totals;39 labels/35 venues;stat units,85 scoring contexts and173 game IDs.');
