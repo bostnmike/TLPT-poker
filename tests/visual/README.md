@@ -363,3 +363,10 @@ and 320 px, the entrance now reflects the eligibility copy and the updated
 field, average and podium on the 56-event fixture. Help shows the three-game
 rule and single-match MTT example with the resulting text reflow. All other
 52 comparisons passed. Fixtures, masks and tolerances remain unchanged.
+
+The December 19 Dashboard review of source `19c9af92` changes the 1440 and
+820 entrance references. At 1440 the three podium cards show games played
+below ROI and the guide line moves down with the taller cards. At 820 the
+top of the first-place game count reaches the bottom of the viewport.
+All 58 other Linux scenarios passed unchanged. The reviewed images retain
+the original ranks, percentages, portraits, filters and field average.

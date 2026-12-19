@@ -45,7 +45,8 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
         for (const event of selected) for (const row of event.players) {
           if (metric === 'bountyNet' && !event.bounty) continue;
           if (!(row.buyIns > 0) || !qualified.has(row.slug)) continue;
-          const total = participants.get(row.name) || {profit:0, cost:0, bountyNet:0};
+          const total = participants.get(row.name) || {profit:0, cost:0, bountyNet:0, games:0};
+          total.games += row.buyIns;
           total.profit += Math.round(row.profit * 100);
           total.cost += Math.round(row.totalCost * 100);
           total.bountyNet += Math.round((row.bountyNet || 0) * 100);
@@ -55,6 +56,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
           name:new URL(el.href).searchParams.get('name'),
           rank:Number(el.querySelector('.dashboard-list-rank').textContent),
           value:el.querySelector('.dashboard-card-value').dataset.targetValue,
+          games:el.querySelector('.field-games')?.textContent,
           neutral:el.querySelector('.dashboard-card-value').classList.contains('neutral')
         })));
         assert.deepEqual(cards.map(c => c.name).sort(), [...participants.keys()].sort(), `${metric}: career-qualified participants, including zero and a single matching appearance`);
@@ -74,6 +76,18 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
           const card = actualByRank[i];
           assert.equal(card.rank, i+1, 'Global ranks remain contiguous across roster sections');
           if (i) assert.ok(valueFor(actualByRank[i-1].name) >= valueFor(card.name), 'Positive, zero and negative values rank numerically');
+          if (metric === 'roi') {
+            const row = participants.get(card.name);
+            assert.equal(card.games, row.games + (row.games === 1 ? ' game' : ' games'), card.name + ': matching appearances beside ROI');
+            const cost = BigInt(row.cost);
+            const profit = BigInt(row.profit);
+            const positive = profit < 0n ? -profit : profit;
+            const tenths = cost > 0n ? (positive * 2000n + cost) / (2n * cost) : 0n;
+            const expected = (profit < 0n ? '-' : '') + tenths / 10n + '.' + tenths % 10n + '%';
+            assert.equal(card.value, expected, card.name + ': ROI rounded from exact cents');
+          } else {
+            assert.equal(card.games, undefined, card.name + ': bounty results retain their existing layout');
+          }
           if (valueFor(card.name) === 0) {
             assert.equal(card.value, metric === 'roi' ? '0.0%' : '$0', `${card.name}: recorded zero is visible`);
             if (metric !== 'roi') assert.equal(card.neutral, true, `${card.name}: zero is neutral`);
@@ -169,9 +183,15 @@ const base = process.argv[2] || 'http://127.0.0.1:8766';
                 const r = card.getBoundingClientRect();
                 const shell = card.closest('.dashboard-cards-shell').getBoundingClientRect();
                 return {name:new URL(card.href).searchParams.get('name'),
+                  games:card.querySelector('.field-games')?.textContent,
                   inside:card.hidden || (r.left >= shell.left && r.right <= shell.right && card.scrollWidth <= card.clientWidth+1)};
               }));
               assert.ok(all.every(c => c.inside), key+' cards must fit their shell');
+              for (const card of all) {
+                const games = siteData.players.find(player => player.name === card.name).buyIns;
+                assert.equal(card.games, group === 'performance' ? games + ' games' : undefined,
+                  key+' shows career game counts only beside the performance rates');
+              }
               assert.match(await page.locator('#qualifier').innerText(), /Three distinct career events/);
               if (key !== 'bountyNet') {
                 const eligible = siteData.players.filter(p => qualified.has(p.slug) && Number.isFinite(p[key]) && (key === "roi" || p[key] !== 0));
