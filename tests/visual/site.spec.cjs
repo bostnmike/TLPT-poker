@@ -30,6 +30,22 @@ async function ready(page, name) {
   await page.evaluate(() => document.fonts.ready);
   await page.mouse.move(1, 1);
 }
+// The welcome portrait decodes asynchronously and hides on load error.
+// Require the actual image, even when that fallback leaves only its gold ring.
+async function checkRegistrationPortrait(page) {
+  await page.locator('.register-commish-avatar img').evaluate(async img => {
+    const src = img.currentSrc || img.src;
+    await img.decode();
+    // Let the decoded frame reach the compositor before comparing the page.
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const box = img.getBoundingClientRect();
+    if (!img.isConnected || img.currentSrc !== src || !img.complete ||
+        !img.naturalWidth || !img.naturalHeight || !box.width || !box.height ||
+        !img.checkVisibility({opacityProperty: true, visibilityProperty: true})) {
+      throw new Error('Registration portrait not ready for capture: ' + src);
+    }
+  });
+}
 async function snapshot(target, name, page) {
   if (typeof target.scrollIntoViewIfNeeded === 'function') {
     await target.scrollIntoViewIfNeeded();
@@ -96,6 +112,7 @@ async function snapshot(target, name, page) {
         throw new Error('Dashboard portrait not ready for capture: ' + src);
     });
   }, name === 'dashboard-entrance.png');
+  if (name === 'register-entrance.png') await checkRegistrationPortrait(page);
   const options = {mask: [target.locator('audio')], maskColor: '#c9d1d9'};
   // With updateSnapshots:none Playwright rejects missing references before
   // writing an actual image. Save a review candidate ONLY in the report folder;
