@@ -39,10 +39,11 @@ test('reader promotion refuses an unexpected target without sending credentials 
 
 test('the reader searches both incoming subject formats, paginates by message and acknowledges only accepted IDs',()=>{
  const s=setup(),queries=[],mails=[{id:'receipt-one',payload:{headers:[{name:'Subject',value:'Test One paid you $30.00'}]}},{id:'receipt-two',payload:{headers:[{name:'Subject',value:'Test Two paid $30.00 to your Venmo account. Leave it in Venmo or transfer it to your bank account.'}]}}];
+ s.props.set('RECOVERY_SCAN_AFTER','1790000000');
  s.context.Gmail.Users.Messages.list=(_user,options)=>{queries.push(options);return options.pageToken?{messages:[{id:'receipt-two'}]}:{messages:[{id:'receipt-one'}],nextPageToken:'next-page'};};
  s.context.Gmail.Users.Messages.get=(_user,id)=>mails.find(m=>m.id===id);
  s.context.UrlFetchApp.fetch=(_url,args)=>{const input=JSON.parse(args.payload);s.sent.push(input);return {getResponseCode:()=>200,getContentText:()=>JSON.stringify(input.mode==='config'?{ok:true,events:[{id:'saturday:2026-10-17'}],generation:'saturday:2026-10-17',queryAfter:1791000000}:{ok:true,acceptedIds:input.messages.map(m=>m.id),ignoredIds:[]})};};
- s.context.pollVenmoReceipts();assert.equal(queries.length,2);assert.equal(queries[0].q,'from:venmo.com {subject:"paid you" subject:"to your Venmo account"} after:1791000000');assert.equal(queries[1].pageToken,'next-page');assert.deepEqual(JSON.parse(s.props.get('ROLLING_PROCESSED_IDS')),['receipt-one','receipt-two']);
+ s.context.pollVenmoReceipts();assert.equal(queries.length,2);assert.equal(queries[0].q,'in:anywhere -in:spam from:venmo.com {subject:"paid you" subject:"to your Venmo account"} after:1791000000');assert.equal(queries[1].pageToken,'next-page');assert.deepEqual(JSON.parse(s.props.get('ROLLING_PROCESSED_IDS')),['receipt-one','receipt-two']);
  assert.equal(s.sent.at(-1).messages.length,2);s.context.pollVenmoReceipts();assert.equal(s.sent.at(-1).messages.length,0,'A second poll must not resend acknowledged receipts');
 });
 test('an empty plain-text MIME part falls back to HTML while a real plain-text part wins',()=>{
@@ -79,7 +80,7 @@ test('the manual reader checks signatures, expiry and replay before reading Gmai
  assert.equal(submit(command).ok,false);assert.equal(reads,1);
 });
 
-test('the existing timer uses one search for both enabled providers and never backfills PayPal',()=>{
+test('the existing timer searches each provider independently and never backfills PayPal',()=>{
  const s=setup(),queries=[];
  s.context.Gmail.Users.Messages.list=(_user,options)=>{queries.push(options.q);return {messages:[]};};
  s.context.UrlFetchApp.fetch=(_url,args)=>{
@@ -89,11 +90,10 @@ test('the existing timer uses one search for both enabled providers and never ba
  s.context.startReceiptImport();
  const activated=Number(s.props.get('PAYPAL_SCAN_AFTER'));
  assert.ok(Math.abs(activated-Date.now()/1000)<3);
- assert.match(queries[0],/^\{\(from:venmo\.com .* after:1791000000\) \(from:service@paypal\.com subject:"sent you" subject:USD after:\d+\)\}$/);
- assert.ok(queries[0].includes('after:'+activated+')'));
+ assert.match(queries[0],/^in:anywhere -in:spam from:venmo/);
+ assert.ok(queries[1].includes('from:service@paypal.com {subject:"sent you" subject:"got money"} after:'+activated));
  assert.equal(s.context.pollVenmoReceipts().providers.join(','),'venmo,paypal');
- assert.equal(queries.length,2);
- assert.equal(queries[0],queries[1]);
+ assert.deepEqual(queries.slice(0,2),queries.slice(2));
  assert.equal(s.triggers.length,1);
 });
 
@@ -109,4 +109,28 @@ test('editor connects the configured public deployment when the automatic URL is
  s.context.connectManualPaymentsCheck();
  assert.equal(s.sent.length,1);assert.equal(s.sent[0].readerUrl,url);
  assert.equal(s.sent[0].mode,'manual-check-config');assert.deepEqual(s.sent[0].messages,[]);
+});
+
+test('manual recovery rechecks fresh receipts, excludes spam and reports a partial outage',()=>{
+ const s=setup(),queries=[];
+ s.context.CacheService={getScriptCache:()=>({get(){},put(){}})};
+ s.props.set('ROLLING_PROCESSED_IDS','["known"]');
+ s.props.set('SCHEDULE_GENERATION','game');
+ s.context.Gmail.Users.Messages.list=(_user,options)=>{
+  queries.push(options);if(options.q.includes('venmo.com'))throw Error('unavailable');
+  return {messages:[{id:'known'},{id:'spam'},{id:'newid'}]};
+ };
+ s.context.Gmail.Users.Messages.get=(_user,id)=>({id,internalDate:String(Date.now()),labelIds:[id==='spam'?'SPAM':'TRASH'],payload:{headers:[]}});
+ s.context.UrlFetchApp.fetch=(_url,args)=>{
+  const input=JSON.parse(args.payload);s.sent.push(input);
+  return {getResponseCode:()=>200,getContentText:()=>JSON.stringify(input.mode==='config'?
+   {ok:true,events:[{id:'game'}],generation:'game',queryAfter:1791000000,receiptProviders:['venmo','paypal']}:
+   {ok:true,acceptedIds:['known'],rejected:1,rejectedReasons:{'paypal-details':1},imported:0})};
+ };
+ const r=s.context.pollVenmoReceipts_(2,'nonce');
+ assert.equal(r.failed.join(','),'venmo');assert.equal(r.providers.join(','),'paypal');
+ assert.equal(r.existing,1);assert.equal(r.unverified,1);assert.equal(r.imported,0);
+ assert.deepEqual(s.sent.at(-1).messages.map(m=>m.id),['known','newid']);
+ assert.ok(queries.every(q=>q.includeSpamTrash&&q.q.startsWith('in:anywhere -in:spam ')));
+ assert.deepEqual(JSON.parse(s.props.get('ROLLING_PROCESSED_IDS')),['known']);
 });

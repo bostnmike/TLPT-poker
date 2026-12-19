@@ -40,3 +40,14 @@ test('incoming PayPal text requires an authenticated service sender, matching US
  assert.equal(parseReceipt({...payment,body:payment.body.replace('\n$40.00','\n$41.00')}).rejected,'paypal-details');
  assert.equal(parseReceipt({...payment,body:payment.body.replace('12AB34567CD890123','')}).rejected,'paypal-details');
 });
+
+test('generic PayPal subject requires one incoming line, matching amount, sender authentication and the same unique ID',()=>{
+ const mail={...receipt,from:'PayPal <service@paypal.com>',authenticationResults:'mx.google.com; dkim=pass header.i=@paypal.com;',subject:"You've got money",body:'Host, you received $30.00 USD\nExample Payer sent you $30.00\u00a0USD\nTransaction ID\n12AB34567CD890123\nAmount\n$30.00 USD'};
+ const parsed=parseReceipt(mail);
+ assert.equal(parsed.method,'paypal');assert.equal(parsed.payer,'Example Payer');assert.equal(parsed.cents,3000);
+ assert.equal(parsed.sourceId,parseReceipt({...mail,id:'other-receipt',subject:'Example Payer sent you $30.00 USD'}).sourceId);
+ for(const body of [mail.body.replace('sent you','requested'),mail.body.replace('Amount\n$30','Amount\n$31'),mail.body+'\nOther sent you $30.00 USD',mail.body+'\nPayment is on hold',mail.body.replace('12AB34567CD890123','')]){
+  assert.ok(parseReceipt({...mail,body}).rejected);
+ }
+ assert.ok(parseReceipt({...mail,authenticationResults:''}).rejected);
+});
