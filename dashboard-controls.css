@@ -211,7 +211,13 @@ body .dashboard-controls-compact #dashboard-metric-panel[data-dashboard-metric-g
 #dashboard-grid .field-subhead { color:#dde9f3; margin:16px 0 4px; font-size:.95rem; }
 #dashboard-grid .field-rows { --face:40px; display:grid; gap:6px; grid-template-columns:minmax(0,1fr); }
 #dashboard-grid .field-rows .field-card { grid-template-columns:38px var(--face) minmax(0,1fr) minmax(0,3fr) 100px; text-align:left; }
-#dashboard-grid .field-rows .dashboard-card-value { text-align:right; }
+#dashboard-grid .field-rows .dashboard-card-value,
+#dashboard-grid .field-rows .field-result { text-align:right; }
+#dashboard-grid .field-result { min-width:0; }
+#dashboard-grid .field-games {
+  display:block; margin-top:3px; color:#b6c9da; font-size:.75rem;
+  font-weight:600; line-height:1.2; white-space:nowrap;
+}
 .field-bar { display:block; position:relative; height:9px; background:#263447; border-radius:8px; }
 .field-bar::before { content:""; position:absolute; inset:0 auto 0 var(--from); width:var(--length); background:#4ac8a0; border-radius:8px; }
 .field-bar.loss::before { background:#fe8581; }
