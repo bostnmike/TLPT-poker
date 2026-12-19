@@ -13,11 +13,160 @@
   },
   "weeks": [
 {
+  "id": "week-12-18-2026",
+  "date": "12/18/2026",
+  "eventName": "My Cousin Vish",
+  "title": "My Cousin Vish",
+  "featured": true,
+  "dek": "The Defense Calls the River",
+  "summaryCards": [
+    {
+      "tone": "green",
+      "label": "🏆 The Big Winner",
+      "player": "A.I. Dave / BostnMike",
+      "value": "Shared first",
+      "copy": "Two-way ICM chop.",
+      "avatars": [
+        {
+          "src": "images/players/ai-dave.jpg",
+          "slug": "ai-dave",
+          "alt": "A.I. Dave",
+          "fallback": "AD"
+        },
+        {
+          "src": "images/players/bostnmike.jpg",
+          "slug": "bostnmike",
+          "alt": "BostnMike",
+          "fallback": "BM"
+        }
+      ]
+    },
+    {
+      "tone": "purple",
+      "label": "🥉 Third Place",
+      "player": "ButtonMan",
+      "value": "$66 regular prize",
+      "copy": "Three knockouts and Lazarus No. 10.",
+      "avatars": [
+        {
+          "src": "images/players/li-fo.jpg",
+          "slug": "li-fo",
+          "alt": "ButtonMan",
+          "fallback": "BM"
+        }
+      ]
+    },
+    {
+      "tone": "blue",
+      "label": "🔥 Cash Streak",
+      "player": "BostnMike",
+      "value": "Six straight cashes",
+      "copy": "One entry on Friday.",
+      "avatars": [
+        {
+          "src": "images/players/bostnmike.jpg",
+          "slug": "bostnmike",
+          "alt": "BostnMike",
+          "fallback": "BM"
+        }
+      ]
+    },
+    {
+      "tone": "red",
+      "label": "🃏 Table Report",
+      "player": "A.I. Dave",
+      "value": "Two knockouts",
+      "copy": "Back from an early bustout to share first.",
+      "avatars": [
+        {
+          "src": "images/players/ai-dave.jpg",
+          "slug": "ai-dave",
+          "alt": "A.I. Dave",
+          "fallback": "AD"
+        }
+      ]
+    }
+  ],
+  "statPills": [
+    {
+      "icon": "🎟️",
+      "label": "Total Entries",
+      "value": "11"
+    },
+    {
+      "icon": "♻️",
+      "label": "Rebuys",
+      "value": "5"
+    },
+    {
+      "icon": "💰",
+      "label": "Prize Pool",
+      "value": "$330"
+    },
+    {
+      "icon": "⏱️",
+      "label": "Play Time",
+      "value": "4h 34m"
+    }
+  ],
+  "summary": {
+    "startTime": "7:11:50 pm 12/18/2026",
+    "endTime": "11:46:03 pm 12/18/2026",
+    "durationLabel": "4h 34m",
+    "buyIns": 6,
+    "rebuys": 5,
+    "entries": 11,
+    "totalPot": 330,
+    "paidSpots": 3,
+    "winner": "A.I. Dave, BostnMike",
+    "firstOut": "ButtonMan",
+    "firstPermanentOut": "Hiro"
+  },
+  "mainStoryHtml": "<div class=\"news-story-poster-wrap\"><img src=\"images/fw/fw26-12-18.png\" alt=\"Poster for the 12/18/2026 game\" class=\"news-story-poster\" loading=\"lazy\" decoding=\"async\"></div><p>ProvidenceMike got flushed three times at <em>My Cousin Vish</em>. BostnMike got him on the river, then A.I. Dave did it again. Providence went into “how do you call that mode” before volunteering the one thing his lawyer would’ve begged him to keep to himself. <strong>“I'd have done the same thing”</strong>. Give Providence credit. Most of us would’ve told that story all week and left out the admission. And then Boston did it to him again to knock him out for good. The Mike on Mike violence continues, and was as festive a holiday experience as Hans Gruber falling from Nakatomi Plaza.</p><p>Hiro asked A.I. Dave what he had. <strong>“a straight I think”</strong>. Yes, Dave. Five in a row is a straight, and therefore, the league is prepared to rule in your favor. Hiro asked a simple question and got a.... wait for it..... STRAIGHT answer. (See what I did there?)</p><p>There was plenty of “Angel Shooting” (IYKYK - Real Talk: if you're not watching the videos The Commish is sharing in the group chat, you're really only getting 1/10 of the experience!), and then Ahmed turned the inquiry back on himself. “What am I doing in this hand?” Finally, somebody at TLPT asked for a hand history while there was still time to fold. Judging by the trips to the cashier, the question had broader applications.</p><p>The verdict came just before midnight. <strong>A.I. Dave and BostnMike agreed to a two-way ICM chop.</strong> The two guys Providence wanted questioned ended up dividing first. He’d have done the same thing. We have it on the record.</p>",
+  "spotlight": {
+    "player": "A.I. Dave / BostnMike / ButtonMan",
+    "fallback": "ABB",
+    "pills": [
+      "**A.I. Dave** came back from an early bustout and recorded two knockouts.",
+      "**BostnMike** made it to the chop on his original entry. That’s **six straight cashes** for the Commish, who was already insufferable at five.",
+      "**ButtonMan** was first out, rebought four seconds later and led the table with three knockouts.",
+      "**Lazarus No. 10** for ButtonMan, who finished third. Four seconds is barely enough time to be dead."
+    ],
+    "avatars": [
+      {
+        "src": "images/players/ai-dave.jpg",
+        "slug": "ai-dave",
+        "alt": "A.I. Dave",
+        "fallback": "AD"
+      },
+      {
+        "src": "images/players/bostnmike.jpg",
+        "slug": "bostnmike",
+        "alt": "BostnMike",
+        "fallback": "BM"
+      },
+      {
+        "src": "images/players/li-fo.jpg",
+        "slug": "li-fo",
+        "alt": "ButtonMan",
+        "fallback": "BM"
+      }
+    ]
+  },
+  "numbersThatMatter": [
+    "**6 players, 5 rebuys, 11 total entries.** One rebuy was a live reload.",
+    "**4 hours, 34 minutes** from the first deal to the finish.",
+    "**8 genuine knockouts.** The chop added zero.",
+    "**7 coffees served.** Hiro and ButtonMan had two apiece. Tony’s usual is decaf. Even on the coffee leaderboard, he’s willing to chop."
+  ],
+  "roastHtml": "<p>The Commissioner will be hearing all appeals from Friday’s river. Please submit your complaint in writing so he can fold it face down.</p>"
+},
+{
   "id": "week-12-11-2026",
   "date": "12/11/2026",
   "eventName": "The River Thing | 9-Max",
   "title": "The River Thing | 9-Max",
-  "featured": true,
+  "featured": false,
   "dek": "Five Quads. One Very Nervous Appliance.",
   "summaryCards": [
     {

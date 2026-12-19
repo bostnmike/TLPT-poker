@@ -58,6 +58,13 @@ assert.doesNotMatch(sandbox.renderWeekBody(fixture), /The Main Story/, 'Old narr
 for (const name of ['renderWhatTheFeltSaid', 'getFeltWhisperTone', 'getFeltWhisperIcon', 'renderQuickHits', 'renderTLDR']) {
   assert.equal(typeof sandbox[name], 'undefined', `Retired function must stay removed: ${name}`);
 }
+const formatted = sandbox.renderWeekBody({
+  spotlight: { pills: ['**Player** with **two** hits.'] },
+  numbersThatMatter: ['**Seven cups** and <br> & a **<script>**.']
+});
+assert.ok(formatted.includes('<li><strong>Player</strong> with <strong>two</strong> hits.</li>'));
+assert.ok(formatted.includes('<li><strong>Seven cups</strong> and &lt;br&gt; &amp; a <strong>&lt;script&gt;</strong>.</li>'));
+assert.ok(sandbox.renderWeekBody(fixture).includes('<span class="news-receipt-pill">Compact context</span>'));
 const freshFixture = { ...fixture };
 for (const key of ['feltSaid', 'tldr', 'quickHitsLeft', 'quickHitsRight']) delete freshFixture[key];
 assert.equal(sandbox.renderWeekBody(freshFixture), sandbox.renderWeekBody(fixture), 'New format needs no legacy keys');
