@@ -362,6 +362,11 @@ function renderMainStory(week) {
   `;
 }
 
+// Keep list text escaped. Only paired bold markers produce markup.
+function renderNewsListItem(text) {
+  return escapeHtml(text).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+}
+
 function renderGameSpotlight(week) {
   const spotlight = week?.spotlight;
   if (!spotlight) return '';
@@ -418,9 +423,11 @@ function renderGameSpotlight(week) {
           </div>
         </div>
 
-        <div class="news-receipt-pills">
+        ${pills.some(pill => String(pill).includes('**'))
+          ? `<ul>${pills.map(pill => `<li>${renderNewsListItem(pill)}</li>`).join('')}</ul>`
+          : `<div class="news-receipt-pills">
           ${pills.map((pill) => `<span class="news-receipt-pill">${escapeHtml(pill)}</span>`).join('')}
-        </div>
+        </div>`}
       </div>
     </section>
   `;
@@ -464,7 +471,7 @@ function renderNumbersThatMatter(week) {
     <section class="news-story-section">
       <h4>🔢 By the Numbers</h4>
       <ul>
-        ${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
+        ${items.map((item) => `<li>${renderNewsListItem(item)}</li>`).join('')}
       </ul>
     </section>
   `;
