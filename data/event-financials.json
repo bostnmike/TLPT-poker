@@ -348,6 +348,35 @@
         "winnerOnlyRollover": true,
         "retainIfUnbusted": true
       }
+    },
+    "2026-12-18": {
+      "entryAmount": 30,
+      "detailedHistoryFile": "Event History 2026-12-18.txt",
+      "regularPayoutsByPlayer": {
+        "ahmed": 0,
+        "ai-dave": 133.69,
+        "bostnmike": 130.31,
+        "li-fo": 66,
+        "hiro": 0,
+        "providencemike": 0
+      },
+      "chopFinalists": [
+        "ai-dave",
+        "bostnmike"
+      ],
+      "reloads": [
+        {
+          "slug": "hiro",
+          "time": "2026-12-18T21:28:42"
+        }
+      ],
+      "allowOmittedZeroReceipts": true,
+      "bounty": {
+        "amount": 10,
+        "mode": "optional-rebuy",
+        "winnerOnlyRollover": true,
+        "retainIfUnbusted": true
+      }
     }
   }
 }

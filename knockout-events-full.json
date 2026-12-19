@@ -3762,5 +3762,78 @@
       "killerEntry": 1,
       "bountyAmount": 10
     }
+  ],
+  "2026-12-18": [
+    {
+      "victim": "li-fo",
+      "killer": "providencemike",
+      "sourceVictim": "ButtonMan",
+      "sourceKiller": "ProvidenceMike",
+      "victimEntry": 1,
+      "killerEntry": 1,
+      "bountyAmount": 10
+    },
+    {
+      "victim": "ai-dave",
+      "killer": "li-fo",
+      "sourceVictim": "A.I. Dave",
+      "sourceKiller": "ButtonMan",
+      "victimEntry": 1,
+      "killerEntry": 2,
+      "bountyAmount": 10
+    },
+    {
+      "victim": "providencemike",
+      "killer": "ai-dave",
+      "sourceVictim": "ProvidenceMike",
+      "sourceKiller": "A.I. Dave",
+      "victimEntry": 1,
+      "killerEntry": 2,
+      "bountyAmount": 10
+    },
+    {
+      "victim": "hiro",
+      "killer": "li-fo",
+      "sourceVictim": "Hiro",
+      "sourceKiller": "ButtonMan",
+      "victimEntry": 1,
+      "killerEntry": 2,
+      "bountyAmount": 10
+    },
+    {
+      "victim": "hiro",
+      "killer": "li-fo",
+      "sourceVictim": "Hiro",
+      "sourceKiller": "ButtonMan",
+      "victimEntry": 3,
+      "killerEntry": 2
+    },
+    {
+      "victim": "ahmed",
+      "killer": "ai-dave",
+      "sourceVictim": "Ahmed",
+      "sourceKiller": "A.I. Dave",
+      "victimEntry": 1,
+      "killerEntry": 2,
+      "bountyAmount": 10
+    },
+    {
+      "victim": "providencemike",
+      "killer": "bostnmike",
+      "sourceVictim": "ProvidenceMike",
+      "sourceKiller": "BostnMike",
+      "victimEntry": 2,
+      "killerEntry": 1,
+      "bountyAmount": 10
+    },
+    {
+      "victim": "li-fo",
+      "killer": "bostnmike",
+      "sourceVictim": "ButtonMan",
+      "sourceKiller": "BostnMike",
+      "victimEntry": 2,
+      "killerEntry": 1,
+      "bountyAmount": 10
+    }
   ]
 }
