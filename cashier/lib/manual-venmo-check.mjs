@@ -45,6 +45,11 @@ export async function callManualReader(url,token,action,fetcher=fetch){
  if(result.nonce!==command.nonce)throw Error('Reader response does not match');
  if(result.ok===false&&result.code==='busy')return {ok:false,code:'busy'};
  if(action==='probe'&&result.ok===true&&result.ready===true)return {ok:true,ready:true};
- if(result.ok!==true||!Number.isSafeInteger(result.imported)||result.imported<0||result.imported>200)throw Error('Invalid reader response');
- return {ok:true,imported:result.imported,providers:Array.isArray(result.providers)&&result.providers.includes('paypal')?['venmo','paypal']:['venmo'],partial:result.partial===true,scheduleStale:result.scheduleStale===true};
+ if(result.ok!==true||!Number.isSafeInteger(result.imported)||result.imported<0||result.imported>400)throw Error('Invalid reader response');
+ const providers=['venmo','paypal'];
+ const count=value=>Number.isSafeInteger(value)&&value>=0&&value<=400?value:0;
+ return {ok:true,imported:result.imported,providers:Array.isArray(result.providers)?providers.filter(p=>result.providers.includes(p)):['venmo'],
+  failed:providers.filter(p=>Array.isArray(result.failed)&&result.failed.includes(p)),noEvents:result.noEvents===true,
+  unverified:count(result.unverified),existing:count(result.existing),outside:count(result.outside),
+  partial:result.partial===true,scheduleStale:result.scheduleStale===true};
 }

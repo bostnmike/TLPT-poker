@@ -174,12 +174,21 @@ export default function Register(){
   setCheckingPayments(true);setPaymentCheckMessage('');
   try{
    const response=await fetch('/api/venmo-check',{method:'POST',signal:AbortSignal.timeout(26000)});
-   const result=await response.json() as {error?:string;imported?:number;providers?:string[];partial?:boolean;scheduleStale?:boolean};
+   const result=await response.json() as {error?:string;imported?:number;providers?:string[];failed?:string[];noEvents?:boolean;unverified?:number;existing?:number;outside?:number;partial?:boolean;scheduleStale?:boolean};
    if(!response.ok)throw Error(result.error||'Could not check payments.');
    const count=result.imported||0;
-   const provider=result.providers?.includes('paypal')?'Venmo or PayPal':'Venmo';
-   const outcome=count?`${count} new payment ${count===1?'receipt':'receipts'} ready to review.`:`No new ${provider} receipts found in Gmail yet.`;
-   setPaymentCheckMessage(outcome+(result.scheduleStale?' Event schedule could not be refreshed.':result.partial?' The automatic reader will finish checking older messages.':''));
+   const names=(ids:string[]=[])=>ids.map(id=>id==='paypal'?'PayPal':'Venmo').join(' and ');
+   const details=result.noEvents?['No open event to check. Refresh events.']:[
+    names(result.providers)+' checked.',
+    count?count+' new for review.':'No new receipts imported.',
+    result.existing?result.existing+' already in Cashier.':'',
+    result.unverified?result.unverified+' could not be verified. Check the payment app before recording manually.':'',
+    result.outside?result.outside+' outside active games.':'',
+    result.failed?.length?names(result.failed)+' unavailable. Try again.':'',
+    result.partial?'Search incomplete. The reader will retry.':''
+   ];
+   if(result.scheduleStale)details.push('Event schedule could not be refreshed.');
+   setPaymentCheckMessage(details.filter(Boolean).join(' '));
   }catch(error){
    setPaymentCheckMessage(error instanceof Error&&error.name!=='TimeoutError'?error.message:'The Gmail check is taking longer than expected. Receipts will appear when it finishes.');
   }finally{

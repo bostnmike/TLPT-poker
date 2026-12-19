@@ -503,7 +503,22 @@ already have cleared its working data and permanently blocked further imports.
 
 ## Check Payments Now
 
-**Check Payments Now** scans for Venmo and PayPal receipts already in Gmail.
+**Check Payments Now** searches Venmo and PayPal independently, including Trash
+and archived mail, excluding Spam. The first upgraded scan records a start time
+to avoid importing old games. On demand it also rechecks recently processed
+receipts (12 hours). The timer skips acknowledged IDs. Gmail IDs for Venmo,
+transaction IDs for PayPal and saved deletions prevent repeat credit. PayPal
+supports named subjects and “You've got money” with a unique sender line,
+matching USD amount, authenticated sender and transaction ID. Imports go to
+review. Link a receipt to an existing manual payment instead of crediting it twice.
+
+The button reports unavailable providers, existing receipts, unverified
+candidates, and receipts outside active games. If a provider is unavailable,
+retry before logging a manual payment. Confirm actual funds in the provider
+app if a receipt cannot be verified. Run verifyPayPalReceiptFormat after
+publishing the Worker to check the templates without adding payments.
+Update the existing Google web app deployment to the new version so its URL
+stays unchanged. Keep the existing minute trigger, permissions and properties.
 PayPal imports begin when the updated reader first connects and use the PayPal
 transaction ID for duplicate protection. Apple Cash stays a verified manual
 payment. The regular one-minute timer

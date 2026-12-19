@@ -26,7 +26,12 @@ export function parseReceipt(mail){
  const at=Number(mail.internalDate);if(!Number.isFinite(at)||at<=0)return {rejected:'timestamp'};
  const subject=String(mail.subject||'').trim();
  if(/^(?:fwd?|re):/i.test(subject))return {rejected:'not-receipt'};
- const m=paypal?
+ const body=String(mail.body||'').slice(0,30000);
+ // PayPal sometimes leaves the sender and amount out of the subject.
+ // Require a single incoming line, plus the independent amount and ID below.
+ const generic=paypal&&/^You['’]ve got money[!.]?$/i.test(subject);
+ const incoming=generic?Array.from(body.matchAll(/^([^\r\n]{1,100}?)\s+sent you[ \t\u00a0]+\$([\d,]+\.\d{2})[ \t\u00a0]+USD[ \t\r]*$/gim)):[];
+ const m=generic?(incoming.length===1?incoming[0]:null):paypal?
   subject.match(/^(.{1,100}?)\s+sent you\s+\$([\d,]+\.\d{2})\s+USD$/i):
   subject.match(/^(.{1,100}?)\s+paid you\s+\$([\d,]+\.\d{2})[.!]?$/i)||subject.match(/^(.{1,100}?)\s+paid\s+\$([\d,]+\.\d{2})\s+to your Venmo account(?:\.\s+Leave it in Venmo or transfer it to your bank account)?[.!]?$/i);
  if(!m)return {rejected:'not-receipt'};
@@ -34,7 +39,7 @@ export function parseReceipt(mail){
  const cents=toCents(m[2]);
  if(!Number.isSafeInteger(cents)||cents<=0||cents>1000000)return {rejected:'amount'};
  if(!/^[a-zA-Z0-9_-]{5,100}$/.test(String(mail.id)))return {rejected:'id'};
- const body=String(mail.body||'').slice(0,30000);
+ if(generic&&/^you$/i.test(m[1].trim()))return {rejected:'not-receipt'};
  let sourceId='gmail:'+mail.id,method='venmo';
  if(paypal){
   const blocks=body.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).join('\n');
