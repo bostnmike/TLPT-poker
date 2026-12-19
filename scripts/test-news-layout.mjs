@@ -64,7 +64,10 @@ const formatted = sandbox.renderWeekBody({
 });
 assert.ok(formatted.includes('<li><strong>Player</strong> with <strong>two</strong> hits.</li>'));
 assert.ok(formatted.includes('<li><strong>Seven cups</strong> and &lt;br&gt; &amp; a <strong>&lt;script&gt;</strong>.</li>'));
-assert.ok(sandbox.renderWeekBody(fixture).includes('<span class="news-receipt-pill">Compact context</span>'));
+assert.ok(sandbox.renderGameSpotlight(fixture).includes('<ul><li>Compact context</li></ul>'));
+assert.doesNotMatch(sandbox.renderGameSpotlight({ spotlight: { pills: [] } }), /<ul>/);
+assert.ok(sandbox.renderGameSpotlight({ spotlight: { pills: ['<br> & **<script>**'] } })
+  .includes('<ul><li>&lt;br&gt; &amp; <strong>&lt;script&gt;</strong></li></ul>'));
 const freshFixture = { ...fixture };
 for (const key of ['feltSaid', 'tldr', 'quickHitsLeft', 'quickHitsRight']) delete freshFixture[key];
 assert.equal(sandbox.renderWeekBody(freshFixture), sandbox.renderWeekBody(fixture), 'New format needs no legacy keys');
@@ -197,6 +200,13 @@ for (const [index, week] of data.weeks.entries()) {
   if (typeof week.roastHtml === 'string' && week.roastHtml) expected.push(order[3]);
   else missingRoasts.push(week.id);
   const body = sandbox.renderWeekBody(week);
+  if (week.spotlight?.pills?.length) {
+    const spotlight = sandbox.renderGameSpotlight(week);
+    const entries = week.spotlight.pills.map(item => `<li>${sandbox.renderNewsListItem(item)}</li>`).join('');
+    assert.ok(spotlight.includes(`<ul>${entries}</ul>`), `Spotlight list and order: ${week.id}`);
+    assert.doesNotMatch(spotlight, /news-receipt-pill/, `No Spotlight pills: ${week.id}`);
+    assert.ok(body.includes(spotlight), `Spotlight in story: ${week.id}`);
+  }
   assert.deepEqual(sectionTitles(body), expected, `Section order: ${week.id}`);
   assert.doesNotMatch(body, deprecatedMarkup, `Removed sections: ${week.id}`);
   if (week.mainStoryHtml) assert.ok(body.includes(week.mainStoryHtml), `Story HTML preserved: ${week.id}`);
