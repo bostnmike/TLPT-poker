@@ -382,9 +382,20 @@ References: [externally managed Pages subdomains](https://developers.cloudflare.
 [service bindings](https://developers.cloudflare.com/pages/functions/bindings/#service-bindings),
 [advanced-mode direct upload](https://developers.cloudflare.com/pages/get-started/direct-upload/#functions).
 
+## Reconciliation
+
+Select an event and open a queue above RSVP check-in.
+
+- **Open receipts** shows uncounted emails, newest first. Choose **Review** for a new payment. **Match** opens a proposed link when one identified player, provider and outstanding balance agree in both directions. **Find match** lets you choose manually.
+- **Awaiting email** shows manual Venmo and PayPal payments already counted, including any unmatched balance. **Choose receipt** starts from the recorded side. Check the player, amount, time and event, adjust any splits, verify and save. Matching adds $0. Cash and Apple Cash do not require email.
+- **Duplicates** compares possible repeats for the same player, including repeated buy-ins and similar payments within ten minutes. The counted amount is shown for each pair. **Separate payments** hides a warning in this tab for this session. Use **Show separate** to restore it. This never voids or combines records.
+- **Buy-ins due** lists Yes RSVPs without a confirmed entry. Check pending receipts before recording a sale.
+
+The queues overlap. Never add their amounts to the collection total.
+
 ## Batch payments
 
-Open **Batch payments**, **Batch check-in**, or **Needs confirmation → Review multiple**.
+Open **Batch payments**, **Batch check-in**, or **Reconciliation → Review multiple**.
 A batch belongs to the selected event. The round-checkbox player list opens with
 each new manual group. Select several players (or **Select all shown**), then
 tap **Add players together**. Switch between **Event RSVPs** and **All TLPT
