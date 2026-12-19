@@ -51,7 +51,7 @@ Naming: always call the shuffler **The DeckMate**, including the capitalized "Th
 - Stat pills: entries, rebuys, prize pool, and elapsed duration only.
 - Dek: one brief hook, not an inventory of every subplot.
 - Here's the story...: usually three or four paragraphs. Establish the central hook, develop the winner/pivotal action, use the strongest supporting table storyline, and finish with a fresh ending. Each paragraph has a different purpose. Use the weekly poster first.
-- Game Spotlight: one to three central people. Use compact context pills and accurate avatar mapping; no second miniature article.
+- Game Spotlight: one to three central people. Use a short bulleted list and accurate avatar mapping; no second miniature article.
 - By the Numbers: exactly four meaningful, mostly factual items. Different dimensions of the event, not four restatements of the headline. Payout breakdown belongs here when useful. Keep essential financial and participation bullets clear; use a coffee or other social-stat item for a sharp, player-specific payoff built from the verified detail. Preserve the roast energy in this section without forcing a joke into every accounting line.
 - Host Roast: always BostnMike/the Commissioner, never ProvidenceMike by mistake. One fresh, short closing joke, not a summary of Felt Whispers or a repeated punchline.
 
@@ -77,7 +77,7 @@ Keep the existing compatible field shapes. A new story contains:
 - `statPills`: four `{ "icon": "...", "label": "...", "value": "..." }` objects
 - `summary`: `startTime`, `endTime`, `durationLabel`, `buyIns`, `rebuys`, `entries`, `totalPot`, `paidSpots`, `winner`, `firstOut`, `firstPermanentOut`
 - `mainStoryHtml`: poster immediately followed by `<p>` story paragraphs
-- `spotlight`: `player`, `fallback`, four compact `pills`, and one to three matching `avatars`
+- `spotlight`: `player`, `fallback`, four brief bullet points in the existing `pills` array, and one to three matching `avatars`
 - `numbersThatMatter`: exactly four strings
 - `roastHtml`: short `<p>` commissioner roast
 

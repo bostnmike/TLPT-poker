@@ -375,7 +375,7 @@ function renderGameSpotlight(week) {
   const spotlightCount = hasMulti ? spotlight.avatars.length : (spotlight?.avatar ? 1 : 0);
   const kicker = escapeHtml(spotlightCount >= 2 ? 'Featured Actors' : 'Featured Actor');
   const player = escapeHtml(spotlight?.player || '');
-  const pills = Array.isArray(spotlight?.pills) ? spotlight.pills : [];
+  const items = Array.isArray(spotlight?.pills) ? spotlight.pills : [];
   const isThreeAvatarSpotlight = hasMulti && spotlight.avatars.length === 3;
 
   const avatarBlock = hasMulti
@@ -423,11 +423,7 @@ function renderGameSpotlight(week) {
           </div>
         </div>
 
-        ${pills.some(pill => String(pill).includes('**'))
-          ? `<ul>${pills.map(pill => `<li>${renderNewsListItem(pill)}</li>`).join('')}</ul>`
-          : `<div class="news-receipt-pills">
-          ${pills.map((pill) => `<span class="news-receipt-pill">${escapeHtml(pill)}</span>`).join('')}
-        </div>`}
+        ${items.length ? `<ul>${items.map(item => `<li>${renderNewsListItem(item)}</li>`).join('')}</ul>` : ''}
       </div>
     </section>
   `;
