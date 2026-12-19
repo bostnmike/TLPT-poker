@@ -80,6 +80,17 @@ window.TLPTField = (() => {
     if (key === 'bountyNet') return minimum + 'One matching bounty game, including opt-outs, zeroes and losses.';
     return minimum + scope + 'A nonzero result is required.';
   };
+  function fieldValue(player, key) {
+    if (key !== 'roi' || !Number.isFinite(player.profit) || !Number.isFinite(player.totalCost) || player.totalCost <= 0) {
+      return formatStatValue(player, key);
+    }
+    // Use the original cents to round at the half-tenth, avoiding a floating
+    // point percentage such as 193.64999999999998 for an exact 193.65%.
+    const profitCents = Math.round(player.profit * 100);
+    const costCents = Math.round(player.totalCost * 100);
+    const tenths = Math.round(Math.abs(profitCents) * 1000 / costCents);
+    return (profitCents < 0 ? '-' : '') + (tenths / 10).toFixed(1) + '%';
+  }
   function switchMetric(key) {
     const select = document.getElementById('dashboard-metric-select');
     select.value = key;
@@ -96,7 +107,7 @@ window.TLPTField = (() => {
     const add = (label,value) => values.append(make('dt','',label), make('dd','',value));
     if (key !== 'coffeeConsumed') add('Tournament appearances',player.buyIns);
     for (const metric of metrics) {
-      add(metric.label, Number.isFinite(player[metric.key]) ? formatStatValue(player,metric.key) : '—');
+      add(metric.label, Number.isFinite(player[metric.key]) ? fieldValue(player, metric.key) : '—');
     }
     add(dashboardMetricLabel(key) + ' · field average',mean);
     detail.replaceChildren(close,title,values,profile);
@@ -186,7 +197,13 @@ window.TLPTField = (() => {
       card.className = 'dashboard-card field-card';
       card.dataset.rank = i+1;
       card.setAttribute('aria-haspopup','dialog');
-      card.setAttribute('aria-label', 'Rank ' + (i+1) + ', ' + player.name + ', ' + value.dataset.targetValue + '. Compare stats');
+      const label = fieldValue(player, key);
+      value.dataset.targetValue = label;
+      value.textContent = label;
+      const games = group === 'performance'
+        ? player.buyIns + (player.buyIns === 1 ? ' game' : ' games')
+        : '';
+      card.setAttribute('aria-label', 'Rank ' + (i+1) + ', ' + player.name + ', ' + label + (games ? ', ' + games : '') + '. Compare stats');
       if (window.TLPTRoster.isAlumni(player)) name.append(make('small','field-alum','Alumni'));
       card.replaceChildren(rank,portrait,name);
       if (i < 3) podium.append(card);
@@ -199,7 +216,13 @@ window.TLPTField = (() => {
         if (player[key] < 0) bar.classList.add('loss');
         card.append(bar);
       }
-      card.append(value);
+      if (games) {
+        const result = make('div', 'field-result');
+        result.append(value, make('small', 'field-games', games));
+        card.append(result);
+      } else {
+        card.append(value);
+      }
       card.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
