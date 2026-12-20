@@ -78,10 +78,10 @@ export async function POST(req:Request){const denied=browserAuth(req,true);if(de
   const payment:any=input.id?await db().prepare('SELECT * FROM payments WHERE id=?').bind(String(input.id)).first():null;
   if(input.id&&!payment)return json({error:'This payment is no longer active.'},409);
   const matched:any=payment?await db().prepare('SELECT COALESCE(SUM(cents),0) AS cents FROM receipt_links WHERE payment_id=?').bind(payment.id).first():null;
-  let plan;try{plan=paymentCorrectionPlan({input,event,payment,matchedCents:matched?.cents||0,actor,now});}catch(error){return json({error:error instanceof Error?error.message:'Review this override.'},409);}
+  let plan;try{plan=paymentCorrectionPlan({input,event,payment,matchedCents:matched?.cents||0,actor,now});}catch(error){return (await replay())||json({error:error instanceof Error?error.message:'Review this override.'},409);}
   try{
    const results=await db().batch(plan.steps.map((s:any)=>db().prepare(s.sql).bind(...s.values)));
-   if(!results[0].meta.changes)return json({error:'The payment or receipt match changed. Reopen the latest record.'},409);
+   if(!results[0].meta.changes)return (await replay())||json({error:'The payment or receipt match changed. Reopen the latest record.'},409);
   }catch{const completed=await replay();if(completed)return completed;return json({error:'The override could not be confirmed. Retry this same form safely.'},503);}
   return json(plan.result);
  }
