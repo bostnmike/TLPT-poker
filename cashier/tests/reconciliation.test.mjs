@@ -13,6 +13,20 @@ const email=(overrides={})=>({id:id(),source_id:'gmail:'+id(),payer:'Blue Sender
 const manual=(overrides={})=>email({source_id:'manual:'+id(),player:'Blue',status:'confirmed',...overrides});
 const queue=(payments,links=[],game=event)=>reconcile(game,payments,links,players,aliases);
 
+test('a Venmo balance buy-in counts for check-in without entering receipt matching',()=>{
+ const recorded=manual({method:'venmo-balance'}),incoming=email();
+ const model=queue([recorded,incoming]);
+ assert.deepEqual(model.due.map(row=>row.name),['Green']);
+ assert.deepEqual(model.waiting,[]);
+ assert.deepEqual(model.matches.get(incoming.id),[]);
+ const plan=batchPlan({input:{requestId:id(),checked:true,groups:[{
+  id:id(),action:'manual',method:'venmo-balance',allocations:[{id:id(),player:'Blue',items:['entry'],cents:4000}],
+ }]},event,payments:[],links:[],players,actor:'test-owner',now:'saved'});
+ assert.equal(plan.result.addedCents,4000);
+ assert.equal(plan.result.linkedReceipts,0);
+ assert.ok(plan.steps.some(step=>step.values.includes('venmo-balance')));
+});
+
 test('event and provider scoped, unpaid RSVPs keep open receipts, and voids, covered entries and offline methods need no email',()=>{
  const a=manual(),b=manual({player:'Green',method:'paypal',kind:'food'}),c=email({payer:'Green',method:'paypal',kind:'unknown'});
  const open=email({event_id:null,candidate_event_ids:JSON.stringify([event.id]),received_at:'2026-12-18T23:00:00Z'});
