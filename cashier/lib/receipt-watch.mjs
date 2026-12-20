@@ -13,14 +13,14 @@ export function receiptInbox(eventId,payments){
   venmo:rows.filter(p=>p.method==='venmo').length,paypal:rows.filter(p=>p.method==='paypal').length};
 }
 
-export function scanSummary(result,imported=result.imported||0){
+export function scanSummary(result){
  if(result.noEvents)return 'No open game to check. Refresh events.';
  const checked=new Set(result.providers||[]);
  const summary=['venmo','paypal'].map(provider=>{
   const ok=checked.has(provider)&&!result.failed?.includes(provider);
   return paymentMethodLabel(provider)+(ok?' checked.':' unavailable.');
  });
- if(imported)summary.push(imported+' imported during this watch across all games.');
+ if(result.imported)summary.push(result.imported+' imported across all games.');
  else if(checked.size)summary.push('No new imports this check.');
  if(result.existing)summary.push(result.existing+' already recorded or waiting for review.');
  if(result.unverified)summary.push(result.unverified+' unverified. Check the payment app before recording manually.');
@@ -30,11 +30,69 @@ export function scanSummary(result,imported=result.imported||0){
  return summary.join(' ');
 }
 
-// Bound extra calls to one short check-in window. The service enforces a
-// shared 12-second minimum across all devices. Never overlap slow scans.
-export const WATCH_ATTEMPTS=4;
-export function nextScanDelay(started,lastStart,attempt,now){
- if(attempt>=WATCH_ATTEMPTS||now>=started+60000)return null;
- const next=Math.max(lastStart+15000,now);
- return next<started+60000?next-now:null;
+// The Worker enforces the interval for all devices together. A response can
+// be a scan result or just the end of a wait. No polling job lives on the server.
+export function startReceiptChecks({fetcher=fetch,onResult,onError,refresh,setTimer=setTimeout,clearTimer=clearTimeout}){
+ let stopped=false,pending=null,timer,failures=0;
+ function schedule(delay){
+  if(stopped)return;
+  clearTimer(timer);
+  timer=setTimer(()=>void check(false),delay);
+ }
+ function stop(){
+  stopped=true;
+  clearTimer(timer);
+  pending?.abort();
+ }
+ async function check(manual){
+  if(stopped)return;
+  clearTimer(timer);
+  const controller=new AbortController();
+  pending=controller;
+  const timeout=setTimer(()=>controller.abort(),28000);
+  let delay=0;
+  try{
+   const response=await fetcher('/api/venmo-check'+(manual?'':'?auto=1'),{method:'POST',signal:controller.signal,cache:'no-store'});
+   if(stopped||pending!==controller)return;
+   if(response.status===401||response.status===403){
+    onError('Sign in again, then use Check Payments Now to resume.');
+    // Respect the register's sign-in flow for an in-progress batch.
+    void refresh();
+    return;
+   }
+   const result=await response.json();
+   if(stopped||pending!==controller)return;
+   if(response.ok&&result.readyForNextCheck===true){
+    // The server finished waiting. Reauthenticate and compete for the slot.
+    failures=0;
+   }else if(response.ok){
+    failures=0;
+    onResult(result,manual);
+    void refresh();
+    // Protect a cached client against an older server during a rollback.
+    if(!manual&&result.autoIntervalMs!==15000)delay=15000;
+   }else if(response.status===429||response.status===409){
+    if(manual||response.status===409)onError(result.error||'Another check is running.');
+    void refresh();
+    delay=manual?0:15000;
+   }else throw Error('Check unavailable');
+  }catch{
+   if(stopped||pending!==controller)return;
+   failures++;
+   delay=Math.min(failures,4)*15000;
+   onError('Payment check unavailable. Retrying in '+delay/1000+' seconds.');
+  }finally{
+   clearTimer(timeout);
+   if(pending===controller)pending=null;
+  }
+  if(stopped)return;
+  if(delay)schedule(delay);
+  else void check(false);
+ }
+ void check(false);
+ return {stop,checkNow(){
+  if(stopped)return;
+  pending?.abort();
+  void check(true);
+ }};
 }

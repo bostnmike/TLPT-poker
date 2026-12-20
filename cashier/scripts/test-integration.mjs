@@ -33,6 +33,27 @@ try{
  assert.equal(checkResult.imported,1);
  assert.deepEqual(checkResult.providers,['venmo','paypal']);
  console.log('PASS: authenticated Check Payments Now for Venmo and PayPal, signed Google callback and safe redirect, atomic duplicate-tap limit, and blocked unauthorized setup.');
+ {
+  // Use an independent local D1 because the integration fixture pins the clock.
+  const desktopState=join(run.directory,'desktop');
+  run.migrate(primary,desktopState);
+  const {base:desktop}=await run.start([primary,rsvp],{state:desktopState});
+  const connect=await fetch(desktop+'/api/import',{method:'POST',headers:{'X-Register-Token':secret,'Content-Type':'application/json'},body:JSON.stringify({mode:'manual-check-config',readerUrl:fixtureReader,messages:[]})});
+  assert.equal(connect.status,200);
+  // The normal 15s test deadline would abort a full shared-slot wait.
+  const autoCheck=(origin=desktop)=>globalThis.fetch(desktop+'/api/venmo-check?auto=1',{method:'POST',headers:{Origin:origin},signal:AbortSignal.timeout(24000)});
+  assert.equal((await autoCheck('https://example.test')).status,403);
+  const firstAuto=await autoCheck();assert.equal(firstAuto.status,200);
+  const automatic=await firstAuto.json();
+  assert.deepEqual(automatic.providers,['venmo','paypal']);assert.equal(automatic.autoIntervalMs,15000);
+  assert.equal(automatic.imported,1);
+  const waitStarted=Date.now();
+  const [waiting,secondWindow,manual]=await Promise.all([autoCheck(),autoCheck(),fetch(desktop+'/api/venmo-check',{method:'POST',headers:{Origin:desktop}})]);
+  assert.equal(manual.status,429);
+  for(const r of [waiting,secondWindow])assert.deepEqual(await r.json(),{readyForNextCheck:true});
+  assert.ok(Date.now()-waitStarted>=14500,'Other windows must wait for the shared 15-second slot');
+  console.log('PASS: desktop checks share one authenticated slot and waiting windows receive no payment data.');
+ }
  const cents=event.rules.entry+event.rules.food,requestId=crypto.randomUUID();
  const manual={action:'manual',eventId:event.id,player:'QA Combined Payment',items:['entry','food'],cents,method:'venmo',checked:true,requestId};
  await post(manual);await post(manual);let stateNow=(await get(event.id)).data;assert.equal(stateNow.totals.collected,cents);assert.equal(stateNow.totals.entries,1);assert.equal(stateNow.totals.pizzas,1);
@@ -404,6 +425,7 @@ try{
  }
  const config=structuredClone(template);config.name='tlpt-cashier-locked-test';config.vars={...config.vars,CASHIER_ENV:'staging',CF_ACCESS_TEAM_DOMAIN:'https://tlpt-test.cloudflareaccess.com',CF_ACCESS_AUD:'test-audience'};
  const lockedConfig=run.config('locked',config),{base:lockedBase}=await run.start([lockedConfig],{state});
+ assert.equal((await fetch(lockedBase+'/api/venmo-check?auto=1',{method:'POST',headers:{Origin:lockedBase}})).status,401);
  for(const headers of [{},{'oai-authenticated-user-id':'fake'},{'x-tlpt-authenticated-user-id':'fake'},{'Cf-Access-Jwt-Assertion':'fake.jwt.value'}])assert.equal((await fetch(lockedBase+'/api/register',{headers})).status,401);
  assert.equal((await fetch(lockedBase+'/api/import',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"messages":[]}'})).status,401);
  assert.equal((await fetch(lockedBase+'/api/register',{method:'POST',headers:{'Content-Type':'application/json',Origin:lockedBase,'x-tlpt-authenticated-user-id':'fake'},body:JSON.stringify({action:'batch',groups:[]})})).status,401);
