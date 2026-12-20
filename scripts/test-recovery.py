@@ -40,6 +40,12 @@ def rehearse(product):
             original.execute("""INSERT INTO event_closeouts VALUES(
                 'friday:2026-10-23','synthetic-rsvp','synthetic-request',?,?,?,'2026-10-24')""",
                 ("a" * 40, "b" * 64, "c" * 64))
+            original.executemany("""INSERT INTO private_payer_mappings
+                (provider,payer_key,payer_name,player_slug,player_name,replaced_key,updated_at,actor)
+                VALUES(?,?,?,?,?,?,'2026-10-24','synthetic-owner')""", [
+                ("venmo", "current-fixture", "@current-fixture", "fixture-a", "Fixture A", "old-fixture"),
+                ("paypal", "fixture sender", "Fixture Sender", "fixture-b", "Fixture B", None),
+            ])
             # Exercise every table so an incomplete export cannot pass on empty tables.
             for name, rows in snapshot(original).items():
                 if rows:
