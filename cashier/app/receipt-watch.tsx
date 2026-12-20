@@ -8,11 +8,12 @@ import './receipt-watch.css';
 
 type Props={
  eventId:string; title:string; payments:Payment[]; busy:boolean; inBatch:boolean;
+ inboxWorkspace:boolean; onShowInbox:()=>void;
  money:(cents:number)=>string; time:(date:string)=>string;
  name:(p:Payment)=>string; review:(p:Payment)=>void; refresh:()=>Promise<unknown>;
 };
 const states:Record<string,string>={review:'Needs review',linked:'Matched',confirmed:'Confirmed',ignored:'Excluded',void:'Voided'};
-export default function ReceiptWatch({eventId,title,payments,busy,inBatch,money,time,name,review,refresh}:Props){
+export default function ReceiptWatch({eventId,title,payments,busy,inBatch,money,time,name,review,refresh,inboxWorkspace,onShowInbox}:Props){
  const [visible,setVisible]=useState(false),[all,setAll]=useState(false);
  const [message,setMessage]=useState(''),[checking,setChecking]=useState(false);
  const [warning,setWarning]=useState(''),[lastSuccess,setLastSuccess]=useState('');
@@ -37,14 +38,21 @@ export default function ReceiptWatch({eventId,title,payments,busy,inBatch,money,
   return ()=>{watcher.stop();checks.current=null;};
  },[eventId]);
  function checkNow(){
-  setVisible(true);setMessage('');setAll(false);setChecking(true);
+  if(inboxWorkspace)setVisible(true);
+  setMessage('');setAll(false);setChecking(true);
   checks.current?.checkNow();
+ }
+ const inboxVisible=inboxWorkspace&&visible;
+ function toggleInbox(){
+  if(inboxVisible){setVisible(false);return;}
+  setVisible(true);
+  onShowInbox();
  }
  return <>
   <div className="mail-actions">
    <button type="button" onClick={checkNow} disabled={checking}><RefreshCw aria-hidden="true"/>{checking?'Checking Gmail…':'Check Payments Now'}</button>
-   <button type="button" aria-expanded={visible} aria-controls={visible?"receipt-inbox":undefined} onClick={()=>setVisible(!visible)}>
-    {visible?'Hide receipts':'Email receipts'} · {inbox.rows.length}{inbox.open>0?' ('+inbox.open+' open)':''}
+   <button type="button" aria-expanded={inboxVisible} aria-controls={inboxVisible?"receipt-inbox":undefined} onClick={toggleInbox}>
+    {inboxVisible?'Hide receipts':'Email receipts'} · {inbox.rows.length}
    </button>
   </div>
   <div className="mail-status">
@@ -52,7 +60,7 @@ export default function ReceiptWatch({eventId,title,payments,busy,inBatch,money,
    {lastSuccess&&<span> · Last successful check {lastSuccess} ET</span>}
    <div role="status">{warning||message}</div>
   </div>
-  {visible&&<section className="mail-panel" id="receipt-inbox" aria-label="Email receipts">
+  {inboxVisible&&<section className="mail-panel" id="receipt-inbox" aria-label="Email receipts">
    <header><h2>{title}</h2><strong>{inbox.open} to review</strong></header>
    <p>Venmo {inbox.venmo} · PayPal {inbox.paypal} · Newest first · Includes payments without a QR note.{inbox.unclassified>0?' Choose an item for '+inbox.unclassified+' unclassified receipt'+(inbox.unclassified===1?'.':'s.'):''}</p>
    {inBatch&&inbox.open>0&&<p>Use Open receipts in the batch below. Your selections are preserved.</p>}
