@@ -11,7 +11,17 @@ function directoryVenmoMatches(payment,players){
 export function resolveDirectoryVenmoPlayer(payment,players){const matches=directoryVenmoMatches(payment,players);return matches.length===1?matches[0]:null;}
 export function resolvePaymentPlayer(payment,players,aliases=[]){
  if(String(payment.player||'').trim())return resolvePlayer({player:payment.player},players);
- const alias=payment.method==='paypal'?null:rememberedPayer(payment.payer,aliases);
+ const mapped=aliases.filter(a=>a.provider===payment.method);
+ const name=payerKey(payment.payer);
+ const key=payment.method==='venmo'?name.replace(/^@/,''):name;
+ if(key&&mapped.some(a=>a.replaced_key===key))return null;
+ const candidates=key?mapped.filter(a=>a.payer_key===key):[];
+ if(candidates.length){
+  if(candidates.length!==1)return null;
+  const playersForAccount=players.filter(p=>p.slug===candidates[0].player_slug);
+  return playersForAccount.length===1?playersForAccount[0]:null;
+ }
+ const alias=payment.method==='paypal'?null:rememberedPayer(payment.payer,aliases.filter(a=>!a.provider));
  if(alias){const matches=players.filter(p=>p.slug===alias.player_slug);return matches.length===1?matches[0]:null;}
  const matches=directoryVenmoMatches(payment,players);
  if(matches.length)return matches.length===1?matches[0]:null;
