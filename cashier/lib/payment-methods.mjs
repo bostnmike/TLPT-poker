@@ -1,5 +1,6 @@
 export const PAYMENT_METHODS = [
  {id:'venmo', label:'Venmo', verification:'verified in Venmo'},
+ {id:'venmo-balance', label:'Venmo balance', verification:'existing funds'},
  {id:'paypal', label:'PayPal', verification:'verified in PayPal'},
  {id:'cash', label:'Cash', verification:'received at the register'},
  {id:'apple-cash', label:'Apple Cash', verification:'verified in Wallet'},
