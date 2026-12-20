@@ -512,14 +512,26 @@ Do not blindly replay messages into a newly selected event, untrash emails, clea
 processed IDs, or reconstruct a closed event's ledger. An explicit close-out may
 already have cleared its working data and permanently blocked further imports.
 
-## Check Payments Now
+## Automatic payment checks on the Windows desktop
 
-Tap once to open **Email receipts** for this game and check both providers.
-While Cashier stays visible it starts up to four searches about 15 seconds apart.
-**Stop extra checks** cancels further attempts. Leaving the game or putting the
-app in the background also stops them. An already submitted check may finish.
-The regular one-minute reader continues independently. The short watch uses
-the existing authenticated reader, with no additional services or credentials.
+Open the signed-in Cashier app on the PC running Tournament Director. With a
+game open, Cashier starts checking Venmo and PayPal immediately and targets
+one check every 15 seconds. No extra clicks or TD integration are needed.
+The status line shows the latest successful check. Use **Email receipts** to
+see the list or **Check Payments Now** to request a manual check.
+
+The existing same-origin, authenticated Worker reserves each automatic slot
+atomically across windows and devices. When a request arrives early it waits
+up to 15 seconds and returns only a prompt to reconnect. The waiting request
+cannot start another scan. The open window must make a new authenticated POST.
+This keeps checks running behind TD without relying on background browser
+timers. Slow checks run serially. Network failures back off, and an expired
+session stops the loop. Manual checks retain the shared 12-second minimum.
+
+Keep the computer awake. If Windows or the browser suspends the window, the
+PC goes offline, or Cashier closes, the independent one-minute Gmail reader
+remains the fallback. A submitted scan may still finish. No additional cloud
+schedule, Google permissions, paid services or desktop installation are needed.
 
 The check message describes mailbox activity across games. The list underneath
 shows the selected game’s imported emails, including matched and excluded ones,
