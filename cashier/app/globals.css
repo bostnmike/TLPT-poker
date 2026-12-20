@@ -310,8 +310,9 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
   .heading { grid-template-columns: minmax(0,1fr) 54px; padding: 22px 16px; }
   .hero-brand img { width: 54px; height: 54px; }
   .heading h1 { font-size: 34px; }
-  .event-tabs button { padding: 12px 8px; }
-  .event-tabs strong { font-size: 19px; }
+  .cashier-app .event-tabs button { padding: 10px 6px; overflow-wrap: anywhere; }
+  .cashier-app .event-tabs strong { font-size: 15px; }
+  .cashier-app .event-tabs span { font-size: 10px; letter-spacing: .5px; }
   .event-tabs small { font-size: 10px; }
   .event-detail { flex-wrap: wrap; gap: 9px; }
   .poster-link-list { grid-template-columns: 1fr; }

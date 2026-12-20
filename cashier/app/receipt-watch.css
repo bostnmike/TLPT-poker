@@ -1,0 +1,17 @@
+.mail-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-left:auto; }
+.mail-actions+ .mail-status:empty { display:none; }
+.mail-actions button[aria-expanded=true] { background:rgba(255,184,28,.1); border-color:var(--gold); }
+.statusbar .mail-status,.statusbar .mail-panel { order:2; flex:1 0 100%; min-width:0; font-size:13px; line-height:1.45; color:var(--text); }
+.statusbar .mail-status b,.mail-panel header strong { color:var(--gold-soft); }
+.statusbar .mail-panel { border-top:1px solid var(--line); padding-top:12px; overflow-wrap:anywhere; }
+.mail-panel header { display:flex; gap:10px; justify-content:space-between; flex-wrap:wrap; align-items:center; }
+.mail-panel h2 { margin:0; font-size:16px; }
+.mail-panel p { margin:6px 0; }
+.mail-row { display:grid; grid-template-columns:minmax(0,1fr) auto 90px; gap:16px; align-items:center; border-top:1px solid var(--line); padding:7px 0; }
+.mail-row>span { text-align:center; }
+.mail-row b { font-size:15px; }
+.mail-panel small { display:block; color:var(--muted); font-size:12px; }
+.mail-panel>small { margin-top:6px; }
+.statusbar:has(.mail-actions) .status-actions { margin-left:0; }
+@media(max-width:900px){ .mail-actions { margin-left:0; } .cashier-app .statusbar { gap:8px; } }
+@media(max-width:520px){ .mail-actions { flex:1 0 100%; } .mail-actions button { flex:1; padding:8px; } .mail-row { gap:8px; grid-template-columns:minmax(0,1fr) auto 78px; } }

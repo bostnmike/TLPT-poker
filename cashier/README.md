@@ -514,6 +514,21 @@ already have cleared its working data and permanently blocked further imports.
 
 ## Check Payments Now
 
+Tap once to open **Email receipts** for this game and check both providers.
+While Cashier stays visible it starts up to four searches about 15 seconds apart.
+**Stop extra checks** cancels further attempts. Leaving the game or putting the
+app in the background also stops them. An already submitted check may finish.
+The regular one-minute reader continues independently. The short watch uses
+the existing authenticated reader, with no additional services or credentials.
+
+The check message describes mailbox activity across games. The list underneath
+shows the selected game’s imported emails, including matched and excluded ones,
+regardless of activity filters. Zero new imports can mean the timer already
+found a receipt. A payment can have no QR note and still appear in review.
+Choose the item or link it to an existing manual payment. An email alone never
+confirms payment. A missing provider, late delivery or unverifiable format can
+still require checking the payment app.
+
 **Check Payments Now** searches Venmo and PayPal independently, including Trash
 and archived mail, excluding Spam. The first upgraded scan records a start time
 to avoid importing old games. On demand it also rechecks recently processed
