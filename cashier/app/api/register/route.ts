@@ -12,6 +12,7 @@ import {getSchedule} from '@/lib/schedule';
 import {getPlayers} from '@/lib/player-directory';
 import {resolvePlayer} from '@/lib/players.mjs';
 import {rememberPayerPlan} from '@/lib/venmo-aliases.mjs';
+import {parsePayerMappings,savePrivatePayerMappingSql} from '@/lib/private-payer-mappings.mjs';
 export const dynamic='force-dynamic';
 export async function GET(req:Request){const denied=browserAuth(req);if(denied)return denied;try{
  const params=new URL(req.url).searchParams;
@@ -25,13 +26,26 @@ export async function GET(req:Request){const denied=browserAuth(req);if(denied)r
  if(!refreshEvents&&req.headers.get('If-None-Match')===etag)return new Response(null,{status:304,headers:{ETag:etag,'Cache-Control':'private, no-store'}});
  const rows=selected?(await db().prepare('SELECT * FROM payments WHERE event_id=? OR event_id IS NULL ORDER BY received_at DESC,created_at DESC LIMIT 2000').bind(selected.id).all()).results:[];
  const venmoAliases=(await db().prepare('SELECT payer_key,payer_name,player_slug,player_name,updated_at FROM venmo_player_aliases ORDER BY payer_name').all()).results;
+ const payerMappings=(await db().prepare('SELECT provider,payer_key,payer_name,player_slug,player_name,replaced_key,updated_at FROM private_payer_mappings ORDER BY provider,payer_name').all()).results;
  const receiptLinks=(await db().prepare('SELECT l.* FROM receipt_links l JOIN payments p ON p.id=l.payment_id WHERE p.event_id=?').bind(selected?.id||'').all()).results;
  const corrections=selected?(await db().prepare("SELECT a.payment_id,a.details,a.at FROM audit a JOIN payments p ON p.id=a.payment_id WHERE a.action='corrected' AND p.event_id=? ORDER BY a.at DESC").bind(selected.id).all()).results:[];
  const historyCount:any=selected?await db().prepare(`SELECT COUNT(*) AS records FROM payments WHERE ${HISTORY_SCOPE}`).bind(selected.id,selected.id).first():null;
- const result=json({corrections,environment:env.CASHIER_ENV,receiptLinks,venmoAliases,events:schedule.events,selectedEventId:selected?.id||null,payments:rows,totals:totals(rows.filter((p:any)=>p.event_id===selected?.id)),clearHistory:{eligible:canClearEventHistory(selected),revision:revision?.history_revision||0,records:historyCount?.records||0},sync:state,scheduleCheckedAt:schedule.checkedAt,scheduleError:schedule.error,serverAt:new Date().toISOString()});result.headers.set('ETag',etag);return result;
+ const result=json({corrections,environment:env.CASHIER_ENV,receiptLinks,venmoAliases,payerMappings,events:schedule.events,selectedEventId:selected?.id||null,payments:rows,totals:totals(rows.filter((p:any)=>p.event_id===selected?.id)),clearHistory:{eligible:canClearEventHistory(selected),revision:revision?.history_revision||0,records:historyCount?.records||0},sync:state,scheduleCheckedAt:schedule.checkedAt,scheduleError:schedule.error,serverAt:new Date().toISOString()});result.headers.set('ETag',etag);return result;
  }catch{return json({error:'Could not load the register or live schedule. Saved records remain intact.'},503);}}
 export async function POST(req:Request){const denied=browserAuth(req,true);if(denied)return denied;try{
- const input=await body(req),now=new Date().toISOString(),actor=req.headers.get('x-tlpt-authenticated-user-id')!,schedule=await getSchedule();
+ const input=await body(req),now=new Date().toISOString(),actor=req.headers.get('x-tlpt-authenticated-user-id')!;
+ if(input.action==='save-private-payer-mappings'){
+  const directory=await getPlayers();
+  let mappings;
+  try{mappings=parsePayerMappings(input.lines,directory);}catch(error){return json({error:error instanceof Error?error.message:'Review the payer mappings.'},400);}
+  try{
+   await db().batch(mappings.map(mapping=>db().prepare(savePrivatePayerMappingSql).bind(
+    mapping.provider,mapping.payer_key,mapping.payer_name,mapping.player_slug,mapping.player_name,mapping.replaced_key,now,actor
+   )));
+  }catch{return json({error:'An identifier conflicts with a saved mapping. No mappings in this list changed.'},409);}
+  return json({ok:true,count:mappings.length});
+ }
+ const schedule=await getSchedule();
  const event=schedule.events.find((e:any)=>e.id===input.eventId);if(!event)return json({error:'This event has been replaced in the schedule. Reopen the current tab.'},409);
  if(input.action==='clear-history'){
   let plan;try{plan=eventHistoryClearPlan({event,expectedRevision:input.expectedRevision,confirmationDate:input.confirmationDate,checked:input.checked,requestId:crypto.randomUUID()});}catch(error){return json({error:error instanceof Error?error.message:'Confirm the past MTT to clear.'},400);}
