@@ -10,6 +10,16 @@
   },
   "posters": [
     {
+      "id": "the-returns-department",
+      "src": "images/norm-gallery/the-returns-department.jpg",
+      "sha256": "cfa17465be0b77f1f8863faf6cbb18080af2b81f894c2e50511cb65bf0c18e0b",
+      "width": 1080,
+      "height": 1920,
+      "title": "The Returns Department | TLPT Boxing Day",
+      "filmHref": "media.html#the-returns-department",
+      "youtubeId": "2pyuPBDk9Hw"
+    },
+    {
       "id": "two-christmas-miracles",
       "src": "images/norm-gallery/two-christmas-miracles.jpg",
       "sha256": "8c51e5d209e76e2f3126cd582d747f98c313086340e212447094dff99b9d7176",
