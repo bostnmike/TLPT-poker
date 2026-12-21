@@ -21,3 +21,16 @@ export function paymentPortion(payment,kind){
  // Older entry + rebuy bundles did not store each prize contribution separately.
  return null;
 }
+
+// Use the frozen item prices for standard bundles, even after changing formats.
+// Historical custom splits without separate bounty detail are ambiguous.
+export function savedItemBounty(payment,kind){
+ const items=paymentKinds(payment.kind);
+ if(!['entry','rebuy'].includes(kind)||!items.includes(kind)||!payment.bounty_cents)return 0;
+ if(!items.includes('entry')||!items.includes('rebuy'))return payment.bounty_cents;
+ const entry=paymentPortion(payment,'entry'),rebuy=paymentPortion(payment,'rebuy');
+ if(entry===null||rebuy===null)return null;
+ const base=(entry+rebuy-payment.bounty_cents)/2;
+ if(![3000,4000].includes(base)||![entry-base,rebuy-base].every(n=>n===0||n===1000))return null;
+ return (kind==='entry'?entry:rebuy)-base;
+}

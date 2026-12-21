@@ -150,6 +150,12 @@ try{
   assert.equal(state.events.find(e=>e.id===eventId).formatOverride,true);
   const stale={action:'manual',eventId,requestId:crypto.randomUUID(),player:'Override Test',items:['entry'],cents:4000,method:'cash',checked:true};
   await post(stale,409);
+  const extra={...stale,requestId:crypto.randomUUID(),items:['rebuy'],bountyChoices:{rebuy:true}};
+  await post({...extra,items:['reload']},409);
+  await post({...extra,cents:3000},409);
+  await post(extra);
+  const added=(await get(eventId)).data.payments.find(p=>p.source_id==='manual:'+extra.requestId);
+  assert.deepEqual([added.kind,added.cents,added.prize_cents,added.bounty_cents],['rebuy',4000,3000,1000]);
   await format('bounty');
   state=(await get(eventId)).data;
   assert.equal(state.events.find(e=>e.id===eventId).rules.entry,4000);
@@ -162,6 +168,7 @@ try{
   await format('standard');
   const lower=(await get(eventId)).data;
   assert.deepEqual(lower.payments.find(p=>p.id===recorded.id),recorded);
+  assert.deepEqual(lower.payments.find(p=>p.id===added.id),added);
   for(const original of before.payments)assert.deepEqual(lower.payments.find(p=>p.id===original.id),original);
   assert.deepEqual((await get(otherId)).data.payments,other.payments);
   assert.deepEqual(lower.events.find(e=>e.id===otherId).rules,other.events.find(e=>e.id===otherId).rules);
@@ -285,12 +292,13 @@ try{
   const eventId=first.data.events.find(e=>e.slot==='friday').id;
   const before=(await get(eventId)).data;
   assert.equal(before.events.find(e=>e.id===eventId).rules.bountyOptional,true);
-  const a=crypto.randomUUID(),b=crypto.randomUUID(),c=crypto.randomUUID();
+  const a=crypto.randomUUID(),b=crypto.randomUUID(),c=crypto.randomUUID(),d=crypto.randomUUID();
   const requestId=crypto.randomUUID();
   await post({action:'batch',eventId,requestId,checked:true,groups:[{id:crypto.randomUUID(),action:'manual',method:'cash',allocations:[
    {id:a,player:'Bounty Purchased',items:['entry'],cents:4000},
    {id:b,player:'Entry Only',items:['entry','food'],bountyChoices:{entry:false},cents:4500},
-   {id:c,player:'Rebuy Only',items:['rebuy'],bountyChoices:{rebuy:false},cents:3000}
+   {id:c,player:'Rebuy Only',items:['rebuy'],bountyChoices:{rebuy:false},cents:3000},
+   {id:d,player:'New Bounty',items:['rebuy'],bountyChoices:{rebuy:true},cents:4000}
   ]}]});
   const receiptId='OPTIONAL_'+crypto.randomUUID().replaceAll('-','');
   await intake([{id:receiptId,from:'Venmo <venmo@venmo.com>',authenticationResults:'mx.google.com; dkim=pass header.i=@venmo.com',subject:'No Bounty paid you $30.00',body:'TLPT friday entry',internalDate:String(Date.parse('2026-11-14T00:00:00Z'))}]);
@@ -309,8 +317,12 @@ try{
   assert.deepEqual([other.kind,other.cents,other.prize_cents,other.bounty_cents,other.food_cents],['other',725,0,0,0]);
   assert.deepEqual(JSON.parse(other.item_cents),{other:725});
   assert.equal(after.totals.other-before.totals.other,725);
-  assert.equal(after.totals.prizePool-before.totals.prizePool,12000);
-  assert.equal(after.totals.bounty-before.totals.bounty,1000);
+  assert.equal(after.totals.prizePool-before.totals.prizePool,15000);
+  assert.equal(after.totals.bounty-before.totals.bounty,2000);
+  for(const [id,bounty] of [[c,0],[d,1000]]){
+   const row=after.payments.find(p=>p.id===id);
+   assert.deepEqual([row.kind,row.prize_cents,row.bounty_cents,JSON.parse(row.item_cents)],['rebuy',3000,bounty,{rebuy:3000+bounty}]);
+  }
   assert.equal(after.totals.food-before.totals.food,1500);
   for(const saved of before.payments)assert.deepEqual(after.payments.find(p=>p.id===saved.id),saved);
   console.log('PASS: mixed optional bounties, exact matching of $30 tagged entry, custom Other, separate totals and unchanged prior records.');

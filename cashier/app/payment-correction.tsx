@@ -3,7 +3,7 @@ import PlayerPicker from './player-picker';
 import type {Event,Payment} from '@/lib/register-types';
 import type {PlayerProfile} from '@/lib/player-directory';
 import {CUSTOM_PAYMENT_KINDS,itemBounty,paymentItemPrice,paymentKinds} from '@/lib/events.mjs';
-import {paymentPortion} from '@/lib/payment-portions.mjs';
+import {paymentPortion,savedItemBounty} from '@/lib/payment-portions.mjs';
 import {PAYMENT_METHODS} from '@/lib/payment-methods.mjs';
 import {correctionAllocation} from '@/lib/payment-corrections.mjs';
 const labels:Record<string,string>={entry:'Buy-in',rebuy:'Rebuy',reload:'Reload',food:'Food',other:'Other'};
@@ -28,7 +28,7 @@ export default function PaymentCorrection({event,payment,players,names,initialPl
    if(!original||original.status==='review')return row;
    const cents=paymentPortion(original,kind);
    if(cents===null)return row;
-   const bounty=hasBounty(kind)?Math.min(cents,remainingBounty):0;
+   const bounty=savedItemBounty(original,kind)??Math.min(cents,remainingBounty);
    remainingBounty-=bounty;
    return {kind,amount:(cents/100).toFixed(2),bounty:(bounty/100).toFixed(2)};
   });

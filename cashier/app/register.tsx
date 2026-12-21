@@ -21,24 +21,27 @@ import type {PlayerProfile} from '@/lib/player-directory';
 import playerDirectory from '@/lib/player-directory.json';
 import {resolvePlayer,newestPayments} from '@/lib/players.mjs';
 import {registerViewKey} from '@/lib/fullscreen.mjs';
-import {CASHIER_PRESET_BOUNTY,PAYMENT_KINDS,cashierPresetBase,reusableCheckoutUrl,itemBounty,paymentItemPrice,paymentKinds,paymentSelection,receiptPaymentItems,currentEventSlots} from '@/lib/events.mjs';
+import {CASHIER_PRESET_BOUNTY,PAYMENT_KINDS,cashierPresetBase,reusableCheckoutUrl,itemBounty,optionalBounty,paymentItemPrice,paymentKinds,paymentSelection,receiptPaymentItems,currentEventSlots} from '@/lib/events.mjs';
 import {createPaymentSound} from '@/lib/payment-sound.mjs';
 import {PAYMENT_METHODS,hasEmailReceipts,paymentMethodLabel} from '@/lib/payment-methods.mjs';
-import {paymentPortion} from '@/lib/payment-portions.mjs';
+import {paymentPortion,savedItemBounty} from '@/lib/payment-portions.mjs';
 import {paymentCanBelongTo} from '@/lib/rsvp.mjs';
 import {resolvePaymentPlayer,rememberedPayer,resolveDirectoryVenmoPlayer} from '@/lib/venmo-aliases.mjs';
 type CashierWorkspace='check-in'|'receipts'|'activity'|'settings';
 type Data={corrections:{payment_id:string;details:string;at:string}[];clearHistory:{eligible:boolean;revision:number;records:number};receiptLinks:ReceiptLink[];environment?:string;venmoAliases:VenmoAlias[];payerMappings?:PrivatePayerMapping[];events:Event[];selectedEventId:string|null;payments:Payment[];totals:{collected:number;prizePool:number;bounty:number;food:number;other:number;entries:number;rebuys:number;reloads:number;pizzas:number;review:number};sync:null|{last_check:string;configured_at?:string;armed_at?:string;format_verified?:number;reader_mode?:string;active_event_id?:string};scheduleCheckedAt:string;scheduleError:string;serverAt:string};
 const money=(n:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:n%100?2:0}).format(n/100);
 const labels:Record<string,string>={entry:'Buy-in',rebuy:'Rebuy',reload:'Reload',food:'Food',other:'Other',unknown:'Choose payment type'};
-const paymentLabel=(p:Payment)=>paymentKinds(p.kind).map((k:string)=>k==='entry'&&p.bounty_cents>0?'Buy-in + bounty':labels[k]).join(' + ')||labels.unknown;
+const savedLabel=(p:Payment,k:string)=>labels[k]+(savedItemBounty(p,k)?' + bounty':'');
+const paymentLabel=(p:Payment)=>paymentKinds(p.kind).map((k:string)=>savedLabel(p,k)).join(' + ')||labels.unknown;
 const slots:Record<string,string>={friday:'Friday',saturday:'Saturday',sunday:'Sunday',mtt:'MTT'};
 const playerName=(s:string)=>({'bostnmike':'BostnMike','providencemike':'ProvidenceMike','ai-dave':'AI Dave','nasa-al':'NASA Al','li-fo':'ButtonMan'}[s]||s.split('-').map(x=>x[0]?.toUpperCase()+x.slice(1)).join(' '));
 const time=(s:string)=>new Date(s).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
 function PosterLinks({event}:{event:Event}){
  const bounty=event.rules.bounty||event.bountyOption||event.scheduledBounty||500;
  const options:[string,string,number][]=[['Buy-in only','entry',event.rules.entryPrize],['Buy-in + bounty','entry',event.rules.entryPrize+bounty],[event.rules.rebuyBounty?'Rebuy + bounty':'Rebuy','rebuy',event.rules.rebuy],['Food','food',event.rules.food]];
- if(event.rules.bountyOptional&&event.rules.rebuyBounty)options.splice(2,0,['Rebuy only','rebuy',paymentItemPrice(event,'rebuy',{rebuy:false})]);
+ if(optionalBounty(event,'rebuy'))options.splice(2,1,
+  ['Rebuy only','rebuy',paymentItemPrice(event,'rebuy',{rebuy:false})],
+  ['Rebuy + bounty','rebuy',paymentItemPrice(event,'rebuy',{rebuy:true})]);
  options.splice(options.length-1,0,['Reload','reload',paymentItemPrice(event,'reload')]);
  return <details className="poster-links"><summary>Reusable poster links</summary><p>Print once for payments on the event day, through 6 AM the next morning (Eastern). The note identifies {slots[event.slot]}; the receipt time identifies the scheduled date. Match the poster’s amount to this event’s payment format.</p><div className="poster-link-list">{options.map(([label,kind,cents])=><div key={label}><a href={reusableCheckoutUrl(event.slot,kind,cents)} target="_blank" rel="noreferrer">{label} · {money(cents)} ↗</a><code>TLPT {event.slot} {kind}</code></div>)}</div><p>These links go directly to Venmo. Players do not need a register login.</p></details>;
 }
@@ -58,7 +61,7 @@ function PaymentFormat({event,busy,onSave}:{event:Event;busy:boolean;onSave:(eve
   </div>}
   {event.formatOverride&&<button type="button" disabled={busy} onClick={()=>onSave(event,'scheduled')}>Use Commish prices</button>}
   <p>Buy-in <b>{money(entry)}</b>{bounty>0&&<> ({money(entryPrize)} + {money(bounty)} {event.rules.bountyOptional?'optional bounty':'bounty'})</>}</p>
-  <p>Rebuy <b>{money(rebuy)}</b>{!!rebuyBounty&&<> ({money(rebuy-rebuyBounty)} + {money(rebuyBounty)} {event.rules.bountyOptional?'optional bounty':'bounty'})</>}</p>
+  <p>Rebuy <b>{money(rebuy)}</b>{!rebuyBounty&&optionalBounty(event,'rebuy')>0&&<> + {money(optionalBounty(event,'rebuy'))} optional bounty</>}{!!rebuyBounty&&<> ({money(rebuy-rebuyBounty)} + {money(rebuyBounty)} {event.rules.bountyOptional?'optional bounty':'bounty'})</>}</p>
   <p>Reload <b>{money(paymentItemPrice(event,'reload'))}</b> · keeps the current bounty</p>
   {presetBase!==null&&<p className="format-note">Applies to new payments for this game. Recorded payments keep their saved amounts.</p>}
   <p className="format-note">{event.formatOverride?'Cashier price override for this game.':'Using Commish prices.'} Change the default in the Commish RSVP event editor. <a href="https://tlpt-rsvp.tlpt-bostnmike.workers.dev/?commish=1&amp;activity=event" target="_blank" rel="noopener">Open Commish RSVP ↗</a></p>
@@ -250,7 +253,7 @@ export default function Register(){
  }
  const feed=ordered.filter(p=>!['ignored','linked'].includes(p.status)&&(filter==='all'||paymentKinds(p.kind).includes(filter)));
  const receiptMatchLabel=(p:Payment)=>{if(p.status!=='confirmed'||!hasEmailReceipts(p.method)||!p.source_id.startsWith('manual:'))return '';const remaining=remainingCoverage(p,data?.receiptLinks||[]);return remaining===p.cents?'Awaiting email receipt':remaining>0?money(p.cents-remaining)+' of '+money(p.cents)+' matched to email':'Email receipt matched';};
- const filteredLabel=(p:Payment)=>filter==='all'?paymentLabel(p):filter==='entry'&&p.bounty_cents>0?'Buy-in + bounty':labels[filter];
+ const filteredLabel=(p:Payment)=>filter==='all'?paymentLabel(p):savedLabel(p,filter);
  const candidates=typeof form==='object'&&form&&form.status==='review'?confirmed.filter(p=>p.event_id===formEventId&&p.source_id.startsWith('manual:')&&p.method===form.method&&hasEmailReceipts(form.method)&&p.cents===form.cents&&remainingCoverage(p,data?.receiptLinks||[])===p.cents):[];
  const rememberPlayer=linkId?candidates.find(p=>p.id===linkId)?.player||player:player;
  const selectedProfile=resolvePlayer({player:rememberPlayer},players);
