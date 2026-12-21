@@ -50,7 +50,17 @@ export function allocation(event,kind){
 export const PAYMENT_KINDS=['entry','rebuy','reload','food'];
 export const CUSTOM_PAYMENT_KINDS=[...PAYMENT_KINDS,'other'];
 export function paymentKinds(kind){const items=String(kind||'').split('+');return items.length<=CUSTOM_PAYMENT_KINDS.length&&new Set(items).size===items.length&&items.every(k=>CUSTOM_PAYMENT_KINDS.includes(k))?CUSTOM_PAYMENT_KINDS.filter(k=>items.includes(k)):[];}
+// A flat rebuy stays flat unless the cashier opts in. Preserve scheduled
+// mandatory and default-on bounties, and never offer one on a live reload.
+export function optionalBounty(event,kind){
+ const r=event.rules;
+ if(kind==='entry')return r.bountyOptional?r.bounty:0;
+ if(kind!=='rebuy')return 0;
+ if(r.rebuyBounty)return r.bountyOptional?r.rebuyBounty:0;
+ return r.rebuy===cashierPresetBase(event)?CASHIER_PRESET_BOUNTY:0;
+}
 export function itemBounty(event,kind,choices={}){
+ if(kind==='rebuy'&&choices.rebuy===true&&!event.rules.rebuyBounty)return optionalBounty(event,kind);
  const bounty=kind==='entry'?event.rules.bounty:kind==='rebuy'?event.rules.rebuyBounty||0:0;
  return event.rules.bountyOptional&&choices[kind]===false?0:bounty;
 }
@@ -77,10 +87,10 @@ export function receiptPaymentItems(event,payment){
  const tagged=paymentKinds(payment.kind);
  const items=tagged.length?tagged:['entry'];
  const fallback={items,bountyChoices:{}};
- if(!event.rules.bountyOptional)return fallback;
+ if(!event.rules.bountyOptional&&(!tagged.includes('rebuy')||!optionalBounty(event,'rebuy')))return fallback;
  const combos=tagged.length?[items]:[['entry'],['entry','food'],['entry','rebuy'],['entry','rebuy','food']];
  const matches=combos.flatMap(items=>{
-  const options=items.filter(kind=>itemBounty(event,kind)>0).reduce((choices,kind)=>[...choices,...choices.map(choice=>({...choice,[kind]:false}))],[{}]);
+  const options=items.filter(kind=>optionalBounty(event,kind)>0).reduce((choices,kind)=>[...choices,...choices.map(choice=>({...choice,[kind]:!itemBounty(event,kind)}))],[{}]);
   return options.map(bountyChoices=>({items,bountyChoices})).filter(choice=>{
    try{return paymentSelection(event,items,choice.bountyChoices).cents===payment.cents;}catch{return false;}
   });

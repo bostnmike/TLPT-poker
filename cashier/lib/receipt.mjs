@@ -1,18 +1,19 @@
-import {paymentItemPrice,paymentKinds} from './events.mjs';
+import {optionalBounty,paymentItemPrice,paymentKinds} from './events.mjs';
 import {paymentPortion} from './payment-portions.mjs';
 export function classify(cents,note,event){
  const n=String(note).trim();
  const priced=event||{rules:{entry:5000,rebuy:4000,food:1500,bounty:1000}};
  const r=priced.rules;
+ const matchesPrice=kind=>paymentItemPrice(priced,kind)===cents||
+  (optionalBounty(priced,kind)>0&&[true,false].some(include=>paymentItemPrice(priced,kind,{[kind]:include})===cents));
  const tag=n.match(/^TLPT\s+(?:friday|saturday|sunday|mtt)\s+(?:\d{4}-\d{2}-\d{2}\s+)?(entry|rebuy|reload|food)$/i);
  if(tag){
   const kind=tag[1].toLowerCase();
-  const matches=paymentItemPrice(priced,kind)===cents||r.bountyOptional&&paymentItemPrice(priced,kind,{[kind]:false})===cents;
-  return matches?kind:'unknown';
+  return matchesPrice(kind)?kind:'unknown';
  }
- if(cents===r.entry&&/\bMTT\b/i.test(n)&&r.bounty>0)return 'entry';
  if(cents===paymentItemPrice(priced,'reload')&&/^reload$/i.test(n))return 'reload';
- if((cents===r.rebuy||r.bountyOptional&&paymentItemPrice(priced,'rebuy',{rebuy:false})===cents)&&/try\s+again|\brebuy\b/i.test(n))return 'rebuy';
+ if(/try\s+again|\brebuy\b/i.test(n))return matchesPrice('rebuy')?'rebuy':'unknown';
+ if(cents===r.entry&&/\bMTT\b/i.test(n)&&r.bounty>0)return 'entry';
  if(cents===r.food&&/🍕|\bpizza\b/i.test(n))return 'food';
  return 'unknown';
 }

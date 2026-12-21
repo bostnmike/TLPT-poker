@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizeSchedule,applyPaymentFormat,allocation,checkoutUrl} from '../lib/events.mjs';
-import {parseReceipt,routeReceipt,totals} from '../lib/receipt.mjs';
+import {normalizeSchedule,applyPaymentFormat,allocation,checkoutUrl,optionalBounty,paymentSelection,receiptPaymentItems} from '../lib/events.mjs';
+import {paymentItemAmounts,savedItemBounty} from '../lib/payment-portions.mjs';
+import {classify,parseReceipt,routeReceipt,totals} from '../lib/receipt.mjs';
 const base=normalizeSchedule({events:[{slot:'friday',title:'Friday',date:'2026-10-16'},{slot:'mtt',title:'MTT',date:'2026-10-24',tables:2}]},{events:{}},Date.parse('2026-10-14T12:00:00Z'));
 test('$30 plus $5 bounty changes the first entry and checkout link only',()=>{
  const e=applyPaymentFormat(base[0],{mode:'bounty',bounty_cents:500});
@@ -52,7 +53,7 @@ test('new Cashier choices override RSVP defaults while old ignored overrides sta
  assert.throws(()=>applyPaymentFormat(scheduled,{mode:'cashier-bounty',bounty_cents:1000.5}));
 });
 
-test('MTT overrides replace optional rebuy bounty with a flat $40 while keeping entry bounty optional',()=>{
+test('MTT overrides default to a $40 rebuy while keeping entry bounty optional',()=>{
  const scheduled={...base[1],rsvpBuyInCents:4000,rsvpRebuyCents:4000,rsvpBountyCents:1000,rsvpBountyOnRebuy:true,rsvpBountyOptional:true};
  assert.equal(applyPaymentFormat(scheduled).rules.rebuy,5000);
  const withBounty=applyPaymentFormat(scheduled,{mode:'cashier-bounty',bounty_cents:1000});
@@ -65,4 +66,42 @@ test('MTT overrides replace optional rebuy bounty with a flat $40 while keeping 
  const changedBase=applyPaymentFormat({...scheduled,rsvpBuyInCents:4500},{mode:'cashier-standard',bounty_cents:1000});
  assert.equal(changedBase.rules.entry,5500);
  assert.equal(changedBase.formatOverride,false);
+});
+
+test('plain Saturday offers an independent $10 rebuy bounty with no new charge for reload',()=>{
+ const plain=applyPaymentFormat({...base[0],slot:'saturday',rsvpBuyInCents:3000,rsvpRebuyCents:3000,rsvpBountyCents:0,rsvpBountyOnRebuy:false});
+ assert.equal(optionalBounty(plain,'rebuy'),1000);
+ assert.equal(optionalBounty(plain,'entry'),0);
+ assert.equal(optionalBounty(plain,'reload'),0);
+ assert.equal(paymentSelection(plain,['rebuy']).cents,3000);
+ assert.deepEqual(paymentSelection(plain,['rebuy'],{rebuy:true}),{kind:'rebuy',items:['rebuy'],cents:4000,prize:3000,bounty:1000,food:0});
+ assert.deepEqual(paymentSelection(plain,['reload'],{rebuy:true}),{kind:'reload',items:['reload'],cents:3000,prize:3000,bounty:0,food:0});
+ assert.throws(()=>paymentSelection(plain,['reload'],{reload:true}));
+ assert.deepEqual(paymentItemAmounts(plain,['entry','rebuy','food'],{rebuy:true}),{entry:3000,rebuy:4000,food:1500});
+ for(const cents of [3000,4000]){
+  for(const note of ['TLPT saturday rebuy','TLPT saturday 2026-12-26 rebuy','Rebuy']){
+   const kind=classify(cents,note,plain);
+   assert.equal(kind,'rebuy');
+   const pick=receiptPaymentItems(plain,{kind,cents});
+   assert.equal(paymentSelection(plain,pick.items,pick.bountyChoices).cents,cents);
+  }
+ }
+ assert.equal(classify(4000,'TLPT saturday reload',plain),'unknown');
+ assert.equal(classify(4000,'',plain),'unknown');
+ assert.equal(classify(5000,'MTT Rebuy',applyPaymentFormat(base[1])),'rebuy');
+ assert.equal(classify(4000,'TLPT saturday entry',plain),'unknown');
+});
+
+test('entry and rebuy bounty choices remain independent for stored standard bundles',()=>{
+ for(const game of base){
+  const e=applyPaymentFormat({...game,rsvpBountyCents:1000,rsvpBountyOptional:true,rsvpBountyOnRebuy:false});
+  for(const entry of [true,false])for(const rebuy of [true,false]){
+   const items=['entry','rebuy','food'],choices={entry,rebuy};
+   const a=paymentSelection(e,items,choices);
+   const p={kind:a.kind,cents:a.cents,bounty_cents:a.bounty,item_cents:JSON.stringify(paymentItemAmounts(e,items,choices))};
+   assert.equal(a.bounty,(Number(entry)+Number(rebuy))*1000);
+   assert.equal(savedItemBounty(p,'entry'),entry?1000:0);
+   assert.equal(savedItemBounty(p,'rebuy'),rebuy?1000:0);
+  }
+ }
 });

@@ -31,14 +31,15 @@ old payments to the new date. Commish RSVP payment settings supply the default
 prices; published `event-financials.json` and scheduled amounts remain the
 fallback for games without those settings. In **Event settings → Payment format**,
 a $30 single-table game can use **Buy-in only ($30)** or **$30 + $10 bounty ($40)**.
-The choice affects new payments for this date only; both choices use a $30
-rebuy without another bounty. **Use Commish prices** removes the local override. Older
+The choice affects new payments for this date only. Both choices start at $30 for a rebuy.
+Select **Include $10 bounty with rebuy** to collect $40 ($30 prize pool and $10 bounty). **Use Commish prices** removes the local override. Older
 overrides previously ignored under RSVP pricing stay ignored until a new choice
 is made. Confirmed allocations never change when prices change.
 
 For events with an optional bounty, buy-ins start with the bounty selected.
-Uncheck **Include bounty** for that player to record the base price. Rebuys get
-an independent bounty choice only if the event offers one. This works in single
+Uncheck **Include bounty** for that player to record the base price. Flat $30 single-table and $40 MTT rebuys
+offer a separate $10 opt-in. Scheduled rebuy bounties keep their configured defaults.
+Reload keeps the current bounty and never adds another one. This works in single
 payments, batch check-in and receipt review. Confirmed payments determine bounty
 status. Bounties that were declined never enter collections or the prize pool.
 
