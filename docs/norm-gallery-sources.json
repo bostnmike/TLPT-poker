@@ -2,6 +2,14 @@
   "note": "Paths relative to the TLPT Site Design workspace. Supplied production stills are copied byte-for-byte. Entries with frameSeconds identify uncropped frames extracted from approved video masters.",
   "assets": [
     {
+      "id": "the-returns-department",
+      "source": "output/video/tlpt-boxing-day-2026-12-26/release/boxing-day-portrait.jpg",
+      "src": "images/norm-gallery/the-returns-department.jpg",
+      "sha256": "cfa17465be0b77f1f8863faf6cbb18080af2b81f894c2e50511cb65bf0c18e0b",
+      "width": 1080,
+      "height": 1920
+    },
+    {
       "id": "two-christmas-miracles",
       "source": "output/video/tlpt-he-knows-i-exist-2026-12-15/two-christmas-miracles-portrait.jpg",
       "src": "images/norm-gallery/two-christmas-miracles.jpg",
