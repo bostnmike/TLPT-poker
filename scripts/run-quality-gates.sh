@@ -76,6 +76,8 @@ node scripts/test-marchand-numbering-gaps.mjs
 node scripts/test-marchand-centennial342.mjs
 node scripts/test-marchand-centennial343.mjs
 "$PYTHON_BIN" scripts/test-marchand-sync.py
+"$PYTHON_BIN" scripts/test-marchand-videos.py
+node scripts/test-marchand-videos.mjs
 
 echo "🧪 Validating generated site data..."
 "$PYTHON_BIN" scripts/validate-site-data.py

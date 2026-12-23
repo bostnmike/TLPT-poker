@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const bytes=p=>fs.readFileSync(new URL('../'+p,import.meta.url));
+const read=p=>JSON.parse(bytes(p));
+const hash=v=>crypto.createHash('sha256').update(v).digest('hex');
+const stable=v=>Array.isArray(v)?'['+v.map(stable).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}':JSON.stringify(v);
+const source=read('docs/marchand-video-source-v26.json'),binding=read('data/marchand-public-videos.json'),site=read('data/marchand-pucks.json');
+assert.equal(hash(bytes('data/marchand-public-videos.json')),source.publicVideoBindingsSha256);
+assert.equal(hash(bytes('data/marchand-pucks.json')),source.publicPucksSha256);
+assert.deepEqual(Object.keys(binding).sort(),['records','schema_version']);assert.equal(binding.schema_version,1);
+const by=new Map(binding.records.map(r=>[r.inventoryId,r]));assert.equal(by.size,binding.records.length);
+assert.deepEqual([...by.keys()].sort((a,b)=>a-b),site.records.map(r=>r.inventoryId).sort((a,b)=>a-b));
+const fields=['videoUrl','videoLabel','videoProvider','videoId'];
+for(const record of site.records){const approved=by.get(record.inventoryId);assert.deepEqual(Object.keys(approved).sort(),['inventoryId','key',...fields].sort());assert.equal(record.key,approved.key);for(const key of fields)assert.equal(record[key],approved[key]);assert.ok(record.videoId&&record.videoUrl&&record.videoLabel);const sourceRows=record.sourceData.filter(f=>f.label==='Game Video');assert.equal(sourceRows.length,1);assert.equal(sourceRows[0].url,approved.videoUrl);assert.equal(sourceRows[0].value,approved.videoLabel);}
+assert.equal(site.meta.videos,by.size);
+const preserved=site.records.filter(r=>!Object.hasOwn(source.priorVideoFieldsByKey,r.key)).map(r=>Object.fromEntries(['inventoryId','key',...fields].map(k=>[k,r[k]])));
+assert.equal(preserved.length,source.preservedVideoSelections);assert.equal(hash(stable(preserved)),source.preservedVideoSelectionsSha256);
+for(const [p,sha]of Object.entries(source.unchangedMediaFiles))assert.equal(hash(bytes(p)),sha,p);
+console.log(`PASS: all ${by.size} canonical public video bindings/labels and active IDs match; ${preserved.length} previous selections and all approved media/source copy preserved.`);

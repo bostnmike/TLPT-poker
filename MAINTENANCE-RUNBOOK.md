@@ -42,6 +42,27 @@ SHA-256 and image content type. Register the verified bytes in the external
 media inventory in the same change as the source file. For replacements,
 refresh the cached URL and verify the new bytes before publishing.
 
+## Marchand canonical video intake
+
+Every active artifact must have an approved row in `data/marchand-public-videos.json`.
+The canonical owner verifies research and exact-game/event or qualified context
+before exporting this public projection. Keep private research, dispositions,
+source labels and source-release controls out of the public projection.
+
+The importer requires the actual canonical video cell URL to match that row and
+reconstructs all four video fields without previous website values. Public labels
+come from the projection; a literal URL in the source cell is not a public label.
+Recap-to-clip mappings require an explicit approved resolution. New or retired
+artifacts require matching projection coverage; blank source cells cannot inherit
+old site clips. Do not hand-edit the projection merely to clear a failed check.
+
+Run `scripts/test-marchand-sync.py`, `scripts/test-marchand-videos.py` and
+`scripts/test-marchand-videos.mjs` through the normal quality runner. They check
+cold/stale imports across all six collection tables, source/provider IDs,
+projection coverage and preservation of previously approved media. Before release,
+verify the frozen canonical workbook read-only and inspect new exact-play clips,
+Watch/Deep Dive playback and source links at desktop and phone widths.
+
 ## Normal weekly data update
 
 Use the established weekly/update workflow. The authoritative generated-data build sequence lives only in:

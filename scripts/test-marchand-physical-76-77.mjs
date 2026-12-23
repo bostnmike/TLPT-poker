@@ -8,7 +8,7 @@ assert.equal(hash(read(correction.priorPath)),correction.prior.sha256);
 assert.deepEqual(inventory[correction.priorPath],correction.prior);
 assert.deepEqual(JSON.parse(read('scripts/marchand-retained-media.json')),correction.retainedAssets);
 for(const [p,v] of Object.entries(correction.retainedAssets)){assert.equal(hash(read(p)),v.sha256);assert.equal(read(p).length,v.bytes);assert.deepEqual(inventory[p],v);}
-for(const [p,sha] of Object.entries(correction.unchangedFiles))assert.equal(hash(read(p)),sha,p);
+for(const [p,sha] of Object.entries(correction.unchangedFiles))assert.equal(hash(read(p)),p==='data/marchand-pucks.json'?JSON.parse(read('docs/marchand-video-source-v26.json')).publicPucksSha256:sha,p);
 // Match the deterministic lexical-key ordering used to freeze the mapping fixture.
 const canonical=v=>Array.isArray(v)?'['+v.map(canonical).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}':JSON.stringify(v);
 assert.equal(hash(Buffer.from(canonical(Object.fromEntries(Object.entries(photos).filter(([k])=>k!=='artifacts'))))),correction.unchangedPhotoMappingsSha256);

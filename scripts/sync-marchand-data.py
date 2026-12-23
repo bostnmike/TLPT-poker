@@ -7,7 +7,9 @@ import re
 from datetime import date, datetime
 from pathlib import Path
 from marchand_public_projection import project_payload
-from urllib.parse import parse_qs, urlparse
+from marchand_video_bindings import (
+    literal_video_parts, load_bindings, require_coverage, synchronize_video,
+)
 
 from openpyxl import load_workbook
 from openpyxl.utils.cell import range_boundaries
@@ -112,36 +114,14 @@ def player_codes(*values):
 def video_parts(url, previous):
     if not url:
         return "", ""
-    if (
-        url == previous.get("videoUrl")
-        and previous.get("videoProvider")
-        and previous.get("videoId")
-        and "nhl.com" not in urlparse(url).netloc.lower()
-    ):
-        return previous.get("videoProvider", ""), previous.get("videoId", "")
-    parsed = urlparse(url)
-    host = parsed.netloc.lower()
-    if "youtube.com" in host:
-        return "youtube", parse_qs(parsed.query).get("v", [""])[0]
-    if "youtu.be" in host:
-        return "youtube", parsed.path.strip("/").split("/")[0]
-    if "nhl.com" in host:
-        if parsed.path.startswith("/news/"):
-            # A recap article ID is not a Brightcove video ID. A reviewed clip
-            # may accompany the canonical article; otherwise retain the recap only.
-            clip_id = str(previous.get("videoClipId", ""))
-            if clip_id and previous.get("videoClipSourceUrl") == url:
-                if not re.fullmatch(r"\d{13}", clip_id):
-                    raise ValueError(f"Invalid reviewed NHL clip ID: {clip_id}")
-                return "nhl", clip_id
-            return "article", ""
-        if "/video/" not in parsed.path:
-            raise ValueError(f"NHL game summaries are not video clip URLs: {url}")
-        match = re.search(r"(?<!\d)(\d{13})$", parsed.path.rstrip("/"))
-        if not match:
-            raise ValueError(f"NHL video URL has no valid 13-digit clip ID: {url}")
-        return "nhl", match.group(1)
-    raise ValueError(f"Unsupported video URL: {url}")
+    provider, clip = literal_video_parts(url)
+    if provider == "article":
+        reviewed = str(previous.get("videoClipId", ""))
+        if reviewed and previous.get("videoClipSourceUrl") == url:
+            if not re.fullmatch(r"\d{13}", reviewed):
+                raise ValueError("Invalid reviewed NHL clip ID")
+            return "nhl", reviewed
+    return provider, clip
 
 
 def source_table(sheet):
@@ -193,7 +173,7 @@ def synchronize_normalized_fields(record, values):
     record["venueKey"], record["venueName"] = venue_key, VENUES[venue_key]
 
 
-def synchronize_record(record, workbook_values, workbook_formulas):
+def synchronize_record(record, workbook_values, workbook_formulas, video_bindings=None):
     sheet_name = record["sourceSheet"]
     row = record["sourceRow"]
     values_sheet = workbook_values[sheet_name]
@@ -225,12 +205,6 @@ def synchronize_record(record, workbook_values, workbook_formulas):
             goalieScoredAgainst=values["Goalie Scored Against"],
             playerCodes=player_codes(values["Primary Assist"], values["Secondary Assist"]),
         )
-        canonical_url = (values["Goal Video"] if values["Goal Video"].startswith("https://")
-                         else next(field["url"] for field in fields if field["label"] == "Goal Video"))
-        canonical_label = values["Goal Video"]
-        record["videoLabel"] = canonical_label
-        record["videoUrl"] = canonical_url
-        record["videoProvider"], record["videoId"] = video_parts(canonical_url, record)
     elif sheet_name in ("Milestones", "Hockey Fights Cancer", "Warm-Up Pucks"):
         record.update(
             inventoryId=int(values["ID #"]),
@@ -321,16 +295,6 @@ def synchronize_record(record, workbook_values, workbook_formulas):
     else:
         raise ValueError(f"Unsupported source sheet: {sheet_name}")
 
-    if sheet_name != "Goals & Games" and values.get("Video URL"):
-        video_field = next(field for field in fields if field["label"] == "Video URL")
-        canonical_url = (values["Video URL"] if values["Video URL"].startswith("https://")
-                         else video_field["url"])
-        provider, video_id = video_parts(canonical_url, record)
-        record["videoUrl"] = canonical_url
-        record["videoLabel"] = record.get("videoLabel") or (
-            "Game Context" if values["Video URL"].startswith("https://") else values["Video URL"]
-        )
-        record["videoProvider"], record["videoId"] = provider, video_id
     if sheet_name == "Milestones" and values.get("Original Front Image Filename"):
         record["playerCodes"] = ["BM63"]
     if "Hockey Fights Cancer" in values:
@@ -350,6 +314,7 @@ def synchronize_record(record, workbook_values, workbook_formulas):
         if label in values:
             record[key] = values[label]
     synchronize_normalized_fields(record, values)
+    synchronize_video(record, fields, video_bindings)
 
 
 def discover_source_records(payload, workbook_values):
@@ -431,8 +396,11 @@ def main():
     workbook_values = load_workbook(workbook_path, data_only=True, read_only=False)
     workbook_formulas = load_workbook(workbook_path, data_only=False, read_only=False)
     discover_source_records(payload, workbook_values)
+    bindings = load_bindings()
+    # Discover/synchronize fresh records without relying on any previous video state.
     for record in payload["records"]:
-        synchronize_record(record, workbook_values, workbook_formulas)
+        synchronize_record(record, workbook_values, workbook_formulas, bindings)
+    require_coverage(payload["records"], bindings)
 
     counts = {
         sheet: sum(record["sourceSheet"] == sheet for record in payload["records"])

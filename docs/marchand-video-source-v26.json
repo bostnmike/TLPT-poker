@@ -1,0 +1,30 @@
+{
+  "publicVideoBindingsSha256": "57d5876ba62566386119ce816e8ca17e9d972779fcadbb70da5f65dfa018ebc6",
+  "publicPucksSha256": "98cd6fe221934b8ac1d13b8127046902dee2910b5abbd5ea49bacfc373847f61",
+  "priorPublicPucksSha256": "2d3adf2f09850c07c63c6c91ebd5eca948e93032866f33655bc27a33ee25a82b",
+  "priorVideoFieldsByKey": {
+    "goal-76": {
+      "videoUrl": "",
+      "videoLabel": "",
+      "videoProvider": "",
+      "videoId": ""
+    },
+    "goal-77": {
+      "videoUrl": "",
+      "videoLabel": "",
+      "videoProvider": "",
+      "videoId": ""
+    }
+  },
+  "preservedVideoSelections": 172,
+  "preservedVideoSelectionsSha256": "7a9d6c3e8ce1735a7edbc0e20198564707f7a5203f330d5a4a644c106d0bfba4",
+  "unchangedMediaFiles": {
+    "data/marchand-photos.json": "99689c8a0ba8d8bfb4db003c2ead4aa4dfb24298624bf765a2ae9c4a220c55ac",
+    "data/marchand-game-photos.json": "c00726da7807a1ac4c1afc99a92aeb0727927afd00df28f071b5fd186384525b",
+    "data/marchand-game-stats.json": "720c0adee5e4d44b93a950debd59ee1554bf9dd0a6010712fb470ea78b25686a",
+    "data/marchand-stories.json": "c58b6ce4338251067d39a3c8ffc480fb6f28eb8513bde4775a1f55148faa4e03",
+    "scripts/marchand-external-media.json": "fe464ba5f174ba30761881528c74d4171bfc716782ed6a251d1a24ee467d772e",
+    "data/marchand-public-collection.json": "9090db36c11cad22f8eb5ae137e2e02224e2fe720d55571ef712caf28fa88e50",
+    "data/marchand-public-authentication.json": "e8f53d8400fe1796e6a57203050f1dd42b95b28bd8614ec5491cb9666ac95020"
+  }
+}

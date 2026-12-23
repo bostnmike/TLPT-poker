@@ -58,7 +58,7 @@ assert.equal(payload.meta.goalsAndGames, 77, "goals and games count drifted");
 assert.equal(payload.meta.milestones, 43, "milestone count drifted");
 assert.equal(payload.meta.roadToHistory, 10, "Road to History count drifted");
 assert.equal(payload.meta.roadToRepeat, 27, "Road to Repeat count drifted");
-assert.equal(payload.meta.videos, 172, "video count drifted");
+assert.equal(payload.meta.videos, 174, "video count drifted");
 const footerMarkup = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] || "";
 const summaryMarkup = html.match(/<section class="marchand-stat-wing"[\s\S]*?<\/section>/)?.[0] || "";
 assert.equal((summaryMarkup.match(/data-collection-filter=/g) || []).length, 7, "All seven collection buttons must remain available");
@@ -80,7 +80,7 @@ const scoringArtifacts = payload.records.filter((record) => {
   return /goal|gwg|assist|point|20\+|multi-goal/i.test(record.description || "") || record.puckType === "Goal Scored Puck";
 });
 assert.ok(scoringArtifacts.length > payload.meta.goalsAndGames, "scoring-event audit must include milestone and record-run pucks");
-assert.deepEqual(scoringArtifacts.filter((record) => !record.videoUrl).map(record => record.inventoryId), [76,77], "Only the two incoming pucks lack supplied videos; never invent a link");
+assert.deepEqual(scoringArtifacts.filter((record) => !record.videoUrl).map(record => record.inventoryId), [], "Every scoring artifact must have its approved source video");
 assert.deepEqual([...new Set(payload.records.map((record) => record.puckType))].sort(), ["Game Used Puck", "Goal Scored Puck", "Warm-Up Puck", "Warm-Up Used Puck"], "puck types must use the normalized Goal Scored Puck label");
 assert.equal(payload.records.some((record) => record.sourceData?.some((field) => field.label === "Puck Type" && field.value === "Goal Scored")), false, "source records still contain the retired Goal Scored label");
 
@@ -368,7 +368,7 @@ assert.equal(exhibit46?.sourceData.find((field) => field.label === "Goal Type")?
 assert.equal(payload.records.filter((record) => record.sourceSheet === "Goals & Games" && record.goalieScoredAgainst).length, 77, "scoring records retain researched goalies; commemorative artifact 342 has no attributed scoring play");
 assert.equal(payload.records.find(record => record.inventoryId === 342).category, "Milestone");
 assert.equal(payload.records.find(record => record.inventoryId === 342).careerStat, null);
-assert.deepEqual(payload.records.filter(record => !record.videoUrl).map(r => r.inventoryId), [76,77], "Only the two incoming records have no supplied video; their official event links remain in source notes");
+assert.deepEqual(payload.records.filter(record => !record.videoUrl).map(r => r.inventoryId), [], "All active artifacts must match the approved video bindings");
 assert.equal(payload.records.find(r => r.inventoryId === 713).videoId, "6387090130112", "Use the playable official recap, not the withdrawn NHL clip");
 assert.equal(payload.records.find(r => r.inventoryId === 705).videoId, "6336358911112", "HFC puck uses the February 10 rescheduled game recap");
 assert.match(payload.records.find(r => r.inventoryId === 705).videoLabel, /February 10, 2022/);
