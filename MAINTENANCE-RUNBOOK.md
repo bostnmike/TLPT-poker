@@ -814,6 +814,30 @@ the superseded `WnWQ9UaJ4LY` ID. YouTube uses the matching approved portrait cov
 `youtube-cover-1080x1920.jpg` from that production folder; the site retains its
 separate 16:9 landscape cover. Changing the upload must preserve both treatments.
 
+## Readability review for every new public transcript
+
+Before publishing any new TLPT transcript, compare the display copy with the
+approved recording and script. Keep the master audio, production script,
+verbatim source and approval history intact. Edit only the public reading copy.
+
+- Use digits for years, percentages, measured durations and exact large
+  quantities (2007, 0%, 30 seconds, 10,000 games, 100,000 hands). Use context
+  for ordinary counts. Keep “two coffees,” conversational phrasing and card
+  names such as “the six of clubs” in words. Keep punchlines and pauses intact.
+- Match full player handles to data/player-metadata.json, including BostnMike,
+  ProvidenceMike, A.I. Dave and The Architect. Keep intentional short names,
+  quotations, Caahhd Room, NASA Al and DeckMate. Check title capitalization.
+- Use paired quotation marks for dialogue, quoted prompts, button answers and
+  orders. Preserve the actual words, speaker and meaning. Read the rendered
+  copy for double quotation marks at either end. Keep intro titles free of
+  speaker suffixes and preserve host search.
+- Preserve IDs, audio bytes, attribution, duration, player associations and
+  prior corrections. Preserve search by familiar spoken aliases. Refresh data
+  cache keys and rebuild the shared shell. Compare cards and now-playing text,
+  search and playback on desktop and phone before and after publication.
+  Use the normal release checks. Resolve ambiguous names or changes of meaning
+  with the content owner instead of guessing.
+
 ## Caffeination on player profiles
 
 Append confirmed cups served to `data/coffee-consumption.json` using canonical

@@ -265,13 +265,13 @@
   line-height:1.42;
 }
 
-.vog-current-transcript::before{
+.vog-current-transcript:not(.is-intro)::before{
   content:"“";
   margin-right:4px;
   color:var(--vog-violet-bright);
 }
 
-.vog-current-transcript::after{
+.vog-current-transcript:not(.is-intro)::after{
   content:"”";
   margin-left:4px;
   color:var(--vog-violet-bright);

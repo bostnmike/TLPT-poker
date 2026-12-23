@@ -3,7 +3,7 @@
 document.addEventListener("DOMContentLoaded", async () => {
   const PAGE_SIZE = 24;
   const DATA_URL = "data/voice-of-god.json?v=8c62d6db24b556ab";
-  const INTROS_URL = "data/voice-of-god-intros.json?v=bfa0f89208d62093";
+  const INTROS_URL = "data/voice-of-god-intros.json?v=1acab7be23f191b3";
   const collections = document.querySelector("#vog-collections");
   const PLAYER_DATA_URL = "data/player-metadata.json?v=20260907-1";
   const CORRECTIONS_URL = "data/voice-of-god-corrections.json?v=e94eb1090bc56127";
@@ -71,9 +71,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     return `${minutes}:${String(rounded % 60).padStart(2, "0")}`;
   };
 
+  // Let listeners search for the spoken wording as well as the display copy.
+  const spokenForms = new Map([
+    ["BostnMike", "Boston Mike"], ["ProvidenceMike", "Providence Mike"], ["A.I. Dave", "AI Dave"],
+    ["2007", "two thousand seven"], ["52 cards", "fifty-two cards"], ["0%", "zero percent"],
+    ["10,000", "ten thousand"], ["100,000", "a hundred thousand"], ["8 hours", "eight hours"],
+    ["30 seconds", "thirty seconds"], ["10 seconds", "ten seconds"], ["20 years", "twenty years"],
+  ]);
+  const spokenIntro = text => text.replace(/[“”]/g, "").replace(
+    /\b(?:BostnMike|ProvidenceMike|A\.I\. Dave|\d+(?:,\d{3})*(?:%| (?:cards|seconds|hours|years))?)(?!\w)/g,
+    term => spokenForms.get(term) || term
+  );
+
   const searchableText = clip => [
     clip.id,
     clip.transcript,
+    clip.introNumber ? spokenIntro(clip.transcript) : "",
     clip.title,
     clip.speaker,
     clipNumber(clip),
