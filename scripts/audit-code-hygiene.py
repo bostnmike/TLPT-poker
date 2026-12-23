@@ -2826,6 +2826,21 @@ def audit_mtt_player_guide() -> list[str]:
     return errors
 
 
+def check_display_transcript(row: dict, errors: list[str]) -> None:
+    """Flag known recording spellings for review. Never modify source audio or text."""
+    text = row["transcript"]
+    reading_copy = row.get("title", "") + " " + text
+    spoken = re.search(
+        r"\b(?:Boston Mike|Providence Mike|AI Dave|two thousand seven|fifty-two cards|"
+        r"zero percent|ten thousand games|a hundred thousand|eight hours|thirty seconds|"
+        r"ten seconds|twenty years)\b", reading_copy, re.IGNORECASE
+    )
+    if spoken:
+        errors.append(f"{row['id']}: review display wording {spoken.group()!r} per the transcript runbook")
+    if not re.fullmatch(r'[^“”]*(?:“[^“”]+”[^“”]*)*', text):
+        errors.append(f"{row['id']}: unmatched dialogue quotes in public transcript")
+
+
 def main() -> int:
     errors: list[str] = []
     errors.extend(audit_mtt_player_guide())
@@ -3331,6 +3346,7 @@ def main() -> int:
                             or not row["duration"] > 0):
                         parser.errors.append("Invalid public event intro metadata")
                         continue
+                    check_display_transcript(row, parser.errors)
                     digest = hashlib.sha256((ROOT / row["file"]).read_bytes()).hexdigest()
                     if row["audioVersion"] != digest[:16] or digest in hashes:
                         parser.errors.append(f"Duplicate or stale event intro {row['id']}")
@@ -3375,6 +3391,9 @@ def main() -> int:
                                 f"Voice of God clip {clip.get('id', '?')} is incomplete"
                             )
                             continue
+                        # Preserve verbatim history for the first 1,000 numbered recordings.
+                        if not re.fullmatch(r"(?:[0-9]{3}|1000)", str(clip["id"])):
+                            check_display_transcript(clip, parser.errors)
                         audio_path = ROOT / str(clip["file"])
                         if not audio_path.is_file():
                             parser.errors.append(

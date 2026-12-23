@@ -38,6 +38,19 @@ const pages = ['dashboard','standings','form-lab','knockouts','streaks','player-
           await page.locator('#vog-load-more').click();
           const ids = await page.locator('.vog-clip-card').evaluateAll(cards => cards.map(c => c.dataset.clipId));
           assert.deepEqual(ids, Array.from({length:50}, (_, i) => 'TLPT-INTRO-SHARED-' + String(i+5).padStart(4,'0')));
+          const search = page.locator('#vog-search');
+          for (const query of ['2007', 'two thousand seven']) {
+            await search.fill(query);
+            assert.match(await status(), /of 3 matching/);
+            assert.match(await first.locator('.vog-card-transcript').textContent(), /2007/);
+          }
+          await search.fill('AI Dave');
+          assert.match(await first.locator('.vog-card-transcript').textContent(), /A\.I\. Dave/);
+          await search.fill('light ice');
+          const transcript = page.locator('#vog-current-transcript');
+          assert.match(await transcript.textContent(), /^“Large iced coffee\..+“Oh, a bunch\.”$/);
+          assert.equal(await transcript.evaluate(el => getComputedStyle(el, '::before').content), 'none');
+          await search.fill('');
           await page.locator('#vog-player-filter-trigger').click();
           await page.locator('#vog-player-filter-menu [data-value="nasa-al"]').click();
           assert.match(await status(), /of 3 matching/);
