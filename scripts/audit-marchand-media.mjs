@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { verifyRetainedMedia } from './marchand-retained-media.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = name => JSON.parse(fs.readFileSync(path.join(root, name)));
@@ -61,7 +62,12 @@ const indexPaths = Object.keys(library.assets);
 assert.deepEqual(new Set(indexPaths), hosted, 'Hosted inventory must contain exactly the current gallery assets');
 for (const relative of local) assert.ok(fs.existsSync(path.join(root, relative)), `Missing active file: ${relative}`);
 const localFiles = ['images/pucks', 'images/marchand-games'].flatMap(dir => images(path.join(root, dir)));
-for (const file of localFiles) assert.ok(local.has(path.relative(root, file)), `Unreferenced image in active website tree: ${path.relative(root, file)}`);
+const retained = read('scripts/marchand-retained-media.json');
+verifyRetainedMedia(retained, read('scripts/marchand-external-media.json'), local, relative => fs.readFileSync(path.join(root, relative)));
+for (const file of localFiles) {
+  const relative = path.relative(root, file);
+  assert.ok(local.has(relative) || Object.hasOwn(retained, relative), `Unreferenced image in active website tree: ${relative}`);
+}
 const hostFlag = process.argv.indexOf('--image-host');
 if (hostFlag !== -1) {
   const hostRoot = path.resolve(process.argv[hostFlag + 1]);
@@ -75,4 +81,4 @@ if (hostFlag !== -1) {
     assert.equal(hash(data), library.assets[relative].sha256, `Wrong image bytes: ${relative}`);
   }
 }
-console.log(`PASS: ${collection.records.length} owners; ${localFiles.length} site files; ${hosted.size} hosted files; no obsolete image references or unreferenced active files.`);
+console.log(`PASS: ${collection.records.length} owners; ${localFiles.length} site files; ${hosted.size} hosted files; ${Object.keys(retained).length} hash-checked immutable retained files; no obsolete references or unregistered orphans.`);

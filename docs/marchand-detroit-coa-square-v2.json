@@ -1,0 +1,27 @@
+{
+  "asset": {
+    "id": 77,
+    "label": "COA",
+    "path": "images/pucks/77-20160214/coa-square-v2.png",
+    "sha256": "1a1a766dbcf7c060e7811b6f487cf4f8c0c9f5e50f2f3f986fd967ecfe29fc61",
+    "bytes": 8732125,
+    "dimensions": [
+      3649,
+      2619
+    ]
+  },
+  "priorPath": "images/pucks/77-20160214/coa.png",
+  "prior": {
+    "sha256": "934a6c34cce9c7bb22ba4c7cfa6d740394322b8b87d121b7ecc451d36cea76d8",
+    "bytes": 7924016
+  },
+  "unchangedPhotoMappingsSha256": "bb8ed3e6c5978d10397ae7cef8dd96bb0a7efa0831f4ce3aae96ab82291dc013",
+  "unchangedGalleriesSha256": "4704225a09d9f74a2c8e7dd66ea670f012038eb66d2717001413890303c616ae",
+  "unchangedFiles": {
+    "data/marchand-pucks.json": "2d3adf2f09850c07c63c6c91ebd5eca948e93032866f33655bc27a33ee25a82b",
+    "data/marchand-stories.json": "c58b6ce4338251067d39a3c8ffc480fb6f28eb8513bde4775a1f55148faa4e03",
+    "data/marchand-game-photos.json": "c00726da7807a1ac4c1afc99a92aeb0727927afd00df28f071b5fd186384525b",
+    "data/marchand-game-stats.json": "720c0adee5e4d44b93a950debd59ee1554bf9dd0a6010712fb470ea78b25686a",
+    "docs/marchand-physical-76-77.json": "f7659a85c405199f39bd81fb2d9202939d18eef577932fa927f6c8e437c457f1"
+  }
+}
