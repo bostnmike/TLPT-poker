@@ -4845,6 +4845,76 @@
         "url": "https://media.tlpt.org/images/pucks/64/edge-04.webp?v=a56cfec8b2b8",
         "rotation": 0
       }
+    ],
+    "76": [
+      {
+        "label": "Front",
+        "url": "images/pucks/76-20171218/front.png?v=29b3ec35d099",
+        "rotation": 0,
+        "thumbnailUrl": "images/pucks/76-20171218/front.png?v=29b3ec35d099"
+      },
+      {
+        "label": "Back",
+        "url": "images/pucks/76-20171218/back.png?v=1a0440aef5f6",
+        "rotation": 0,
+        "thumbnailUrl": "images/pucks/76-20171218/back.png?v=1a0440aef5f6"
+      },
+      {
+        "label": "Edge 1",
+        "url": "images/pucks/76-20171218/edge-01.png?v=66cc19f8af24",
+        "rotation": 0,
+        "thumbnailUrl": "images/pucks/76-20171218/edge-01.png?v=66cc19f8af24"
+      },
+      {
+        "label": "Edge 2",
+        "url": "images/pucks/76-20171218/edge-02.png?v=0e88041cdf41",
+        "rotation": 0,
+        "thumbnailUrl": "images/pucks/76-20171218/edge-02.png?v=0e88041cdf41"
+      },
+      {
+        "label": "Edge 3",
+        "url": "images/pucks/76-20171218/edge-03.png?v=4f23edf32d00",
+        "rotation": 0,
+        "thumbnailUrl": "images/pucks/76-20171218/edge-03.png?v=4f23edf32d00"
+      },
+      {
+        "label": "COA",
+        "url": "images/pucks/76-20171218/coa.png?v=fbcbd2edfcc7",
+        "rotation": 0,
+        "thumbnailUrl": "images/pucks/76-20171218/coa.png?v=fbcbd2edfcc7"
+      }
+    ],
+    "77": [
+      {
+        "label": "Front",
+        "url": "images/pucks/77-20160214/front.png?v=7a94a9486931",
+        "rotation": 0,
+        "thumbnailUrl": "images/pucks/77-20160214/front.png?v=7a94a9486931"
+      },
+      {
+        "label": "Back",
+        "url": "images/pucks/77-20160214/back.png?v=6de77583a6b7",
+        "rotation": 0,
+        "thumbnailUrl": "images/pucks/77-20160214/back.png?v=6de77583a6b7"
+      },
+      {
+        "label": "Edge 1",
+        "url": "images/pucks/77-20160214/edge-01.png?v=05c50045ac28",
+        "rotation": 0,
+        "thumbnailUrl": "images/pucks/77-20160214/edge-01.png?v=05c50045ac28"
+      },
+      {
+        "label": "Edge 2",
+        "url": "images/pucks/77-20160214/edge-02.png?v=e95ebf36b776",
+        "rotation": 0,
+        "thumbnailUrl": "images/pucks/77-20160214/edge-02.png?v=e95ebf36b776"
+      },
+      {
+        "label": "COA",
+        "url": "images/pucks/77-20160214/coa.png?v=934a6c34cce9",
+        "rotation": 0,
+        "thumbnailUrl": "images/pucks/77-20160214/coa.png?v=934a6c34cce9"
+      }
     ]
   },
   "stableAssetFolders": {
@@ -4857,6 +4927,8 @@
     "59": "images/pucks/77/",
     "300": "images/pucks/59/",
     "500": "images/pucks/510/",
-    "709": "images/pucks/717/"
+    "709": "images/pucks/717/",
+    "76": "images/pucks/76-20171218/",
+    "77": "images/pucks/77-20160214/"
   }
 }

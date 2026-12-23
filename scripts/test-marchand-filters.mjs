@@ -119,7 +119,7 @@ for (const id of [31, 61]) {
   const approvedPhotos = photoManifest.artifacts[id];
   const approvedImageDisplay = record.imageDisplay;
   record.imageDisplay = false;
-  photoManifest.artifacts[id] = [{label: "Front", url: `old-object-${id}.webp`}];
+  delete photoManifest.artifacts[id];
   record.imageUrl = `old-object-${id}.webp`;
   element("clear-filters").click();
   const row = rows().find((entry) => Number(entry.children[0].textContent) === id);
@@ -471,28 +471,14 @@ assert.equal(rows().length, 1);
 checkNavigation();
 console.log("PASS: Filters, deep-dive details, photo views, and previous/next puck navigation including sort order, filters and boundaries.");
 
-// Actual incoming records must stay reachable without borrowing historic 76/77 media.
-for (const id of [76,77]) {
-  element("clear-filters").click();
-  const row = rows().find(entry => Number(entry.children[0].textContent) === id);
-  assert.ok(row);
-  assert.doesNotMatch(row.children[1].textContent, /pending|transit/i);
-  row.children[1].children[0].click();
-  assert.equal(element("artifact-dialog-number").textContent, `Artifact No. ${id}`);
-  assert.equal(element("artifact-puck-placeholder").hidden, false);
-  assert.equal(element("artifact-puck-image").hidden, true);
-  assert.equal(photoManifest.artifacts[id], undefined);
-  assert.equal(element("artifact-puck-views").children.length, 1);
-  assert.equal(element("artifact-puck-caption").textContent, `Artifact No. ${id}`);
-  assert.doesNotMatch(element("artifact-dialog-facts").textContent, /Incoming — not yet in hand/);
-  const game=gamePhotoFor(id);
-  element("artifact-puck-views").children[0].click();
-  assert.equal(element("artifact-puck-image").src,game.url);
-  assert.equal(element("artifact-puck-image").alt,game.altText);
-  assert.equal(element("artifact-puck-placeholder").hidden,true);
-  assert.equal(element("artifact-game-photo-credit").hidden,false);
-  assert.doesNotMatch(element("artifact-puck-caption").textContent,/pending|transit|approval/i);
-  element("artifact-dialog-close").click();
-  change("collection-search", String(id), "input");
+// Registered physical galleries override obsolete placeholder display flags without rewriting canonical data.
+for(const id of [76,77]){
+ element("clear-filters").click();const row=rows().find(r=>Number(r.children[0].textContent)===id);row.children[1].children[0].click();
+ assert.equal(element("artifact-puck-placeholder").hidden,true);
+ assert.equal(element("artifact-puck-image").src,photoManifest.artifacts[id][0].url);
+ const views=element("artifact-puck-views").children;assert.equal(views.length,id===76?7:6);
+ views.at(-1).click();assert.equal(element("artifact-puck-image").src,gamePhotoFor(id).url);
+ assert.equal(element("artifact-puck-image").alt,gamePhotoFor(id).altText);
+ element("artifact-dialog-close").click();
 }
-console.log("PASS: both incoming pucks have honest card/dialog placeholders and no borrowed or dummy images.");
+console.log("PASS: physical76/77 lead with front; exact approved game image remains last.");

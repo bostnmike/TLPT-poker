@@ -10,14 +10,14 @@ const digest=v=>crypto.createHash('sha256').update(stable(v)).digest('hex');
 const select=(v,keys)=>Object.fromEntries(keys.filter(k=>k in v).map(k=>[k,v[k]]));
 const facts=pucks.records.map(r=>Object.fromEntries(Object.entries(r).filter(([k])=>!proof.recordCopyKeys.includes(k)).map(([k,v])=>[k,k==='sourceData'?v.filter(f=>!proof.sourceCopyLabels.includes(f.label)):v])));
 assert.equal(digest(facts),proof.collectionFactsSha256,'Copy cleanup must preserve all other catalogued facts');
-const physicalIdentity={stableAssetFolders:physical.stableAssetFolders,artifacts:Object.fromEntries(Object.entries(physical.artifacts).map(([id,views])=>[id,views.map(v=>select(v,['label','url','thumbnailUrl','rotation']))]))};
+const physicalIdentity={stableAssetFolders:Object.fromEntries(Object.entries(physical.stableAssetFolders).filter(([id])=>!["76","77"].includes(id))),artifacts:Object.fromEntries(Object.entries(physical.artifacts).filter(([id])=>!["76","77"].includes(id)).map(([id,views])=>[id,views.map(v=>select(v,['label','url','thumbnailUrl','rotation']))]))};
 assert.equal(digest(physicalIdentity),proof.physicalMediaSha256,'Every original view remains with its actual artifact');
 const gameIdentity={artifacts:Object.fromEntries(Object.entries(games.artifacts).filter(([k])=>!["goal-76","goal-77"].includes(k)).map(([k,v])=>[k,select(v,['inventoryId','assetId','artifactDate','photoDate','displaySelected','galleryPosition'])])),assets:Object.fromEntries(Object.entries(games.assets).filter(([,v])=>!["2017020511","2015020837"].includes(v.gameId)).map(([k,v])=>[k,select(v,proof.gameAssetKeys)]))};
 assert.equal(digest(gameIdentity),proof.gameMediaSha256,'Pixels, dimensions, gallery order and source credits must stay unchanged');
 const priorGames=Object.fromEntries(Object.entries(read('data/marchand-game-stats.json').games).filter(([id])=>!['2017020511','2015020837'].includes(id)));
 assert.equal(Object.keys(priorGames).length,proof.priorGameCount);
 assert.equal(digest(priorGames),proof.priorGameStatsSha256,'Every prior full game line and official source must remain unchanged');
-assert.equal(pucks.records.length,174);assert.equal(Object.keys(physical.artifacts).length,172);assert.equal(Object.keys(games.assets).length,174);
+assert.equal(pucks.records.length,174);assert.equal(Object.keys(physical.artifacts).length,174);assert.equal(Object.keys(games.assets).length,174);
 const unsafe=/owner[- ](?:approved|supplied|confirmed|direct|selected|assign)|\b(?:intake|workflow|canonical|(?:collection|media) registry|chat)\b|in transit|pending (?:arrival|receipt|review|owner|photo)|photo(?:graphy|graphs?) (?:pending|approved)|\bQA\b|native Excel|\/Users\/|\/Volumes\//i;
 function check(value,path=[]){
  if(Array.isArray(value)){value.forEach((v,i)=>check(v,[...path,i]));return;}
@@ -52,7 +52,7 @@ assert.deepEqual(Object.keys(physical).sort(),['artifacts','stableAssetFolders']
 for(const id of [76,77]){
  const r=pucks.records.find(r=>r.inventoryId===id);
  assert.equal(r.imageDisplay,false);assert.equal(r.receiptStatus,undefined);assert.equal(r.photoStatus,undefined);assert.equal(r.photoPlaceholder,undefined);
- assert.equal(physical.artifacts[id],undefined);assert.equal(games.artifacts[r.key].galleryPosition,'last');
+ assert.equal(physical.artifacts[id][0].label,"Front");assert.equal(games.artifacts[r.key].galleryPosition,'last');
  assert.equal(r.authenticationSerial,'');assert.equal(r.authenticationRecordUrl,'');
 }
 console.log('PASS: all174 public records use collection-only copy; facts and all172 original photo/game identities preserved; no private workflow or local paths served.');

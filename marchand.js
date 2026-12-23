@@ -437,9 +437,9 @@
 
   function artifactPhotos(record) {
     const registeredPhotos = state.photos[record.inventoryId];
-    const physical = record.imageDisplay === false ? [] : Array.isArray(registeredPhotos)
+    const physical = Array.isArray(registeredPhotos)
       ? registeredPhotos.filter((photo) => normalize(photo.url) && normalize(photo.label))
-      : normalize(record.imageUrl) ? [{ label: "Front", url: record.imageUrl }] : [];
+      : record.imageDisplay === false ? [] : normalize(record.imageUrl) ? [{ label: "Front", url: record.imageUrl }] : [];
     const mapping = state.gamePhotos.artifacts?.[record.key];
     const gamePhoto = mapping?.displaySelected !== false && mapping?.inventoryId === record.inventoryId ? state.gamePhotos.assets?.[mapping.assetId] : null;
     const photos = gamePhoto?.role === "game_reference" && normalize(gamePhoto.url)

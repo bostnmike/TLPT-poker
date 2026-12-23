@@ -47,7 +47,7 @@ for (const [id, photos] of Object.entries(manifest)) {
       const stableFolder = photoData.stableAssetFolders?.[id] || `images/pucks/${id}/`;
       const record = records.find((record) => String(record.inventoryId) === id);
       if (photoData.stableAssetFolders?.[id]) {
-        assert.ok(photos.find(p=>p.label==='Front').url.includes(`${stableFolder}front.webp`), 'Stable asset folder must match the actual public Front view');
+        assert.ok(photos.find(p=>p.label==='Front').url.includes(`${stableFolder}front.`), 'Stable asset folder must match the actual public Front view');
       }
       assert.ok(url.startsWith(stableFolder) && !url.includes('..'), `Wrong object folder: ${url}`);
       if (external) {
@@ -86,3 +86,5 @@ if (process.argv.includes('--live')) {
   }));
   console.log(`Live verification passed for all ${checks.length} external photographs and thumbnails.`);
 }
+
+await import("./test-marchand-physical-76-77.mjs");
