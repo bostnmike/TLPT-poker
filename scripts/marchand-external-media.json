@@ -3431,6 +3431,10 @@
     "sha256": "6de77583a6b7a38a1e88c742786f66ba1dc981bb02aab17681a135ceb4beeb81",
     "bytes": 4462263
   },
+  "images/pucks/77-20160214/coa-rectangular-v3.png": {
+    "bytes": 8133529,
+    "sha256": "adf8daed9833781b80616d5cf9ebb4447b25e0315456d9010b9825c7d28283b8"
+  },
   "images/pucks/77-20160214/coa-square-v2.png": {
     "bytes": 8732125,
     "sha256": "1a1a766dbcf7c060e7811b6f487cf4f8c0c9f5e50f2f3f986fd967ecfe29fc61"
