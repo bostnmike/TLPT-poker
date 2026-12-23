@@ -3289,6 +3289,7 @@ def main() -> int:
                 parser.errors.append("Voice of God archive script cache version is stale")
 
             required_ids = {
+                "vog-collections",
                 "vog-audio",
                 "vog-current-victims",
                 "vog-current-transcript",
@@ -3307,6 +3308,36 @@ def main() -> int:
                     + ", ".join(missing_ids)
                 )
 
+            # Keep the original numbered catalog independent of the event mixes.
+            try:
+                intro_data = (ROOT / "data/voice-of-god-intros.json").read_bytes()
+                version = hashlib.sha256(intro_data).hexdigest()[:16]
+                if f"data/voice-of-god-intros.json?v={version}" not in (ROOT / "voice-of-god.js").read_text():
+                    parser.errors.append("Voice of God intro catalog version is stale")
+                intros = json.loads(intro_data)
+                fields = {"id", "title", "speaker", "transcript", "file", "duration",
+                          "audioVersion", "canonicalPlayersMentioned"}
+                expected = [f"TLPT-INTRO-SHARED-{n:04d}" for n in range(5, 55)]
+                if [row["id"] for row in intros] != expected:
+                    parser.errors.append("Expected all 50 ordered event intros")
+                paths = {f"audio/countdown-intro/{key}.mp3" for key in expected}
+                if set((ROOT / "audio/countdown-intro").iterdir()) != {ROOT / path for path in paths}:
+                    parser.errors.append("Unexpected event intro file inventory")
+                hashes = set()
+                for row in intros:
+                    if (set(row) != fields or row["file"] not in paths
+                            or Path(row["file"]).stem != row["id"] or not row["transcript"].strip()
+                            or not row["title"].strip() or row["speaker"] not in {"Norm", "Lon"}
+                            or not row["duration"] > 0):
+                        parser.errors.append("Invalid public event intro metadata")
+                        continue
+                    digest = hashlib.sha256((ROOT / row["file"]).read_bytes()).hexdigest()
+                    if row["audioVersion"] != digest[:16] or digest in hashes:
+                        parser.errors.append(f"Duplicate or stale event intro {row['id']}")
+                    hashes.add(digest)
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                parser.errors.append(f"Voice of God intro validation failed: {exc}")
+
             archive_path = ROOT / "data" / "voice-of-god.json"
             if not archive_path.is_file():
                 parser.errors.append("Voice of God archive data is missing")
@@ -3319,7 +3350,7 @@ def main() -> int:
                     clips = archive.get("clips", [])
                     clip_ids = [clip.get("id") for clip in clips]
                     if archive.get("activeClipCount") != 1000 or len(clips) != 1000:
-                        parser.errors.append("Voice of God must publish exactly 1000 active clips")
+                        parser.errors.append("Voice of God must preserve exactly 1000 original clips")
                     if archive.get("ignoredClipIds") != []:
                         parser.errors.append("Voice of God must not have reserved clip IDs")
                     if len(clip_ids) != len(set(clip_ids)):
