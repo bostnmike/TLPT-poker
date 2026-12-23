@@ -27,6 +27,35 @@ const pages = ['dashboard','standings','form-lab','knockouts','streaks','player-
           structures: '#format-content table', player: '#player-profile .profile-shell'
         }[name];
         if (ready) await page.locator(ready).first().waitFor({state:'attached'});
+        if (name === 'voice-of-god') {
+          const group = value => page.locator('#vog-collections input[value="' + value + '"]').check();
+          const first = page.locator('.vog-clip-card').first();
+          const status = () => page.locator('#vog-status').textContent();
+          assert.match(await status(), /of 1,?050 matching/);
+          await group('intros');
+          assert.match(await status(), /of 50 matching/);
+          await page.locator('#vog-load-more').click();
+          await page.locator('#vog-load-more').click();
+          const ids = await page.locator('.vog-clip-card').evaluateAll(cards => cards.map(c => c.dataset.clipId));
+          assert.deepEqual(ids, Array.from({length:50}, (_, i) => 'TLPT-INTRO-SHARED-' + String(i+5).padStart(4,'0')));
+          await page.locator('#vog-player-filter-trigger').click();
+          await page.locator('#vog-player-filter-menu [data-value="nasa-al"]').click();
+          assert.match(await status(), /of 3 matching/);
+          await page.locator('#vog-search').fill('mission control');
+          assert.match(await status(), /of 1 matching/);
+          assert.equal(await first.getAttribute('data-clip-id'), 'TLPT-INTRO-SHARED-0013');
+          await page.locator('#vog-search').fill('no-sounds-match-this');
+          assert.equal(await page.locator('#vog-audio').getAttribute('src'), null);
+          for (const id of ['random','previous','next']) assert.ok(await page.locator('#vog-' + id).isDisabled());
+          await page.locator('#vog-clear').click();
+          await page.waitForFunction(() => document.querySelectorAll('.vog-clip-card').length === 24);
+          assert.match(await status(), /of 50 matching/);
+          await group('roasts');
+          assert.match(await status(), /of 1,?000 matching/);
+          assert.equal(await first.getAttribute('data-clip-id'), '001');
+          await group('all');
+          assert.match(await status(), /of 1,?050 matching/);
+        }
         if (name === 'dashboard' && width <= 700) {
           assert.equal(await page.locator('#dashboard-event-scope').isVisible(), false);
           await page.locator('#dashboard-filter-toggle').click();

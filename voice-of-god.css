@@ -48,6 +48,65 @@
     0 0 36px rgba(59,130,246,.12);
 }
 
+.vog-collections{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  min-width:0;
+  margin:0 0 16px;
+  padding:5px;
+  gap:5px;
+  border:1px solid #304158;
+  border-radius:16px;
+  background:#0c121b;
+}
+.vog-collections label{
+  position:relative;
+  display:flex;
+}
+.vog-collections input{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  opacity:0;
+  cursor:pointer;
+}
+.vog-collections span{
+  display:flex;
+  flex:1;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:48px;
+  padding:6px;
+  color:#c8d6e8;
+  font-weight:800;
+  text-align:center;
+  border:1px solid transparent;
+  border-radius:11px;
+}
+.vog-collections b{
+  font-size:.85em;
+  font-variant-numeric:tabular-nums;
+  color:var(--vog-gold);
+}
+.vog-collections input:hover + span{background:#182940}
+.vog-collections input:checked + span{
+  background:linear-gradient(125deg,#372d17,#192335);
+  border-color:var(--vog-gold);
+  color:#fff;
+}
+.vog-collections input:focus-visible + span{outline:3px solid var(--vog-violet-bright)}
+.vog-console-topline > div{min-width:0;overflow-wrap:anywhere}
+.vog-console .vog-current-transcript.is-intro{font-size:clamp(1rem,1.8vw,1.28rem)}
+.vog-action-button:disabled{opacity:.5;cursor:default}
+@media (max-width:700px){
+  .vog-collections span{flex-direction:column;gap:4px;font-size:clamp(.8rem,3vw,.96rem);padding:7px 2px}
+  .vog-collections b{margin-top:auto}
+  .vog-console-topline .vog-clip-number{font-size:.85rem;letter-spacing:0;padding:7px}
+}
+
 .vog-console::before{
   content:"";
   position:absolute;

@@ -47,7 +47,7 @@
 
   <link rel="stylesheet" href="style.css?v=c987e0ecc25ddcb2">
   <link rel="stylesheet" href="site-tail.css?v=f8719564073af1ab">
-  <link rel="stylesheet" href="voice-of-god.css?v=f2ee8cd255ed33ee">
+  <link rel="stylesheet" href="voice-of-god.css?v=843e69a22fb1c2a0">
   <link rel="stylesheet" href="ux-convergence.css?v=6638a46c06139cb3">
   <link rel="stylesheet" href="roster-display.css?v=5029a36e2448d66a" />
   <link rel="stylesheet" href="control-deck.css?v=c84d2121db02e910" />
@@ -130,7 +130,7 @@
     <div class="site-page-hero-copy">
       <span class="site-page-hero-kicker">Live(ish) from above the felt</span>
       <h1 id="vog-page-title" class="site-page-title site-page-hero-title">The Voice of God</h1>
-      <p class="site-page-hero-description"><strong>1,000 reasons (and counting) why nobody at this table is safe.</strong><br>Search the archive, pick your victim, and let Norman handle the rest.</p>
+      <p class="site-page-hero-description"><strong>1,050 reasons why nobody at this table is safe.</strong><br>Pick an in-play roast or kick off game night with Norm, Lon and the music.</p>
     </div>
 
     <div class="site-page-hero-brand" aria-hidden="true">
@@ -149,6 +149,12 @@
       />
     </div>
   </section>
+
+  <fieldset class="vog-collections" id="vog-collections" aria-label="Sound collection" disabled>
+    <label><input type="radio" name="vog-collection" value="all" checked><span>All Sounds <b>1,050</b></span></label>
+    <label><input type="radio" name="vog-collection" value="roasts"><span>In-Play Roasts <b>1,000</b></span></label>
+    <label><input type="radio" name="vog-collection" value="intros"><span>Event Intros <b>50</b></span></label>
+  </fieldset>
 
   <section class="vog-console" aria-labelledby="vog-now-playing-title">
     <div class="vog-console-glow" aria-hidden="true"></div>
@@ -183,16 +189,16 @@
     <div class="vog-archive-heading">
       <div>
         <p class="vog-overline">The complete burn book</p>
-        <h2 id="vog-archive-title">Find your favorite league member roast line</h2>
+        <h2 id="vog-archive-title">Find a roast or event intro</h2>
       </div>
       <p class="vog-result-count" id="vog-result-count" aria-live="polite">Loading clips…</p>
     </div>
 
     <form class="vog-filters tlpt-control-deck" id="vog-filters" role="search">
-    <div class="control-deck-heading"><h2>Find a roast</h2><span>Changes apply instantly</span></div>
+    <div class="control-deck-heading"><h2>Filter sounds</h2><span>Changes apply instantly</span></div>
       <label class="vog-field vog-search-field">
         <span>Search the archive</span>
-        <input id="vog-search" type="search" placeholder="Player, phrase, keyword, or clip #" autocomplete="off">
+        <input id="vog-search" type="search" placeholder="Player, host, phrase or clip #" autocomplete="off">
       </label>
 
       <label class="vog-field">
@@ -208,6 +214,7 @@
           <option value="">All transmissions</option>
           <option value="roast">Player roasts</option>
           <option value="league-wide">League-wide</option>
+          <option value="intro">Event intros</option>
         </select>
       </label>
 
@@ -253,6 +260,6 @@
 
 <script src="site-shell.js?v=b3d8fa495a53dd44"></script>
 <script src="roster-display.js?v=f5998bc5fc1c8388"></script>
-<script src="voice-of-god.js?v=aafc90d087818c14"></script>
+<script src="voice-of-god.js?v=7c44dd91ce874c3b"></script>
 </body>
 </html>

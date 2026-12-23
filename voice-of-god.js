@@ -3,6 +3,8 @@
 document.addEventListener("DOMContentLoaded", async () => {
   const PAGE_SIZE = 24;
   const DATA_URL = "data/voice-of-god.json?v=8c62d6db24b556ab";
+  const INTROS_URL = "data/voice-of-god-intros.json?v=bfa0f89208d62093";
+  const collections = document.querySelector("#vog-collections");
   const PLAYER_DATA_URL = "data/player-metadata.json?v=20260907-1";
   const CORRECTIONS_URL = "data/voice-of-god-corrections.json?v=e94eb1090bc56127";
 
@@ -27,7 +29,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const randomButton = document.querySelector("#vog-random");
 
   if (
-    !audio || !currentTitle || !currentId || !currentVictims || !currentTranscript || !currentTags ||
+    !collections || !audio || !currentTitle || !currentId || !currentVictims || !currentTranscript || !currentTags ||
     !searchInput || !playerFilter || !categoryFilter || !sortSelect || !filterForm ||
     !resultCount || !clipGrid || !emptyState || !loadMore || !status ||
     !previousButton || !nextButton || !randomButton
@@ -36,6 +38,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   let allClips = [];
+  let collectionClips = [];
   let filteredClips = [];
   let visibleCount = PAGE_SIZE;
   let currentClipId = "";
@@ -48,7 +51,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 
-  const categoryLabel = category => category === "league-wide" ? "League-wide" : "Roast";
+  const categoryLabel = category => ({
+    "league-wide": "League-wide", intro: "Event intro", roast: "Roast",
+  }[category]);
+  const clipNumber = clip => clip.introNumber ? `Intro ${clip.introNumber}` : `#${clip.id}`;
+  const clipTitle = clip => clip.introNumber ? `${clip.title} · ${clip.speaker}` : "";
 
   const specialPlayerLabels = new Map([
     ["deckmate", "DeckMate"],
@@ -69,6 +76,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const searchableText = clip => [
     clip.id,
     clip.transcript,
+    clipTitle(clip),
+    clipNumber(clip),
     ...(clip.keywords || []),
     ...(clip.aliasesDetected || []),
     ...(clip.canonicalPlayersMentioned || []).map(playerLabel),
@@ -127,10 +136,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   const selectClip = (clip, play = false) => {
     if (!clip) return;
     currentClipId = clip.id;
-    currentTitle.textContent = (clip.canonicalPlayersMentioned || []).length
+    currentTitle.textContent = clipTitle(clip) || ((clip.canonicalPlayersMentioned || []).length
       ? (clip.canonicalPlayersMentioned || []).map(playerLabel).join(" + ")
-      : "League-wide bulletin";
-    currentId.textContent = `#${clip.id}`;
+      : "League-wide bulletin");
+    currentId.textContent = clipNumber(clip);
+    currentTranscript.classList.toggle("is-intro", Boolean(clip.introNumber));
     currentTranscript.textContent = clip.transcript;
     renderCurrentVictims(clip);
     renderCurrentTags(clip);
@@ -155,7 +165,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (play) {
       audio.play().catch(() => {
-        status.textContent = `Clip #${clip.id} is ready. Press play to hear it.`;
+        if (currentClipId !== clip.id) return;
+        status.textContent = `${clipNumber(clip)} is ready. Press play to hear it.`;
       });
     }
   };
@@ -164,13 +175,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     const visibleClips = filteredClips.slice(0, visibleCount);
     clipGrid.innerHTML = visibleClips.map(clip => {
       const names = (clip.canonicalPlayersMentioned || []).map(playerLabel);
-      const audience = names.length ? names.join(", ") : "Entire league";
+      const audience = clipTitle(clip) || (names.length ? names.join(", ") : "Entire league");
       const currentClass = clip.id === currentClipId ? " is-current" : "";
       const currentAttribute = clip.id === currentClipId ? ' aria-current="true"' : "";
       return `
-        <button type="button" class="vog-clip-card${currentClass}" data-clip-id="${escapeHtml(clip.id)}"${currentAttribute} aria-label="Play clip ${escapeHtml(clip.id)}: ${escapeHtml(audience)}">
+        <button type="button" class="vog-clip-card${currentClass}" data-clip-id="${escapeHtml(clip.id)}"${currentAttribute} aria-label="Play ${escapeHtml(clipNumber(clip))}: ${escapeHtml(audience)}">
           <span class="vog-card-header">
-            <span class="vog-card-id">#${escapeHtml(clip.id)}</span>
+            <span class="vog-card-id">${escapeHtml(clipNumber(clip))}</span>
             <span class="vog-card-play" aria-hidden="true">▶</span>
           </span>
           <span class="vog-card-transcript">${escapeHtml(clip.transcript)}</span>
@@ -200,7 +211,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const player = playerFilter.value;
     const category = categoryFilter.value;
 
-    filteredClips = allClips.filter(clip => {
+    filteredClips = collectionClips.filter(clip => {
       if (player && !(clip.canonicalPlayersMentioned || []).includes(player)) return false;
       if (category && clip.category !== category) return false;
       return matchesQuery(clip, query);
@@ -208,24 +219,40 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     switch (sortSelect.value) {
       case "id-desc":
-        filteredClips.sort((a, b) => Number(b.id) - Number(a.id));
+        filteredClips.sort((a, b) => b.order - a.order);
         break;
       case "shortest":
-        filteredClips.sort((a, b) => a.duration - b.duration || Number(a.id) - Number(b.id));
+        filteredClips.sort((a, b) => a.duration - b.duration || a.order - b.order);
         break;
       case "longest":
-        filteredClips.sort((a, b) => b.duration - a.duration || Number(a.id) - Number(b.id));
+        filteredClips.sort((a, b) => b.duration - a.duration || a.order - b.order);
         break;
       default:
-        filteredClips.sort((a, b) => Number(a.id) - Number(b.id));
+        filteredClips.sort((a, b) => a.order - b.order);
     }
 
     visibleCount = PAGE_SIZE;
+    const empty = filteredClips.length === 0;
+    previousButton.disabled = nextButton.disabled = randomButton.disabled = empty;
+    if (empty) {
+      currentClipId = "";
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      currentTitle.textContent = "No matching sounds";
+      currentTranscript.textContent = "Clear the filters or try another search.";
+      currentTranscript.classList.remove("is-intro");
+      currentId.textContent = "—";
+      currentTags.replaceChildren();
+      currentVictims.replaceChildren();
+    } else if (!filteredClips.some(clip => clip.id === currentClipId)) {
+      selectClip(filteredClips[0]);
+    }
     renderCards();
   };
 
   const adjacentClip = direction => {
-    const pool = filteredClips.length ? filteredClips : allClips;
+    const pool = filteredClips;
     if (!pool.length) return null;
     const currentIndex = pool.findIndex(clip => clip.id === currentClipId);
     const safeIndex = currentIndex < 0 ? 0 : currentIndex;
@@ -238,19 +265,21 @@ document.addEventListener("DOMContentLoaded", async () => {
   };
 
   try {
-    const [archiveResponse, playerResponse, correctionsResponse] = await Promise.all([
+    const [archiveResponse, playerResponse, correctionsResponse, introsResponse] = await Promise.all([
       fetch(DATA_URL, { cache: "no-store" }),
       fetch(PLAYER_DATA_URL, { cache: "no-store" }),
       fetch(CORRECTIONS_URL, { cache: "no-store" }),
+      fetch(INTROS_URL, { cache: "no-store" }),
     ]);
-    if (!archiveResponse.ok || !playerResponse.ok) {
+    if (!archiveResponse.ok || !playerResponse.ok || !introsResponse.ok) {
       throw new Error("Archive data could not be loaded.");
     }
 
-    const [archive, playerData, corrections] = await Promise.all([
+    const [archive, playerData, corrections, intros] = await Promise.all([
       archiveResponse.json(),
       playerResponse.json(),
       correctionsResponse.ok ? correctionsResponse.json() : Promise.resolve({}),
+      introsResponse.json(),
     ]);
     playerProfiles = new Map(
       (playerData.players || []).map(player => [player.slug, player])
@@ -261,10 +290,43 @@ document.addEventListener("DOMContentLoaded", async () => {
         const correction = corrections?.[clip.id];
         return correction?.transcript ? { ...clip, transcript: correction.transcript } : clip;
       });
-    filteredClips = [...allClips];
+    allClips = allClips.concat(intros.map((clip, index) => ({
+      ...clip, category: "intro", introNumber: String(index + 1).padStart(2, "0"),
+    }))).map((clip, order) => ({ ...clip, order }));
+    if (allClips.length !== 1050 || intros.length !== 50 || new Set(allClips.map(clip => clip.id)).size !== allClips.length) {
+      throw new Error("Incomplete sound collection.");
+    }
+    collections.disabled = false;
+    collections.addEventListener("change", changeCollection);
+    changeCollection();
+    if (filteredClips.length) selectClip(filteredClips[Math.floor(Math.random() * filteredClips.length)]);
+  } catch (error) {
+    console.error(error);
+    currentTitle.textContent = "The booth has gone quiet";
+    currentTranscript.textContent = "The archive could not be loaded. Please refresh and try again.";
+    resultCount.textContent = "Archive unavailable";
+    status.textContent = "The Voice of God archive is temporarily unavailable.";
+    collections.disabled = true;
+    previousButton.disabled = nextButton.disabled = randomButton.disabled = true;
+    filterForm.querySelectorAll("input, select, button").forEach(control => {
+      control.disabled = true;
+    });
+    return;
+  }
+
+  function changeCollection() {
+    const group = collections.querySelector("input:checked").value;
+    collectionClips = allClips.filter(clip =>
+      group === "all" || (group === "intros") === Boolean(clip.introNumber)
+    );
+    categoryFilter.disabled = group === "intros";
+    categoryFilter.querySelector('[value="intro"]').disabled = group === "roasts";
+    categoryFilter.value = group === "intros" ? "intro" : "";
+    const selectedPlayer = playerFilter.value;
+    playerFilter.replaceChildren(playerFilter.options[0]);
 
     const playerCounts = new Map();
-    allClips.forEach(clip => {
+    collectionClips.forEach(clip => {
       (clip.canonicalPlayersMentioned || []).forEach(slug => {
         playerCounts.set(slug, (playerCounts.get(slug) || 0) + 1);
       });
@@ -275,18 +337,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     playerFilter.insertAdjacentHTML("beforeend", window.TLPTRoster.options(filterPlayers, player =>
       `<option value="${escapeHtml(player.slug)}">${escapeHtml(playerLabel(player.slug))} (${player.count})</option>`));
 
+    if (playerCounts.has(selectedPlayer)) playerFilter.value = selectedPlayer;
     applyFilters();
-    selectClip(allClips[Math.floor(Math.random() * allClips.length)] || allClips[0]);
-    renderCards();
-  } catch (error) {
-    console.error(error);
-    currentTitle.textContent = "The booth has gone quiet";
-    currentTranscript.textContent = "The archive could not be loaded. Please refresh and try again.";
-    resultCount.textContent = "Archive unavailable";
-    status.textContent = "The Voice of God archive is temporarily unavailable.";
-    filterForm.querySelectorAll("input, select, button").forEach(control => {
-      control.disabled = true;
-    });
   }
 
   searchInput.addEventListener("input", applyFilters);
@@ -294,13 +346,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   categoryFilter.addEventListener("change", applyFilters);
   sortSelect.addEventListener("change", applyFilters);
   filterForm.addEventListener("reset", () => {
-    window.setTimeout(applyFilters, 0);
+    window.setTimeout(changeCollection, 0);
   });
 
   clipGrid.addEventListener("click", event => {
     const card = event.target.closest("[data-clip-id]");
     if (!card) return;
-    const clip = allClips.find(item => item.id === card.dataset.clipId);
+    const clip = filteredClips.find(item => item.id === card.dataset.clipId);
     if (clip) selectClip(clip, true);
   });
 
@@ -313,7 +365,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   nextButton.addEventListener("click", () => playAdjacent(1));
   audio.addEventListener("ended", () => playAdjacent(1));
   randomButton.addEventListener("click", () => {
-    const pool = filteredClips.length ? filteredClips : allClips;
+    const pool = filteredClips;
     if (!pool.length) return;
     const alternatives = pool.filter(clip => clip.id !== currentClipId);
     const choices = alternatives.length ? alternatives : pool;
