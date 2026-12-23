@@ -8,7 +8,9 @@ const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Obje
 const stable=v=>Array.isArray(v)?'['+v.map(stable).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}':JSON.stringify(v);
 const digest=v=>crypto.createHash('sha256').update(stable(v)).digest('hex');
 const select=(v,keys)=>Object.fromEntries(keys.filter(k=>k in v).map(k=>[k,v[k]]));
-const facts=pucks.records.map(r=>Object.fromEntries(Object.entries(r).filter(([k])=>!proof.recordCopyKeys.includes(k)).map(([k,v])=>[k,k==='sourceData'?v.filter(f=>!proof.sourceCopyLabels.includes(f.label)):v])));
+const videoRelease=read('docs/marchand-video-source-v26.json');
+const historicalRecords=pucks.records.map(r=>videoRelease.priorVideoFieldsByKey[r.key]?{...r,...videoRelease.priorVideoFieldsByKey[r.key],sourceData:r.sourceData.filter(f=>f.label!=='Game Video')}:r);
+const facts=historicalRecords.map(r=>Object.fromEntries(Object.entries(r).filter(([k])=>!proof.recordCopyKeys.includes(k)).map(([k,v])=>[k,k==='sourceData'?v.filter(f=>!proof.sourceCopyLabels.includes(f.label)):v])));
 assert.equal(digest(facts),proof.collectionFactsSha256,'Copy cleanup must preserve all other catalogued facts');
 const physicalIdentity={stableAssetFolders:Object.fromEntries(Object.entries(physical.stableAssetFolders).filter(([id])=>!["76","77"].includes(id))),artifacts:Object.fromEntries(Object.entries(physical.artifacts).filter(([id])=>!["76","77"].includes(id)).map(([id,views])=>[id,views.map(v=>select(v,['label','url','thumbnailUrl','rotation']))]))};
 assert.equal(digest(physicalIdentity),proof.physicalMediaSha256,'Every original view remains with its actual artifact');

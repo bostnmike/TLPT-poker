@@ -136,7 +136,7 @@ video_column = next(column for column in range(1, workbook["Milestones"].max_col
 workbook["Milestones"].cell(survivor["sourceRow"], video_column).value = survivor["videoUrl"]
 unlabeled["videoLabel"] = ""
 sync.synchronize_record(unlabeled, workbook, workbook)
-assert unlabeled["videoLabel"] == "Game Context"
+assert unlabeled["videoLabel"] == survivor["videoLabel"], "Literal source URLs retain the approved public label"
 
 assert by_id[59]["authenticationSerial"] == "G009264"
 renumbered=by_id[300]
@@ -155,3 +155,14 @@ for invalid in ["https://www.nhl.com/gamecenter/2021030133", "https://www.nhl.co
         pass
     else:
         raise AssertionError("A game ID must not become a video clip: " + invalid)
+
+# No prior site fields may supply an approved video selection for any table.
+video_fields = ("videoUrl", "videoLabel", "videoProvider", "videoId")
+for expected in payload["records"]:
+    for stale in (False, True):
+        cold = {k: expected[k] for k in ("key", "inventoryId", "sourceSheet", "sourceRow")}
+        if stale:
+            cold.update(videoUrl="https://www.youtube.com/watch?v=STALE000000", videoProvider="youtube", videoId="STALE000000", videoLabel="Old clip")
+        sync.synchronize_record(cold, workbook, workbook)
+        assert {k:cold[k] for k in video_fields} == {k:expected[k] for k in video_fields}, (expected["key"], "cold video drift")
+print("PASS: every artifact across all six tables reconstructs its video from zero previous output and replaces stale provider/clip fields.")

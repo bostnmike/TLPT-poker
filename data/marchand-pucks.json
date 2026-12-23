@@ -8,7 +8,7 @@
     "hockeyFightsCancer": 9,
     "warmUpPucks": 8,
     "hfcExhibitCount": 10,
-    "videos": 172,
+    "videos": 174,
     "normalizedStatistics": {
       "record_count": 174,
       "unique_ids": 174,
@@ -14734,6 +14734,11 @@
           "label": "Authentication Notes",
           "value": "A Boston Bruins–MeiGray goal-puck certificate identifies December 18, 2017, Marchand’s season goal 14 and career goal 206, assisted by Patrice Bergeron and Zdeno Chara.",
           "url": ""
+        },
+        {
+          "label": "Game Video",
+          "value": "Watch Goal",
+          "url": "https://www.youtube.com/watch?v=ORi2u7JyVdI"
         }
       ],
       "inventoryId": 76,
@@ -14759,10 +14764,10 @@
         "PB37",
         "ZC33"
       ],
-      "videoLabel": "",
-      "videoUrl": "",
-      "videoProvider": "",
-      "videoId": "",
+      "videoLabel": "Watch Goal",
+      "videoUrl": "https://www.youtube.com/watch?v=ORi2u7JyVdI",
+      "videoProvider": "youtube",
+      "videoId": "ORi2u7JyVdI",
       "authenticationType": "COA / Supporting Document",
       "authenticationEvidence": "",
       "authenticationNotes": "A Boston Bruins–MeiGray goal-puck certificate identifies December 18, 2017, Marchand’s season goal 14 and career goal 206, assisted by Patrice Bergeron and Zdeno Chara.",
@@ -14906,6 +14911,11 @@
           "label": "Authentication Notes",
           "value": "Handwritten identification tape records Boston at Detroit, February 14, 2016, Brad Marchand’s season goal 28, assisted by Brett Connolly, at 0:08 of the first period. The attribution is handwritten puck labeling, not an issuer authentication record.",
           "url": ""
+        },
+        {
+          "label": "Game Video",
+          "value": "Watch Goal",
+          "url": "https://www.youtube.com/watch?v=Yhyn78DaaCU"
         }
       ],
       "inventoryId": 77,
@@ -14930,10 +14940,10 @@
       "playerCodes": [
         "BC14"
       ],
-      "videoLabel": "",
-      "videoUrl": "",
-      "videoProvider": "",
-      "videoId": "",
+      "videoLabel": "Watch Goal",
+      "videoUrl": "https://www.youtube.com/watch?v=Yhyn78DaaCU",
+      "videoProvider": "youtube",
+      "videoId": "Yhyn78DaaCU",
       "authenticationType": "",
       "authenticationEvidence": "",
       "authenticationNotes": "Handwritten identification tape records Boston at Detroit, February 14, 2016, Brad Marchand’s season goal 28, assisted by Brett Connolly, at 0:08 of the first period. The attribution is handwritten puck labeling, not an issuer authentication record.",

@@ -1,0 +1,1397 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "inventoryId": 1,
+      "key": "goal-1",
+      "videoUrl": "https://www.youtube.com/watch?v=FsYfmIxw6_w",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "FsYfmIxw6_w"
+    },
+    {
+      "inventoryId": 2,
+      "key": "goal-2",
+      "videoUrl": "https://www.youtube.com/watch?v=4SY1klZ1m1I",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "4SY1klZ1m1I"
+    },
+    {
+      "inventoryId": 3,
+      "key": "goal-3",
+      "videoUrl": "https://www.youtube.com/watch?v=pAh4uqkYe8s",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "pAh4uqkYe8s"
+    },
+    {
+      "inventoryId": 4,
+      "key": "goal-4",
+      "videoUrl": "https://www.youtube.com/watch?v=Gvmab0d_Dgg",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "Gvmab0d_Dgg"
+    },
+    {
+      "inventoryId": 5,
+      "key": "goal-5",
+      "videoUrl": "https://www.youtube.com/watch?v=KtAtvcqss78",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "KtAtvcqss78"
+    },
+    {
+      "inventoryId": 6,
+      "key": "goal-6",
+      "videoUrl": "https://www.youtube.com/watch?v=OLj6Xpsgn64",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "OLj6Xpsgn64"
+    },
+    {
+      "inventoryId": 7,
+      "key": "goal-7",
+      "videoUrl": "https://www.youtube.com/watch?v=bHw7mR6ryRM",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "bHw7mR6ryRM"
+    },
+    {
+      "inventoryId": 8,
+      "key": "goal-8",
+      "videoUrl": "https://www.youtube.com/watch?v=RpHXVHi1fxo",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "RpHXVHi1fxo"
+    },
+    {
+      "inventoryId": 9,
+      "key": "goal-9",
+      "videoUrl": "https://www.youtube.com/watch?v=CSU7hw3hpH0",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "CSU7hw3hpH0"
+    },
+    {
+      "inventoryId": 10,
+      "key": "goal-10",
+      "videoUrl": "https://www.youtube.com/watch?v=69ENPST3SlA",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "69ENPST3SlA"
+    },
+    {
+      "inventoryId": 11,
+      "key": "goal-11",
+      "videoUrl": "https://www.youtube.com/watch?v=T6RvLitxPsw",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "T6RvLitxPsw"
+    },
+    {
+      "inventoryId": 12,
+      "key": "goal-12",
+      "videoUrl": "https://www.youtube.com/watch?v=o6y_nRAGq38",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "o6y_nRAGq38"
+    },
+    {
+      "inventoryId": 13,
+      "key": "goal-13",
+      "videoUrl": "https://www.youtube.com/watch?v=DcTOZBFu3B8",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "DcTOZBFu3B8"
+    },
+    {
+      "inventoryId": 14,
+      "key": "goal-14",
+      "videoUrl": "https://www.youtube.com/watch?v=GHpCaKqfVuo",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "GHpCaKqfVuo"
+    },
+    {
+      "inventoryId": 15,
+      "key": "goal-15",
+      "videoUrl": "https://www.youtube.com/watch?v=2oA5SONIByE",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "2oA5SONIByE"
+    },
+    {
+      "inventoryId": 16,
+      "key": "goal-16",
+      "videoUrl": "https://www.youtube.com/watch?v=3i6MO_naByU",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "3i6MO_naByU"
+    },
+    {
+      "inventoryId": 17,
+      "key": "goal-17",
+      "videoUrl": "https://www.youtube.com/watch?v=-cl_ifpCHps",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "-cl_ifpCHps"
+    },
+    {
+      "inventoryId": 18,
+      "key": "goal-18",
+      "videoUrl": "https://www.youtube.com/watch?v=d6ToAO43s8M",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "d6ToAO43s8M"
+    },
+    {
+      "inventoryId": 19,
+      "key": "goal-19",
+      "videoUrl": "https://www.youtube.com/watch?v=lceo1s1K0c0",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "lceo1s1K0c0"
+    },
+    {
+      "inventoryId": 20,
+      "key": "goal-20",
+      "videoUrl": "https://www.youtube.com/watch?v=yKHGJHPBbck",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "yKHGJHPBbck"
+    },
+    {
+      "inventoryId": 21,
+      "key": "goal-21",
+      "videoUrl": "https://www.youtube.com/watch?v=GDVY7NHs-JU",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "GDVY7NHs-JU"
+    },
+    {
+      "inventoryId": 22,
+      "key": "goal-22",
+      "videoUrl": "https://www.youtube.com/watch?v=ae6RLgWYLg4",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "ae6RLgWYLg4"
+    },
+    {
+      "inventoryId": 23,
+      "key": "goal-23",
+      "videoUrl": "https://www.youtube.com/watch?v=o1D51MZYqCU",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "o1D51MZYqCU"
+    },
+    {
+      "inventoryId": 24,
+      "key": "goal-24",
+      "videoUrl": "https://www.youtube.com/watch?v=Tl6j6E1ZR54",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "Tl6j6E1ZR54"
+    },
+    {
+      "inventoryId": 25,
+      "key": "goal-25",
+      "videoUrl": "https://www.youtube.com/watch?v=xIWnudn3x9g",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "xIWnudn3x9g"
+    },
+    {
+      "inventoryId": 26,
+      "key": "goal-26",
+      "videoUrl": "https://www.youtube.com/watch?v=FFeOygYzZNg",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "FFeOygYzZNg"
+    },
+    {
+      "inventoryId": 27,
+      "key": "goal-27",
+      "videoUrl": "https://www.youtube.com/watch?v=Vf6W6gdGQy8",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "Vf6W6gdGQy8"
+    },
+    {
+      "inventoryId": 28,
+      "key": "goal-28",
+      "videoUrl": "https://www.youtube.com/watch?v=rKIvQmzztnE",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "rKIvQmzztnE"
+    },
+    {
+      "inventoryId": 29,
+      "key": "goal-29",
+      "videoUrl": "https://www.youtube.com/watch?v=Kb3uQ7K5f-8",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "Kb3uQ7K5f-8"
+    },
+    {
+      "inventoryId": 30,
+      "key": "goal-30",
+      "videoUrl": "https://www.youtube.com/watch?v=Lh8N5E-4-zI",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "Lh8N5E-4-zI"
+    },
+    {
+      "inventoryId": 31,
+      "key": "goal-31",
+      "videoUrl": "https://www.nhl.com/news/boston-bruins-washington-capitals-game-recap-329625414",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6335868297112"
+    },
+    {
+      "inventoryId": 32,
+      "key": "goal-32",
+      "videoUrl": "https://www.nhl.com/video/bos-lak-marchand-scores-goal-against-kings-6339641419112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6339641419112"
+    },
+    {
+      "inventoryId": 33,
+      "key": "goal-33",
+      "videoUrl": "https://www.nhl.com/video/bos-ana-marchand-scores-goal-against-ducks-6339687417112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6339687417112"
+    },
+    {
+      "inventoryId": 34,
+      "key": "goal-34",
+      "videoUrl": "https://www.nhl.com/video/c-6340644033112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6340644033112"
+    },
+    {
+      "inventoryId": 35,
+      "key": "goal-35",
+      "videoUrl": "https://www.nhl.com/video/bos-mtl-marchand-scores-goal-against-canadiens-6340973100112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6340973100112"
+    },
+    {
+      "inventoryId": 36,
+      "key": "goal-36",
+      "videoUrl": "https://www.nhl.com/video/bos-col-marchand-scores-goal-against-alexandar-georgiev-6344517344112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6344517344112"
+    },
+    {
+      "inventoryId": 37,
+      "key": "goal-37",
+      "videoUrl": "https://www.nhl.com/video/bos-col-marchand-scores-goal-against-alexandar-georgiev-6344519723112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6344519723112"
+    },
+    {
+      "inventoryId": 38,
+      "key": "goal-38",
+      "videoUrl": "https://www.nhl.com/video/c-6344858410112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6344858410112"
+    },
+    {
+      "inventoryId": 39,
+      "key": "goal-39",
+      "videoUrl": "https://www.nhl.com/video/car-bos-marchand-scores-goal-against-spencer-martin-6345520064112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6345520064112"
+    },
+    {
+      "inventoryId": 40,
+      "key": "goal-40",
+      "videoUrl": "https://www.nhl.com/video/c-6347357564112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6347357564112"
+    },
+    {
+      "inventoryId": 41,
+      "key": "goal-41",
+      "videoUrl": "https://www.nhl.com/video/bos-pit-marchand-scores-goal-against-tristan-jarry-6350896291112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6350896291112"
+    },
+    {
+      "inventoryId": 42,
+      "key": "goal-42",
+      "videoUrl": "https://www.nhl.com/video/bos-car-marchand-scores-ppg-against-pyotr-kochetkov-6364058822112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6364058822112"
+    },
+    {
+      "inventoryId": 43,
+      "key": "goal-43",
+      "videoUrl": "https://www.nhl.com/video/brad-marchand-with-a-goal-vs-detroit-red-wings-6365112024112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6365112024112"
+    },
+    {
+      "inventoryId": 44,
+      "key": "goal-44",
+      "videoUrl": "https://www.nhl.com/video/bos-chi-marchand-scores-goal-against-petr-mrazek-6365563138112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6365563138112"
+    },
+    {
+      "inventoryId": 45,
+      "key": "goal-45",
+      "videoUrl": "https://www.nhl.com/video/bos-chi-marchand-scores-goal-against-petr-mrazek-6365563789112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6365563789112"
+    },
+    {
+      "inventoryId": 46,
+      "key": "goal-46",
+      "videoUrl": "https://www.nhl.com/video/c-6365935071112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6365935071112"
+    },
+    {
+      "inventoryId": 47,
+      "key": "goal-47",
+      "videoUrl": "https://www.nhl.com/video/tbl-bos-marchand-scores-goal-against-andrei-vasilevskiy-6367102316112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6367102316112"
+    },
+    {
+      "inventoryId": 48,
+      "key": "goal-48",
+      "videoUrl": "https://www.nhl.com/video/bos-buf-marchand-scores-goal-against-ukko-pekka-luukkonen-6367919930112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6367919930112"
+    },
+    {
+      "inventoryId": 49,
+      "key": "goal-49",
+      "videoUrl": "https://www.nhl.com/video/c-6335822476112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6335822476112"
+    },
+    {
+      "inventoryId": 50,
+      "key": "goal-50",
+      "videoUrl": "https://www.youtube.com/watch?v=nWBe3NU_oMw",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "nWBe3NU_oMw"
+    },
+    {
+      "inventoryId": 51,
+      "key": "goal-51",
+      "videoUrl": "https://www.youtube.com/watch?v=8QkwIcXx8j0",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "8QkwIcXx8j0"
+    },
+    {
+      "inventoryId": 52,
+      "key": "goal-52",
+      "videoUrl": "https://www.youtube.com/watch?v=saXBXBKkSKw",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "saXBXBKkSKw"
+    },
+    {
+      "inventoryId": 53,
+      "key": "goal-53",
+      "videoUrl": "https://www.youtube.com/watch?v=89je7QDZvoM",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "89je7QDZvoM"
+    },
+    {
+      "inventoryId": 54,
+      "key": "goal-54",
+      "videoUrl": "https://www.youtube.com/watch?v=vh1jUfu_BPw",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "vh1jUfu_BPw"
+    },
+    {
+      "inventoryId": 55,
+      "key": "goal-55",
+      "videoUrl": "https://www.youtube.com/watch?v=PdpnP_WBopg",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "PdpnP_WBopg"
+    },
+    {
+      "inventoryId": 56,
+      "key": "goal-56",
+      "videoUrl": "https://www.youtube.com/watch?v=wXoauiATL8k",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "wXoauiATL8k"
+    },
+    {
+      "inventoryId": 57,
+      "key": "goal-57",
+      "videoUrl": "https://www.youtube.com/watch?v=7gMblp4aHIc",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "7gMblp4aHIc"
+    },
+    {
+      "inventoryId": 58,
+      "key": "goal-58",
+      "videoUrl": "https://www.nhl.com/video/topic/4-nations-face-off/can-swe-marchand-scores-goal-against-filip-gustavsson-6368734035112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6368734035112"
+    },
+    {
+      "inventoryId": 59,
+      "key": "goal-59",
+      "videoUrl": "https://www.youtube.com/watch?v=9aJaUfl2O_Q",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "9aJaUfl2O_Q"
+    },
+    {
+      "inventoryId": 60,
+      "key": "goal-60",
+      "videoUrl": "https://www.nhl.com/video/fla-bos-marchand-scores-goal-against-panthers-6340185387112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6340185387112"
+    },
+    {
+      "inventoryId": 61,
+      "key": "goal-61",
+      "videoUrl": "https://www.youtube.com/watch?v=IXYF_qxmurI",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "IXYF_qxmurI"
+    },
+    {
+      "inventoryId": 62,
+      "key": "goal-62",
+      "videoUrl": "https://www.nhl.com/video/fla-det-marchand-scores-goal-against-cam-talbot-6382819193112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6382819193112"
+    },
+    {
+      "inventoryId": 63,
+      "key": "goal-63",
+      "videoUrl": "https://www.nhl.com/video/fla-ana-marchand-scores-goal-against-lukas-dostal-6384535250112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6384535250112"
+    },
+    {
+      "inventoryId": 64,
+      "key": "goal-64",
+      "videoUrl": "https://www.nhl.com/video/fla-lak-marchand-scores-goal-against-anton-forsberg-6384776227112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6384776227112"
+    },
+    {
+      "inventoryId": 65,
+      "key": "goal-65",
+      "videoUrl": "https://www.nhl.com/video/van-fla-marchand-scores-empty-net-goal-6385234161112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6385234161112"
+    },
+    {
+      "inventoryId": 66,
+      "key": "goal-66",
+      "videoUrl": "https://www.nhl.com/video/fla-tbl-marchand-scores-goal-against-jonas-johansson-6386533077112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6386533077112"
+    },
+    {
+      "inventoryId": 67,
+      "key": "goal-67",
+      "videoUrl": "https://www.nhl.com/video/fla-tor-marchand-scores-empty-net-goal-6373038861112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6373038861112"
+    },
+    {
+      "inventoryId": 68,
+      "key": "goal-68",
+      "videoUrl": "https://www.nhl.com/video/fla-min-marchand-scores-goal-against-filip-gustavsson-6388268137112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6388268137112"
+    },
+    {
+      "inventoryId": 69,
+      "key": "goal-69",
+      "videoUrl": "https://www.youtube.com/watch?v=RDGHuBmukU8",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "RDGHuBmukU8"
+    },
+    {
+      "inventoryId": 70,
+      "key": "goal-70",
+      "videoUrl": "https://www.youtube.com/watch?v=Lrz7NP9ShfE",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "Lrz7NP9ShfE"
+    },
+    {
+      "inventoryId": 71,
+      "key": "goal-71",
+      "videoUrl": "https://www.youtube.com/watch?v=ap85C5wuxWk",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "ap85C5wuxWk"
+    },
+    {
+      "inventoryId": 72,
+      "key": "goal-72",
+      "videoUrl": "https://www.youtube.com/watch?v=Ws_joIaCCQE",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "Ws_joIaCCQE"
+    },
+    {
+      "inventoryId": 73,
+      "key": "goal-73",
+      "videoUrl": "https://www.youtube.com/watch?v=y-SiT6EIc4Y",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "y-SiT6EIc4Y"
+    },
+    {
+      "inventoryId": 74,
+      "key": "goal-74",
+      "videoUrl": "https://www.youtube.com/watch?v=ZDWaOkzBI0c",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "ZDWaOkzBI0c"
+    },
+    {
+      "inventoryId": 75,
+      "key": "goal-75",
+      "videoUrl": "https://www.youtube.com/watch?v=mjV9WiRIy64",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "mjV9WiRIy64"
+    },
+    {
+      "inventoryId": 76,
+      "key": "goal-76",
+      "videoUrl": "https://www.youtube.com/watch?v=ORi2u7JyVdI",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "youtube",
+      "videoId": "ORi2u7JyVdI"
+    },
+    {
+      "inventoryId": 77,
+      "key": "goal-77",
+      "videoUrl": "https://www.youtube.com/watch?v=Yhyn78DaaCU",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "youtube",
+      "videoId": "Yhyn78DaaCU"
+    },
+    {
+      "inventoryId": 300,
+      "key": "milestone-300",
+      "videoUrl": "https://www.nhl.com/video/fla-bos-luostarinen-scores-goal-against-jeremy-swayman-6383495592112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6383495592112"
+    },
+    {
+      "inventoryId": 301,
+      "key": "milestone-301",
+      "videoUrl": "https://www.nhl.com/bruins/video/return-of-a-champion-ceremony-6348427251112",
+      "videoLabel": "Return of a Champion Ceremony",
+      "videoProvider": "nhl",
+      "videoId": "6348427251112"
+    },
+    {
+      "inventoryId": 302,
+      "key": "milestone-302",
+      "videoUrl": "https://www.nhl.com/video/mtl-bos-mcavoy-scores-goal-against-canadiens-6341411012112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6341411012112"
+    },
+    {
+      "inventoryId": 303,
+      "key": "milestone-303",
+      "videoUrl": "https://www.nhl.com/video/bos-col-marchand-scores-goal-against-alexandar-georgiev-6344519723112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6344519723112"
+    },
+    {
+      "inventoryId": 304,
+      "key": "milestone-304",
+      "videoUrl": "https://www.nhl.com/video/bos-stl-marchand-scores-goal-against-jordan-binnington-6344857041112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6344857041112"
+    },
+    {
+      "inventoryId": 305,
+      "key": "milestone-305",
+      "videoUrl": "https://www.nhl.com/video/bos-stl-marchand-scores-goal-against-jordan-binnington-6344857041112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6344857041112"
+    },
+    {
+      "inventoryId": 306,
+      "key": "milestone-306",
+      "videoUrl": "https://www.nhl.com/video/mtl-bos-marchand-scores-goal-against-samuel-montembeault-6345281822112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6345281822112"
+    },
+    {
+      "inventoryId": 307,
+      "key": "milestone-307",
+      "videoUrl": "https://www.nhl.com/video/bos-ott-marchand-scores-goal-against-joonas-korpisalo-6345598027112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6345598027112"
+    },
+    {
+      "inventoryId": 308,
+      "key": "milestone-308",
+      "videoUrl": "https://www.nhl.com/video/c-6346840350112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6346840350112"
+    },
+    {
+      "inventoryId": 309,
+      "key": "milestone-309",
+      "videoUrl": "https://www.nhl.com/video/6350288244112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6350288244112"
+    },
+    {
+      "inventoryId": 310,
+      "key": "milestone-310",
+      "videoUrl": "https://www.nhl.com/video/tor-bos-debrusk-scores-goal-against-ilya-samsonov-6351341884112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6351341884112"
+    },
+    {
+      "inventoryId": 311,
+      "key": "milestone-311",
+      "videoUrl": "https://www.nhl.com/video/bos-tor-marchand-scores-goal-against-ilya-samsonov-6351658920112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6351658920112"
+    },
+    {
+      "inventoryId": 312,
+      "key": "milestone-312",
+      "videoUrl": "https://www.nhl.com/video/bos-tor-marchand-scores-goal-against-ilya-samsonov-6351906915112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6351906915112"
+    },
+    {
+      "inventoryId": 313,
+      "key": "milestone-313",
+      "videoUrl": "https://www.nhl.com/video/cole-koepke-with-a-goal-vs-utah-hockey-club-6363508247112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6363508247112"
+    },
+    {
+      "inventoryId": 314,
+      "key": "milestone-314",
+      "videoUrl": "https://www.nhl.com/video/6363818168112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6363818168112"
+    },
+    {
+      "inventoryId": 315,
+      "key": "milestone-315",
+      "videoUrl": "https://www.nhl.com/video/6363818168112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6363818168112"
+    },
+    {
+      "inventoryId": 316,
+      "key": "milestone-316",
+      "videoUrl": "https://www.nhl.com/video/bos-car-marchand-scores-ppg-against-pyotr-kochetkov-6364058822112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6364058822112"
+    },
+    {
+      "inventoryId": 317,
+      "key": "milestone-317",
+      "videoUrl": "https://www.nhl.com/video/ot-winner-brad-marchand-6364375981112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6364375981112"
+    },
+    {
+      "inventoryId": 318,
+      "key": "milestone-318",
+      "videoUrl": "https://www.nhl.com/video/brad-marchand-with-a-goal-vs-detroit-red-wings-6365112024112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6365112024112"
+    },
+    {
+      "inventoryId": 319,
+      "key": "milestone-319",
+      "videoUrl": "https://www.nhl.com/video/c-6365276073112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6365276073112"
+    },
+    {
+      "inventoryId": 320,
+      "key": "milestone-320",
+      "videoUrl": "https://www.nhl.com/video/bos-nyi-marchand-scores-goal-against-ilya-sorokin-6365270720112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6365270720112"
+    },
+    {
+      "inventoryId": 321,
+      "key": "milestone-321",
+      "videoUrl": "https://www.nhl.com/video/c-6365935071112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6365935071112"
+    },
+    {
+      "inventoryId": 322,
+      "key": "milestone-322",
+      "videoUrl": "https://www.nhl.com/video/c-6365566513112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6365566513112"
+    },
+    {
+      "inventoryId": 323,
+      "key": "milestone-323",
+      "videoUrl": "https://www.nhl.com/video/c-6369422166112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6369422166112"
+    },
+    {
+      "inventoryId": 324,
+      "key": "milestone-324",
+      "videoUrl": "https://www.nhl.com/video/c-6369422166112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6369422166112"
+    },
+    {
+      "inventoryId": 325,
+      "key": "milestone-325",
+      "videoUrl": "https://www.nhl.com/video/c-6369506726112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6369506726112"
+    },
+    {
+      "inventoryId": 326,
+      "key": "milestone-326",
+      "videoUrl": "https://www.nhl.com/video/c-6369506726112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6369506726112"
+    },
+    {
+      "inventoryId": 327,
+      "key": "milestone-327",
+      "videoUrl": "https://www.nhl.com/video/c-6369506726112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6369506726112"
+    },
+    {
+      "inventoryId": 328,
+      "key": "milestone-328",
+      "videoUrl": "https://www.nhl.com/video/c-6370722132112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6370722132112"
+    },
+    {
+      "inventoryId": 329,
+      "key": "milestone-329",
+      "videoUrl": "https://www.nhl.com/video/c-6370722132112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6370722132112"
+    },
+    {
+      "inventoryId": 330,
+      "key": "milestone-330",
+      "videoUrl": "https://www.nhl.com/video/det-fla-marchand-scores-goal-against-cam-talbot-6371333280112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6371333280112"
+    },
+    {
+      "inventoryId": 331,
+      "key": "milestone-331",
+      "videoUrl": "https://www.nhl.com/video/c-6371543190112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6371543190112"
+    },
+    {
+      "inventoryId": 332,
+      "key": "milestone-332",
+      "videoUrl": "https://www.nhl.com/video/fla-tbl-schmidt-scores-goal-against-andrei-vasilevskiy-6371812891112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6371812891112"
+    },
+    {
+      "inventoryId": 333,
+      "key": "milestone-333",
+      "videoUrl": "https://www.nhl.com/video/tor-at-bos-recap-6348437197112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6348437197112"
+    },
+    {
+      "inventoryId": 334,
+      "key": "milestone-334",
+      "videoUrl": "https://www.youtube.com/watch?v=SdPYYLtnm5E",
+      "videoLabel": "Watch Tribute",
+      "videoProvider": "youtube",
+      "videoId": "SdPYYLtnm5E"
+    },
+    {
+      "inventoryId": 335,
+      "key": "milestone-335",
+      "videoUrl": "https://www.nhl.com/video/wsh-fla-jones-scores-goal-against-logan-thompson-6385080373112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6385080373112"
+    },
+    {
+      "inventoryId": 336,
+      "key": "milestone-336",
+      "videoUrl": "https://www.nhl.com/video/c-6385080898112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6385080898112"
+    },
+    {
+      "inventoryId": 337,
+      "key": "milestone-337",
+      "videoUrl": "https://www.nhl.com/video/c-6387090130112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6387090130112"
+    },
+    {
+      "inventoryId": 338,
+      "key": "milestone-338",
+      "videoUrl": "https://www.nhl.com/video/c-6370722132112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6370722132112"
+    },
+    {
+      "inventoryId": 339,
+      "key": "milestone-339",
+      "videoUrl": "https://www.nhl.com/video/c-6371543190112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6371543190112"
+    },
+    {
+      "inventoryId": 340,
+      "key": "milestone-340",
+      "videoUrl": "https://www.nhl.com/video/c-6365396039112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6365396039112"
+    },
+    {
+      "inventoryId": 341,
+      "key": "milestone-341",
+      "videoUrl": "https://www.nhl.com/video/c-6388269412112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6388269412112"
+    },
+    {
+      "inventoryId": 342,
+      "key": "milestone-342",
+      "videoUrl": "https://www.nhl.com/video/c-6365566513112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6365566513112"
+    },
+    {
+      "inventoryId": 500,
+      "key": "history-500",
+      "videoUrl": "https://www.nhl.com/video/c-6336327372112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6336327372112"
+    },
+    {
+      "inventoryId": 501,
+      "key": "history-501",
+      "videoUrl": "https://www.nhl.com/video/c-6336328494112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6336328494112"
+    },
+    {
+      "inventoryId": 502,
+      "key": "history-502",
+      "videoUrl": "https://www.nhl.com/video/6335758570112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6335758570112"
+    },
+    {
+      "inventoryId": 503,
+      "key": "history-503",
+      "videoUrl": "https://www.nhl.com/video/c-6336328072112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6336328072112"
+    },
+    {
+      "inventoryId": 504,
+      "key": "history-504",
+      "videoUrl": "https://www.nhl.com/video/6335757256112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6335757256112"
+    },
+    {
+      "inventoryId": 505,
+      "key": "history-505",
+      "videoUrl": "https://www.nhl.com/video/c-6336326666112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6336326666112"
+    },
+    {
+      "inventoryId": 506,
+      "key": "history-506",
+      "videoUrl": "https://www.nhl.com/video/6335756132112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6335756132112"
+    },
+    {
+      "inventoryId": 507,
+      "key": "history-507",
+      "videoUrl": "https://www.nhl.com/video/c-6336327936112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6336327936112"
+    },
+    {
+      "inventoryId": 508,
+      "key": "history-508",
+      "videoUrl": "https://www.nhl.com/video/6335756072112",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "nhl",
+      "videoId": "6335756072112"
+    },
+    {
+      "inventoryId": 509,
+      "key": "history-509",
+      "videoUrl": "https://www.nhl.com/video/c-6336328072112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6336328072112"
+    },
+    {
+      "inventoryId": 600,
+      "key": "repeat-600",
+      "videoUrl": "https://www.nhl.com/video/c-6371814829112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6371814829112"
+    },
+    {
+      "inventoryId": 601,
+      "key": "repeat-601",
+      "videoUrl": "https://www.nhl.com/video/c-6371905743112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6371905743112"
+    },
+    {
+      "inventoryId": 602,
+      "key": "repeat-602",
+      "videoUrl": "https://www.nhl.com/video/c-6372045952112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6372045952112"
+    },
+    {
+      "inventoryId": 603,
+      "key": "repeat-603",
+      "videoUrl": "https://www.nhl.com/video/c-6372142413112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6372142413112"
+    },
+    {
+      "inventoryId": 604,
+      "key": "repeat-604",
+      "videoUrl": "https://www.nhl.com/video/c-6372394198112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6372394198112"
+    },
+    {
+      "inventoryId": 605,
+      "key": "repeat-605",
+      "videoUrl": "https://www.nhl.com/video/c-6372637377112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6372637377112"
+    },
+    {
+      "inventoryId": 606,
+      "key": "repeat-606",
+      "videoUrl": "https://www.nhl.com/video/c-6372682958112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6372682958112"
+    },
+    {
+      "inventoryId": 607,
+      "key": "repeat-607",
+      "videoUrl": "https://www.nhl.com/video/c-6372822730112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6372822730112"
+    },
+    {
+      "inventoryId": 608,
+      "key": "repeat-608",
+      "videoUrl": "https://www.nhl.com/video/c-6373040245112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6373040245112"
+    },
+    {
+      "inventoryId": 609,
+      "key": "repeat-609",
+      "videoUrl": "https://www.nhl.com/video/c-6373149127112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6373149127112"
+    },
+    {
+      "inventoryId": 610,
+      "key": "repeat-610",
+      "videoUrl": "https://www.nhl.com/video/c-6373366696112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6373366696112"
+    },
+    {
+      "inventoryId": 611,
+      "key": "repeat-611",
+      "videoUrl": "https://www.nhl.com/video/c-6373366696112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6373366696112"
+    },
+    {
+      "inventoryId": 612,
+      "key": "repeat-612",
+      "videoUrl": "https://www.nhl.com/video/c-6373513038112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6373513038112"
+    },
+    {
+      "inventoryId": 613,
+      "key": "repeat-613",
+      "videoUrl": "https://www.nhl.com/video/c-6373592122112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6373592122112"
+    },
+    {
+      "inventoryId": 614,
+      "key": "repeat-614",
+      "videoUrl": "https://www.nhl.com/video/c-6373592122112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6373592122112"
+    },
+    {
+      "inventoryId": 615,
+      "key": "repeat-615",
+      "videoUrl": "https://www.nhl.com/video/c-6373978068112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6373978068112"
+    },
+    {
+      "inventoryId": 616,
+      "key": "repeat-616",
+      "videoUrl": "https://www.nhl.com/video/c-6374072873112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6374072873112"
+    },
+    {
+      "inventoryId": 617,
+      "key": "repeat-617",
+      "videoUrl": "https://www.nhl.com/video/c-6374303307112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6374303307112"
+    },
+    {
+      "inventoryId": 618,
+      "key": "repeat-618",
+      "videoUrl": "https://www.nhl.com/video/c-6374493648112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6374493648112"
+    },
+    {
+      "inventoryId": 619,
+      "key": "repeat-619",
+      "videoUrl": "https://www.nhl.com/video/c-6374493648112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6374493648112"
+    },
+    {
+      "inventoryId": 620,
+      "key": "repeat-620",
+      "videoUrl": "https://www.nhl.com/video/c-6374493648112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6374493648112"
+    },
+    {
+      "inventoryId": 621,
+      "key": "repeat-621",
+      "videoUrl": "https://www.nhl.com/video/c-6372142413112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6372142413112"
+    },
+    {
+      "inventoryId": 622,
+      "key": "repeat-622",
+      "videoUrl": "https://www.nhl.com/video/c-6372822730112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6372822730112"
+    },
+    {
+      "inventoryId": 623,
+      "key": "repeat-623",
+      "videoUrl": "https://www.nhl.com/video/c-6373040245112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6373040245112"
+    },
+    {
+      "inventoryId": 624,
+      "key": "repeat-624",
+      "videoUrl": "https://www.nhl.com/video/c-6373366696112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6373366696112"
+    },
+    {
+      "inventoryId": 625,
+      "key": "repeat-625",
+      "videoUrl": "https://nhl.com/video/fla-car-lundell-scores-goal-against-frederik-andersen-6373588933112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6373588933112"
+    },
+    {
+      "inventoryId": 626,
+      "key": "repeat-626",
+      "videoUrl": "https://www.nhl.com/video/c-6382227954112",
+      "videoLabel": "Game Context",
+      "videoProvider": "nhl",
+      "videoId": "6382227954112"
+    },
+    {
+      "inventoryId": 700,
+      "key": "hfc-700",
+      "videoUrl": "https://www.nhl.com/video/recap-panthers-at-bruins-10-30-23-6340192937112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6340192937112"
+    },
+    {
+      "inventoryId": 701,
+      "key": "hfc-701",
+      "videoUrl": "https://www.nhl.com/video/recap-panthers-at-bruins-10-30-23-6340192937112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6340192937112"
+    },
+    {
+      "inventoryId": 702,
+      "key": "hfc-702",
+      "videoUrl": "https://www.nhl.com/video/c-6336382515112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6336382515112"
+    },
+    {
+      "inventoryId": 703,
+      "key": "hfc-703",
+      "videoUrl": "https://www.nhl.com/video/c-6336345237112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6336345237112"
+    },
+    {
+      "inventoryId": 704,
+      "key": "hfc-704",
+      "videoUrl": "https://www.youtube.com/watch?v=BpLhsfZ34yg",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "youtube",
+      "videoId": "BpLhsfZ34yg"
+    },
+    {
+      "inventoryId": 705,
+      "key": "hfc-705",
+      "videoUrl": "https://www.nhl.com/video/recap-car-6-bos-0-6336358911112",
+      "videoLabel": "Rescheduled Game Highlights \u00b7 February 10, 2022",
+      "videoProvider": "nhl",
+      "videoId": "6336358911112"
+    },
+    {
+      "inventoryId": 706,
+      "key": "hfc-706",
+      "videoUrl": "https://www.nhl.com/video/c-6336344185112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6336344185112"
+    },
+    {
+      "inventoryId": 708,
+      "key": "hfc-708",
+      "videoUrl": "https://www.youtube.com/watch?v=thyZzfvmliU",
+      "videoLabel": "Game Footage",
+      "videoProvider": "youtube",
+      "videoId": "thyZzfvmliU"
+    },
+    {
+      "inventoryId": 709,
+      "key": "hfc-709",
+      "videoUrl": "https://www.nhl.com/video/c-6388308408112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6388308408112"
+    },
+    {
+      "inventoryId": 707,
+      "key": "warmup-707",
+      "videoUrl": "https://www.nhl.com/video/marchand-returns-to-boston-6383485603112",
+      "videoLabel": "Welcome Back to Boston",
+      "videoProvider": "nhl",
+      "videoId": "6383485603112"
+    },
+    {
+      "inventoryId": 710,
+      "key": "warmup-710",
+      "videoUrl": "https://www.nhl.com/video/c-6336368153112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6336368153112"
+    },
+    {
+      "inventoryId": 711,
+      "key": "warmup-711",
+      "videoUrl": "https://www.nhl.com/video/c-6336333995112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6336333995112"
+    },
+    {
+      "inventoryId": 712,
+      "key": "warmup-712",
+      "videoUrl": "https://www.nhl.com/video/c-6336403097112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6336403097112"
+    },
+    {
+      "inventoryId": 713,
+      "key": "warmup-713",
+      "videoUrl": "https://www.nhl.com/canadiens/video/mtl-at-fla-recap-6387090130112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6387090130112"
+    },
+    {
+      "inventoryId": 714,
+      "key": "warmup-714",
+      "videoUrl": "https://www.nhl.com/video/c-6341136127112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6341136127112"
+    },
+    {
+      "inventoryId": 715,
+      "key": "warmup-715",
+      "videoUrl": "https://www.nhl.com/video/c-6363510168112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6363510168112"
+    },
+    {
+      "inventoryId": 716,
+      "key": "warmup-716",
+      "videoUrl": "https://www.nhl.com/video/c-6336403797112",
+      "videoLabel": "Game Highlights",
+      "videoProvider": "nhl",
+      "videoId": "6336403797112"
+    }
+  ]
+}
