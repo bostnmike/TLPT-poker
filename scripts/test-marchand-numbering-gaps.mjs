@@ -61,7 +61,7 @@ for (const record of records) {
   const original = apexPhotos(record);
   const served = wwwPhotos(record);
   assert.equal(served.length, original.length);
-  if ([76,77].includes(record.inventoryId)) { assert.equal(served.length,1); assert.equal(served[0].role,"game_reference"); }
+  if ([76,77].includes(record.inventoryId)) { assert.equal(served.length,record.inventoryId===76?7:6); assert.equal(served.at(-1).role,"game_reference"); }
   original.forEach((photo, i) => {
     for (const field of ['url', 'thumbnailUrl']) {
       const path = photo[field];

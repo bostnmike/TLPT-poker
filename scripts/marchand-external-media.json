@@ -3379,6 +3379,30 @@
     "bytes": 608692,
     "sha256": "a604e1fca095fb9576289c1c60c48869e68ec56209703b5c75ef53ecd3888c7d"
   },
+  "images/pucks/76-20171218/back.png": {
+    "sha256": "1a0440aef5f69475bab7aa5a5f3d7734ff35659bdbd5a6a07a9ac440ef9cc029",
+    "bytes": 3411340
+  },
+  "images/pucks/76-20171218/coa.png": {
+    "sha256": "fbcbd2edfcc745a61ddc7628e07f3e5a720dea7b7e283b23c9e5fe5f9fcba2a4",
+    "bytes": 2367763
+  },
+  "images/pucks/76-20171218/edge-01.png": {
+    "sha256": "66cc19f8af24b58b65c86f2424102436a7e8d7e57abb6cab4b05c26223d0db13",
+    "bytes": 3280417
+  },
+  "images/pucks/76-20171218/edge-02.png": {
+    "sha256": "0e88041cdf4149d814652f9ea0d21437fb6c950f0d1fb439ab24cd7790120545",
+    "bytes": 3269097
+  },
+  "images/pucks/76-20171218/edge-03.png": {
+    "sha256": "4f23edf32d002ffb79a9f929439720c018ce09e171f3b6753b30d8bfe5c453f5",
+    "bytes": 3196379
+  },
+  "images/pucks/76-20171218/front.png": {
+    "sha256": "29b3ec35d099ceef25e3eaf443b2c3249445f6d6649db29f6325e76f70d32c15",
+    "bytes": 3236584
+  },
   "images/pucks/76/back.webp": {
     "bytes": 839230,
     "sha256": "83eafad5e369e6d1ec9e4a046c7c1a61b91533c9d5c544b1b4ad2b6c539de0d2"
@@ -3402,6 +3426,26 @@
   "images/pucks/76/front.webp": {
     "bytes": 721834,
     "sha256": "2af8e9882f069f23928d006939c9c24fca4c67a8bf690b6a0cd25e1192268f78"
+  },
+  "images/pucks/77-20160214/back.png": {
+    "sha256": "6de77583a6b7a38a1e88c742786f66ba1dc981bb02aab17681a135ceb4beeb81",
+    "bytes": 4462263
+  },
+  "images/pucks/77-20160214/coa.png": {
+    "sha256": "934a6c34cce9c7bb22ba4c7cfa6d740394322b8b87d121b7ecc451d36cea76d8",
+    "bytes": 7924016
+  },
+  "images/pucks/77-20160214/edge-01.png": {
+    "sha256": "05c50045ac2895f9dd44de45fb0644b0262df0f224554cea18e2cf83398404fa",
+    "bytes": 2884040
+  },
+  "images/pucks/77-20160214/edge-02.png": {
+    "sha256": "e95ebf36b776704bc4312bbc92225e058a1755ff4f365c4751f4f3c8c5b83f34",
+    "bytes": 2578481
+  },
+  "images/pucks/77-20160214/front.png": {
+    "sha256": "7a94a9486931fba3c5f1018c9cd609a27948ebf366d45a7f46b3d4833855fef6",
+    "bytes": 3544025
   },
   "images/pucks/77/back.webp": {
     "bytes": 853416,
