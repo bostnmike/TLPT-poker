@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { verifyRetainedMedia } from './marchand-retained-media.mjs';
+const path = 'images/pucks/77-20160214/coa.png';
+const bytes = Buffer.from('immutable prior image');
+const entry = {bytes:bytes.length, sha256:createHash('sha256').update(bytes).digest('hex')};
+const retained = {[path]:entry};
+verifyRetainedMedia(retained, retained, new Set(), () => bytes);
+assert.throws(() => verifyRetainedMedia(retained, retained, new Set([path]), () => bytes), /still active/);
+assert.throws(() => verifyRetainedMedia(retained, {}, new Set(), () => bytes), /registration/);
+assert.throws(() => verifyRetainedMedia(retained, retained, new Set(), () => Buffer.from('x')), /size/);
+assert.throws(() => verifyRetainedMedia(retained, retained, new Set(), () => Buffer.alloc(bytes.length)), /bytes/);
+assert.throws(() => verifyRetainedMedia({'images/pucks/../private.png':entry}, {}, new Set(), () => bytes), /Unsafe/);
+assert.throws(() => verifyRetainedMedia(retained, retained, new Set(), () => {throw Error('missing image')}), /missing/);
+console.log('PASS: retained media rejects active, unregistered, altered, unsafe and missing objects.');
