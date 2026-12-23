@@ -55,8 +55,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     "league-wide": "League-wide", intro: "Event intro", roast: "Roast",
   }[category]);
   const clipNumber = clip => clip.introNumber ? `Intro ${clip.introNumber}` : `#${clip.id}`;
-  const clipTitle = clip => clip.introNumber ? `${clip.title} · ${clip.speaker}` : "";
-
   const specialPlayerLabels = new Map([
     ["deckmate", "DeckMate"],
     ["nasa-al", "NASA Al"],
@@ -76,7 +74,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const searchableText = clip => [
     clip.id,
     clip.transcript,
-    clipTitle(clip),
+    clip.title,
+    clip.speaker,
     clipNumber(clip),
     ...(clip.keywords || []),
     ...(clip.aliasesDetected || []),
@@ -136,7 +135,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const selectClip = (clip, play = false) => {
     if (!clip) return;
     currentClipId = clip.id;
-    currentTitle.textContent = clipTitle(clip) || ((clip.canonicalPlayersMentioned || []).length
+    currentTitle.textContent = clip.title || ((clip.canonicalPlayersMentioned || []).length
       ? (clip.canonicalPlayersMentioned || []).map(playerLabel).join(" + ")
       : "League-wide bulletin");
     currentId.textContent = clipNumber(clip);
@@ -175,7 +174,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const visibleClips = filteredClips.slice(0, visibleCount);
     clipGrid.innerHTML = visibleClips.map(clip => {
       const names = (clip.canonicalPlayersMentioned || []).map(playerLabel);
-      const audience = clipTitle(clip) || (names.length ? names.join(", ") : "Entire league");
+      const audience = clip.title || (names.length ? names.join(", ") : "Entire league");
       const currentClass = clip.id === currentClipId ? " is-current" : "";
       const currentAttribute = clip.id === currentClipId ? ' aria-current="true"' : "";
       return `

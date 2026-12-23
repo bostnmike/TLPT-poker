@@ -44,6 +44,8 @@ const pages = ['dashboard','standings','form-lab','knockouts','streaks','player-
           await page.locator('#vog-search').fill('mission control');
           assert.match(await status(), /of 1 matching/);
           assert.equal(await first.getAttribute('data-clip-id'), 'TLPT-INTRO-SHARED-0013');
+          assert.equal(await page.locator('#vog-now-playing-title').textContent(), 'Mission control');
+          assert.equal(await first.locator('.vog-card-players').textContent(), 'Mission control');
           await page.locator('#vog-search').fill('no-sounds-match-this');
           assert.equal(await page.locator('#vog-audio').getAttribute('src'), null);
           for (const id of ['random','previous','next']) assert.ok(await page.locator('#vog-' + id).isDisabled());
