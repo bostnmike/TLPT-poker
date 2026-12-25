@@ -5,7 +5,7 @@ const bytes=p=>fs.readFileSync(new URL('../'+p,import.meta.url));
 const read=p=>JSON.parse(bytes(p));
 const hash=v=>crypto.createHash('sha256').update(v).digest('hex');
 const stable=v=>Array.isArray(v)?'['+v.map(stable).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}':JSON.stringify(v);
-const source=read('docs/marchand-video-source-v26.json'),binding=read('data/marchand-public-videos.json'),site=read('data/marchand-pucks.json');
+const source=read('docs/marchand-intake-78-20261224.json'),binding=read('data/marchand-public-videos.json'),site=read('data/marchand-pucks.json');
 assert.equal(hash(bytes('data/marchand-public-videos.json')),source.publicVideoBindingsSha256);
 assert.equal(hash(bytes('data/marchand-pucks.json')),source.publicPucksSha256);
 assert.deepEqual(Object.keys(binding).sort(),['records','schema_version']);assert.equal(binding.schema_version,1);

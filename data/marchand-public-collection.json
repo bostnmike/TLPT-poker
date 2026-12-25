@@ -2407,6 +2407,80 @@
       }
     },
     {
+      "id": 78,
+      "date": "2017-03-15",
+      "facts": {
+        "Home/Road": "Road",
+        "Marchand Team": "Boston Bruins",
+        "Category": "RS Goal",
+        "Career Stat": 189,
+        "Season Stat": 36,
+        "Arena": "Scotiabank Saddledome",
+        "Opponent": "Calgary Flames",
+        "Period": 2,
+        "Time": "06:04",
+        "Goal Type": "ESG",
+        "Score": "Boston 5 @ Calgary 2",
+        "Puck Type": "Goal Scored Puck",
+        "Goalie Scored Against": "Chad Johnson",
+        "Career Stat Basis": "NHL regular-season goals",
+        "Season Stat Basis": "NHL regular-season goals",
+        "Goal Strength": "ESG",
+        "Game-Winning Goal": 0,
+        "Overtime Goal": 0,
+        "Recorded Scorer": "Brad Marchand",
+        "Authentication Issuer": "Calgary Flames"
+      },
+      "commentary": "Calgary’s ten-game winning streak was still intact when Chad Johnson tried to clear a dump-in and put the puck on Brad Marchand’s stick. Marchand backhanded it in from 14 feet for his 36th goal of the season. Boston’s 2–1 lead lasted just 70 seconds. Dougie Hamilton tied it before David Backes put the Bruins ahead for good. With three seconds left, Marchand set up David Pastrnak’s empty-net goal to finish a 5–2 win. The game’s first star had a hand in both the first Boston lead and the last goal of the night.\n\nMarchand’s game: 1 goal, 1 assist, 2 points, +0, 5 shots on goal (20% shooting), 8 total shot attempts (3 blocked, 0 missed), 0 hits, 1 blocked shot, 0 giveaways, 1 takeaway, 0 penalties and 0 penalty minutes; no faceoff attempts (percentage not applicable). Ice time 21:09 in 26 shifts (average 00:48): even strength 16:10, power play 01:57, short-handed 03:02. Scoring by strength: 1 even-strength goal, 0 power-play goals, 0 short-handed goals; 1 even-strength assist, 0 power-play assists, 0 short-handed assists. Primary assist on David Pastrnak’s empty-net goal at 19:57 of the third period (event 682).",
+      "authentication_commentary": "Calgary Flames/FanAttic certificate CF-1734 identifies Brad Marchand’s 36th season goal, unassisted at 6:04 of the second period on March 15, 2017, with Boston leading Calgary 2–1. The final game score was Boston 5, Calgary 2.",
+      "game_statistics": {
+        "goals": 1,
+        "assists": 1,
+        "points": 2,
+        "plusMinus": 0,
+        "pim": 0,
+        "hits": 0,
+        "powerPlayGoals": 0,
+        "sog": 5,
+        "faceoffWinningPctg": null,
+        "toi": "21:09",
+        "blockedShots": 1,
+        "shifts": 26,
+        "giveaways": 0,
+        "takeaways": 1,
+        "penalties": 0,
+        "even_strength_time": "16:10",
+        "power_play_time": "01:57",
+        "shorthanded_time": "03:02",
+        "average_shift": "00:48",
+        "shot_attempts_blocked": 3,
+        "missed_shots": 0,
+        "faceoffs_won": 0,
+        "faceoffs_lost": 0,
+        "faceoff_attempts": 0,
+        "faceoff_percentage": null,
+        "shooting_percentage": 20.0,
+        "total_shot_attempts": 8,
+        "even_strength_goals": 1,
+        "shorthanded_goals": 0,
+        "power_play_assists": 0,
+        "shorthanded_assists": 0,
+        "even_strength_assists": 1,
+        "goal_event_ids": [
+          "335"
+        ],
+        "assist_events": [
+          {
+            "event_id": "682",
+            "period": 3,
+            "time": "19:57",
+            "situation": "1560",
+            "scorer_id": 8477956
+          }
+        ]
+      }
+    },
+    {
       "id": 300,
       "date": "2025-10-21",
       "facts": {

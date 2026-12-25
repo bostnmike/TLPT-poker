@@ -1,7 +1,7 @@
 {
   "meta": {
     "playerId": 8473419,
-    "games": 131
+    "games": 132
   },
   "games": {
     "2010030222": {
@@ -3837,6 +3837,55 @@
         "even_strength_assists": 0,
         "power_play_assists": 0,
         "shorthanded_assists": 1
+      }
+    },
+    "2016021034": {
+      "date": "2017-03-15",
+      "status": "Played",
+      "sources": [
+        {
+          "label": "Official NHL box score",
+          "url": "https://api-web.nhle.com/v1/gamecenter/2016021034/boxscore"
+        },
+        {
+          "label": "Official NHL play-by-play",
+          "url": "https://api-web.nhle.com/v1/gamecenter/2016021034/play-by-play"
+        }
+      ],
+      "stats": {
+        "goals": 1,
+        "assists": 1,
+        "points": 2,
+        "shots": 5,
+        "totalToi": "21:09",
+        "evenStrengthToi": "16:10",
+        "powerPlayToi": "01:57",
+        "shortHandedToi": "03:02",
+        "shifts": 26,
+        "plusMinus": 0,
+        "hits": 0,
+        "blockedShots": 1,
+        "penaltyMinutes": 0
+      },
+      "extraStats": {
+        "average_shift": "00:48",
+        "shooting_percentage": 20.0,
+        "total_shot_attempts": 8,
+        "shot_attempts_blocked": 3,
+        "missed_shots": 0,
+        "giveaways": 0,
+        "takeaways": 1,
+        "penalties": 0,
+        "faceoffs_won": 0,
+        "faceoffs_lost": 0,
+        "faceoff_attempts": 0,
+        "faceoff_percentage": null,
+        "even_strength_goals": 1,
+        "powerPlayGoals": 0,
+        "shorthanded_goals": 0,
+        "even_strength_assists": 1,
+        "power_play_assists": 0,
+        "shorthanded_assists": 0
       }
     }
   }

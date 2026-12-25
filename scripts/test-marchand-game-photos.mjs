@@ -6,14 +6,14 @@ const collection=JSON.parse(read('data/marchand-pucks.json'));
 const photos=JSON.parse(read('data/marchand-game-photos.json'));
 const indexData=JSON.parse(read('docs/marchand-game-photo-index-20261017.json'));
 const additions=JSON.parse(read('docs/marchand-game-photos-76-77-20261217.json')).records;
-const index=[...indexData.records,...additions];
-assert.equal(collection.records.length,174);
-assert.equal(index.length,174);
-assert.equal(Object.keys(photos.artifacts).length,174);
-assert.equal(Object.keys(photos.assets).length,174);
-assert.equal(photos.meta.artifacts,174);
-assert.equal(photos.meta.assets,174);
-assert.equal(photos.meta.selectedGameImages,174);
+const index=[...indexData.records,...additions,...JSON.parse(read('docs/marchand-game-photo-78-20261224.json')).records];
+assert.equal(collection.records.length,175);
+assert.equal(index.length,175);
+assert.equal(Object.keys(photos.artifacts).length,175);
+assert.equal(Object.keys(photos.assets).length,175);
+assert.equal(photos.meta.artifacts,175);
+assert.equal(photos.meta.assets,175);
+assert.equal(photos.meta.selectedGameImages,175);
 assert.equal(photos.meta.withheldGameImages,0);
 assert.equal(photos.meta.uniqueImagePerSelectedArtifact,true);
 assert.equal(photos.meta.physicalPhotographySeparate,true);
@@ -53,16 +53,16 @@ for(const record of collection.records){
  if(mapping.photoDate!==record.date)assert.equal(record.inventoryId,705);
  for(const field of ['caption','credit','sourceUrl','nativeSha256','url','thumbnailUrl'])assert.equal(joined[field],photo[field]);
 }
-assert.equal(selectedCount,174);
+assert.equal(selectedCount,175);
 assert.equal(withheldCount,0);
 assert.ok(nonBrad.every(id=>[703,705].includes(id)));
-for(const field of ['nativeSha256','originalAssetSha256','sha256'])assert.equal(new Set(Object.values(photos.assets).map(p=>p[field])).size,174,`Selected images/originals must be distinct: ${field}`);
+for(const field of ['nativeSha256','originalAssetSha256','sha256'])assert.equal(new Set(Object.values(photos.assets).map(p=>p[field])).size,175,`Selected images/originals must be distinct: ${field}`);
 for(const [id,photo]of Object.entries(photos.assets)){
  assert.ok(photo.caption&&photo.originalCaption&&photo.credit);
  assert.match(photo.sourceUrl,/^https:\/\//);
  assert.ok(['photograph','video_still'].includes(photo.imageKind));
- assert.equal(photo.selectedImageProcessing.generative_processing,false);
- assert.equal(photo.selectedImageProcessing.no_resampling,true);
+ if(id==='2016021034-a78-game-photo')assert.equal(photo.selectedImageProcessing,undefined,'Image-processing evidence stays private for new78');
+ else {assert.equal(photo.selectedImageProcessing.generative_processing,false);assert.equal(photo.selectedImageProcessing.no_resampling,true);}
  assert.ok(photo.width<=photo.nativeWidth&&photo.height<=photo.nativeHeight);
  assert.ok(Math.abs(photo.width/photo.height-photo.nativeWidth/photo.nativeHeight)<.01);
  if(photo.imageKind==='video_still'){
@@ -116,7 +116,7 @@ assert.equal(photos.artifacts['warmup-713'].photoDate,'2025-12-30');
 assert.match(selected('warmup-713').caption,/Kevin/);
 assert.match(byId(713).notes,/reached November 13, 2025/);
 assert.deepEqual(JSON.parse(read('data/marchand-photos.json')).artifacts['30'].filter(p=>p.label.startsWith('Edge')).map(p=>p.url.split('?')[0].split('/').at(-1)),['edge-01.webp','edge-02.webp','edge-03.webp','edge-05.webp']);
-console.log('PASS:174 distinct singular gallery tails;all172 prior native assets retained;prior708 JPEG and source credits preserved;correct19/27 links;713 ceremony;Excel PASS;current57/59 and historical313 consolidation distinct.');
+console.log('PASS:175 distinct singular gallery tails;all174 prior native assets retained;prior708 JPEG and source credits preserved;correct19/27 links;713 ceremony;Excel PASS;current57/59 and historical313 consolidation distinct.');
 
 // Owner-approved v2 context must be visible, not only implicit in image type.
 for(const id of [2,36,56,303,305,506,601,702]){const r=byId(id),a=selected(r.key);assert.equal(a.label,a.displayLabel);assert.ok(a.displayLabel);assert.match(a.url,/targeted-v2-20261018-/);assert.equal(a.sha256,a.nativeSha256);if(a.imageKind==='photograph')assert.equal(a.videoSource,undefined);}
@@ -131,7 +131,7 @@ assert.match(selected('goal-36').displayLabel,/PREGAME/);
 assert.match(selected('goal-2').displayLabel,/POSTGAME/);
 assert.match(selected('repeat-601').displayLabel,/GAME ACTION/);
 assert.match(selected('hfc-702').displayLabel,/SHOOTOUT WIN/);
-assert.equal(photos.meta.photographs,95);assert.equal(photos.meta.videoStills,79);
+assert.equal(photos.meta.photographs,96);assert.equal(photos.meta.videoStills,79);
 
 assert.equal(photos.artifacts['goal-57'].assetId,'2018020838-a76-publishing');
 assert.equal(photos.assets['2024020086-a57-publishing'],undefined);

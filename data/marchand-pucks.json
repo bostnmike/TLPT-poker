@@ -1,19 +1,19 @@
 {
   "meta": {
-    "records": 174,
-    "goalsAndGames": 77,
+    "records": 175,
+    "goalsAndGames": 78,
     "milestones": 43,
     "roadToHistory": 10,
     "roadToRepeat": 27,
     "hockeyFightsCancer": 9,
     "warmUpPucks": 8,
     "hfcExhibitCount": 10,
-    "videos": 174,
+    "videos": 175,
     "normalizedStatistics": {
-      "record_count": 174,
-      "unique_ids": 174,
+      "record_count": 175,
+      "unique_ids": 175,
       "chapter_counts": {
-        "Goals & Games": 77,
+        "Goals & Games": 78,
         "Milestones": 43,
         "Road to History": 10,
         "Road to Repeat": 27,
@@ -21,13 +21,13 @@
         "Warm-Up Pucks": 8
       },
       "physical_counts": {
-        "goal_scored": 83,
+        "goal_scored": 84,
         "game_used": 48,
         "warm_up": 43
       },
-      "Marchand_goal_pucks": 76,
+      "Marchand_goal_pucks": 77,
       "Marchand_goal_flags": {
-        "ESG": 47,
+        "ESG": 48,
         "ENG": 7,
         "PPG": 18,
         "SHG": 3,
@@ -37,8 +37,8 @@
       },
       "arena_labels": 39,
       "physical_venues": 35,
-      "official_game_keys": 173,
-      "scoring_contexts": 85
+      "official_game_keys": 174,
+      "scoring_contexts": 86
     }
   },
   "records": [
@@ -14963,6 +14963,190 @@
       "overtimeGoal": false,
       "venueKey": "VEN035",
       "venueName": "Joe Louis Arena",
+      "imageDisplay": false
+    },
+    {
+      "key": "goal-78",
+      "sourceSheet": "Goals & Games",
+      "inventoryId": 78,
+      "game": null,
+      "wins": null,
+      "losses": null,
+      "points": null,
+      "sourceData": [
+        {
+          "label": "Artifact No.",
+          "value": "78",
+          "url": ""
+        },
+        {
+          "label": "Date",
+          "value": "2017-03-15",
+          "url": ""
+        },
+        {
+          "label": "Home/Road",
+          "value": "Road",
+          "url": ""
+        },
+        {
+          "label": "Marchand Team",
+          "value": "Boston Bruins",
+          "url": ""
+        },
+        {
+          "label": "Category",
+          "value": "RS Goal",
+          "url": ""
+        },
+        {
+          "label": "Career Stat",
+          "value": "189",
+          "url": ""
+        },
+        {
+          "label": "Career Stat Basis",
+          "value": "NHL regular-season goals",
+          "url": ""
+        },
+        {
+          "label": "Season Stat",
+          "value": "36",
+          "url": ""
+        },
+        {
+          "label": "Season Stat Basis",
+          "value": "NHL regular-season goals",
+          "url": ""
+        },
+        {
+          "label": "Arena",
+          "value": "Scotiabank Saddledome",
+          "url": ""
+        },
+        {
+          "label": "Opponent",
+          "value": "Calgary Flames",
+          "url": ""
+        },
+        {
+          "label": "Period",
+          "value": "2",
+          "url": ""
+        },
+        {
+          "label": "Time",
+          "value": "06:04",
+          "url": ""
+        },
+        {
+          "label": "Goal Type",
+          "value": "ESG",
+          "url": ""
+        },
+        {
+          "label": "Goal Strength",
+          "value": "ESG",
+          "url": ""
+        },
+        {
+          "label": "Game-Winning Goal",
+          "value": "0",
+          "url": ""
+        },
+        {
+          "label": "Overtime Goal",
+          "value": "0",
+          "url": ""
+        },
+        {
+          "label": "Puck Type",
+          "value": "Goal Scored Puck",
+          "url": ""
+        },
+        {
+          "label": "Goalie Scored Against",
+          "value": "Chad Johnson",
+          "url": ""
+        },
+        {
+          "label": "Recorded Scorer",
+          "value": "Brad Marchand",
+          "url": ""
+        },
+        {
+          "label": "Authentication Type",
+          "value": "COA / Supporting Document",
+          "url": ""
+        },
+        {
+          "label": "Authentication Issuer",
+          "value": "Calgary Flames",
+          "url": ""
+        },
+        {
+          "label": "Hologram Number",
+          "value": "CF-1734",
+          "url": ""
+        },
+        {
+          "label": "Notes",
+          "value": "Calgary’s ten-game winning streak was still intact when Chad Johnson tried to clear a dump-in and put the puck on Brad Marchand’s stick. Marchand backhanded it in from 14 feet for his 36th goal of the season. Boston’s 2–1 lead lasted just 70 seconds. Dougie Hamilton tied it before David Backes put the Bruins ahead for good. With three seconds left, Marchand set up David Pastrnak’s empty-net goal to finish a 5–2 win. The game’s first star had a hand in both the first Boston lead and the last goal of the night.\n\nMarchand’s game: 1 goal, 1 assist, 2 points, +0, 5 shots on goal (20% shooting), 8 total shot attempts (3 blocked, 0 missed), 0 hits, 1 blocked shot, 0 giveaways, 1 takeaway, 0 penalties and 0 penalty minutes; no faceoff attempts (percentage not applicable). Ice time 21:09 in 26 shifts (average 00:48): even strength 16:10, power play 01:57, short-handed 03:02. Scoring by strength: 1 even-strength goal, 0 power-play goals, 0 short-handed goals; 1 even-strength assist, 0 power-play assists, 0 short-handed assists. Primary assist on David Pastrnak’s empty-net goal at 19:57 of the third period (event 682).",
+          "url": ""
+        },
+        {
+          "label": "Authentication Notes",
+          "value": "Calgary Flames/FanAttic certificate CF-1734 identifies Brad Marchand’s 36th season goal, unassisted at 6:04 of the second period on March 15, 2017, with Boston leading Calgary 2–1. The final game score was Boston 5, Calgary 2.",
+          "url": ""
+        },
+        {
+          "label": "Game Video",
+          "value": "Watch Goal",
+          "url": "https://www.youtube.com/watch?v=k1ywIS9seLY"
+        }
+      ],
+      "homeRoad": "Road",
+      "team": "Boston Bruins",
+      "category": "RS Goal",
+      "careerStat": 189,
+      "seasonStat": 36,
+      "description": "",
+      "date": "2017-03-15",
+      "arena": "Scotiabank Saddledome",
+      "opponent": "Calgary Flames",
+      "period": "2",
+      "time": "06:04",
+      "goalType": "ESG",
+      "primaryAssist": "",
+      "secondaryAssist": "",
+      "score": "Boston 5 @ Calgary 2",
+      "puckType": "Goal Scored Puck",
+      "notes": "Calgary’s ten-game winning streak was still intact when Chad Johnson tried to clear a dump-in and put the puck on Brad Marchand’s stick. Marchand backhanded it in from 14 feet for his 36th goal of the season. Boston’s 2–1 lead lasted just 70 seconds. Dougie Hamilton tied it before David Backes put the Bruins ahead for good. With three seconds left, Marchand set up David Pastrnak’s empty-net goal to finish a 5–2 win. The game’s first star had a hand in both the first Boston lead and the last goal of the night.\n\nMarchand’s game: 1 goal, 1 assist, 2 points, +0, 5 shots on goal (20% shooting), 8 total shot attempts (3 blocked, 0 missed), 0 hits, 1 blocked shot, 0 giveaways, 1 takeaway, 0 penalties and 0 penalty minutes; no faceoff attempts (percentage not applicable). Ice time 21:09 in 26 shifts (average 00:48): even strength 16:10, power play 01:57, short-handed 03:02. Scoring by strength: 1 even-strength goal, 0 power-play goals, 0 short-handed goals; 1 even-strength assist, 0 power-play assists, 0 short-handed assists. Primary assist on David Pastrnak’s empty-net goal at 19:57 of the third period (event 682).",
+      "goalieScoredAgainst": "Chad Johnson",
+      "playerCodes": [],
+      "authenticationType": "COA / Supporting Document",
+      "authenticationEvidence": "",
+      "authenticationNotes": "Calgary Flames/FanAttic certificate CF-1734 identifies Brad Marchand’s 36th season goal, unassisted at 6:04 of the second period on March 15, 2017, with Boston leading Calgary 2–1. The final game score was Boston 5, Calgary 2.",
+      "authenticationIssuer": "Calgary Flames",
+      "authenticationSerial": "CF-1734",
+      "authenticationRecordUrl": "",
+      "authenticationAlternateIssuer": "",
+      "authenticationAlternateSerial": "",
+      "authenticationAlternateRecordUrl": "",
+      "careerStatBasis": "NHL regular-season goals",
+      "seasonStatBasis": "NHL regular-season goals",
+      "goalStrength": "ESG",
+      "recordedScorer": "Brad Marchand",
+      "nhlGameId": "2016021034",
+      "nhlGoalEventId": "335",
+      "gameWinningGoal": false,
+      "overtimeGoal": false,
+      "venueKey": "VEN029",
+      "venueName": "Scotiabank Saddledome",
+      "videoUrl": "https://www.youtube.com/watch?v=k1ywIS9seLY",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "youtube",
+      "videoId": "k1ywIS9seLY",
       "imageDisplay": false
     },
     {

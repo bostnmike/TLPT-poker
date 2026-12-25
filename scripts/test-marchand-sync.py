@@ -14,7 +14,7 @@ spec = importlib.util.spec_from_file_location("sync", root / "scripts/sync-march
 sync = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sync)
 payload = json.loads((root / "data/marchand-pucks.json").read_text())
-rows=json.loads((root/'docs/marchand-sync-rows-20261217.json').read_text())
+rows={**json.loads((root/'docs/marchand-sync-rows-20261217.json').read_text()),**json.loads((root/'docs/marchand-sync-row-78-20261224.json').read_text())}
 for record in payload['records']: record['sourceRow']=rows[str(record['inventoryId'])]
 workbook = Workbook()
 workbook.remove(workbook.active)

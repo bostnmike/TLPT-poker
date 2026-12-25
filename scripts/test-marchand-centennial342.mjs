@@ -50,8 +50,8 @@ for (const key of [chicago.key, companion.key, r.key]) {
   assert.ok(gamePhotos.assets[gamePhotos.artifacts[key].assetId]);
 }
 const index = JSON.parse(fs.readFileSync(new URL('../docs/marchand-game-photo-index-20261017.json', import.meta.url))).records;
-assert.equal(index.length, p.records.filter(record=>![76,77].includes(record.inventoryId)).length);
-for (const record of p.records.filter(record=>![76,77].includes(record.inventoryId))) {
+assert.equal(index.length, p.records.filter(record=>![76,77,78].includes(record.inventoryId)).length);
+for (const record of p.records.filter(record=>![76,77,78].includes(record.inventoryId))) {
   const entry = index.find(item => item.collectionRecordKey === record.key);
   assert.ok(entry);
   assert.equal(entry.inventoryId, record.inventoryId);

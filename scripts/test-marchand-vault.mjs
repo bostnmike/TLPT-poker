@@ -65,11 +65,11 @@ const era = (name) => eras.find((button) => button.dataset.vaultEraButton === na
 const change = (id, value, event = "change") => { element(id).value = value; element(id).dispatch(event); };
 const open = (name) => summaryRows().find((row) => label(row) === name).children[0].children[0].click();
 
-assert.equal(summaryRows().length, 51, "51 goalies faced by owned Marchand goal pucks; game-used48 excluded");
-assert.equal(element("vault-breakdown-body").querySelectorAll(".marchand-goalie-portrait").length, 51);
+assert.equal(summaryRows().length, 52, "52 goalies faced by owned Marchand goal pucks; game-used48 excluded");
+assert.equal(element("vault-breakdown-body").querySelectorAll(".marchand-goalie-portrait").length, 52);
 assert.ok(element("vault-breakdown-body").querySelectorAll(".marchand-goalie-portrait").every((portrait) => portrait.children[0].src.startsWith("https://assets.nhle.com/mugs/nhl/")));
-assert.equal(summaryRows().reduce((sum, row) => sum + Number(row.children[1].textContent), 0), 69, "74 physical Marchand goals minus seven empty-net pucks");
-assert.equal(summaryRows().reduce((sum, row) => sum + Number(row.children[2].textContent), 0), 69);
+assert.equal(summaryRows().reduce((sum, row) => sum + Number(row.children[1].textContent), 0), 70, "77 physical Marchand goals minus seven empty-net pucks");
+assert.equal(summaryRows().reduce((sum, row) => sum + Number(row.children[2].textContent), 0), 70);
 assert.ok(!summaryRows().some((row) => label(row) === "Empty net (no goaltender)"));
 const mrazek = summaryRows().find((row) => label(row) === "Petr Mrazek");
 assert.equal(mrazek.children[1].textContent, "3");
@@ -97,7 +97,7 @@ assert.ok(renamedCards.some((card) => card.textContent.includes("FLA Live Arena"
 assert.ok(renamedCards.some((card) => card.textContent.includes("Amerant Bank Arena")));
 assert.equal(element("vault-search").value, "");
 assert.equal(element("vault-no-results").hidden, true);
-assert.equal(summaryRows().reduce((sum, row) => sum + Number(row.children[2].textContent), 0), 174);
+assert.equal(summaryRows().reduce((sum, row) => sum + Number(row.children[2].textContent), 0), 175);
 change("vault-sort", "name");
 const names = summaryRows().map(label);
 assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })));
@@ -110,13 +110,13 @@ assert.deepEqual(summaryRows().map(label), [...new Set(payload.records.map((reco
 view("goals");
 assert.ok(summaryRows().some((row) => label(row) === "⚖️ Even-Strength Goal"));
 assert.ok(!element("vault-breakdown-body").textContent.includes("unmarked"));
-for (const [code, count] of Object.entries({ ESG:47, PPG:18, SHG:3, ENG:7, PS:1, GWG:14, OT:1 })) {
+for (const [code, count] of Object.entries({ ESG:48, PPG:18, SHG:3, ENG:7, PS:1, GWG:14, OT:1 })) {
   const expected = ({ ESG:"⚖️ Even-Strength Goal",PPG:"⚡ Power-Play Goal",SHG:"🛡️ Short-Handed Goal",ENG:"🥅 Empty-Net Goal",PS:"🏒 Penalty-Shot Goal",GWG:"✅ Game-Winning Goal",OT:"⏱️ Overtime Goal" })[code];
   const row = summaryRows().find((row) => label(row) === expected);
   assert.equal(Number(row.children[1].textContent), count, code);
   assert.equal(Number(row.children[2].textContent), count, code);
 }
-assert.match(element("vault-breakdown-summary").textContent, /76 unique Marchand goal pucks · flags can overlap/);
+assert.match(element("vault-breakdown-summary").textContent, /77 unique Marchand goal pucks · flags can overlap/);
 assert.ok(!element("vault-breakdown-body").textContent.includes("#48 ·"), "Buffalo game-used puck excluded from physical goal statistics");
 view("sheets");
 assert.equal(summaryRows().length, 6);
@@ -147,8 +147,8 @@ for (const team of ["boston", "florida", "canada"]) {
   assert.equal(body.dataset.era, team);
 }
 element("vault-reset").click();
-assert.equal(summaryRows().length, 51);
-assert.equal(element("vault-result-count").textContent, "174");
+assert.equal(summaryRows().length, 52);
+assert.equal(element("vault-result-count").textContent, "175");
 assert.ok(backLinks.every((link) => link.href === "../marchand.html"));
 assert.equal(views.filter((button) => button.getAttribute("aria-pressed") === "true").length, 1);
 assert.deepEqual(errors, []);

@@ -604,6 +604,14 @@
       "authentication_facts": {}
     },
     {
+      "id": 78,
+      "authentication_facts": {
+        "Authentication Issuer": "Calgary Flames",
+        "Authentication Type": "COA / Supporting Document",
+        "Hologram Number": "CF-1734"
+      }
+    },
+    {
       "id": 300,
       "authentication_facts": {
         "Authentication Issuer": "Bruins Authentics",

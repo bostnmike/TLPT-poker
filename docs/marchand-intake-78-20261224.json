@@ -1,0 +1,33 @@
+{
+  "addedInventoryId": 78,
+  "addedKey": "goal-78",
+  "publicPucksSha256": "d1224f5e548f9d68a697b04c59504c6dfc4e5b08f57e922de969c806d8a83a2a",
+  "publicVideoBindingsSha256": "aa40f578df73f4b988ef606eb47661930ce8874dad9e26240ad2b0b166abd2ea",
+  "publicCollectionSha256": "6b0eeb0f5435150ca541deedbf08d02b146f84120766ffae752e8c8cf437656c",
+  "publicAuthenticationSha256": "0035094695223a191e53cc5744c21f0ee08f20458ae44c7eb430da4435e5c625",
+  "priorVideoFieldsByKey": {
+    "goal-78": {}
+  },
+  "preservedVideoSelections": 174,
+  "preservedVideoSelectionsSha256": "a246bff13643bf2f991267049e4eed99535963147581df28d498f3299e30f8f1",
+  "unchangedMediaFiles": {
+    "data/marchand-photos.json": "99689c8a0ba8d8bfb4db003c2ead4aa4dfb24298624bf765a2ae9c4a220c55ac"
+  },
+  "baselineObjects": {
+    "marchand-pucks": "d527335b7245068352cf63614ff70f6be1573d70c5e6f19e5b1294bb177b3753",
+    "marchand-game-photos": "ea9334fc9581bedf1c4a804bd8233a1b3357435d6d47e62b5dcea0f38e6554da",
+    "marchand-game-stats": "186859e924ef400bddfed3677bbcee78bc026fec104ab3e619a0400850ecdc2e",
+    "marchand-stories": "273e9db743f211d87c57023365f701244e02301cd80b6fae215e5838c54598da",
+    "marchand-public-collection": "538abfaa4f02b287633464ff6274a429d755cc5fb890c65a1c2eb9c626edf1c2",
+    "marchand-public-authentication": "f75196bfd7778ecf101b3cd6ac7d008b7ea597d830cc192e8e065e5cf19cbff9",
+    "marchand-public-videos": "a246bff13643bf2f991267049e4eed99535963147581df28d498f3299e30f8f1"
+  },
+  "currentFileHashes": {
+    "data/marchand-pucks.json": "d1224f5e548f9d68a697b04c59504c6dfc4e5b08f57e922de969c806d8a83a2a",
+    "data/marchand-stories.json": "4f28e0a81eb2d9ca270226fe0f7ed6169dcb22f889401a5236cb87a5da1a294c",
+    "data/marchand-game-photos.json": "33ff36e8238db446dbd1f270bcfd2a8b3c04a5024a39dd92b9de8f12d6d4a49e",
+    "data/marchand-game-stats.json": "ed8257ede4c3a2e2ec53c8a3a3a266cc5307a142cd80334ec39c76135ef6538b",
+    "data/marchand-goalies.json": "0efe627efece102e533552bd4bce9d430ba2327132eaaec4be0138d7aa931a95"
+  },
+  "priorGoaliesSha256": "5c329278487daa03b88a2ad4f13c7644c8bf128107298a321bb16e685303da6e"
+}

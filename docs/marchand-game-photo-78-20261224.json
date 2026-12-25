@@ -1,0 +1,24 @@
+{
+  "records": [
+    {
+      "inventoryId": 78,
+      "assetId": "2016021034-a78-game-photo",
+      "artifactDate": "2017-03-15",
+      "photoDate": "2017-03-15",
+      "displaySelected": true,
+      "galleryPosition": "last",
+      "collectionRecordKey": "goal-78",
+      "canonicalSheet": "Goals & Games",
+      "caption": "Brad Marchand in action against the Calgary Flames at Scotiabank Saddledome on March 15, 2017.",
+      "altText": "Brad Marchand in action against the Calgary Flames at Scotiabank Saddledome on March 15, 2017.",
+      "credit": "Gerry Thomas/Getty Images via NHL.com",
+      "sourceUrl": "https://www.nhl.com/news/boston-bruins-calgary-flames-game-recap-287757936",
+      "nativeSha256": "1976caed7d7fafd894a89a117ec4f87632021ef18ed65a8ba15158225024b67b",
+      "url": "images/marchand-games/2016021034-a78-game-photo/game.jpg?v=1976caed7d7f",
+      "thumbnailUrl": "images/marchand-games/2016021034-a78-game-photo/game.jpg?v=1976caed7d7f",
+      "width": 2496,
+      "height": 1404,
+      "bytes": 360756
+    }
+  ]
+}
