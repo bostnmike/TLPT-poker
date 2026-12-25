@@ -1,6 +1,6 @@
 {
   "meta": {
-    "records": 174
+    "records": 175
   },
   "artifacts": {
     "goal-1": {
@@ -5120,6 +5120,37 @@
           "points": 2,
           "shots": 2,
           "toi": "18:01"
+        }
+      }
+    },
+    "goal-78": {
+      "inventoryId": 78,
+      "date": "2017-03-15",
+      "team": "Boston Bruins",
+      "gameId": 2016021034,
+      "title": "A backhand in Calgary",
+      "paragraphs": [
+        "Calgary’s ten-game winning streak was still intact when Chad Johnson tried to clear a dump-in and put the puck on Brad Marchand’s stick. Marchand backhanded it in from 14 feet for his 36th goal of the season. Boston’s 2–1 lead lasted just 70 seconds. Dougie Hamilton tied it before David Backes put the Bruins ahead for good. With three seconds left, Marchand set up David Pastrnak’s empty-net goal to finish a 5–2 win. The game’s first star had a hand in both the first Boston lead and the last goal of the night."
+      ],
+      "sources": [
+        {
+          "label": "Official NHL box score",
+          "url": "https://api-web.nhle.com/v1/gamecenter/2016021034/boxscore"
+        },
+        {
+          "label": "Official NHL play-by-play",
+          "url": "https://api-web.nhle.com/v1/gamecenter/2016021034/play-by-play"
+        }
+      ],
+      "verification": {
+        "scoring": "https://api-web.nhle.com/v1/gamecenter/2016021034/play-by-play",
+        "boxscore": "https://api-web.nhle.com/v1/gamecenter/2016021034/boxscore",
+        "marchand": {
+          "goals": 1,
+          "assists": 1,
+          "points": 2,
+          "shots": 5,
+          "toi": "21:09"
         }
       }
     }

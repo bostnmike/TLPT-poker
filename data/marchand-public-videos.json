@@ -618,6 +618,14 @@
       "videoId": "Yhyn78DaaCU"
     },
     {
+      "inventoryId": 78,
+      "key": "goal-78",
+      "videoUrl": "https://www.youtube.com/watch?v=k1ywIS9seLY",
+      "videoLabel": "Watch Goal",
+      "videoProvider": "youtube",
+      "videoId": "k1ywIS9seLY"
+    },
+    {
       "inventoryId": 300,
       "key": "milestone-300",
       "videoUrl": "https://www.nhl.com/video/fla-bos-luostarinen-scores-goal-against-jeremy-swayman-6383495592112",
@@ -1301,7 +1309,7 @@
       "inventoryId": 705,
       "key": "hfc-705",
       "videoUrl": "https://www.nhl.com/video/recap-car-6-bos-0-6336358911112",
-      "videoLabel": "Rescheduled Game Highlights \u00b7 February 10, 2022",
+      "videoLabel": "Rescheduled Game Highlights · February 10, 2022",
       "videoProvider": "nhl",
       "videoId": "6336358911112"
     },

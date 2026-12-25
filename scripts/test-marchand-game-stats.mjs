@@ -33,7 +33,7 @@ assert.equal(games['2018020514'].stats.shortHandedToi,'00:35');
 console.log(`PASS: all 13 statistics verified for ${meta.games} games / ${Object.keys(stories).length} artifacts.`);
 
 // Complete supplied official game lines must retain nulls and strength splits.
-for(const r of read('marchand-public-collection.json').records.filter(r=>[76,77].includes(r.id))){
+for(const r of read('marchand-public-collection.json').records.filter(r=>[76,77,78].includes(r.id))){
  const g=Object.values(games).find(g=>g.date===r.date);
  assert.equal(Object.keys(g.extraStats).length,18);
  for(const [key,value]of Object.entries(g.extraStats))assert.equal(value,r.game_statistics[key],`${r.id}: ${key}`);

@@ -1,15 +1,15 @@
 {
   "meta": {
-    "artifacts": 174,
-    "assets": 174,
-    "photographs": 95,
+    "artifacts": 175,
+    "assets": 175,
+    "photographs": 96,
     "videoStills": 79,
     "galleryPosition": "last",
     "physicalPhotographySeparate": true,
-    "selectedGameImages": 174,
+    "selectedGameImages": 175,
     "withheldGameImages": 0,
     "uniqueImagePerSelectedArtifact": true,
-    "uniqueGames": 132,
+    "uniqueGames": 133,
     "uniqueImagePerArtifact": true,
     "qualifications": [
       "Artifact 605’s helmet numeral is partly covered by a glove; its identity is supported by the face and dated photographic caption.",
@@ -1408,6 +1408,14 @@
       "assetId": "2015020837-a77-game-photo",
       "artifactDate": "2016-02-14",
       "photoDate": "2016-02-14",
+      "displaySelected": true,
+      "galleryPosition": "last"
+    },
+    "goal-78": {
+      "inventoryId": 78,
+      "assetId": "2016021034-a78-game-photo",
+      "artifactDate": "2017-03-15",
+      "photoDate": "2017-03-15",
       "displaySelected": true,
       "galleryPosition": "last"
     }
@@ -10143,6 +10151,43 @@
           1638
         ]
       }
+    },
+    "2016021034-a78-game-photo": {
+      "assetId": "2016021034-a78-game-photo",
+      "role": "game_reference",
+      "label": "GAME PHOTO",
+      "displayLabel": "GAME PHOTO",
+      "displaySelected": true,
+      "url": "images/marchand-games/2016021034-a78-game-photo/game.jpg?v=1976caed7d7f",
+      "thumbnailUrl": "images/marchand-games/2016021034-a78-game-photo/game.jpg?v=1976caed7d7f",
+      "rotation": 0,
+      "caption": "Brad Marchand in action against the Calgary Flames at Scotiabank Saddledome on March 15, 2017.",
+      "altText": "Brad Marchand in action against the Calgary Flames at Scotiabank Saddledome on March 15, 2017.",
+      "originalCaption": "Brad Marchand in action against the Calgary Flames at Scotiabank Saddledome on March 15, 2017.",
+      "credit": "Gerry Thomas/Getty Images via NHL.com",
+      "sourceUrl": "https://www.nhl.com/news/boston-bruins-calgary-flames-game-recap-287757936",
+      "license": "Copyrighted editorial photograph",
+      "usageStatus": "Copyrighted source material. Attribution does not grant unrestricted reproduction rights.",
+      "imageKind": "photograph",
+      "photoDate": "2017-03-15",
+      "gameId": "2016021034",
+      "bradPlayed": true,
+      "bradVisible": true,
+      "nativeSha256": "1976caed7d7fafd894a89a117ec4f87632021ef18ed65a8ba15158225024b67b",
+      "nativeWidth": 2496,
+      "nativeHeight": 1404,
+      "width": 2496,
+      "height": 1404,
+      "sha256": "1976caed7d7fafd894a89a117ec4f87632021ef18ed65a8ba15158225024b67b",
+      "bytes": 360756,
+      "thumbnailSha256": "1976caed7d7fafd894a89a117ec4f87632021ef18ed65a8ba15158225024b67b",
+      "thumbnailBytes": 360756,
+      "originalAssetSha256": "1976caed7d7fafd894a89a117ec4f87632021ef18ed65a8ba15158225024b67b",
+      "originalWidth": 2496,
+      "originalHeight": 1404,
+      "nativeFullSize": true,
+      "exactScoringInstantAsserted": false,
+      "context": "Same-game photograph; not identified as the represented scoring instant."
     }
   }
 }

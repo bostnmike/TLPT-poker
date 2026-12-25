@@ -78,6 +78,7 @@ node scripts/test-marchand-centennial343.mjs
 "$PYTHON_BIN" scripts/test-marchand-sync.py
 "$PYTHON_BIN" scripts/test-marchand-videos.py
 node scripts/test-marchand-videos.mjs
+node scripts/test-marchand-intake-78.mjs
 
 echo "🧪 Validating generated site data..."
 "$PYTHON_BIN" scripts/validate-site-data.py

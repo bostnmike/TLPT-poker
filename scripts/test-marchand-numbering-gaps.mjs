@@ -8,8 +8,8 @@ const games=JSON.parse(read('data/marchand-game-photos.json'));
 const stories=JSON.parse(read('data/marchand-stories.json')).artifacts;
 const byId=id=>records.find(r=>r.inventoryId===id);
 const range=(lo,hi)=>Array.from({length:hi-lo+1},(_,i)=>lo+i);
-assert.deepEqual(records.map(r=>r.inventoryId).sort((a,b)=>a-b),[...range(1,77),...range(300,342),...range(500,509),...range(600,626),...range(700,716)]);
-assert.equal(records.length,174);
+assert.deepEqual(records.map(r=>r.inventoryId).sort((a,b)=>a-b),[...range(1,78),...range(300,342),...range(500,509),...range(600,626),...range(700,716)]);
+assert.equal(records.length,175);
 for(const sheet of new Set(records.map(r=>r.sourceSheet))){const ids=records.filter(r=>r.sourceSheet===sheet).map(r=>r.inventoryId);assert.deepEqual(ids,[...ids].sort((a,b)=>a-b),'Numeric order within '+sheet);}
 for(const retired of [343,510,717]){
  assert.equal(byId(retired),undefined,`Retired card ${retired}`);
@@ -41,7 +41,7 @@ for(const id of[49,57,59,300,301,333,342,500,709])assert.equal(context.resolveAr
 assert.notEqual(context.resolveArtifact('goal-57').inventoryId,313);
 assert.notEqual(context.resolveArtifact('goal-59').authenticationSerial,'BB25087');
 assert.equal(context.resolveArtifact('goal-76').inventoryId,76,'Future active ID overrides historical redirect');
-console.log('PASS:174 continuous IDs;five exact physical identities/game joins;retired cards absent;57/59 safe from historical aliases;stable native namespaces preserved.');
+console.log('PASS:175 continuous IDs;five exact physical identities/game joins;retired cards absent;57/59 safe from historical aliases;stable native namespaces preserved.');
 
 
 // Public-copy and media-preservation safeguards are checked independently.

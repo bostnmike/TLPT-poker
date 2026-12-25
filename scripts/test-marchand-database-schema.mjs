@@ -20,13 +20,13 @@ for (const r of records) {
   assert.ok(r.venueName);
   if(r.nhlGameId) assert.match(r.nhlGameId,/^\d{10}$/);
 }
-assert.deepEqual(counts,{goal:83,used:48,warmup:43});
+assert.deepEqual(counts,{goal:84,used:48,warmup:43});
 const bm=records.filter(r=>r.puckType==='Goal Scored Puck'&&r.recordedScorer==='Brad Marchand');
-assert.equal(bm.length,76);
+assert.equal(bm.length,77);
 assert.equal(records.filter(r=>r.puckType==='Goal Scored Puck'&&r.recordedScorer!=='Brad Marchand').length,7);
-for(const [code,n] of Object.entries({ESG:47,PPG:18,SHG:3,ENG:7,PS:1,GWG:14,OT:1})) assert.equal(bm.filter(r=>labels.goalCodes(r).includes(code)).length,n,code);
-assert.equal(records.filter(r=>r.nhlGameId).length,173);
-assert.equal(records.filter(r=>r.nhlGoalEventId).length,85);
+for(const [code,n] of Object.entries({ESG:48,PPG:18,SHG:3,ENG:7,PS:1,GWG:14,OT:1})) assert.equal(bm.filter(r=>labels.goalCodes(r).includes(code)).length,n,code);
+assert.equal(records.filter(r=>r.nhlGameId).length,174);
+assert.equal(records.filter(r=>r.nhlGoalEventId).length,86);
 assert.equal(new Set(records.map(r=>r.arena)).size,39);
 assert.equal(new Set(records.map(r=>r.venueKey)).size,35);
 const id=(n)=>records.find(r=>r.inventoryId===n);
@@ -41,4 +41,4 @@ for(const n of [502,504,506,508]) for(const k of ['goalStrength','period','time'
 // Explicit fields must win over contradictory legacy strings, including false flags.
 assert.deepEqual([...labels.goalCodes({goalType:'PPG & GWG & OT',goalStrength:'ESG',gameWinningGoal:false,overtimeGoal:false})],['ESG']);
 assert.equal(labels.statLabel('Season',id(300).seasonStatBasis),'Season assists');
-console.log('PASS:174 structured records;83/48/43 physical types;76 Marchand goal pucks and independent flag totals;39 labels/35 venues;stat units,85 scoring contexts and173 game IDs.');
+console.log('PASS:175 structured records;84/48/43 physical types;77 Marchand goal pucks and independent flag totals;39 labels/35 venues;stat units,86 scoring contexts and174 game IDs.');

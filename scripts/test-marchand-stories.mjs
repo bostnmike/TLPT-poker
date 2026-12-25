@@ -41,7 +41,7 @@ for (const record of records) {
     } else assert.ok(["Postponed","Unresolved"].includes(story.verification.status));
     continue;
   }
-  if ([76,77].includes(record.inventoryId)) {
+  if ([76,77,78].includes(record.inventoryId)) {
     assert.equal(record.imageDisplay, false);
     assert.equal(story.verification.gameStatisticsPending, undefined);
     assert.equal(story.verification.scoring, `https://api-web.nhle.com/v1/gamecenter/${story.gameId}/play-by-play`);

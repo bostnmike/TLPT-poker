@@ -60,6 +60,12 @@
       "headshot": "https://assets.nhle.com/mugs/nhl/20262027/VGK/8479394.png",
       "source": "https://api-web.nhle.com/v1/player/8479394/landing"
     },
+    "Chad Johnson": {
+      "id": 8473434,
+      "name": "Chad Johnson",
+      "headshot": "https://assets.nhle.com/mugs/nhl/latest/8473434.png",
+      "source": "https://api-web.nhle.com/v1/player/8473434/landing"
+    },
     "Connor Hellebuyck": {
       "id": 8476945,
       "name": "Connor Hellebuyck",
