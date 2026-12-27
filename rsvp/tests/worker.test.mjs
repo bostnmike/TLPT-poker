@@ -149,13 +149,14 @@ test('Heads-Up drafts stay private until consumers are ready, and cannot inherit
  const {env,db}=await fixture();
  const admin=await login(env,adminKey);
  const metadata={slot:'heads-up',day:'Heads-Up',title:'TLPT Heads-Up Championship',
-  format:'16-player double elimination',structure:'25K per match · 150/300 opening blinds · 10-minute levels · no antes · no rebuys',
+  format:'16-player double elimination · Best of three',structure:'25K per game · 150/300 opening blinds · 15-minute levels · no antes · no rebuys',
   date:'Date TBD',time:'',endTime:'',location:'Room',address:'Cary',poster:'none'};
  const create={type:'event',metadata,capacity:16,open:false};
  env.HEADS_UP_PUBLIC='1';
  for(const bad of [{capacity:15},{capacity:17},{open:true},...[
   {rsvpBuyInCents:3000},{rsvpRebuyCents:3000},{rsvpBountyCents:1000},{rsvpBountyOnRebuy:true},
-  {rsvpMatchFeeCents:1000},{structure:'Regular blinds'},{date:'2030-02-30'}
+  {rsvpMatchFeeCents:1000},{structure:'Regular blinds'},{date:'2030-02-30'},
+  {format:'16-player double elimination'},{structure:'25K per match · 150/300 opening blinds · 10-minute levels · no antes · no rebuys'}
  ].map(fields=>({metadata:{...metadata,...fields}}))]){
   assert.equal((await call(env,'action',{...create,...bad},admin)).r.status,400,JSON.stringify(bad));
  }
@@ -165,6 +166,8 @@ test('Heads-Up drafts stay private until consumers are ready, and cannot inherit
  const draft=me.events.find(e=>e.slot==='heads-up');
  assert.equal(draft.rsvpOpen,false);
  assert.equal(draft.startingStack,25000);
+ assert.equal(draft.format,metadata.format);
+ assert.equal(draft.structure,metadata.structure);
  assert.equal(draft.tables,undefined);
  assert.deepEqual([draft.rsvpBuyInCents,draft.rsvpRebuyCents,draft.rsvpBountyCents,draft.rsvpBountyOnRebuy,draft.rsvpBountyOptional],[null,null,0,false,false]);
  const publicView=(await call(env,'public/events')).body;
@@ -176,6 +179,8 @@ test('Heads-Up drafts stay private until consumers are ready, and cannot inherit
  assert.equal((await call(env,'action',{...edit,metadata:{...edit.metadata,time:'1:00 PM'},open:true},admin)).r.status,200);
  const live=(await call(env,'public/events')).body.events.find(e=>e.id===draft.id);
  assert.equal(live.startingStack,25000);
+ assert.equal(live.format,metadata.format);
+ assert.equal(live.structure,metadata.structure);
  assert.equal(live.rsvpOpen,true);
  assert.equal(live.date,'2030-01-05');
  assert.equal(live.rsvpBuyInCents,null);
@@ -190,7 +195,7 @@ test('Heads-Up counts the host in 16 seats and promotes the next entrant without
  const state={revision:1,sequence:0,players,events:[],audit:[]};
  const admin={role:'admin'};
  const metadata={slot:'heads-up',day:'Heads-Up',title:'TLPT Heads-Up Championship',
-  format:'16-player double elimination',structure:'25K per match · 150/300 opening blinds · 10-minute levels · no antes · no rebuys',
+  format:'16-player double elimination · Best of three',structure:'25K per game · 150/300 opening blinds · 15-minute levels · no antes · no rebuys',
   date:'2030-01-05',time:'1:00 PM',endTime:'',location:'Room',address:'Cary',poster:'none'};
  const create={type:'event',newId:'hu',capacity:16,metadata,open:false};
  applyOperation(state,admin,create);

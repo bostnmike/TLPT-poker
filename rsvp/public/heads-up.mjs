@@ -3,8 +3,8 @@ export const HEADS_UP = Object.freeze({
   slot: 'heads-up',
   day: 'Heads-Up',
   title: 'TLPT Heads-Up Championship',
-  format: '16-player double elimination',
-  structure: '25K per match · 150/300 opening blinds · 10-minute levels · no antes · no rebuys',
+  format: '16-player double elimination · Best of three',
+  structure: '25K per game · 150/300 opening blinds · 15-minute levels · no antes · no rebuys',
   capacity: 16,
   startingStack: 25000
 });
