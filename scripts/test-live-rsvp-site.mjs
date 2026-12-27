@@ -81,3 +81,22 @@ assert.equal(pricing({rsvpBuyInCents:null,rsvpBountyCents:null}), '');
 assert.equal(pricing({}), '');
 assert.equal(pricing({rsvpBuyInCents:'3000',rsvpBountyCents:-100}), '');
 console.log('PASS: event pricing displays only explicit valid RSVP amounts and distinguishes no bounty from an unset bounty.');
+
+// A Heads-Up field can coexist with a regular game on the same weekday.
+const huContext = vm.createContext({escapeHtmlAttr: ctx.escapeHtmlAttr, Intl, Date});
+for (const file of ["08-rsvp-and-seat-maps", "09-home-event-rotation"]) {
+  vm.runInContext(readFileSync(new URL("../site-src/app/" + file + ".js", import.meta.url), "utf8"), huContext);
+}
+const hu = {id:"fixture-hu",slot:"heads-up",title:"TLPT Heads-Up Championship",day:"Heads-Up",
+  date:"Friday, January 1, 2099",capacity:16,rsvpOpen:true,rsvp_url:"https://example.test/",
+  rsvpBountyCents:0,rsvps:Object.fromEntries(Array.from({length:16},(_,i)=>["test"+i,"yes"])),waitlist:[{slug:"private-test"}]};
+const normal = {...hu,id:"fixture-standard",slot:"friday",day:"Friday"};
+assert.equal(huContext.getHomeEvents({events:[hu,normal]}).length,2);
+assert.equal(huContext.getCurrentEvents({events:[{...hu,rsvpOpen:false}]}).length,0);
+const huMarkup = huContext.eventRsvpAvatarMarkup(hu,{}) + huContext.eventRsvpForecastMarkup(hu,{}) +
+  huContext.buildEventFormatMarkup(hu) + huContext.buildEventAdminStatusMarkup(hu);
+assert.match(huMarkup,/16 of 16 entrants confirmed.*1 on the waitlist/);
+assert.match(huMarkup,/href="heads-up.html"/);
+assert.doesNotMatch(huMarkup,/private-test|table-|seat-|Tournament Director|merge|bounty|price|test0/i);
+assert.match(huContext.buildEventRsvpButtonMarkup(hu),/event=fixture-hu/);
+assert.equal(huContext.getEventThemeClass(hu),"schedule-event-card-heads-up");

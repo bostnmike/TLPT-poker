@@ -23,7 +23,8 @@
   ]},
   {"label":"Rules","href":"rules.html","children":[
     {"label":"House Rules","href":"rules.html"},
-    {"label":"Blind Structures","href":"structures.html"}
+    {"label":"Blind Structures","href":"structures.html"},
+    {"label":"Heads-Up","href":"heads-up.html"}
   ]},
   {"label":"Media","href":"media.html","children":[
     {"label":"Film Room","href":"media.html"},

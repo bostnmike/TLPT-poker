@@ -1,0 +1,33 @@
+// Use the exact standalone module without changing the classic-script package type.
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const code = readFileSync(new URL("../heads-up.js", import.meta.url));
+const {graph,resolve,validateDraw} = await import("data:text/javascript;base64," + code.toString("base64"));
+assert.equal(graph.length,31);
+assert.deepEqual(graph.slice(0,8).map(g=>g.slice(1)),[[1,16],[8,9],[4,13],[5,12],[2,15],[7,10],[3,14],[6,11]]);
+assert.deepEqual(graph.filter(([m])=>/^L[24]\./.test(m)).map(g=>g[2]),["-W2.2","-W2.1","-W2.4","-W2.3","-W3.2","-W3.1"]);
+assert.throws(()=>resolve({"W1.1":2}));
+assert.throws(()=>resolve({GF2:1}));
+assert.throws(()=>resolve({unknown:1}));
+assert.throws(()=>validateDraw(Array(16).fill("Repeated")));
+for (let variant=0;variant<32;variant++) {
+  const results={},losses=Array(17).fill(0);
+  let champion;
+  for (const [id] of graph) {
+    const match=resolve(results).get(id);
+    if (!match) {
+      assert.equal(id,"GF2");
+      assert.throws(()=>resolve({...results,GF2:results.GF1}));
+      break;
+    }
+    assert.ok(match.ready);
+    const side=id==="GF1"?variant%2:(variant>>Object.keys(results).length%5)&1;
+    champion=results[id]=match.players[side];
+    losses[match.players[1-side]]++;
+    assert.ok(losses[champion]<2);
+  }
+  assert.equal(Object.keys(results).length,30+variant%2);
+  assert.equal(losses.filter(l=>l===2).length,15);
+  assert.equal(resolve(results).get(variant%2?"GF2":"GF1").winner,champion);
+}
+console.log("PASS: Heads-Up draw, crossed drops, winners and 30/31-match paths.");
