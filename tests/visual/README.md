@@ -370,3 +370,12 @@ below ROI and the guide line moves down with the taller cards. At 820 the
 top of the first-place game count reaches the bottom of the viewport.
 All 58 other Linux scenarios passed unchanged. The reviewed images retain
 the original ranks, percentages, portraits, filters and field average.
+
+December 27, 2026. Reviewed the expected, actual and difference images from
+Linux run 52136967237 at a6620ac9 for the Heads-Up changes. Blind Structures
+adds the 25K choice at all four widths, moving the paired MTT controls where
+needed. Friday remains the default. At 390px the Rules shortcut fills the
+empty cell beside MTT Bounties. Only these five references change. At 320px
+the shortcut wrapped and shifted the first chapter and footer. The narrower
+link padding keeps it on one line. Both original comparisons remain required,
+including every independent footer capture. Fixtures and tolerances unchanged.

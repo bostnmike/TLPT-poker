@@ -136,8 +136,8 @@ function buildRulesTimerRail(format) {
     <div class="timer-rail">
       <div class="timer-pill"><strong>Levels:</strong> ${playableLevels}</div>
       <div class="timer-pill"><strong>Level Length:</strong> ${levelLengthLabel}</div>
-      <div class="timer-pill"><strong>Breaks:</strong> ${breakLengthLabel}</div>
-      <div class="timer-pill"><strong>Estimated Runtime:</strong> ${runtimeLabel}</div>
+      <div class="timer-pill"><strong>Breaks:</strong> ${breakLengthLabel || "None"}</div>
+      ${format.openEnded ? "" : `<div class="timer-pill"><strong>Estimated Runtime:</strong> ${runtimeLabel}</div>`}
       ${showPayoutInRail ? `<div class="timer-pill${format?.payoutLabel ? " timer-pill-payouts" : ""}"><strong>💵 Projected Prize Pool:</strong> <span>${escapeHtmlAttr(payoutLabel)}</span></div>` : ""}
     </div>
   `;
@@ -248,9 +248,16 @@ function initRulesPage() {
   if (!host) return;
 
   document.querySelectorAll("[data-rules-format]").forEach(button => {
-    button.addEventListener("click", () => showFormat(button.dataset.rulesFormat));
+    button.addEventListener("click", () => {
+      const key = button.dataset.rulesFormat;
+      showFormat(key);
+      const url = new URL(location.href);
+      url.searchParams.set("format", key);
+      history.replaceState(history.state, "", url);
+    });
   });
 
-  showFormat("40k");
+  const selected = new URLSearchParams(location.search).get("format");
+  showFormat(Object.hasOwn(RULES_FORMATS, selected) ? selected : "40k");
 }
 

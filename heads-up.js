@@ -93,6 +93,38 @@ function showBracket() {
     a.setAttribute("aria-label", title);
     return a;
   };
+  const all = document.getElementById("hu-all");
+  function syncAll() {
+    const open = !board.querySelector("details:not([open])");
+    all.textContent = open ? "Collapse all" : "Expand all";
+    all.setAttribute("aria-expanded", String(open));
+  }
+  all.addEventListener("click", () => {
+    const expand = !!board.querySelector("details:not([open])");
+    board.querySelectorAll("details").forEach(part => { part.open = expand; });
+    syncAll();
+  });
+  function reveal(hash) {
+    const target = document.getElementById(hash.slice(1));
+    if (!target || !board.contains(target)) return;
+    const part = target.closest("details");
+    if (part) part.open = true;
+    if (target.classList.contains("hu-column")) {
+      target.querySelector(".hu-match").scrollIntoView({block: "center", inline: "start"});
+    } else {
+      target.scrollIntoView({block: target === part ? "start" : "center", inline: "center"});
+    }
+  }
+  document.getElementById("bracket").addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (link.hash !== location.hash) history.pushState(null, "", link.hash);
+    reveal(link.hash);
+    const target = document.getElementById(link.hash.slice(1));
+    (target?.querySelector("summary") || target)?.focus({preventScroll: true});
+  });
+  window.addEventListener("hashchange", () => reveal(location.hash));
   function draw(names, results) {
     const matches = resolve(results);
     const first = matches.get("GF1");
@@ -139,30 +171,60 @@ function showBracket() {
       });
       return card;
     }
-    function section(id, heading, hint) {
-      const part = el("section", "hu-section");
-      part.id = id;
-      const title = el("div", "hu-heading");
-      title.append(el("h2", "", heading), jump("bracket", "↑ Top", "Back to bracket navigation"));
-      const grid = el("div", "hu-grid");
-      part.append(title, el("p", "", hint), grid);
-      board.append(part);
-      return grid;
-    }
-    const column = (title, ids) => {
-      const cell = el("div", "hu-column");
-      cell.append(el("h3", "", title), ...ids.map(tile));
-      return cell;
-    };
+    // All rounds share a vertical axis. A two-to-one round connects at
+    // the midpoint between its two feeders. Crossed drops use the ↓ links.
+    const expanded = new Map([...board.querySelectorAll("details")].map(d => [d.id, d.open]));
     board.replaceChildren();
-    const opening = section("opening", "Opening draw", "Each group sends one unbeaten player to the semifinals.");
-    groups.forEach((name, i) => opening.append(column(name, ["W1." + (2*i+1), "W1." + (2*i+2), "W2." + (i+1)])));
-    const finals = section("finals", "Championship", "The challenger needs two match wins against the unbeaten finalist.");
-    ["Semifinal 1", "Semifinal 2", "Winners final", "Grand final", "Reset final"].forEach((title, i) =>
-      finals.append(column(title, [["W3.1", "W3.2", "W4.1", "GF1", "GF2"][i]])));
-    const lower = section("one-loss", "One-loss bracket", "Win to stay in. The winner of L6.1 faces the unbeaten finalist in GF1.");
-    [4,4,2,2,1,1].forEach((count, i) => lower.append(column(i === 5 ? "One-loss final" : "Round " + (i+1),
-      Array.from({length:count}, (_, j) => "L" + (i+1) + "." + (j+1)))));
+    function tree(id, title, rounds) {
+      const part = el("details", "hu-section");
+      part.id = id;
+      part.open = expanded.get(id) ?? true;
+      const header = el("summary", "hu-heading");
+      header.append(el("h2", "", title), el("span", "hu-count", rounds.reduce((n, [, ids]) => n + ids.length, 0) + " matches"));
+      const track = el("div", "hu-track");
+      track.tabIndex = 0;
+      track.setAttribute("role", "region");
+      track.setAttribute("aria-label", title + " rounds");
+      const grid = el("div", "hu-grid");
+      const nav = el("nav", "hu-round-links");
+      nav.setAttribute("aria-label", title + " round shortcuts");
+      rounds.forEach(([label, ids], col) => {
+        const column = el("div", "hu-column");
+        column.id = id + "-round-" + (col + 1);
+        column.tabIndex = -1;
+        nav.append(jump(column.id, label, title + ", " + label));
+        const slots = el("div", "hu-slots");
+        const paired = rounds[col + 1]?.[1].length === ids.length / 2;
+        ids.forEach((matchId, row) => {
+          const slot = el("div", "hu-slot");
+          if (paired) slot.classList.add(row % 2 ? "hu-bottom" : "hu-top");
+          const card = tile(matchId);
+          if (id === "opening" && col < 2) {
+            const group = col === 0 ? Math.floor(row / 2) : row;
+            slot.classList.add("hu-group-" + group);
+            if (col === 0 && row % 2 === 0) slot.append(el("h4", "hu-group", groups[group]));
+          }
+          slot.append(card);
+          slots.append(slot);
+        });
+        column.append(el("h3", "", label), slots);
+        grid.append(column);
+      });
+      track.append(grid);
+      part.append(header, nav, track);
+      part.addEventListener("toggle", syncAll);
+      board.append(part);
+    }
+    const round = (prefix, count) => Array.from({length: count}, (_, i) => prefix + "." + (i + 1));
+    tree("opening", "Winners’ bracket", [
+      ["Round of 16", round("W1", 8)], ["Group finals", round("W2", 4)],
+      ["Semifinals", round("W3", 2)], ["Winners’ final", ["W4.1"]]
+    ]);
+    tree("one-loss", "One-loss bracket", [4,4,2,2,1,1].map((count,i) =>
+      [i === 5 ? "One-loss final" : "Round " + (i + 1), round("L" + (i + 1), count)]));
+    tree("finals", "Championship", [["Grand final", ["GF1"]], ["Reset final", ["GF2"]]]);
+    syncAll();
+    reveal(location.hash);
     if (names) {
       const all = [...matches.values()];
       status.textContent = deciding.winner ? "Champion · " + names[deciding.winner-1] :
