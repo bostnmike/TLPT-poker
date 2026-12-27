@@ -1289,7 +1289,7 @@ def audit_knockouts(audit, events, site_data):
 def audit_pages(audit, metadata):
     # Lily is validated separately; hygiene validates the unlisted cashier redirect.
     html_files = sorted(path for path in ROOT.glob("*.html") if path.name not in {"lily.html", "cashier.html"})
-    audit.check(len(html_files) == 24, "pages", f"Expected 24 public HTML pages; found {len(html_files)}")
+    audit.check(len(html_files) == 25, "pages", f"Expected 25 public HTML pages; found {len(html_files)}")
     local_ref_pattern = re.compile(r'(?:href|src)=["\']([^"\']+)["\']', re.IGNORECASE)
     for path in html_files:
         text = path.read_text(encoding="utf-8")
@@ -1299,6 +1299,9 @@ def audit_pages(audit, metadata):
         members = next((menu for menu in menus if "players.html" in menu), "")
         links = re.findall(r'href=["\']([^"\']+)', members, flags=re.IGNORECASE)
         if path.name != "marchand.html":
+            rules = next((menu for menu in menus if "structures.html" in menu), "")
+            destinations = re.findall(r'href="/?([^"]+)"', rules)
+            audit.check(destinations == ["rules.html", "structures.html", "heads-up.html"], "pages", f"{path.name}: Rules navigation order differs")
             audit.check(len(links) >= 3 and links[2].split("?")[0].lstrip("/") == "trophy-room.html", "pages", f"{path.name}: Trophy Room is not the third Members item")
         for reference in local_ref_pattern.findall(text):
             clean = reference.split("#", 1)[0].split("?", 1)[0]

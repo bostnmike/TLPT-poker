@@ -1790,7 +1790,7 @@ function buildEventPricingMarkup(event) {
 function buildEventFormatMarkup(event) {
   const format = `<div class="event-format-title">${escapeHtmlAttr(event.format || "")}</div>`;
   const structure = `<div class="event-structure">${escapeHtmlAttr(event.structure || "")}</div>`;
-  const pricing = buildEventPricingMarkup(event);
+  const pricing = event.slot === "heads-up" ? "" : buildEventPricingMarkup(event);
 
   return `<div class="event-format-details">
     <div class="event-format-summary">${format}${pricing}</div>
@@ -1880,6 +1880,7 @@ function formatRsvpNameList(names, emptyText = "Nobody yet", options = {}) {
 
 function eventRsvpForecastMarkup(event, data) {
   if (event?.rsvpUnavailable) return `<p class="muted">The live lineup will return when the RSVP connection recovers.</p>`;
+  if (event.slot === "heads-up") return "";
   // Event attendance stays together regardless of league membership status.
   const namesForStatus = (status, options) => escapeHtmlAttr(formatRsvpNameList(
     getRsvpPlayersByStatus(event, data, status), "Nobody yet", options
@@ -1947,7 +1948,7 @@ function buildRsvpSummaryMarkup(event, extraClass = "") {
   `;
 }
 
-const EVENT_SLOT_ORDER = Object.freeze(["friday", "saturday", "sunday", "mtt"]);
+const EVENT_SLOT_ORDER = Object.freeze(["friday", "saturday", "sunday", "mtt", "heads-up"]);
 
 function getEventSlot(event) {
   const explicitSlot = String(event?.slot || "").trim().toLowerCase();
@@ -2083,6 +2084,19 @@ function eventRsvpTableMarkup(players, maxSeats = 9, options = {}) {
 
 function eventRsvpAvatarMarkup(event, data, maxSeats = 9, options = {}) {
   if (getEventSlot(event) === "sunday") maxSeats = Math.min(maxSeats, getEventCapacity(event));
+  // A championship RSVP reserves an entry, never a table or a draw position.
+  if (getEventSlot(event) === "heads-up") {
+    const { yes } = getRsvpCounts(event);
+    const waiting = event.waitlist?.length || 0;
+    const dots = options.showRotatorNav
+      ? `<div class="home-rotator-nav-inline"><div class="home-event-rotator-dots home-event-rotator-dots-inline">${options.rotatorDotsMarkup || ""}</div></div>`
+      : "";
+    return `<div class="event-rsvp-block">
+      <p><strong>${yes} of 16 entrants confirmed</strong>${waiting ? ` · ${waiting} on the waitlist` : ""}</p>
+      <a class="btn" href="heads-up.html">View Heads-Up bracket</a>
+      ${dots}
+    </div>`;
+  }
   const tableCount = getEventTableCount(event);
   const seatingTables = getEventSeatingTables(event, data, maxSeats);
   const displayedSlugs = new Set(seatingTables.flat().filter(Boolean).map(player => player.slug));
@@ -2210,6 +2224,7 @@ function getEventButtonLabel(event) {
 
 function getEventThemeClass(event) {
   const slot = getEventSlot(event);
+  if (slot === "heads-up") return "schedule-event-card-heads-up";
   if (slot === "friday") return "schedule-event-card-top";
   if (slot === "saturday") return "schedule-event-card-bottom";
   if (slot === "sunday") return "schedule-event-card-sunday";
