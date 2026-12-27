@@ -42,7 +42,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="images/site/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css?v=c987e0ecc25ddcb2" />
   <link rel="stylesheet" href="site-tail.css?v=f8719564073af1ab" />
-  <link rel="stylesheet" href="through-history.css?v=437104f2b7f495ec" />
+  <link rel="stylesheet" href="through-history.css?v=38fda2357eb61c6e" />
   <link rel="stylesheet" href="ux-convergence.css?v=6638a46c06139cb3" />
 </head>
 <body class="through-history-page">
@@ -131,6 +131,9 @@
 
   <article class="section history-journal" aria-labelledby="history-title">
     <svg class="history-filter" aria-hidden="true" width="0" height="0">
+      <filter id="royal-sharpen" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="0 -0.18 0 -0.18 1.72 -0.18 0 -0.18 0" edgeMode="duplicate" preserveAlpha="true"/>
+      </filter>
       <filter id="raymer-sharpen" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
         <feConvolveMatrix order="3" kernelMatrix="0 -0.1 0 -0.1 1.4 -0.1 0 -0.1 0" edgeMode="duplicate" preserveAlpha="true"/>
       </filter>
@@ -138,20 +141,31 @@
         <feConvolveMatrix order="3" kernelMatrix="0 -0.05 0 -0.05 1.2 -0.05 0 -0.05 0" edgeMode="duplicate" preserveAlpha="true"/>
       </filter>
     </svg>
-    <section id="chips" aria-label="The chips">
+    <section id="chips" aria-labelledby="chips-title">
       <figure>
         <img src="images/history/TLPT-ChipTop02.jpg" width="775" height="174" alt="Twin Lakes Poker Tour banner with three chips on each side of the four-suit logo">
-        <figcaption>Six chips from a much larger set.</figcaption>
+        <figcaption>The original TLPT logo, flanked by six chips from the original set.</figcaption>
       </figure>
+      <h2 id="chips-title">Evolution of the Chips</h2>
+      <div class="chip-lineup">
+        <figure>
+          <img src="images/history/centennial-racks.webp" width="1120" height="840" alt="Rows of colorful Bruins Centennial chips with a red bounty plaque in each rack">
+          <figcaption>The Bruins Centennial set, racked and ready for the first deal.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/history/bounty-and-all-in.webp" width="1120" height="840" alt="Red Bounty and All-In plaques nestled between stacks of tournament chips">
+          <figcaption>One plaque puts a price on your head. The other puts your whole stack on the line.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="formats" aria-labelledby="formats-title">
       <h2 id="formats-title">Doubles &amp; Local Stars</h2>
       <div class="history-formats">
         <div>
-          <p>In Doubles, one partner played preflop and the turn. The other got the flop and the river. Then they switched. You got one 30-second timeout per match.</p>
-          <p>Local Stars called for six preliminary games, a final twelve and a best-of-three heads-up finish.</p>
-          <p class="history-roast">Mike, you could’ve just dealt the cards.</p>
+          <p>In Doubles, one partner played preflop and the turn. The other got the flop and the river. Then they switched. You got one 30-second timeout per match to talk strategy.</p>
+          <p>Local Stars turned points into chips. Third place got you five points. Make the final twelve and those five points were worth 125,000 chips.</p>
+          <p class="history-roast">Mike, we could lose our chips just fine on our own. We didn’t need a partner and a spreadsheet.</p>
         </div>
         <div class="history-logo">
           <span id="doubles"><img src="images/history/Doubles.jpg" width="200" height="121" alt="Doubles Poker Championship"></span>
@@ -169,19 +183,19 @@
           <figcaption>Ben and Raymer</figcaption>
         </figure>
         <figure>
-          <img src="images/history/1BillRaymer.jpeg" alt="Greg Raymer seated beside Bill" width="195" height="130" loading="lazy">
-          <figcaption>Bill and Raymer</figcaption>
+          <img src="images/history/1BillRaymer.jpeg" alt="Greg Raymer seated beside Wild Bill" width="195" height="130" loading="lazy">
+          <figcaption>Wild Bill and Raymer</figcaption>
         </figure>
         <figure>
-          <img src="images/history/1David_Raymer.jpeg" alt="Greg Raymer next to David, his hand against his chin" width="195" height="129" loading="lazy">
-          <figcaption>David and Raymer</figcaption>
+          <img src="images/history/1David_Raymer.jpeg" alt="Greg Raymer next to AI Dave, his hand against his chin" width="195" height="129" loading="lazy">
+          <figcaption>AI Dave and Raymer</figcaption>
         </figure>
         <figure>
           <img src="images/history/RaymerGlasses.jpeg" alt="Round glasses resting on a poker bracelet" width="195" height="130" loading="lazy">
           <figcaption>The glasses</figcaption>
         </figure>
       </div>
-      <p class="history-hand">Mike bet. Five seconds later, Raymer called out his full house.</p>
+      <p class="history-hand">Check out the kids. Bill before he was Wild. Dave before AI was a thing.</p>
     </section>
 
     <section id="crew" aria-labelledby="crew-title">
@@ -218,13 +232,14 @@
     <section id="royal" aria-labelledby="royal-title">
       <div>
         <h2 id="royal-title">The only royal flush in 20 years</h2>
-        <p>Big Ben had the royal. Tony had Broadway.</p>
+        <p>Both guys had ace-jack. Big Ben had the royal. Tony had Broadway.</p>
       </div>
       <img src="images/history/royal-flush.jpg" alt="Ace-jack of spades and ace-jack of hearts above a board of queen of spades, king of spades, king of diamonds, queen of diamonds and ten of spades" width="603" height="340" loading="lazy">
     </section>
 
     <section id="tables" aria-labelledby="tables-title">
       <h2 id="tables-title">Evolution of the Felt</h2>
+      <p>That four-suit logo from the chip banner got center ice on the first rink. Then the Bruins took over.</p>
       <div class="table-lineup">
         <figure>
           <img class="original-rink" src="images/history/black-felt.jpg" alt="Black felt with a white rink and the four suits at center ice" width="960" height="444" loading="lazy">
@@ -235,7 +250,7 @@
           <figcaption>The Bruins rink</figcaption>
         </figure>
         <figure>
-          <img src="images/rebuy-hard/the-felt.jpg" alt="Red rail surrounding the Bruins Winter Classic felt" width="1400" height="814" loading="lazy">
+          <img src="images/history/winter-classic-red-rail.webp" alt="Red armrest around the Winter Classic rink with player cards and decks laid out for the game" width="896" height="672" loading="lazy">
           <figcaption>Winter Classic · Red armrest</figcaption>
         </figure>
         <figure>
