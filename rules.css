@@ -1251,7 +1251,7 @@
 }
 
 #rules-heads-up { scroll-margin-top: 90px; }
-#rules-heads-up .rule-card p + p { margin-top: .7em; }
+#rules-heads-up .rule-card p + p { margin-top: 12px; }
 #rules-heads-up .rule-card strong { color: var(--gold); }
 #rules-heads-up .seed-pairs {
   border-left: 2px solid var(--gold);

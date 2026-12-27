@@ -20,7 +20,7 @@
     {"label":"Hall of Fame","href":"champions.html"},
     {"label":"Felt Whispers","href":"news.html"},
     {"label":"Re-Buy Hard","href":"rebuy-hard.html"},
-    {"label":"TLPT Through History","href":"through-history.html"}
+    {"label":"20 Years of TLPT","href":"through-history.html"}
   ]},
   {"label":"Rules","href":"rules.html","children":[
     {"label":"House Rules","href":"rules.html"},
