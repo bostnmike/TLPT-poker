@@ -1,0 +1,274 @@
+/* TLPT Through History — additions to the shared site shell. */
+.history-page {
+  padding-bottom: 12px;
+  scroll-margin-top: 108px;
+  --history-gold: #f7d36e;
+  --history-copy: #d9e2eb;
+}
+.history-page .site-page-hero {
+  --site-page-hero-secondary-rgb: 215,38,61;
+}
+.history-page .section {
+  scroll-margin-top: 108px;
+  padding: clamp(20px, 2.7vw, 32px);
+  background: linear-gradient(130deg, rgba(255,184,28,.04), transparent 55%), var(--surface-raised);
+  border-color: rgba(255,184,28,.21);
+}
+.history-page .section::after { display: none }
+.history-page h2 {
+  margin: 6px 0 14px;
+  color: var(--history-gold);
+  font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.history-page h3 { margin: 0 0 8px; font-size: 1.2rem; line-height: 1.25 }
+.history-page p { margin: 0; line-height: 1.58 }
+.history-page p + p { margin-top: 12px }
+.history-page .history-date {
+  color: var(--gold);
+  font-size: .79rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+}
+.history-copy { color: var(--history-copy); font-size: 1.04rem }
+.history-copy strong { color: #fff }
+.history-page figure { margin: 0; min-width: 0 }
+.history-page figcaption, .history-note, .history-sources {
+  color: #aebed0;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.history-page figcaption { margin-top: 10px }
+.history-page .history-sources { margin-top: 14px }
+.history-page a:not(.home-module-cta):hover { text-decoration: underline; text-underline-offset: 3px }
+.history-page .history-roast {
+  border-left: 3px solid var(--gold);
+  padding-left: 14px;
+  margin-top: 16px;
+  color: #fff0c7;
+  font-weight: 700;
+  font-size: 1.08rem;
+  line-height: 1.45;
+}
+.history-roast span {
+  display: block;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.history-split {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-items: start;
+  gap: clamp(20px, 3vw, 36px);
+}
+.history-page #chips {
+  grid-template-columns: minmax(0,1.65fr) minmax(0,1fr);
+  align-items: center;
+}
+.history-page .history-banner img {
+  width: 100%;
+  border-radius: var(--radius-control);
+  box-shadow: 0 6px 20px #0005;
+}
+.history-closeup summary {
+  width: fit-content;
+  padding: 12px 0;
+  font-size: .92rem;
+  color: var(--gold);
+  cursor: pointer;
+  font-weight: 700;
+}
+.history-detail {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 360px);
+  aspect-ratio: 1.45;
+  border-radius: var(--radius-control);
+}
+.history-page .history-detail img {
+  position: absolute;
+  width: 555%;
+  max-width: none;
+  left: -39%;
+  top: -64%;
+}
+.history-page .history-banner a, .history-page .history-photos a, .history-logo a {
+  display: block;
+  border-radius: var(--radius-control);
+}
+.history-page .history-banner a:hover, .history-page .history-photos a:hover, .history-logo a:hover {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.history-inset {
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: #0b1017;
+}
+.history-page .history-inset h3 { color: #fff }
+.history-page .history-inset p { font-size: .97rem }
+.history-page .history-inset p + h3 { margin-top: 20px }
+.history-page .history-photos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 14px;
+  margin: 22px 0 20px;
+}
+.history-photos img { width: 100%; border-radius: var(--radius-control); aspect-ratio: 3/2; object-fit: contain; background: #090d12 }
+.history-page .history-photos figcaption { margin-top: 7px }
+.history-page .history-photos figcaption a { display: inline }
+.history-page .history-photos figcaption a:hover { outline: none }
+.history-page .history-logo {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.history-logo > a { flex: 0 0 132px }
+/* Fit the two original marks to their contours without recoloring their lettering. */
+.history-logo > a { filter: drop-shadow(0 3px 6px rgb(0 0 0 / 45%)) }
+.history-logo img { display: block; width: 100%; height: auto }
+#doubles .history-logo img {
+  clip-path: polygon(0% 19.8%, 100% 1.9%, 41.4% 97.2%);
+}
+#stars .history-logo img {
+  padding: 3%;
+  background: #fff;
+  clip-path: polygon(4% 10%, 23% 3%, 44% 0%, 66% 1%, 94% 11%, 90% 20%, 83% 22%,
+    99% 52%, 83% 73%, 100% 73%, 98% 84%, 78% 93%, 55% 100%, 50% 95%,
+    46% 100%, 23% 94%, 0% 84%, 1% 72%, 10% 72%, 13% 68%, 6% 66%, 1% 58%,
+    3% 49%, 16% 30%, 19% 24%, 5% 19%);
+}
+.history-page .history-logo h2 { margin-bottom: 0 }
+.history-page .history-logo figcaption { margin-top: 0 }
+.history-page .history-table { border-collapse: collapse; width: 100%; margin: 12px 0; text-align: left }
+.history-table th, .history-table td {
+  font-size: .97rem;
+  line-height: 1.35;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.history-table th { color: var(--muted); font-size: .85rem; font-weight: 700 }
+.history-table td:last-child, .history-table th:last-child { text-align: right }
+.history-table td:last-child { color: var(--history-gold); font-weight: bold; font-variant-numeric: tabular-nums }
+.history-page .history-inset .history-note { font-size: .88rem }
+.history-page .history-switch {
+  font: 800 .9rem Arial, sans-serif;
+  min-height: 44px;
+  margin-top: 14px;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+.history-page .history-end { margin: 22px 0 4px; display: flex; align-items: center; justify-content: space-between; gap: 20px }
+.history-page .history-end p { max-width: 76ch }
+.history-page .history-end a { flex-shrink: 0 }
+@media (min-width: 901px) and (max-width: 1100px) {
+  body.through-history-page { padding-top: 150px }
+  .history-page, .history-page .section { scroll-margin-top: 164px }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  body.through-history-page { padding-top: 116px }
+  .history-page, .history-page .section { scroll-margin-top: 116px }
+}
+@media (max-width: 920px) {
+  .history-page .history-photos { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .history-page #chips, .history-split { grid-template-columns: 1fr }
+  .history-page #chips { gap: 18px }
+  .history-page #chips .history-banner { max-width: 775px; margin: 0 auto }
+}
+@media (max-width: 660px) {
+  .history-page .section { scroll-margin-top: 98px; margin: 16px 0 }
+  .history-page .history-photos { gap: 14px 10px }
+  .history-page .history-photos figcaption { font-size: .82rem }
+  .history-page .history-logo { gap: 14px }
+  .history-logo > a { flex-basis: 88px }
+  .history-page .history-logo h2 { font-size: 1.45rem }
+  .history-page .history-logo .history-date { font-size: .73rem }
+  .history-page .history-copy { font-size: 1rem }
+  .history-page .history-end { flex-direction: column; align-items: flex-start }
+}
+@media (max-width: 385px) {
+  .history-page .section { padding: 16px }
+  .history-page .history-inset { padding: 14px }
+  .history-page .history-logo { align-items: flex-start; flex-direction: column }
+  .history-logo > a { flex: none; width: 106px }
+  .history-table td, .history-table th { padding: 9px 2px; font-size: .84rem }
+}
+
+/* Keep each original group image uncropped. */
+.history-page #royal { align-items: start; row-gap: 14px }
+#royal .group-photo { grid-row: 1 / 3; grid-column: 2 }
+.hand-reveal { grid-column: 1; align-self: start }
+.hand-reveal summary {
+  padding: 12px 16px;
+  width: fit-content;
+  min-height: 44px;
+  cursor: pointer;
+  border-radius: var(--radius-control);
+  background: #ffb81c18;
+  border: 1px solid #ffb81c55;
+  font-weight: 800;
+  color: var(--gold-soft);
+}
+.hand-reveal .history-inset { margin-top: 12px }
+.history-page .royal-cards {
+  color: var(--gold-soft);
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  font-weight: 800;
+}
+.history-page .group-photo a { display: block; border-radius: var(--radius-control) }
+.history-page .group-photo a:hover { outline: 2px solid var(--gold); outline-offset: 3px }
+.history-page .group-photo img { display: block; width: 100%; border-radius: var(--radius-control) }
+.history-page .group-photo figcaption { margin: 8px 0 0 }
+.crew-pairs, .table-lineup {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 22px;
+  margin: 24px 0;
+}
+.crew-pairs article {
+  display: grid;
+  grid-template-rows: auto 1fr 1fr;
+  gap: 14px;
+  min-width: 0;
+}
+.crew-pairs article h3 { margin: 0; color: var(--gold-soft) }
+.crew-pairs figure img, .table-lineup figure img {
+  aspect-ratio: 1.48;
+  object-fit: contain;
+  background: #0a0d12;
+}
+.table-lineup strong { display: block; color: var(--text); margin-bottom: 5px }
+.history-page #tables .history-copy a { text-decoration: underline; text-underline-offset: 3px }
+@media (max-width: 920px) {
+  #royal .group-photo { grid-column: auto; grid-row: auto }
+  .crew-pairs, .table-lineup { grid-template-columns: 1fr }
+  .crew-pairs article { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr }
+  .crew-pairs h3 { grid-column: 1 / -1 }
+  .table-lineup figure img { aspect-ratio: auto }
+}
+@media (max-width: 560px) {
+  .crew-pairs article { grid-template-columns: 1fr; grid-template-rows: auto }
+  .crew-pairs figure img { aspect-ratio: auto }
+  .crew-pairs article + article { padding-top: 18px; border-top: 1px solid var(--line) }
+  .history-page #royal { gap: 16px }
+  .hand-reveal .history-inset { padding: 14px }
+  .history-page .royal-cards { font-size: 1rem }
+}
+
+/* Apply a small edge lift only when the four Raymer photos are displayed. */
+.history-page .history-filter {
+  position: absolute;
+  pointer-events: none;
+}
+
+.history-page .history-photos img {
+  filter: url("#raymer-sharpen");
+}

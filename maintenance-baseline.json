@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "phase": "5-ordered-source-bundles",
-  "publicPageCount": 25,
+  "publicPageCount": 26,
   "sharedCssAsset": "site-tail.css",
   "assetVersionStrategy": "sha256-content-16",
   "isolatedMarchandCssVersion": "20260826-10",
