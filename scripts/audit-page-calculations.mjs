@@ -325,13 +325,17 @@ check(!/<table|\b(?:150|300|15|25K|25,000)\b|\d+ minutes/i.test(huRules)
   && huRules.includes('href="structures.html?format=heads-up"')
   && ["fresh, equal stack","No antes","No rebuys","Restart the blind clock","next hand","No scheduled breaks"].every(t=>huRules.includes(t)),
   "Heads-Up house rules retain the playing procedures and link to the dedicated structure");
-const huSmallBlinds = [150,200,300,400,500,750,1000,1500,2500,4000,6000,10000,15000,25000,50000];
-check(headsUp.levels.length===15 && huSmallBlinds.every((sb,i)=>{
+const huSmallBlinds = [150,200,300,400,500,750,1000,1500,2500];
+check(headsUp.levels.length===huSmallBlinds.length && huSmallBlinds.every((sb,i)=>{
   const row=headsUp.levels[i];
   const small=sb.toLocaleString("en-US"), big=(sb*2).toLocaleString("en-US");
   return row.level===i+1 && row.type==="level" && row.sb===small && row.bb===big && row.ante==="0"
-    && (i===14 ? row.duration==="Until game ends" : !row.duration);
-}), "Heads-Up structure must keep the entire blind ladder and hold the final level");
+    && (i===8 ? row.duration==="Hold until the game ends" : !row.duration);
+}), "Heads-Up must hold at 2,500/5,000 after eight 15-minute levels");
+check(huRail.includes("15 min (1–8), then hold") && headsUp.blindNote.includes("120 minutes, Level 9")
+  && headsUp.blindNote.includes("2,500/5,000") && headsUp.blindNote.includes("Restart at Level 1")
+  && !/Level 15|210 minutes|50,000\/100,000/i.test(headsUp.blindNote),
+  "Heads-Up timing and restart note must match the nine-level structure");
 const mttFinancials = readJson("data/event-financials.json").events["2026-10-24"];
 const projectedMttPrizes = [38, 24, 16, 12, 10].map(percent => (1040 - 40) * percent / 100).concat(40);
 check(JSON.stringify(projectedMttPrizes) === JSON.stringify([380, 240, 160, 120, 100, 40])

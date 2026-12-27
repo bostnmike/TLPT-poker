@@ -703,10 +703,11 @@ RULES_FORMATS["heads-up"] = {
   description: 'First to two game wins takes the match. Start every game at level 1 with fresh stacks. No antes, rebuys or scheduled breaks. <a href="rules.html#rules-heads-up">Heads-Up Format</a> · <a href="heads-up.html">Championship bracket</a>',
   assumption: "Each player starts with 36 chips worth 25,000. Both stacks total 72 chips worth 50,000. All five denominations stay in play.",
   levelMinutes: 15,
+  levelLengthLabel: "15 min (1–8), then hold",
   openEnded: true,
   showEffectiveBb: false,
   chips: RULES_40K_CHIPS.filter(chip => CHIP_SET_TEXT["heads-up"][chip.label]),
-  blindNote: "Level 15 starts at 210 minutes. Blinds stay at 50,000/100,000 until the game ends. Restart the clock for the next game.",
+  blindNote: "If the game reaches 120 minutes, Level 9 begins. Blinds stay at 2,500/5,000 until the game ends. Restart at Level 1 with fresh stacks for the next game.",
   levels: [
     { type: "level", level: 1, sb: "150", bb: "300", ante: "0" },
     { type: "level", level: 2, sb: "200", bb: "400", ante: "0" },
@@ -716,13 +717,7 @@ RULES_FORMATS["heads-up"] = {
     { type: "level", level: 6, sb: "750", bb: "1,500", ante: "0" },
     { type: "level", level: 7, sb: "1,000", bb: "2,000", ante: "0" },
     { type: "level", level: 8, sb: "1,500", bb: "3,000", ante: "0" },
-    { type: "level", level: 9, sb: "2,500", bb: "5,000", ante: "0" },
-    { type: "level", level: 10, sb: "4,000", bb: "8,000", ante: "0" },
-    { type: "level", level: 11, sb: "6,000", bb: "12,000", ante: "0" },
-    { type: "level", level: 12, sb: "10,000", bb: "20,000", ante: "0" },
-    { type: "level", level: 13, sb: "15,000", bb: "30,000", ante: "0" },
-    { type: "level", level: 14, sb: "25,000", bb: "50,000", ante: "0" },
-    { type: "level", level: 15, sb: "50,000", bb: "100,000", ante: "0", duration: "Until game ends" }
+    { type: "level", level: 9, sb: "2,500", bb: "5,000", ante: "0", duration: "Hold until the game ends" }
   ]
 };
 function normalizeQuoteName(name) {
