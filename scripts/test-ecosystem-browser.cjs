@@ -77,7 +77,27 @@ async function bounds(page){
    await page.locator('.map-node[data-id="registration"]').click();assert.equal(await page.locator('#inspector h2').innerText(),data.nodes.find(n=>n.id==='registration').title);assert.equal(await page.locator('.journey-marker').count(),0);await page.locator('#full-map').click();
    await page.locator('#journey-picker-trigger').focus();await page.keyboard.press('Enter');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');assert.notEqual(await page.locator('#journey-picker').inputValue(),'overview');await page.keyboard.press('Escape');
    await page.evaluate(()=>document.documentElement.style.fontSize='200%');await page.waitForTimeout(200);await bounds(page);
-   await choose('results');await page.locator('.read-all').click();await page.waitForTimeout(150);await bounds(page);
+   // At 200% the Results option can start below the fixed menu's scrollport.
+   // Center the trigger first, then scroll just the menu so its anchor stays put.
+   const trigger=page.locator('#journey-picker-trigger');
+   await trigger.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+   await trigger.click();
+   const resultsOption=page.locator('#journey-picker-menu [data-value="results"]');
+   await resultsOption.evaluate(async option=>{
+    const menu=option.closest('.site-select-menu');
+    const center=el=>{const r=el.getBoundingClientRect();return r.top+r.height/2;};
+    menu.scrollTop+=center(option)-center(menu);
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   });
+   assert.ok(await resultsOption.evaluate(option=>{
+    const r=option.getBoundingClientRect();
+    return option.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+   }),'The Results option must be clickable at 200%');
+   await resultsOption.click();
+   assert.equal(await page.locator('#journey-picker').inputValue(),'results');
+   await page.locator('.read-all').click();
+   assert.equal(await page.locator('.journey-step small:visible').count(),8);
+   await page.waitForTimeout(150);await bounds(page);
    assert.deepEqual(errors,[]);assert.deepEqual(operational,[]);console.log('PASS Behind the Cards '+width+'px '+layout+': all '+data.journeys.reduce((n,j)=>n+j.steps.length,0)+' steps, markers, playback/pause, reset, keyboard, large text and no operational requests');await page.close();
   }
   // Root-absolute recovery link remains valid even for a missing nested URL.
