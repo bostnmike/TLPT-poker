@@ -47,7 +47,7 @@
   <link rel="stylesheet" href="style.css?v=c987e0ecc25ddcb2" />
   <link rel="stylesheet" href="site-tail.css?v=f8719564073af1ab" />
   <link rel="stylesheet" href="ux-convergence.css?v=6638a46c06139cb3" />
-  <link rel="stylesheet" href="heads-up.css?v=fd0cb2f550c255a2" />
+  <link rel="stylesheet" href="heads-up.css?v=7f50b1d60fbdbc48" />
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -125,7 +125,7 @@
       <div class="site-page-hero-copy">
         <span class="site-page-hero-kicker">TLPT Championship  ·  16 players</span>
         <h1 id="heads-up-title" class="page-title-green site-page-title site-page-hero-title">Heads-Up</h1>
-        <p class="site-page-hero-description">Win and advance. Lose once and take the longer road to the final. A second loss ends your run.</p>
+        <p class="site-page-hero-description">Win two games to take a match. Lose two matches and you’re out.</p>
       </div>
 
       <div class="site-page-hero-brand" aria-hidden="true">
@@ -134,23 +134,42 @@
       </div>
     </section>
 
-    <section class="hu" aria-label="Championship bracket">
+    <section class="hu" id="bracket" aria-label="Championship bracket">
       <div class="hu-bar">
-        <div><h2>Double elimination</h2><p id="hu-status" role="status">Waiting for the draw</p></div>
-        <details><summary>Match rules</summary>
-          <p>Every match starts with fresh stacks of 25,000 and blinds of 150/300. Levels last 10 minutes. No antes or rebuys.</p>
-          <p>The unbeaten finalist needs one win. The challenger needs two. If the challenger wins the first final, both players have one loss and play a deciding match.</p>
+        <div><h2>Double elimination · Best of three</h2><p id="hu-status" role="status">Waiting for the draw</p></div>
+        <details><summary>Match rules &amp; blind levels</summary>
+          <p><strong>Every game starts fresh.</strong> Each player gets 25,000 chips. Start at 150/300 with 15-minute levels, no antes, no rebuys and no scheduled breaks within a game. Apply the next level to the next hand.</p>
+          <p>Draw for the opening button. Reverse it for game two and draw again for game three. The button posts the small blind, receives the last card and acts first before the flop and last afterward.</p>
+          <p>A 2–0 sweep ends the match. At 1–1, play a deciding game. A first match loss sends you to the one-loss bracket. Your second eliminates you.</p>
+          <p>The unbeaten finalist wins the title by taking the grand final. If the challenger wins that match, both finalists have one loss. The reset is a new best-of-three match starting at 0–0.</p>
+          <table><caption>Blind schedule per game · Level 15 holds until the game ends</caption>
+            <thead><tr><th scope="col">Level</th><th scope="col">Start</th><th scope="col">Blinds</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>0 min</td><td>150 / 300</td></tr>
+              <tr><th scope="row">2</th><td>15 min</td><td>200 / 400</td></tr>
+              <tr><th scope="row">3</th><td>30 min</td><td>300 / 600</td></tr>
+              <tr><th scope="row">4</th><td>45 min</td><td>400 / 800</td></tr>
+              <tr><th scope="row">5</th><td>60 min</td><td>500 / 1,000</td></tr>
+              <tr><th scope="row">6</th><td>75 min</td><td>750 / 1,500</td></tr>
+              <tr><th scope="row">7</th><td>90 min</td><td>1,000 / 2,000</td></tr>
+              <tr><th scope="row">8</th><td>105 min</td><td>1,500 / 3,000</td></tr>
+              <tr><th scope="row">9</th><td>120 min</td><td>2,500 / 5,000</td></tr>
+              <tr><th scope="row">10</th><td>135 min</td><td>4,000 / 8,000</td></tr>
+              <tr><th scope="row">11</th><td>150 min</td><td>6,000 / 12,000</td></tr>
+              <tr><th scope="row">12</th><td>165 min</td><td>10,000 / 20,000</td></tr>
+              <tr><th scope="row">13</th><td>180 min</td><td>15,000 / 30,000</td></tr>
+              <tr><th scope="row">14</th><td>195 min</td><td>25,000 / 50,000</td></tr>
+              <tr><th scope="row">15</th><td>210 min</td><td>50,000 / 100,000</td></tr>
+            </tbody>
+          </table>
         </details>
       </div>
-      <div class="hu-views" role="group" aria-label="Bracket view">
-        <button type="button" data-view="W" aria-pressed="true">Winners</button>
-        <button type="button" data-view="L" aria-pressed="false">One loss</button>
-        <button type="button" data-view="G" aria-pressed="false">Championship</button>
+      <div class="hu-jump" role="navigation" aria-label="Jump to bracket section">
+        <a href="#opening">Opening draw</a><a href="#finals">Championship</a><a href="#one-loss">One loss</a>
       </div>
-      <p id="hu-guide"></p>
-      <div id="hu-rounds" role="group" aria-label="Choose a round"></div>
-      <div id="hu-board" aria-label="Matchups" role="region"></div>
-      <noscript>Enable JavaScript to view all 16 draw positions and follow match results.</noscript>
+      <p class="hu-guide">Follow → for the winner’s next match and ↓ for the first loss. Scores show games won.</p>
+      <div id="hu-board"></div>
+      <noscript>Enable JavaScript to see the bracket and game scores.</noscript>
     </section>
   </main>
 <!-- TLPT GENERATED FOOTER: edit templates/site/footer.html -->
@@ -165,6 +184,6 @@
 </footer>
 <!-- END TLPT GENERATED FOOTER -->
   <script src="site-shell.js?v=b3d8fa495a53dd44"></script>
-  <script type="module" src="heads-up.js?v=c39b11269b126944"></script>
+  <script type="module" src="heads-up.js?v=2e0c5de75e78e68d"></script>
 </body>
 </html>

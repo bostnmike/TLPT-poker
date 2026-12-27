@@ -47,12 +47,20 @@ export function resolve(results) {
     }
     const players = feeds.map(feed => typeof feed === "number" ? feed :
       matches.get(feed.slice(1))[feed.startsWith("+") ? "winner" : "loser"]);
-    const winner = results[id];
-    if (Object.hasOwn(results, id) && (!players.every(Boolean) || !players.includes(winner))) {
-      throw Error("Invalid winner for " + id);
+    const games = Object.hasOwn(results, id) ? results[id] : [];
+    if (!Array.isArray(games) || games.length > 3 ||
+        (Object.hasOwn(results, id) && (!games.length || !players.every(Boolean)))) {
+      throw Error("Invalid series for " + id);
+    }
+    const scores = [0, 0];
+    let winner;
+    for (const slot of games) {
+      const side = players.indexOf(slot);
+      if (winner || side < 0) throw Error("Invalid game for " + id);
+      if (++scores[side] === 2) winner = slot;
     }
     const loser = winner && players.find(p => p !== winner);
-    matches.set(id, {id, feeds, players, winner, loser, ready: !winner && players.every(Boolean)});
+    matches.set(id, {id, feeds, players, games, scores, winner, loser, ready: !winner && players.every(Boolean)});
   }
   if (Object.keys(results).some(id => !matches.has(id))) throw Error("Unexpected match");
   return matches;
@@ -67,138 +75,113 @@ export function validateDraw(names) {
   }
 }
 
+export const format = "hu16-bo3-v1";
+
 function showBracket() {
-  const $ = id => document.getElementById("hu-" + id);
-  const board = $("board");
-  const controls = $("rounds");
-  const views = document.querySelectorAll(".hu-views button");
-  const narrow = matchMedia("(max-width: 959px)");
-  const titles = {
-    W: ["Opening draw", "Quarterfinals", "Semifinals", "Winners final"],
-    L: ["Round 1", "Round 2", "Round 3", "Round 4", "Round 5", "One-loss final"],
-    G: ["Grand final", "Reset final"]
+  const board = document.getElementById("hu-board");
+  const status = document.getElementById("hu-status");
+  const groups = ["Coffee Grinders", "Donkey Derby", "River Rats", "Rebuy Refugees"];
+  const el = (tag, cls, label) => {
+    const node = document.createElement(tag);
+    node.className = cls;
+    if (label !== undefined) node.textContent = label;
+    return node;
   };
-  const guide = {
-    W: "Winners advance to the right. Each first loss leads to the match marked ↓.",
-    L: "Win to stay in the tournament. A loss here means elimination.",
-    G: "If the one-loss finalist wins the grand final, a reset decides the title."
+  const jump = (target, label, title) => {
+    const a = el("a", "hu-link", label);
+    a.href = "#" + target;
+    a.setAttribute("aria-label", title);
+    return a;
   };
-  let view = "W", round = 0, names = [], matches = resolve({});
-  const make = (tag, cls, text) => {
-    const element = document.createElement(tag);
-    element.className = cls;
-    if (text !== undefined) element.textContent = text;
-    return element;
-  };
-  const destination = feed => graph.find(([, a, b]) => a === feed || b === feed)?.[0];
-  const key = id => id.split(".")[0];
-  const change = (next, index) => {
-    view = next;
-    round = index;
-    render();
-  };
-  function jump(id, label, description) {
-    const button = make("button", "hu-route", label);
-    button.type = "button";
-    button.setAttribute("aria-label", description + " " + id);
-    button.onclick = () => {
-      change(id[0], Number(key(id).slice(-1)) - 1);
-      const target = document.getElementById("hu-match-" + id);
-      target.focus({preventScroll:true});
-      target.scrollIntoView({block:"center",inline:"nearest"});
-    };
-    return button;
-  }
-  function tile(match) {
-    const {id, feeds, players, winner} = match;
-    const card = make("article", "hu-match");
-    card.id = "hu-match-" + id;
-    card.tabIndex = -1;
-    card.setAttribute("aria-label", "Match " + id);
-    const line = make("div", "hu-line");
-    line.append(make("b", "hu-id", id));
-    if (id.startsWith("G")) {
-      line.append(make("span", "", winner ? "Final" : names.length && match.ready ? "Ready" : "Waiting"));
-    } else {
-      const win = destination("+" + id);
-      const drop = destination("-" + id);
-      line.append(jump(win, "→ " + win, "Winner goes to"));
-      if (drop) line.append(jump(drop, "↓ " + drop, "First loss goes to"));
-    }
-    card.append(line);
-    players.forEach((slot, index) => {
-      const feed = feeds[index];
-      const won = winner && winner === slot;
-      const row = make("div", "hu-player" + (won ? " hu-won" : winner ? " hu-lost" : ""));
-      const placeholder = slot ? "Draw " + slot : (feed[0] === "+" ? "Winner of " : "Loser of ") + feed.slice(1);
-      row.append(make("span", "hu-seat", slot || "·"), make("span", "", names[slot - 1] || placeholder));
-      if (won) row.append(make("strong", "", "Won"));
-      card.append(row);
-    });
-    return card;
-  }
-  function render() {
-    views.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.view === view)));
-    $("guide").textContent = view === "W" && narrow.matches ?
-      "Tap → for the winner’s next match or ↓ for the first loss." : guide[view];
-    const columns = titles[view].map((title, i) => {
-      const prefix = (view === "G" ? "GF" : view) + (i + 1);
-      return {title, prefix, games: [...matches.values()].filter(m => key(m.id) === prefix)};
-    });
-    board.className = "hu-grid hu-" + view;
-    controls.replaceChildren();
-    board.replaceChildren();
-    columns.forEach(({title, prefix, games}, index) => {
-      const button = make("button", "", prefix);
-      button.type = "button";
-      button.setAttribute("aria-pressed", String(index === round));
-      button.setAttribute("aria-label", prefix + " · " + title);
-      button.onclick = () => { change(view, index); controls.children[index].focus(); };
-      controls.append(button);
-      if (narrow.matches && round !== index && view !== "G") return;
-      const column = make("section", "hu-column");
-      const heading = make("h3", "");
-      heading.append(make("span", "", prefix), document.createTextNode(title));
-      const list = make("div", "hu-games");
-      games.forEach(m => {
-        const cell = make("div", "hu-cell");
-        cell.append(tile(m));
-        list.append(cell);
+  function draw(names, results) {
+    const matches = resolve(results);
+    const first = matches.get("GF1");
+    const deciding = matches.get("GF2") || first;
+    function tile(id) {
+      const card = el("article", "hu-match");
+      card.id = "match-" + id;
+      card.tabIndex = -1;
+      card.setAttribute("aria-label", "Match " + id);
+      const head = el("div", "hu-line");
+      head.append(el("b", "hu-id", id));
+      card.append(head);
+      const match = matches.get(id);
+      if (!match) {
+        head.append(el("span", "", "Reset"));
+        card.append(el("p", "hu-conditional", first.winner ? "No reset needed" :
+          "Only if the challenger wins GF1. Start fresh at 0–0."));
+        return card;
+      }
+      const {feeds, players, scores, winner, games} = match;
+      if (id.startsWith("G")) {
+        head.append(el("span", "", winner ? "Final" : names && match.ready ? "Game " + (games.length + 1) : "Waiting"));
+      } else {
+        for (const sign of ["+", "-"]) {
+          const destination = graph.find(([,a,b]) => a === sign + id || b === sign + id);
+          if (!destination) continue;
+          const target = destination[0];
+          head.append(jump("match-" + target, (sign === "+" ? "→ " : "↓ ") + target,
+            (sign === "+" ? "Winner goes to " : "First loss goes to ") + target));
+        }
+      }
+      players.forEach((slot, index) => {
+        const feed = feeds[index];
+        const won = winner && slot === winner;
+        const row = el("div", "hu-player" + (won ? " hu-won" : winner ? " hu-lost" : ""));
+        const label = slot ? names?.[slot - 1] || "Draw " + slot :
+          (feed[0] === "+" ? "Winner of " : "Loser of ") + feed.slice(1);
+        row.append(el("span", "hu-seat", slot || "·"), el("span", "hu-name", label));
+        if (won) row.append(el("span", "hu-check", "✓"));
+        const score = el("strong", "hu-score", scores[index]);
+        score.setAttribute("aria-label", scores[index] + " games won" + (won ? ", match winner" : ""));
+        row.append(score);
+        card.append(row);
       });
-      if (!games.length) list.append(make("p", "hu-conditional", matches.get("GF1").winner ?
-        "No reset needed. The unbeaten finalist won." : "Only played if the one-loss finalist wins GF1."));
-      column.append(heading, list);
-      board.append(column);
-    });
-    controls.hidden = view === "G" || !narrow.matches;
-    if (view === "G") {
-      const final = matches.get("GF2") || matches.get("GF1");
-      board.append(make("h3", "hu-champion", final.winner ?
-        "Champion · " + names[final.winner - 1] : "Champion yet to be decided"));
+      return card;
+    }
+    function section(id, heading, hint) {
+      const part = el("section", "hu-section");
+      part.id = id;
+      const title = el("div", "hu-heading");
+      title.append(el("h2", "", heading), jump("bracket", "↑ Top", "Back to bracket navigation"));
+      const grid = el("div", "hu-grid");
+      part.append(title, el("p", "", hint), grid);
+      board.append(part);
+      return grid;
+    }
+    const column = (title, ids) => {
+      const cell = el("div", "hu-column");
+      cell.append(el("h3", "", title), ...ids.map(tile));
+      return cell;
+    };
+    board.replaceChildren();
+    const opening = section("opening", "Opening draw", "Each group sends one unbeaten player to the semifinals.");
+    groups.forEach((name, i) => opening.append(column(name, ["W1." + (2*i+1), "W1." + (2*i+2), "W2." + (i+1)])));
+    const finals = section("finals", "Championship", "The challenger needs two match wins against the unbeaten finalist.");
+    ["Semifinal 1", "Semifinal 2", "Winners final", "Grand final", "Reset final"].forEach((title, i) =>
+      finals.append(column(title, [["W3.1", "W3.2", "W4.1", "GF1", "GF2"][i]])));
+    const lower = section("one-loss", "One-loss bracket", "Win to stay in. The winner of L6.1 faces the unbeaten finalist in GF1.");
+    [4,4,2,2,1,1].forEach((count, i) => lower.append(column(i === 5 ? "One-loss final" : "Round " + (i+1),
+      Array.from({length:count}, (_, j) => "L" + (i+1) + "." + (j+1)))));
+    if (names) {
+      const all = [...matches.values()];
+      status.textContent = deciding.winner ? "Champion · " + names[deciding.winner-1] :
+        all.filter(m => m.winner).length + " matches complete · " + all.reduce((n,m) => n + m.games.length, 0) + " games played";
     }
   }
-  views.forEach(btn => { btn.onclick = () => change(btn.dataset.view, 0); });
-  narrow.addEventListener("change", render);
-  render();
-  // The public endpoint returns only draw positions, approved display names and results.
+  draw(null, {});
   fetch("https://tlpt-heads-up.tlpt-bostnmike.workers.dev/public", {
     cache:"no-store", credentials:"omit", referrerPolicy:"no-referrer",
     redirect:"error", signal:AbortSignal.timeout(10000)
-  })
-    .then(response => {
-      if (!response.ok) throw Error("Unavailable");
-      return response.json();
-    }).then(data => {
-      if (data.draw === null && data.revision === 0) return;
-      validateDraw(data.draw);
-      matches = resolve(data.results);
-      names = data.draw;
-      const count = Object.keys(data.results).length;
-      const final = matches.get("GF2") || matches.get("GF1");
-      $("status").textContent = final.winner ? "Champion · " + names[final.winner - 1] :
-        count + (count === 1 ? " match complete" : " matches complete") + " · 16 players";
-      render();
-    }).catch(() => { $("status").textContent = "Results unavailable. Showing draw positions only."; });
+  }).then(response => {
+    if (!response.ok) throw Error("Unavailable");
+    return response.json();
+  }).then(data => {
+    if (data.draw === null && data.revision === 0 && !Object.keys(data.results).length) return;
+    if (data.format !== format) throw Error("Unknown format");
+    validateDraw(data.draw);
+    draw(data.draw, data.results);
+  }).catch(() => { status.textContent = "Results unavailable. Showing draw positions only."; });
 }
 
 if (typeof document !== "undefined") showBracket();

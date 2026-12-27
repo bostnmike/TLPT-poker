@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 const code = readFileSync(new URL("../heads-up.js", import.meta.url));
-const {graph,resolve,validateDraw} = await import("data:text/javascript;base64," + code.toString("base64"));
+const {graph,resolve,validateDraw,format} = await import("data:text/javascript;base64," + code.toString("base64"));
 const reader = code.toString();
 assert.deepEqual([...reader.matchAll(/fetch\("([^"]+)"/g)].map(m=>m[1]), ["https://tlpt-heads-up.tlpt-bostnmike.workers.dev/public"]);
 assert.match(reader,/credentials:\s*"omit"/);
@@ -14,6 +14,15 @@ assert.throws(()=>resolve({"W1.1":2}));
 assert.throws(()=>resolve({GF2:1}));
 assert.throws(()=>resolve({unknown:1}));
 assert.throws(()=>validateDraw(Array(16).fill("Repeated")));
+assert.equal(format, "hu16-bo3-v1");
+for (const invalid of [[],[1,1,16],[1,16,1,16],[1,8],[0]]) assert.throws(()=>resolve({"W1.1":invalid}));
+for (const games of [[1],[16,1]]) {
+  const interim=resolve({"W1.1":games});
+  assert.equal(interim.get("W2.1").players[0],undefined);
+  assert.equal(interim.get("L1.1").players[0],undefined);
+  assert.equal(interim.get("W1.1").ready,true);
+}
+assert.throws(()=>resolve({"W1.1":[1],"W1.2":[8,8],"W2.1":[8]}));
 for (let variant=0;variant<32;variant++) {
   const results={},losses=Array(17).fill(0);
   let champion;
@@ -21,12 +30,15 @@ for (let variant=0;variant<32;variant++) {
     const match=resolve(results).get(id);
     if (!match) {
       assert.equal(id,"GF2");
-      assert.throws(()=>resolve({...results,GF2:results.GF1}));
+      assert.throws(()=>resolve({...results,GF2:[results.GF1[0]]}));
       break;
     }
     assert.ok(match.ready);
     const side=id==="GF1"?variant%2:(variant>>Object.keys(results).length%5)&1;
-    champion=results[id]=match.players[side];
+    assert.deepEqual(match.scores,[0,0]);
+    champion=match.players[side];
+    results[id]=variant&2?[champion,match.players[1-side],champion]:[champion,champion];
+    assert.equal(resolve(results).get(id).winner,champion);
     losses[match.players[1-side]]++;
     assert.ok(losses[champion]<2);
   }
