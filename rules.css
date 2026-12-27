@@ -1251,6 +1251,14 @@
 }
 
 #rules-heads-up { scroll-margin-top: 90px; }
+#rules-heads-up .rule-card p + p { margin-top: .7em; }
+#rules-heads-up .rule-card strong { color: var(--gold); }
+#rules-heads-up .seed-pairs {
+  border-left: 2px solid var(--gold);
+  padding-left: .8em;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
 #rules-heads-up .rule-card-title-wrap { overflow-wrap: anywhere; }
 .hu-format-links {
   grid-column: 1 / -1;

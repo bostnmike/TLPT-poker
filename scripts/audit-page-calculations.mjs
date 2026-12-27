@@ -321,7 +321,9 @@ const huRail = app.get("buildRulesTimerRail")(headsUp);
 check(!/runtime|payout|prize pool/i.test(huRail) && huRail.includes("Breaks:</strong> None") && headsUp.levelMinutes===15,
   "Heads-Up has no projected runtime, scheduled breaks or prize estimate");
 const huRules = houseRules.split('id="rules-heads-up-grid"')[1] || "";
-check(!/<table|\b(?:150|300|15|25K|25,000)\b|\d+ minutes/i.test(huRules)
+// Rule 32 explicitly pairs seed 15 with seed 2. Keep blind numbers out of the chapter.
+const playingProcedures = huRules.replace("2 vs. 15,", "second versus fifteenth,");
+check(!/<table|\b(?:150|300|15|25K|25,000)\b|\d+ minutes/i.test(playingProcedures)
   && huRules.includes('href="structures.html?format=heads-up"')
   && ["fresh, equal stack","No antes","No rebuys","Restart the blind clock","next hand","No scheduled breaks"].every(t=>huRules.includes(t)),
   "Heads-Up house rules retain the playing procedures and link to the dedicated structure");
