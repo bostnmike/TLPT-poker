@@ -2,6 +2,7 @@ import {canCloseOutEvent, validCloseoutRequestId} from './lib/event-closeout.mjs
 import {coffeeDrinks, coffeeCaffeine, steviaPacketCount, espressoShotCount} from './public/coffee-menu.mjs';
 import {eventPoster,validPosterFile} from './posters.mjs';
 export {eventPoster} from './posters.mjs';
+import {HEADS_UP} from './public/heads-up.mjs';
 import {noGameDays} from './schedule-notices.mjs';
 // RSVP publishes the offered bounty. Cashier owns purchases and eligibility.
 export class Rejected extends Error { constructor(message,status=400){super(message);this.status=status;} }
@@ -32,9 +33,11 @@ export function playerView(state,slug,posters=[]){return {player:state.players.f
 export function validateMetadata(raw){
  const fields=['title','format','slot','day','date','time','endTime','location','address','structure'];const m={};
  for(const k of fields){requireValue(typeof raw[k]==='string'&&raw[k].length<=250,`Invalid ${k}.`);m[k]=raw[k].trim();}
- requireValue(m.title&&['friday','saturday','sunday','mtt'].includes(m.slot),'Choose a title and event type.');
+ requireValue(m.title&&['friday','saturday','sunday','mtt',HEADS_UP.slot].includes(m.slot),'Choose a title and event type.');
  requireValue(m.date==='Date TBD'||/^\d{4}-\d{2}-\d{2}$/.test(m.date)&&Number.isFinite(Date.parse(m.date+'T12:00:00Z'))&&new Date(m.date+'T12:00:00Z').toISOString().slice(0,10)===m.date,'Choose a calendar date or Date TBD.');
- requireValue(/^(?:1[0-2]|[1-9]):[0-5]\d [AP]M$/.test(m.time)&&/^(?:1[0-2]|[1-9]):[0-5]\d [AP]M$/.test(m.endTime),'Use times such as 7:00 PM.');
+ const validTime = value => /^(?:1[0-2]|[1-9]):[0-5]\d [AP]M$/.test(value);
+ const headsUp = m.slot === HEADS_UP.slot;
+ requireValue([m.time,m.endTime].every(value => validTime(value) || (headsUp && value === '')), 'Use times such as 7:00 PM.');
  const poster=raw.poster||'auto';requireValue(poster==='auto'||poster==='none'||validPosterFile(poster),'Choose a poster from the TLPT gallery.');
  for(const [key,label] of [['rsvpBuyInCents','buy-in'],['rsvpRebuyCents','rebuy']]){
   const amount=raw[key];
@@ -49,7 +52,19 @@ export function validateMetadata(raw){
   requireValue(raw.rsvpBountyOnRebuy===undefined||typeof raw.rsvpBountyOnRebuy==='boolean','Choose whether rebuys include the bounty.');
   if(raw.rsvpBountyOnRebuy!==undefined||!bounty)m.rsvpBountyOnRebuy=!!bounty&&raw.rsvpBountyOnRebuy===true;
  }
- m.poster=poster;m.tables=m.slot==='mtt'?2:1;if(m.slot==='sunday'){m.startingStack=50000;m.blindStructure='40k';}return m;
+ m.poster=poster;
+ if (headsUp) {
+  for (const key of ['title','day','format','structure']) {
+   requireValue(m[key] === HEADS_UP[key], 'Use the Heads-Up championship preset.');
+  }
+  requireValue(m.rsvpBuyInCents == null && m.rsvpRebuyCents == null &&
+   !m.rsvpBountyCents && !raw.rsvpBountyOnRebuy && !raw.rsvpBountyOptional &&
+   raw.rsvpMatchFeeCents == null && raw.rsvpPerMatchCents == null,
+   'Heads-Up has no configured entry fee, match payment, bounty or rebuy.');
+  return {...m, startingStack:HEADS_UP.startingStack, rsvpBuyInCents:null,
+   rsvpRebuyCents:null, rsvpBountyCents:0, rsvpBountyOnRebuy:false};
+ }
+ m.tables=m.slot==='mtt'?2:1;if(m.slot==='sunday'){m.startingStack=50000;m.blindStructure='40k';}return m;
 }
 export function coffeeEvent(state, eventId, now = new Date().toISOString(), requireOpen = true) {
  const event = state.events.find(e => e.id === eventId);
@@ -189,22 +204,31 @@ export function applyOperation(state,actor,op,now=new Date().toISOString()){
    requireValue(metadata.slot!=='sunday'||op.capacity<=9,'Sunday is a single table with up to 9 seats.');
    requireValue(metadata.date!=='Date TBD'||!op.open,'Keep undated events closed until a date is confirmed.');
    let e=state.events.find(e=>e.id===op.eventId);
+   const headsUp = metadata.slot === HEADS_UP.slot;
+   if (headsUp) {
+    requireValue(op.capacity === HEADS_UP.capacity, 'Heads-Up requires exactly 16 seats.');
+    requireValue(!op.open || !!e, 'Create Heads-Up events with RSVPs closed.');
+    requireValue(!op.open || metadata.time, 'Choose a start time before opening Heads-Up RSVPs.');
+   }
    if(e){
+    requireValue((e.metadata.slot === HEADS_UP.slot) === headsUp, 'Keep the championship separate from other games.',409);
     requireValue(liveEvent(e),'Restore this event before editing it.',409);requireValue(!e.closeoutPending,'Resume this event’s pending close-out first.',409);
     requireValue(!state.events.some(other=>other!==e&&liveEvent(other)&&other.metadata.slot===metadata.slot&&other.metadata.date===metadata.date),'This event type and date already exist.',409);
-    e.metadata={...e.metadata,...metadata};if(metadata.slot!=='sunday'){delete e.metadata.startingStack;delete e.metadata.blindStructure;}e.capacity=op.capacity;e.open=op.open;
+    e.metadata={...e.metadata,...metadata};if(metadata.slot!=='sunday'&&!headsUp){delete e.metadata.startingStack;delete e.metadata.blindStructure;}e.capacity=op.capacity;e.open=op.open;
    }else{
     requireValue(!op.eventId,'Unknown event.');requireValue(state.events.length<100,'Event archive is full. Export a backup and contact maintenance.');
     requireValue(!state.events.some(e=>liveEvent(e)&&e.metadata.slot===metadata.slot&&e.metadata.date===metadata.date),'This event type and date already exist.');
-    const baseCents=metadata.slot==='mtt'?4000:3000;
-    const defaultBountyOnRebuy=metadata.slot==='mtt'||op.capacity>9;
-    metadata.rsvpBuyInCents??=baseCents;
-    metadata.rsvpRebuyCents??=baseCents;
-    if(metadata.rsvpBountyCents==null){
-     metadata.rsvpBountyCents=1000;
-     metadata.rsvpBountyOnRebuy=defaultBountyOnRebuy;
-    }else if(metadata.rsvpBountyOnRebuy===undefined){
-     metadata.rsvpBountyOnRebuy=metadata.rsvpBountyCents>0&&defaultBountyOnRebuy;
+    if (!headsUp) {
+     const baseCents=metadata.slot==='mtt'?4000:3000;
+     const defaultBountyOnRebuy=metadata.slot==='mtt'||op.capacity>9;
+     metadata.rsvpBuyInCents??=baseCents;
+     metadata.rsvpRebuyCents??=baseCents;
+     if(metadata.rsvpBountyCents==null){
+      metadata.rsvpBountyCents=1000;
+      metadata.rsvpBountyOnRebuy=defaultBountyOnRebuy;
+     }else if(metadata.rsvpBountyOnRebuy===undefined){
+      metadata.rsvpBountyOnRebuy=metadata.rsvpBountyCents>0&&defaultBountyOnRebuy;
+     }
     }
     state.events.push({id:op.newId,metadata,responses:{},capacity:op.capacity,open:op.open,archived:false});
    }

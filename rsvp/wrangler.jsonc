@@ -26,7 +26,8 @@
     ]
   },
   "vars": {
-    "REVISION": "local"
+    "REVISION": "local",
+    "HEADS_UP_PUBLIC": "0"
   },
   "services": [
     {
