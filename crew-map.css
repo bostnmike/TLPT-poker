@@ -46,8 +46,9 @@
 .crew-map .q-br { left:var(--cut-x); top:var(--cut-y); right:0; bottom:0; background:rgba(239,68,68,.06); display:flex; justify-content:end; align-items:end; text-align:right; }
 .crew-map-cross-x { position:absolute; top:0; bottom:0; left:var(--cut-x); border-left:1px dashed #738293; }
 .crew-map-cross-y { position:absolute; left:0; right:0; top:var(--cut-y); border-top:1px dashed #738293; }
-.crew-map-connectors { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-.crew-map-connectors line { stroke:#b8c6d6; stroke-width:1; opacity:.6; }.crew-map-connectors circle { fill:#edf3fa; }
+.crew-map-connectors { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3; }
+.crew-map-connectors line { stroke:#fff; stroke-width:2; filter:drop-shadow(0 0 1px #000); }
+.crew-map-connectors circle { fill:#fff; stroke:#0b1119; stroke-width:2; }
 .crew-map-bubble { position:absolute; width:var(--hit-size); height:var(--hit-size); min-width:44px; min-height:44px; transform:translate(-50%,-50%); padding:0; border:0; border-radius:50%; background:transparent; display:grid; place-items:center; cursor:pointer; }
 .crew-map-bubble > span { width:var(--bubble-size); height:var(--bubble-size); display:grid; place-items:center; border:2px solid var(--map-color); border-radius:50%; background:#182331; color:#fff; font-size:12px; font-weight:800; box-shadow:inset 0 0 10px color-mix(in srgb,var(--map-color) 20%,transparent); }
 .crew-map-bubble[aria-pressed="true"] { z-index:2; }.crew-map-bubble[aria-pressed="true"] > span { outline:2px solid #fff; outline-offset:2px; }

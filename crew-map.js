@@ -48,7 +48,7 @@
         <svg class="crew-map-connectors" aria-hidden="true"></svg><div class="crew-map-bubbles"></div>
       </div><div class="crew-map-x-label"><span>40</span><strong>Career rating →</strong><span>97</span></div>
       <div class="crew-map-key">${Object.entries(colors).map(([key,color])=>`<span style="--map-color:${color}">${({s:'Apex',a:'Crusher',b:'Shot Maker',c:'Gambler',d:'Sponsor'})[key]}</span>`).join('')}</div>
-      <p class="crew-map-guide">Dashed lines: league medians (${xMedian} career / ${yMedian} form), fixed across filters. Bubble size: appearances, capped at 60. Leader lines show exact ratings when bubbles overlap.</p>
+      <p class="crew-map-guide">Dashed lines: league medians (${xMedian} career / ${yMedian} form), fixed across filters. Bubble size: appearances, capped at 60. Select a player to see their exact rating dot if their photo has shifted away from it.</p>
       <label class="crew-map-player-label" for="crew-map-player"><span>Explore a player</span><select id="crew-map-player">${window.TLPTRoster.options(points, p=>`<option value="${esc(p.slug)}">${esc(p.name)}</option>`)}</select></label>
       <div class="crew-map-detail" aria-live="polite"></div>` : '<p class="crew-search-empty">No established players match this view. Five appearances are needed for the map; developing players are available in Cards.</p>'}
       ${developingCount ? `<p class="crew-map-guide">${developingCount} developing player${developingCount===1?'':'s'} in this selection ${developingCount===1?'needs':'need'} more history for the map. <button type="button" class="btn" data-map-developing>Show in Cards</button></p>` : ''}
@@ -58,35 +58,52 @@
     if (!points.length) return;
     const plot=host.querySelector('.crew-map-plot'), bubbles=host.querySelector('.crew-map-bubbles');
     const select=host.querySelector('#crew-map-player');
+    const svg=host.querySelector('.crew-map-connectors');
     let selected=points.find(p=>p.slug==='bostnmike')?.slug || points[0].slug;
-    function show(slug) {
+    let nodes=[];
+    let showConnector=false;
+    function drawConnector() {
+      svg.replaceChildren();
+      if (!showConnector) return;
+      const node=nodes.find(p=>p.slug===selected);
+      if (!node) return;
+      const dx=node.ax-node.x, dy=node.ay-node.y;
+      const distance=Math.hypot(dx,dy);
+      const radius=node.size/2;
+      if (distance<=radius) return;
+      // Stop at the portrait rim so the line never crosses the selected face.
+      const x=node.x+dx*radius/distance, y=node.y+dy*radius/distance;
+      svg.innerHTML=`<line x1="${node.ax}" y1="${node.ay}" x2="${x}" y2="${y}"/><circle cx="${node.ax}" cy="${node.ay}" r="4"/>`;
+    }
+    function show(slug, reveal=true) {
       selected=slug;
       const p=points.find(p=>p.slug===slug);
       if (!p) return;
+      showConnector=reveal;
+      drawConnector();
       select.value=slug;
       bubbles.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.slug===slug)));
       host.querySelector('.crew-map-detail').innerHTML = `<div><strong>${esc(p.name)}</strong><span>${esc(p.tier)}${p.rosterStatus==='alumni'?' · Alumni':''}</span></div><dl><div><dt>Career</dt><dd>${p.career}</dd></div><div><dt>Last Five</dt><dd>${p.form}</dd></div><div><dt>Appearances</dt><dd>${p.appearances}</dd></div></dl><a class="btn" href="${esc(p.url)}">Open Player Profile →</a>`;
     }
     select.value=selected;
     select.addEventListener('change',()=>show(select.value));
-    let lastWidth=0;
+    let lastWidth=0, lastHeight=0;
     function draw() {
       const width=plot.clientWidth,height=plot.clientHeight;
-      if (!width || width===lastWidth) return;
+      if (!width || !height || (width===lastWidth && height===lastHeight)) return;
       lastWidth=width;
-      const nodes=layout(points,width,height);
+      lastHeight=height;
+      nodes=layout(points,width,height);
       plot.style.setProperty('--cut-x',`${30+(xMedian-40)/57*(width-60)}px`);
       plot.style.setProperty('--cut-y',`${height-30-(yMedian-40)/57*(height-60)}px`);
-      const svg=host.querySelector('.crew-map-connectors');
       svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
-      svg.innerHTML=nodes.map(p=>`<line x1="${p.ax}" y1="${p.ay}" x2="${p.x}" y2="${p.y}"/><circle cx="${p.ax}" cy="${p.ay}" r="2"/>`).join('');
       bubbles.innerHTML=nodes.map(p=>`<button type="button" class="crew-map-bubble" data-slug="${esc(p.slug)}" aria-label="${esc(p.name)}: career ${p.career}, Last Five ${p.form}, ${p.appearances} appearances${p.rosterStatus==='alumni'?', Alumni':''}" aria-pressed="false" style="left:${p.x}px;top:${p.y}px;--bubble-size:${p.size}px;--hit-size:${p.hit}px;--map-color:${colors[p.colorKey]}"><span><img src="${esc(p.image || 'images/site/chip-T-1000.png')}" alt="" width="52" height="52" decoding="async" data-image-error-action="fallback-source" data-image-fallback-src="images/site/chip-T-1000.png" /></span></button>`).join('');
       bubbles.querySelectorAll('button').forEach(button=> {
         button.title=points.find(p=>p.slug===button.dataset.slug).name;
         button.addEventListener('click',()=> { select.value=button.dataset.slug; select.dispatchEvent(new Event('change',{bubbles:true})); });
-        button.addEventListener('focus',()=> { select.value=button.dataset.slug; select.dispatchEvent(new Event('change',{bubbles:true})); });
+        button.addEventListener('focus',()=>show(button.dataset.slug,false));
       });
-      show(selected);
+      show(selected,showConnector);
     }
     const observer=new ResizeObserver(draw);
     observer.observe(plot);
