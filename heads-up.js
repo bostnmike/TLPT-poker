@@ -93,6 +93,7 @@ function showBracket() {
     a.setAttribute("aria-label", title);
     return a;
   };
+  let relayout;
   const all = document.getElementById("hu-all");
   function syncAll() {
     const open = !board.querySelector("details:not([open])");
@@ -102,27 +103,37 @@ function showBracket() {
   all.addEventListener("click", () => {
     const expand = !!board.querySelector("details:not([open])");
     board.querySelectorAll("details").forEach(part => { part.open = expand; });
-    syncAll();
+    relayout();
+    if (!expand) board.scrollLeft = 0;
   });
   function reveal(hash) {
-    const target = document.getElementById(hash.slice(1));
+    const round = /^#(opening|one-loss|finals)-round-([1-6])$/.exec(hash);
+    const id = round ? "match-" + (round[1] === "finals" ? "GF" + round[2] :
+      (round[1] === "opening" ? "W" : "L") + round[2] + ".1") : hash.slice(1);
+    const target = document.getElementById(id);
     if (!target || !board.contains(target)) return;
     const part = target.closest("details");
-    if (part) part.open = true;
-    if (target.classList.contains("hu-column")) {
-      target.querySelector(".hu-match").scrollIntoView({block: "center", inline: "start"});
-    } else {
-      target.scrollIntoView({block: target === part ? "start" : "center", inline: "center"});
+    if (!part.open) {
+      part.open = true;
+      relayout();
     }
+    const focus = target === part ? part.firstElementChild : target;
+    focus.scrollIntoView({block: target === part ? "start" : "center", inline: target === part ? "start" : "center"});
+    focus.focus({preventScroll:true});
   }
+  function follow(hash) {
+    if (hash !== location.hash) history.pushState(null, "", hash);
+    reveal(hash);
+  }
+  document.getElementById("hu-round").addEventListener("change", event => {
+    if (event.target.value) follow("#" + event.target.value);
+    event.target.selectedIndex = 0;
+  });
   document.getElementById("bracket").addEventListener("click", event => {
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (link.hash !== location.hash) history.pushState(null, "", link.hash);
-    reveal(link.hash);
-    const target = document.getElementById(link.hash.slice(1));
-    (target?.querySelector("summary") || target)?.focus({preventScroll: true});
+    follow(link.hash);
   });
   window.addEventListener("hashchange", () => reveal(location.hash));
   function draw(names, results) {
@@ -139,14 +150,15 @@ function showBracket() {
       card.append(head);
       const match = matches.get(id);
       if (!match) {
-        head.append(el("span", "", "Reset"));
+        head.append(el("span", "", "Reset final"));
         card.append(el("p", "hu-conditional", first.winner ? "No reset needed" :
           "Only if the challenger wins GF1. Start fresh at 0–0."));
         return card;
       }
       const {feeds, players, scores, winner, games} = match;
       if (id.startsWith("G")) {
-        head.append(el("span", "", winner ? "Final" : names && match.ready ? "Game " + (games.length + 1) : "Waiting"));
+        head.append(el("span", "", id === "GF1" ? "Grand final" : "Reset final"));
+        if (names && match.ready) card.setAttribute("aria-label", id + ", game " + (games.length + 1));
       } else {
         for (const sign of ["+", "-"]) {
           const destination = graph.find(([,a,b]) => a === sign + id || b === sign + id);
@@ -162,7 +174,10 @@ function showBracket() {
         const row = el("div", "hu-player" + (won ? " hu-won" : winner ? " hu-lost" : ""));
         const label = slot ? names?.[slot - 1] || "Draw " + slot :
           (feed[0] === "+" ? "Winner of " : "Loser of ") + feed.slice(1);
-        row.append(el("span", "hu-seat", slot || "·"), el("span", "hu-name", label));
+        const entry = el("span", "hu-name", label);
+        entry.title = label;
+        if (slot && !names && feeds.every(Number.isInteger)) row.append(el("span", "hu-seat", slot));
+        row.append(entry);
         if (won) row.append(el("span", "hu-check", "✓"));
         const score = el("strong", "hu-score", scores[index]);
         score.setAttribute("aria-label", scores[index] + " games won" + (won ? ", match winner" : ""));
@@ -171,59 +186,122 @@ function showBracket() {
       });
       return card;
     }
-    // All rounds share a vertical axis. A two-to-one round connects at
-    // the midpoint between its two feeders. Crossed drops use the ↓ links.
     const expanded = new Map([...board.querySelectorAll("details")].map(d => [d.id, d.open]));
-    board.replaceChildren();
-    function tree(id, title, rounds) {
-      const part = el("details", "hu-section");
-      part.id = id;
-      part.open = expanded.get(id) ?? true;
-      const header = el("summary", "hu-heading");
-      header.append(el("h2", "", title), el("span", "hu-count", rounds.reduce((n, [, ids]) => n + ids.length, 0) + " matches"));
-      const track = el("div", "hu-track");
-      track.tabIndex = 0;
-      track.setAttribute("role", "region");
-      track.setAttribute("aria-label", title + " rounds");
-      const grid = el("div", "hu-grid");
-      const nav = el("nav", "hu-round-links");
-      nav.setAttribute("aria-label", title + " round shortcuts");
-      rounds.forEach(([label, ids], col) => {
-        const column = el("div", "hu-column");
-        column.id = id + "-round-" + (col + 1);
-        column.tabIndex = -1;
-        nav.append(jump(column.id, label, title + ", " + label));
-        const slots = el("div", "hu-slots");
-        const paired = rounds[col + 1]?.[1].length === ids.length / 2;
-        ids.forEach((matchId, row) => {
-          const slot = el("div", "hu-slot");
-          if (paired) slot.classList.add(row % 2 ? "hu-bottom" : "hu-top");
-          const card = tile(matchId);
-          if (id === "opening" && col < 2) {
-            const group = col === 0 ? Math.floor(row / 2) : row;
-            slot.classList.add("hu-group-" + group);
-            if (col === 0 && row % 2 === 0) slot.append(el("h4", "hu-group", groups[group]));
-          }
-          slot.append(card);
-          slots.append(slot);
-        });
-        column.append(el("h3", "", label), slots);
-        grid.append(column);
-      });
-      track.append(grid);
-      part.append(header, nav, track);
-      part.addEventListener("toggle", syncAll);
-      board.append(part);
+    const sheet = el("div", "hu-sheet");
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("preserveAspectRatio", "none");
+    sheet.append(svg);
+    const cards = new Map();
+    function part(id, label, prefix) {
+      const section = el("details", "hu-section");
+      section.id = id;
+      section.open = expanded.get(id) ?? true;
+      const header = el("summary", "hu-heading", label);
+      section.append(header);
+      for (const [matchId] of graph) {
+        if (!matchId.startsWith(prefix)) continue;
+        const card = tile(matchId);
+        cards.set(matchId, card);
+        section.append(card);
+      }
+      sheet.append(section);
+      section.addEventListener("toggle", layout);
+      return section;
     }
-    const round = (prefix, count) => Array.from({length: count}, (_, i) => prefix + "." + (i + 1));
-    tree("opening", "Winners’ bracket", [
-      ["Round of 16", round("W1", 8)], ["Group finals", round("W2", 4)],
-      ["Semifinals", round("W3", 2)], ["Winners’ final", ["W4.1"]]
-    ]);
-    tree("one-loss", "One-loss bracket", [4,4,2,2,1,1].map((count,i) =>
-      [i === 5 ? "One-loss final" : "Round " + (i + 1), round("L" + (i + 1), count)]));
-    tree("finals", "Championship", [["Grand final", ["GF1"]], ["Reset final", ["GF2"]]]);
-    syncAll();
+    const upper = part("opening", "Winners’ bracket", "W");
+    const lower = part("one-loss", "One-loss bracket", "L");
+    const finals = part("finals", "Championship", "GF");
+    const groupLabels = groups.map((name, i) => {
+      const title = el("h3", "hu-group hu-group-" + i, name);
+      cards.get("W1." + (2 * i + 1)).before(title);
+      return title;
+    });
+    const champion = el("p", "hu-champion", deciding.winner ? "🏆 " + names[deciding.winner-1] :
+      matches.has("GF2") ? "Reset underway" : "Winner of GF1 or the reset");
+    finals.append(champion);
+    const headings = (parent, labels) => labels.map(label => {
+      const title = el("span", "hu-round", label);
+      parent.append(title);
+      return title;
+    });
+    const wLabels = headings(upper, ["Round of 16", "Group finals", "Semifinals", "Winners’ final"]);
+    const lLabels = headings(lower, ["Round 1", "Round 2", "Round 3", "Round 4", "Round 5", "One-loss final"]);
+
+    // Each match spans 108 units on a 1000-unit horizontal grid. Vertical
+    // positions are in CSS pixels, with each score row centered 12px off-axis.
+    const x = col => 14 + col * 123;
+    function position(node, col, top) {
+      node.style.left = x(col) / 10 + "%";
+      node.style.top = top + "px";
+    }
+    function layout() {
+      const pos = new Map();
+      const place = (id,col,y) => {
+        position(cards.get(id),col,y-24);
+        pos.set(id,{x:x(col),y});
+      };
+      const mid = (a,b) => (pos.get(a).y + pos.get(b).y) / 2;
+      const split = upper.open ? 766 : 52;
+      const end = split + (lower.open ? 430 : 52);
+      position(upper.firstElementChild,0,6);
+      position(lower.firstElementChild,0,split+6);
+      if (upper.open) {
+        wLabels.forEach((e,i)=>position(e,i,53));
+        for (let i=0;i<8;i++) place("W1."+(i+1),0,143+i*71+Math.floor(i/2)*32);
+        groupLabels.forEach((e,i)=>position(e,0,pos.get("W1."+(2*i+1)).y-68));
+        for (let i=0;i<4;i++) place("W2."+(i+1),1,mid("W1."+(2*i+1),"W1."+(2*i+2)));
+        for (let i=0;i<2;i++) place("W3."+(i+1),2,mid("W2."+(2*i+1),"W2."+(2*i+2)));
+        place("W4.1",3,mid("W3.1","W3.2"));
+      }
+      if (lower.open) {
+        lLabels.forEach((e,i)=>position(e,i,split+54));
+        for (let i=0;i<4;i++) {
+          place("L1."+(i+1),0,split+128+87*i);
+          place("L2."+(i+1),1,split+128+87*i);
+        }
+        for (let i=0;i<2;i++) {
+          const y=mid("L2."+(2*i+1),"L2."+(2*i+2));
+          place("L3."+(i+1),2,y);
+          place("L4."+(i+1),3,y);
+        }
+        place("L5.1",4,mid("L4.1","L4.2"));
+        place("L6.1",5,pos.get("L5.1").y);
+      }
+      const standalone = !upper.open && !lower.open;
+      const col = standalone ? 0 : 6;
+      const y = standalone ? end+148 : upper.open && lower.open ? mid("W4.1","L6.1") :
+        upper.open ? pos.get("W4.1").y : pos.get("L6.1").y;
+      position(finals.firstElementChild,col,y-138);
+      if (finals.open) {
+        position(champion,col,y-90);
+        place("GF1",col,y);
+        place("GF2",col+1,y+112);
+      }
+      const height = end + (standalone ? finals.open ? 320 : 64 : 0);
+      sheet.classList.toggle("hu-compact",standalone);
+      sheet.style.height = height+"px";
+      svg.setAttribute("viewBox","0 0 1000 "+height);
+      svg.replaceChildren();
+      for (const [id,...feeds] of graph) {
+        feeds.forEach((feed,side)=>{
+          // Crossed first losses are links. Only advancing sides get rails.
+          if (typeof feed!=="string" || (feed.startsWith("-") && id!=="GF2")) return;
+          const from=feed.slice(1), a=pos.get(from), b=pos.get(id);
+          if (!a || !b) return;
+          const line=document.createElementNS(svg.namespaceURI,"path");
+          line.dataset.from=from;
+          line.dataset.to=id;
+          line.setAttribute("d", "M"+(a.x+108)+" "+a.y+" H"+(b.x-7.5)+" V"+(b.y+(side?12:-12))+" H"+b.x);
+          if (id==="GF2") line.setAttribute("stroke-dasharray","5 4");
+          svg.append(line);
+        });
+      }
+      syncAll();
+    }
+    relayout = layout;
+    board.replaceChildren(sheet);
+    layout();
     reveal(location.hash);
     if (names) {
       const all = [...matches.values()];

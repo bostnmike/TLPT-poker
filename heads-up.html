@@ -47,7 +47,7 @@
   <link rel="stylesheet" href="style.css?v=c987e0ecc25ddcb2" />
   <link rel="stylesheet" href="site-tail.css?v=f8719564073af1ab" />
   <link rel="stylesheet" href="ux-convergence.css?v=6638a46c06139cb3" />
-  <link rel="stylesheet" href="heads-up.css?v=aeed34fb8e8156c4" />
+  <link rel="stylesheet" href="heads-up.css?v=2673eddc1b937595" />
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -138,16 +138,38 @@
       <div class="hu-bar">
         <div><h2>Tournament bracket</h2><p id="hu-status" role="status">Waiting for the draw</p></div>
         <div class="hu-actions">
-          <a href="rules.html#rules-heads-up">Match rules &amp; blind levels ↗</a>
+          <a href="rules.html#rules-heads-up">Match rules ↗</a>
+          <a href="structures.html?format=heads-up">Blind structures ↗</a>
           <a class="hu-owner" rel="noreferrer" href="https://tlpt-heads-up.tlpt-bostnmike.workers.dev/owner"><span aria-hidden="true">🔒</span> Owner scorekeeper</a>
         </div>
       </div>
       <nav class="hu-jump" aria-label="Bracket controls">
         <a href="#opening">Winners</a><a href="#one-loss">One loss</a><a href="#finals">Finals</a>
+        <select id="hu-round" data-site-select-skip aria-label="Jump to round">
+          <option value="">Jump to round…</option>
+          <optgroup label="Winners">
+            <option value="opening-round-1">Round of 16</option>
+            <option value="opening-round-2">Group finals</option>
+            <option value="opening-round-3">Semifinals</option>
+            <option value="opening-round-4">Winners’ final</option>
+          </optgroup>
+          <optgroup label="One loss">
+            <option value="one-loss-round-1">One loss · Round 1</option>
+            <option value="one-loss-round-2">One loss · Round 2</option>
+            <option value="one-loss-round-3">One loss · Round 3</option>
+            <option value="one-loss-round-4">One loss · Round 4</option>
+            <option value="one-loss-round-5">One loss · Round 5</option>
+            <option value="one-loss-round-6">One-loss final</option>
+          </optgroup>
+          <optgroup label="Championship">
+            <option value="finals-round-1">Grand final</option>
+            <option value="finals-round-2">Reset final</option>
+          </optgroup>
+        </select>
         <button type="button" id="hu-all" aria-controls="hu-board" aria-expanded="true">Collapse all</button>
       </nav>
-      <p class="hu-guide">Scores show games won. Follow → for a win or ↓ for a first loss.<span> Swipe across each bracket for later rounds.</span></p>
-      <div id="hu-board"></div>
+      <p class="hu-guide">Scores show games won. Follow → for a win or ↓ for a first loss.<span> Swipe across the sheet for later rounds.</span></p>
+      <div id="hu-board" tabindex="0" role="region" aria-label="Connected bracket, scroll sideways for later rounds"></div>
       <noscript>Enable JavaScript to see the bracket and game scores.</noscript>
     </section>
   </main>
@@ -163,6 +185,6 @@
 </footer>
 <!-- END TLPT GENERATED FOOTER -->
   <script src="site-shell.js?v=b3d8fa495a53dd44"></script>
-  <script type="module" src="heads-up.js?v=7a9f51fa6838aa50"></script>
+  <script type="module" src="heads-up.js?v=53f201ef16136cac"></script>
 </body>
 </html>

@@ -52,6 +52,7 @@ const load = path => readFileSync(new URL("../" + path, import.meta.url), "utf8"
 const bracket = load("heads-up.html");
 assert.match(bracket, />Heads-Up Championship<\/h1>/);
 assert.match(bracket, /href="rules\.html#rules-heads-up"/);
+assert.ok(bracket.includes('href="structures.html?format=heads-up"'));
 assert.equal((bracket.match(/href="https:\/\/tlpt-heads-up\.tlpt-bostnmike\.workers\.dev\/owner"/g)||[]).length,1);
 assert.doesNotMatch(bracket, /<form|<input|<table|\/(change|login|state|logout)\b/i);
 assert.match(bracket, /id="hu-all" aria-controls="hu-board"/);
