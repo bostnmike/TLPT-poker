@@ -9,6 +9,7 @@
       "griffin": 1,
       "hiro": 7,
       "li-fo": 9,
+      "liam-o": 1,
       "nasa-al": 2,
       "phattedcalf": 2,
       "providencemike": 4,
@@ -17,7 +18,7 @@
     },
     "ai-dave": {
       "ahmed": 3,
-      "bostnmike": 5,
+      "bostnmike": 6,
       "chris-o": 1,
       "cougar": 2,
       "hiro": 6,
@@ -72,7 +73,8 @@
     "chris-f": {
       "ahmed": 1,
       "cougar": 1,
-      "griffin": 1
+      "griffin": 1,
+      "hiro": 1
     },
     "chris-o": {
       "ahmed": 2,
@@ -125,7 +127,7 @@
     "hiro": {
       "ahmed": 9,
       "ai-dave": 4,
-      "bostnmike": 10,
+      "bostnmike": 11,
       "brad-r": 1,
       "chris-f": 1,
       "cougar": 3,
@@ -268,6 +270,7 @@
       "hiro": 2,
       "kishan": 1,
       "li-fo": 3,
+      "liam-o": 1,
       "nasa-al": 1,
       "pat": 1,
       "phattedcalf": 1,
@@ -285,7 +288,7 @@
     "the-architect": {
       "ahmed": 1,
       "ai-dave": 2,
-      "bostnmike": 1,
+      "bostnmike": 3,
       "chris-o": 2,
       "hiro": 3,
       "li-fo": 1,
@@ -304,7 +307,7 @@
     "vish": {
       "ai-dave": 2,
       "alex-c": 1,
-      "bostnmike": 6,
+      "bostnmike": 7,
       "chris-o": 2,
       "cougar": 1,
       "hiro": 4,
@@ -374,11 +377,11 @@
     },
     "bostnmike": {
       "ahmed": 5,
-      "ai-dave": 5,
+      "ai-dave": 6,
       "chris-o": 2,
       "cougar": 3,
       "hayden-d": 1,
-      "hiro": 10,
+      "hiro": 11,
       "jeff-t": 1,
       "kishan": 1,
       "li-fo": 13,
@@ -388,10 +391,10 @@
       "providencemike": 11,
       "red": 4,
       "rob-f": 1,
-      "the-architect": 1,
+      "the-architect": 3,
       "tim-s": 1,
       "vic": 2,
-      "vish": 6,
+      "vish": 7,
       "yann": 1
     },
     "brad-r": {
@@ -467,6 +470,7 @@
       "ai-dave": 6,
       "bostnmike": 3,
       "brad-r": 1,
+      "chris-f": 1,
       "cougar": 1,
       "dan-k": 2,
       "jeff-t": 1,
@@ -517,11 +521,13 @@
       "wild-bill": 1
     },
     "liam-o": {
+      "ahmed": 1,
       "ai-dave": 2,
       "alex-c": 1,
       "cougar": 1,
       "hiro": 1,
-      "li-fo": 1
+      "li-fo": 1,
+      "red": 1
     },
     "nasa-al": {
       "ahmed": 2,
@@ -704,7 +710,8 @@
     "2026-12-04",
     "2026-12-05",
     "2026-12-11",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-26"
   ],
   "bounties": {
     "claims": [
@@ -1329,6 +1336,70 @@
         "amount": 10,
         "victimEntry": 2,
         "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-26",
+        "killer": "bostnmike",
+        "victim": "the-architect",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-26",
+        "killer": "bostnmike",
+        "victim": "ai-dave",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-26",
+        "killer": "hiro",
+        "victim": "chris-f",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-26",
+        "killer": "bostnmike",
+        "victim": "the-architect",
+        "amount": 10,
+        "victimEntry": 2,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-26",
+        "killer": "liam-o",
+        "victim": "red",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-26",
+        "killer": "bostnmike",
+        "victim": "vish",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-26",
+        "killer": "bostnmike",
+        "victim": "hiro",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2026-12-26",
+        "killer": "liam-o",
+        "victim": "ahmed",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
       }
     ],
     "eventsProcessed": [
@@ -1340,7 +1411,8 @@
       "2026-12-04",
       "2026-12-05",
       "2026-12-11",
-      "2026-12-18"
+      "2026-12-18",
+      "2026-12-26"
     ]
   }
 }
