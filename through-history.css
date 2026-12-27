@@ -1,4 +1,4 @@
-/* TLPT Through History — additions to the shared site shell. */
+/* 20 Years of TLPT — additions to the shared site shell. */
 .history-page {
   padding-bottom: 12px;
   scroll-margin-top: 108px;
@@ -247,6 +247,7 @@
 }
 .table-lineup strong { display: block; color: var(--text); margin-bottom: 5px }
 .history-page #tables .history-copy a { text-decoration: underline; text-underline-offset: 3px }
+.table-lineup { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 @media (max-width: 920px) {
   #royal .group-photo { grid-column: auto; grid-row: auto }
   .crew-pairs, .table-lineup { grid-template-columns: 1fr }
@@ -263,12 +264,15 @@
   .history-page .royal-cards { font-size: 1rem }
 }
 
-/* Apply a small edge lift only when the four Raymer photos are displayed. */
+/* Light display sharpening for older photos only. */
 .history-page .history-filter {
   position: absolute;
   pointer-events: none;
 }
 
+.history-page #royal img,
+.history-page .original-rink,
 .history-page .history-photos img {
   filter: url("#raymer-sharpen");
 }
+.history-page .bruins-rink { filter: url("#rink-sharpen") }

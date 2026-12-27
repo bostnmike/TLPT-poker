@@ -93,5 +93,11 @@ assert.equal(projectedField(snapshot).names[0], people[1].name);
 assert.equal(projectedField(snapshot).alternates[1].name, people[16].name);
 assert.throws(()=>projectedField({...snapshot,draw:snapshot.draw.slice().reverse()}));
 assert.match(chapter,/shuffle within four pots/);
+assert.match(cards[0],/Use Seeds/);
+assert.match(cards[0],/Shuffle by Pot/);
+assert.deepEqual(Array.from(cards[0].matchAll(/(\d+) vs\. (\d+)/g),m=>[+m[1],+m[2]]),
+  [[1,16],[8,9],[4,13],[5,12],[2,15],[7,10],[3,14],[6,11]]);
+assert.match(cards[0],/1–4.*5–8.*9–12.*13–16/);
+assert.match(cards[0],/first game result locks the field, draw and alternate order/);
 assert.match(bracket,/Outside Looking In/);
 console.log("PASS: projected vacancies, alternates, seeded draw consistency and rule 32.");
