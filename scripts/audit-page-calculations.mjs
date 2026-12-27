@@ -310,6 +310,25 @@ check(expectedRosterNames[0] === "BostnMike", "Commish must retain the first eve
 const mtt = app.get('RULES_FORMATS["two-table"]');
 const mttCallout = app.get("buildRulesFormatCallout")(mtt);
 const houseRules = fs.readFileSync(path.join(root, "rules.html"), "utf8");
+const headsUp = app.get('RULES_FORMATS["heads-up"]');
+const chipSet = app.get('CHIP_SET_TEXT["heads-up"]');
+const values = [25,100,500,1000,5000], quantities = [8,13,7,5,3];
+check(headsUp.chips.length===5 && values.every((v,i)=>headsUp.chips[i].label==="T-"+v
+  && headsUp.chips[i].image==="images/site/chip-T-"+v+".png" && chipSet["T-"+v]===quantities[i])
+  && quantities.reduce((n,q)=>n+q,0)===36 && values.reduce((n,v,i)=>n+v*quantities[i],0)===25000,
+  "Heads-Up uses five live denominations, 36 chips per 25K stack");
+const huRail = app.get("buildRulesTimerRail")(headsUp);
+check(!/runtime|payout|prize pool/i.test(huRail) && huRail.includes("Breaks:</strong> None") && headsUp.levelMinutes===15,
+  "Heads-Up has no projected runtime, scheduled breaks or prize estimate");
+const huRules = houseRules.split('id="rules-heads-up-grid"')[1] || "";
+const huSmallBlinds = [150,200,300,400,500,750,1000,1500,2500,4000,6000,10000,15000,25000,50000];
+check(headsUp.levels.length===15 && huSmallBlinds.every((sb,i)=>{
+  const row=headsUp.levels[i];
+  const small=sb.toLocaleString("en-US"), big=(sb*2).toLocaleString("en-US");
+  return row.level===i+1 && row.type==="level" && row.sb===small && row.bb===big && row.ante==="0"
+    && (i===14 ? row.duration==="Until game ends" : !row.duration)
+    && huRules.includes('scope="row">'+(i+1)+'</th><td>'+i*15+' min</td><td>'+small+' / '+big+'</td>');
+}), "Heads-Up Structures and Rules must match all 15 levels and the hold at minute 210");
 const mttFinancials = readJson("data/event-financials.json").events["2026-10-24"];
 const projectedMttPrizes = [38, 24, 16, 12, 10].map(percent => (1040 - 40) * percent / 100).concat(40);
 check(JSON.stringify(projectedMttPrizes) === JSON.stringify([380, 240, 160, 120, 100, 40])

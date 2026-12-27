@@ -47,3 +47,22 @@ for (let variant=0;variant<32;variant++) {
   assert.equal(resolve(results).get(variant%2?"GF2":"GF1").winner,champion);
 }
 console.log("PASS: Heads-Up draw, crossed drops, winners and 30/31-match paths.");
+
+const load = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+const bracket = load("heads-up.html");
+assert.match(bracket, />Heads-Up Championship<\/h1>/);
+assert.match(bracket, /href="rules\.html#rules-heads-up"/);
+assert.equal((bracket.match(/href="https:\/\/tlpt-heads-up\.tlpt-bostnmike\.workers\.dev\/owner"/g)||[]).length,1);
+assert.doesNotMatch(bracket, /<form|<input|<table|\/(change|login|state|logout)\b/i);
+assert.match(bracket, /id="hu-all" aria-controls="hu-board"/);
+const chapter = load("rules.html").split('<section id="rules-heads-up"')[1].split("</section>")[0];
+assert.match(chapter, /href="structures.html\?format=heads-up"/);
+const people = JSON.parse(load("data/player-metadata.json")).players;
+const cards = chapter.split('class="rule-card"').slice(1);
+assert.equal(cards.length,6);
+for (const [i, slug] of ["alex-c","liam-o","p","chris-f","pittsburghbill","griffin"].entries()) {
+  const {name,image} = people.find(player=>player.slug===slug);
+  assert.ok(cards[i].includes('dealer-button-number">'+(32+i)+'</span>') && cards[i].includes(name));
+  assert.ok(load("rules.js").includes((32+i)+': "'+slug+'"') && image.startsWith("images/players/"));
+}
+console.log("PASS: public bracket links, separate editor, chapter 32–37 and player identities.");

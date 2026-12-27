@@ -30,7 +30,13 @@
     28: "li-fo",
     29: "bostnmike",
     30: "hiro",
-    31: "ahmed"
+    31: "ahmed",
+    32: "alex-c",
+    33: "liam-o",
+    34: "p",
+    35: "chris-f",
+    36: "pittsburghbill",
+    37: "griffin"
   });
 
   function addRoastAvatars(players) {

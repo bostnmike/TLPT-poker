@@ -193,7 +193,7 @@ EXPECTED_PAGE_TITLES = {
     "register.html": "Register | TLPT.org",
     "rules.html": "House Rules | TLPT.org",
     "structures.html": "Blind Structures | TLPT.org",
-    "heads-up.html": "Heads-Up | TLPT.org",
+    "heads-up.html": "Heads-Up Championship | TLPT.org",
     "schedule.html": "Next @ the Caahhd Room | TLPT.org",
     "standings.html": "The Standings | TLPT.org",
     "streaks.html": "The Streak Tracker | TLPT.org",
@@ -218,7 +218,7 @@ UNIFIED_TITLE_PAGES = {
     "register.html": "Register",
     "rules.html": "House Rules",
     "structures.html": "Blind Structures",
-    "heads-up.html": "Heads-Up",
+    "heads-up.html": "Heads-Up Championship",
     "schedule.html": "Next @ the Caahhd Room",
     "standings.html": "The Standings",
     "streaks.html": "The Streak Tracker",
@@ -652,7 +652,7 @@ EXPECTED_PRESSED_BUTTON_GROUPS = {
     ),
     "structures.html": (
         "id",
-        {"format-btn-40k", "format-btn-500k", "format-btn-sunday", "format-btn-two-table"},
+        {"format-btn-40k", "format-btn-500k", "format-btn-sunday", "format-btn-heads-up", "format-btn-two-table"},
         "format-btn-40k",
     ),
     "players.html": (
@@ -1923,9 +1923,9 @@ def audit_javascript(path: Path) -> list[str]:
                     f"rules.css: retired-number badges must use one gold circle without {token}"
                 )
         rules_html = (ROOT / "rules.html").read_text(encoding="utf-8")
-        if re.findall(r'class="dealer-button-number">(\d+)</span>', rules_html) != [str(n) for n in range(1, 32)]:
+        if re.findall(r'class="dealer-button-number">(\d+)</span>', rules_html) != [str(n) for n in range(1, 38)]:
             errors.append(
-                "rules.html: all 31 rule badges must retain their order and existing badge design"
+                "rules.html: all 37 rule badges must retain their order and existing badge design"
             )
         show_format_source = function_source("showFormat")
         if (
