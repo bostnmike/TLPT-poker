@@ -77,10 +77,41 @@ export function validateDraw(names) {
 
 export const format = "hu16-bo3-v1";
 
-function showBracket() {
+// Never infer a player from a draw position, first name or partial match.
+export function portraitLookup(roster) {
+  const paths = new Map();
+  const key = name => name.normalize("NFKC").trim().toLowerCase();
+  for (const {name, image} of roster) {
+    if (typeof name !== "string") continue;
+    const id = key(name);
+    const valid = typeof image === "string" && /^images\/players\/[\w-]+\.(?:jpe?g|png|webp)$/i.test(image);
+    paths.set(id, !paths.has(id) && valid ? image : null);
+  }
+  return name => paths.get(key(name)) || null;
+}
+
+function portrait(name, path) {
+  const avatar = document.createElement("span");
+  avatar.className = "hu-avatar";
+  avatar.setAttribute("aria-hidden", "true");
+  const initials = name.split(" ").filter(Boolean).map(part => part[0]).join("").slice(0,2).toUpperCase();
+  avatar.textContent = initials;
+  if (path) {
+    const image = document.createElement("img");
+    image.alt = "";
+    image.referrerPolicy = "no-referrer";
+    image.addEventListener("error", () => { avatar.textContent = initials; }, {once:true});
+    image.src = path;
+    avatar.replaceChildren(image);
+  }
+  return avatar;
+}
+
+function createBracket(rowHeight) {
   const board = document.getElementById("hu-board");
   const status = document.getElementById("hu-status");
   const groups = ["Coffee Grinders", "Felt Whisperers", "River Rats", "Norm’s Nits"];
+  const lossGroups = ["Caaahhd Room Casualties", "Cougar's Compliments, You Suck", "DeckMate Conspiracy Theorists", "Samosa Bandits"];
   const el = (tag, cls, label) => {
     const node = document.createElement(tag);
     node.className = cls;
@@ -136,7 +167,8 @@ function showBracket() {
     follow(link.hash);
   });
   window.addEventListener("hashchange", () => reveal(location.hash));
-  function draw(names, results) {
+  function draw(names, results, lookup = () => null) {
+    const scale = names ? rowHeight / 24 : 1;
     const matches = resolve(results);
     const first = matches.get("GF1");
     const deciding = matches.get("GF2") || first;
@@ -176,7 +208,14 @@ function showBracket() {
           (feed[0] === "+" ? "Winner of " : "Loser of ") + feed.slice(1);
         const entry = el("span", "hu-name", label);
         entry.title = label;
+        // Allow a long handle to wrap at a word boundary without changing its text.
+        if (slot && names && !label.includes(" ") && label.length > 9) {
+          const words = label.split(/(?<=[a-z])(?=[A-Z])/);
+          entry.replaceChildren(words[0]);
+          for (const word of words.slice(1)) entry.append(document.createElement("wbr"), word);
+        }
         if (slot && !names && feeds.every(Number.isInteger)) row.append(el("span", "hu-seat", slot));
+        if (slot && names) row.append(portrait(label, lookup(label)));
         row.append(entry);
         if (won) row.append(el("span", "hu-check", "✓"));
         const score = el("strong", "hu-score", scores[index]);
@@ -188,6 +227,8 @@ function showBracket() {
     }
     const expanded = new Map([...board.querySelectorAll("details")].map(d => [d.id, d.open]));
     const sheet = el("div", "hu-sheet");
+    sheet.style.setProperty("--hu-row", 24 * scale + "px");
+    sheet.classList.toggle("hu-populated", !!names);
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("aria-hidden", "true");
     svg.setAttribute("preserveAspectRatio", "none");
@@ -217,6 +258,14 @@ function showBracket() {
       cards.get("W1." + (2 * i + 1)).before(title);
       return title;
     });
+    const lossLabels = lossGroups.map((name, i) => {
+      const title = el("h3", "hu-loss-title", name);
+      const match = cards.get("L1." + (i + 1));
+      title.id = match.id + "-title";
+      match.setAttribute("aria-describedby", title.id);
+      match.before(title);
+      return title;
+    });
     const champion = el("p", "hu-champion", deciding.winner ? "🏆 " + names[deciding.winner-1] :
       matches.has("GF2") ? "Reset underway" : "Winner of GF1 or the reset");
     finals.append(champion);
@@ -233,7 +282,7 @@ function showBracket() {
     const x = col => 14 + col * 123;
     function position(node, col, top) {
       node.style.left = x(col) / 10 + "%";
-      node.style.top = top + "px";
+      node.style.top = top * scale + "px";
     }
     function layout() {
       const pos = new Map();
@@ -243,7 +292,11 @@ function showBracket() {
       };
       const mid = (a,b) => (pos.get(a).y + pos.get(b).y) / 2;
       const split = upper.open ? 766 : 52;
-      const end = split + (lower.open ? 430 : 52);
+      // Reserve three lines for the longest one-loss heading. The two
+      // score rows grow on an active sheet but the headings stay the same size.
+      const lossStart = split + 76 + 100 / scale;
+      const lossGap = 52 + 82 / scale;
+      const end = lower.open ? lossStart + 3 * lossGap + 42 : split + 52;
       position(upper.firstElementChild,0,6);
       position(lower.firstElementChild,0,split+6);
       if (upper.open) {
@@ -257,8 +310,10 @@ function showBracket() {
       if (lower.open) {
         lLabels.forEach((e,i)=>position(e,i,split+54));
         for (let i=0;i<4;i++) {
-          place("L1."+(i+1),0,split+128+87*i);
-          place("L2."+(i+1),1,split+128+87*i);
+          const y = lossStart + i * lossGap;
+          position(lossLabels[i], 0, y - 24 - 76 / scale);
+          place("L1."+(i+1),0,y);
+          place("L2."+(i+1),1,y);
         }
         for (let i=0;i<2;i++) {
           const y=mid("L2."+(2*i+1),"L2."+(2*i+2));
@@ -280,7 +335,7 @@ function showBracket() {
       }
       const height = end + (standalone ? finals.open ? 320 : 64 : 0);
       sheet.classList.toggle("hu-compact",standalone);
-      sheet.style.height = height+"px";
+      sheet.style.height = height*scale+"px";
       svg.setAttribute("viewBox","0 0 1000 "+height);
       svg.replaceChildren();
       for (const [id,...feeds] of graph) {
@@ -302,13 +357,19 @@ function showBracket() {
     relayout = layout;
     board.replaceChildren(sheet);
     layout();
-    reveal(location.hash);
+    if (!expanded.size || !board.dataset.drawn) reveal(location.hash);
+    if (names) board.dataset.drawn = "true";
     if (names) {
       const all = [...matches.values()];
       status.textContent = deciding.winner ? "Champion · " + names[deciding.winner-1] :
         all.filter(m => m.winner).length + " matches complete · " + all.reduce((n,m) => n + m.games.length, 0) + " games played";
     }
   }
+  return draw;
+}
+
+function showBracket() {
+  const draw = createBracket(36);
   draw(null, {});
   fetch("https://tlpt-heads-up.tlpt-bostnmike.workers.dev/public", {
     cache:"no-store", credentials:"omit", referrerPolicy:"no-referrer",
@@ -316,11 +377,18 @@ function showBracket() {
   }).then(response => {
     if (!response.ok) throw Error("Unavailable");
     return response.json();
-  }).then(data => {
+  }).then(async data => {
     if (data.draw === null && data.revision === 0 && !Object.keys(data.results).length) return;
     if (data.format !== format) throw Error("Unknown format");
     validateDraw(data.draw);
-    draw(data.draw, data.results);
+    let lookup;
+    try {
+      const metadata = await fetch("data/player-metadata.json", {
+        credentials:"omit", referrerPolicy:"no-referrer", signal:AbortSignal.timeout(3500)
+      });
+      if (metadata.ok) lookup = portraitLookup((await metadata.json()).players);
+    } catch { /* A missing portrait directory must never suppress scores. */ }
+    draw(data.draw, data.results, lookup);
   }).catch(() => { status.textContent = "Results unavailable. Showing draw positions only."; });
 }
 
