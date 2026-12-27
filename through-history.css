@@ -56,20 +56,39 @@
 }
 .history-journal #chips > figure { max-width: 775px; margin-inline: auto; text-align: center }
 .history-journal #chips h2 { margin-top: clamp(26px, 3.5vw, 42px) }
-/* Show the 3900 × 1909 area starting at (65, 526) in the original 4032 × 3024 photo. */
+/* Each circle frames a chip in the same 1612 × 1209 photograph. */
 .original-chip-frame {
-  position: relative;
-  aspect-ratio: 3900 / 1909;
-  overflow: hidden;
-  border-radius: var(--radius-control);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 22px);
+  padding: 1% 2% 2%;
 }
-.original-chip-frame img {
+.original-chip-frame span {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-image: url("images/history/original-chips.webp");
+  background-size: calc(100% * 1612 / var(--diameter)) auto;
+  background-position: calc(100% * (var(--x) - var(--diameter) / 2) / (1612 - var(--diameter)))
+                       calc(100% * (var(--y) - var(--diameter) / 2) / (1209 - var(--diameter)));
+  box-shadow: 0 4px 9px rgb(0 0 0 / 40%), 0 0 0 1px rgb(255 255 255 / 7%);
+}
+.original-chip-frame :nth-child(1) { --x: 223; --y: 395; --diameter: 302 }
+.original-chip-frame :nth-child(2) { --x: 611; --y: 393; --diameter: 304 }
+.original-chip-frame :nth-child(3) { --x: 1014; --y: 386; --diameter: 310 }
+.original-chip-frame :nth-child(4) { --x: 1383; --y: 397; --diameter: 304 }
+.original-chip-frame :nth-child(5) { --x: 225; --y: 772; --diameter: 312 }
+.original-chip-frame :nth-child(6) { --x: 627; --y: 780; --diameter: 310 }
+.original-chip-frame :nth-child(7) { --x: 1015; --y: 783; --diameter: 312 }
+.original-chip-frame :nth-child(8) { --x: 1402; --y: 788; --diameter: 316 }
+/* Only the $500 center label is restored. Keep its photographed rim. */
+.original-chip-frame .chip-500::after {
+  content: "";
   position: absolute;
-  max-width: none;
-  width: calc(100% * 4032 / 3900);
-  left: calc(-100% * 65 / 3900);
-  top: calc(-100% * 526 / 1909);
-  border-radius: 0;
+  inset: 16.5%;
+  background: url("images/history/chip-500-inlay.webp") center / cover;
+  clip-path: circle(48.9%);
+  filter: contrast(.84);
 }
 .history-formats, .history-journal #royal {
   display: grid;
@@ -98,7 +117,8 @@
 .history-photos img { aspect-ratio: 3/2 }
 .history-journal .history-hand { margin: 20px auto 0; text-align: center; font-style: italic }
 .history-stills { grid-template-columns: repeat(3,minmax(0,1fr)) }
-.table-lineup img { aspect-ratio: 3/2; background: #090d12 }
+.table-lineup img { aspect-ratio: 3/2; object-fit: cover }
+.table-lineup figure:nth-child(n+3) img { object-position: center 70% }
 @media (min-width: 901px) and (max-width: 1100px) {
   body.through-history-page { padding-top: 150px }
   .history-page, .history-journal section { scroll-margin-top: 164px }
@@ -112,7 +132,7 @@
   .history-formats, .history-journal #royal, .chip-lineup, .table-lineup { grid-template-columns: 1fr }
   .history-logo { margin: 0 auto; width: 100% }
   .history-journal #royal img { max-width: 603px; margin-inline: auto }
-  .table-lineup img { aspect-ratio: auto }
+  .table-lineup img { aspect-ratio: auto; object-fit: contain }
 }
 @media (max-width: 620px) {
   .history-stills, .history-photos { grid-template-columns: 1fr }
