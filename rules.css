@@ -1259,3 +1259,6 @@
   .hu-levels table { font-size: .82rem; }
   .hu-levels :is(th,td) { padding: 7px 3px; }
 }
+@media (max-width: 360px) {
+  .rules-mobile-jump a[href="#rules-heads-up"] { padding-inline: 3px; }
+}
