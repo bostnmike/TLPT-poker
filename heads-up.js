@@ -180,8 +180,11 @@ function showBracket() {
   views.forEach(btn => { btn.onclick = () => change(btn.dataset.view, 0); });
   narrow.addEventListener("change", render);
   render();
-  // Until the owner service is commissioned, the published projection is empty.
-  fetch("data/heads-up.json", {cache:"no-store", credentials:"omit"})
+  // The public endpoint returns only draw positions, approved display names and results.
+  fetch("https://tlpt-heads-up.tlpt-bostnmike.workers.dev/public", {
+    cache:"no-store", credentials:"omit", referrerPolicy:"no-referrer",
+    redirect:"error", signal:AbortSignal.timeout(10000)
+  })
     .then(response => {
       if (!response.ok) throw Error("Unavailable");
       return response.json();
