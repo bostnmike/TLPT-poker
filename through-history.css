@@ -56,6 +56,21 @@
 }
 .history-journal #chips > figure { max-width: 775px; margin-inline: auto; text-align: center }
 .history-journal #chips h2 { margin-top: clamp(26px, 3.5vw, 42px) }
+/* Show the 3900 × 1909 area starting at (65, 526) in the original 4032 × 3024 photo. */
+.original-chip-frame {
+  position: relative;
+  aspect-ratio: 3900 / 1909;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+}
+.original-chip-frame img {
+  position: absolute;
+  max-width: none;
+  width: calc(100% * 4032 / 3900);
+  left: calc(-100% * 65 / 3900);
+  top: calc(-100% * 526 / 1909);
+  border-radius: 0;
+}
 .history-formats, .history-journal #royal {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
