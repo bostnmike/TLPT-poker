@@ -155,3 +155,39 @@
   .hu-actions { grid-template-columns: .85fr 1.15fr; }
   .hu-actions a { text-align: center; font-size: 13px; }
 }
+
+.hu .hu-seed {
+  color: #ffce69;
+  font: 700 11px/1.1 system-ui, sans-serif;
+  min-width: 2ch;
+  text-align: center;
+}
+.hu #hu-next { margin: 0 0 8px; font-size: 16px; }
+.hu #hu-alternates { margin: 16px 0; }
+.hu #hu-alternates ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(168px,100%),1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.hu #hu-alternates li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #15212e;
+  color: #dbe5f3;
+  border: 1px solid #394e64;
+  min-height: 42px;
+  border-radius: 8px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.hu #hu-alternates b { color: #ffce69; }
+.hu-sheet.hu-populated { min-width: 1340px; }
+.hu .hu-unfilled#hu-alternates ol { grid-template-columns: repeat(5,minmax(0,1fr)); }
+@media (max-width: 700px) {
+  .hu .hu-unfilled#hu-alternates ol { gap: 4px; }
+  .hu .hu-unfilled#hu-alternates li { flex-direction: column; gap: 1px; padding: 5px 0; font-size: 12px; }
+}

@@ -75,3 +75,23 @@ for (const [i, slug] of ["alex-c","liam-o","p","chris-f","pittsburghbill","griff
   assert.ok(load("rules.js").includes((32+i)+': "'+slug+'"') && image.startsWith("images/players/"));
 }
 console.log("PASS: public bracket links, separate editor, chapter 32–37 and player identities.");
+
+const {projectedField} = await import("data:text/javascript;base64," + code.toString("base64"));
+const slots = Array.from({length:21}, (_,i) => i < 15 ? {...people[i],seed:i+1} : null);
+const order = Array.from({length:16}, (_,i) => i+1);
+const snapshot = {field:{slots,order},draw:null,results:{}};
+const preview = projectedField(snapshot);
+assert.equal(preview.names[15],null);
+assert.deepEqual(preview.alternates, Array(5).fill(null));
+assert.throws(()=>projectedField({...snapshot,results:{"W1.1":[1]}}));
+assert.throws(()=>projectedField({...snapshot,field:{slots,order:Array(16).fill(1)}}));
+slots[15] = {...people[15],seed:16};
+slots[17] = {...people[16],seed:18};
+[order[0],order[1]] = [2,1];
+snapshot.draw = order.map(seed=>slots[seed-1].name);
+assert.equal(projectedField(snapshot).names[0], people[1].name);
+assert.equal(projectedField(snapshot).alternates[1].name, people[16].name);
+assert.throws(()=>projectedField({...snapshot,draw:snapshot.draw.slice().reverse()}));
+assert.match(chapter,/shuffle within four pots/);
+assert.match(bracket,/Outside Looking In/);
+console.log("PASS: projected vacancies, alternates, seeded draw consistency and rule 32.");

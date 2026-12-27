@@ -167,7 +167,7 @@ function createBracket(rowHeight) {
     follow(link.hash);
   });
   window.addEventListener("hashchange", () => reveal(location.hash));
-  function draw(names, results, lookup = () => null) {
+  function draw(names, results, lookup = () => null, seeds) {
     const scale = names ? rowHeight / 24 : 1;
     const matches = resolve(results);
     const first = matches.get("GF1");
@@ -204,7 +204,7 @@ function createBracket(rowHeight) {
         const feed = feeds[index];
         const won = winner && slot === winner;
         const row = el("div", "hu-player" + (won ? " hu-won" : winner ? " hu-lost" : ""));
-        const label = slot ? names?.[slot - 1] || "Draw " + slot :
+        const label = slot ? names?.[slot - 1] || (seeds ? "Open seat" : "Draw " + slot) :
           (feed[0] === "+" ? "Winner of " : "Loser of ") + feed.slice(1);
         const entry = el("span", "hu-name", label);
         entry.title = label;
@@ -215,7 +215,12 @@ function createBracket(rowHeight) {
           for (const word of words.slice(1)) entry.append(document.createElement("wbr"), word);
         }
         if (slot && !names && feeds.every(Number.isInteger)) row.append(el("span", "hu-seat", slot));
-        if (slot && names) row.append(portrait(label, lookup(label)));
+        if (slot && seeds) {
+          const seed = el("span", "hu-seed", seeds[slot-1]);
+          seed.title = "Seed " + seed.textContent;
+          row.append(seed);
+        }
+        if (slot && names && names[slot-1]) row.append(portrait(label, lookup(label)));
         row.append(entry);
         if (won) row.append(el("span", "hu-check", "✓"));
         const score = el("strong", "hu-score", scores[index]);
@@ -368,28 +373,104 @@ function createBracket(rowHeight) {
   return draw;
 }
 
+export function projectedField({field,draw,results}) {
+  const {slots,order} = field;
+  if (!Array.isArray(slots) || slots.length !== 21 || !Array.isArray(order) ||
+      order.length !== 16 || new Set(order).size !== 16 ||
+      order.some(n => !Number.isInteger(n) || n < 1 || n > 16)) throw Error("Invalid positions");
+  const players = slots.filter(Boolean);
+  if (new Set(players.map(p => p.slug)).size !== players.length ||
+      slots.some((p,i) => p !== null && (p.seed !== i+1 || !p.slug || typeof p.name !== "string" || !p.name.trim())))
+    throw Error("Invalid field");
+  const names = order.map(seed => slots[seed-1]?.name || null);
+  if (draw) {
+    validateDraw(draw);
+    if (draw.some((name,i) => name !== names[i])) throw Error("Draw mismatch");
+  } else if (Object.keys(results).length || field.locked) throw Error("Missing draw");
+  return {names, lookup:portraitLookup(players), alternates:slots.slice(16)};
+}
+
 function showBracket() {
   const draw = createBracket(36);
+  const status = document.getElementById("hu-status");
+  const sync = document.getElementById("hu-sync");
+  const outside = document.getElementById("hu-alternates");
+  const board = document.getElementById("hu-board");
+  let busy = false, version, last;
   draw(null, {});
-  fetch("https://tlpt-heads-up.tlpt-bostnmike.workers.dev/public", {
-    cache:"no-store", credentials:"omit", referrerPolicy:"no-referrer",
-    redirect:"error", signal:AbortSignal.timeout(10000)
-  }).then(response => {
-    if (!response.ok) throw Error("Unavailable");
-    return response.json();
-  }).then(async data => {
-    if (data.draw === null && data.revision === 0 && !Object.keys(data.results).length) return;
-    if (data.format !== format) throw Error("Unknown format");
-    validateDraw(data.draw);
-    let lookup;
+  function render(data, names, lookup, alternates) {
+    const left = board.scrollLeft;
+    const hadNames = board.dataset.drawn;
+    const focus = document.activeElement;
+    const match = focus.closest(".hu-match,details")?.id;
+    draw(names, data.results, lookup, data.field?.order);
+    if (hadNames) board.scrollLeft = left;
+    if (match && !focus.isConnected) {
+      const container = document.getElementById(match);
+      const link = [...container.querySelectorAll("a,summary")].find(n => n.href === focus.href);
+      (link || container).focus({preventScroll:true});
+    }
+    outside.hidden = !alternates;
+    if (!alternates) return;
+    outside.classList.toggle("hu-unfilled", !alternates.some(Boolean));
+    outside.querySelector("ol").replaceChildren(...alternates.map((player,i) => {
+      const li = document.createElement("li");
+      const number = document.createElement("b");
+      number.textContent = "#" + (17 + i);
+      li.append(number);
+      if (player) li.append(portrait(player.name, lookup(player.name)));
+      li.append(player?.name || "Open");
+      return li;
+    }));
+    if (!data.field.locked) {
+      status.textContent = (data.field.review ? "Field under review" : data.draw ? "Draw confirmed" : "Projected field") +
+        " · " + names.filter(Boolean).length + " of 16 · Results through " + data.field.through;
+    }
+  }
+  async function refresh() {
+    if (busy || document.hidden) return;
+    busy = true;
     try {
-      const metadata = await fetch("data/player-metadata.json", {
-        credentials:"omit", referrerPolicy:"no-referrer", signal:AbortSignal.timeout(3500)
+      const response = await fetch("https://tlpt-heads-up.tlpt-bostnmike.workers.dev/public", {
+        cache:"no-store", credentials:"omit", referrerPolicy:"no-referrer",
+        redirect:"error", signal:AbortSignal.timeout(10000)
       });
-      if (metadata.ok) lookup = portraitLookup((await metadata.json()).players);
-    } catch { /* A missing portrait directory must never suppress scores. */ }
-    draw(data.draw, data.results, lookup);
-  }).catch(() => { status.textContent = "Results unavailable. Showing draw positions only."; });
+      if (!response.ok) throw Error("Unavailable");
+      const data = await response.json();
+      const key = [data.edition,data.revision].join("/");
+      if (key !== version) {
+        if (data.draw === null && data.revision === 0 && !Object.keys(data.results).length) {
+          render(data, null);
+          status.textContent = "Waiting for the draw";
+        } else if (data.format !== format) throw Error("Unknown format");
+        else if (data.field) {
+          const {names,lookup,alternates} = projectedField(data);
+          render(data, names, lookup, alternates);
+        } else {
+          validateDraw(data.draw);
+          let lookup;
+          try {
+            const metadata = await fetch("data/player-metadata.json", {
+              credentials:"omit", referrerPolicy:"no-referrer", signal:AbortSignal.timeout(3500)
+            });
+            if (metadata.ok) lookup = portraitLookup((await metadata.json()).players);
+          } catch { /* Scores work without portraits. */ }
+          render(data, data.draw, lookup);
+        }
+        version = key;
+      }
+      sync.hidden = !data.stale;
+      sync.textContent = data.stale ? "League update delayed. Showing the last saved field." : "";
+      if (!data.stale) last = new Date().toLocaleTimeString();
+    } catch {
+      sync.hidden = false;
+      sync.textContent = last ? "Updates paused. Last checked at " + last : "Waiting for a connection. Retrying automatically.";
+    } finally { busy = false; }
+  }
+  refresh();
+  setInterval(refresh, 8000);
+  document.addEventListener("visibilitychange", refresh);
+  window.addEventListener("focus", refresh);
 }
 
 if (typeof document !== "undefined") showBracket();
