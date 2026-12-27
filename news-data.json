@@ -13,11 +13,159 @@
   },
   "weeks": [
 {
+  "id": "week-12-26-2026",
+  "date": "12/26/2026",
+  "eventName": "All-In Street | 9-Max",
+  "title": "All-In Street | 9-Max",
+  "featured": true,
+  "dek": "Vish, You Can Check.",
+  "summaryCards": [
+    {
+      "tone": "green",
+      "label": "🏆 The Big Winner",
+      "player": "BostnMike / Liam O",
+      "value": "Shared first",
+      "copy": "Two-way ICM chop.",
+      "avatars": [
+        {
+          "src": "images/players/bostnmike.jpg",
+          "slug": "bostnmike",
+          "alt": "BostnMike",
+          "fallback": "BM"
+        },
+        {
+          "src": "images/players/liam-o.jpg",
+          "slug": "liam-o",
+          "alt": "Liam O",
+          "fallback": "LO"
+        }
+      ]
+    },
+    {
+      "tone": "purple",
+      "label": "🥉 Third Place",
+      "player": "Ahmed",
+      "value": "$84 regular prize",
+      "copy": "Broke the bubble curse.",
+      "avatars": [
+        {
+          "src": "images/players/ahmed.jpg",
+          "slug": "ahmed",
+          "alt": "Ahmed",
+          "fallback": "A"
+        }
+      ]
+    },
+    {
+      "tone": "blue",
+      "label": "🔥 Cash Streak",
+      "player": "BostnMike",
+      "value": "Seven straight cashes",
+      "copy": "Five knockouts on one entry.",
+      "avatars": [
+        {
+          "src": "images/players/bostnmike.jpg",
+          "slug": "bostnmike",
+          "alt": "BostnMike",
+          "fallback": "BM"
+        }
+      ]
+    },
+    {
+      "tone": "red",
+      "label": "🃏 Table Report",
+      "player": "Billy",
+      "value": "First out",
+      "copy": "Back in three seconds.",
+      "avatars": [
+        {
+          "src": "images/players/the-architect.jpg",
+          "slug": "the-architect",
+          "alt": "Billy",
+          "fallback": "B"
+        }
+      ]
+    }
+  ],
+  "statPills": [
+    {
+      "icon": "🎟️",
+      "label": "Total Entries",
+      "value": "14"
+    },
+    {
+      "icon": "♻️",
+      "label": "Rebuys",
+      "value": "5"
+    },
+    {
+      "icon": "💰",
+      "label": "Prize Pool",
+      "value": "$420"
+    },
+    {
+      "icon": "⏱️",
+      "label": "Play Time",
+      "value": "4h 35m"
+    }
+  ],
+  "summary": {
+    "startTime": "7:18:13 pm 12/26/2026",
+    "endTime": "11:52:51 pm 12/26/2026",
+    "durationLabel": "4h 35m",
+    "buyIns": 9,
+    "rebuys": 5,
+    "entries": 14,
+    "totalPot": 420,
+    "paidSpots": 3,
+    "winner": "BostnMike, Liam O",
+    "firstOut": "The Architect",
+    "firstPermanentOut": "A.I. Dave"
+  },
+  "mainStoryHtml": "<div class=\"news-story-poster-wrap\"><img src=\"images/fw/fw26-12-26.jpg\" alt=\"Poster for the 12/26/2026 game\" class=\"news-story-poster\" loading=\"lazy\" decoding=\"async\"></div><p>The Season 2 Finale of TLPT brought all kinds of fireworks, and even some long-haul travelers! Red came down from Maryland. Billy made the trip from Massachusetts. Both got to North Carolina in time for a nine-handed Boxing Day extravaganza. <strong>Meanwhile, Vish couldn’t get from the big blind to the flop.</strong></p><p>Nobody raised. Vish folded. Then he did it... again! By the second offense, Vish had become the table’s pet coaching project. Eight people who’d happily take every chip he owned were now personally invested in preventing a three-peat. You can spend years at TLPT trying to figure out what the guy across from you wants you to do. For one glorious evening, everybody wanted the same thing. <strong>Vish, you can check!</strong></p><p>BostnMike took his son out for Boxing Day... Twice. Ordinarily, when Dad takes you out for the holidays, he picks up the check. Billy picked up the rebuy. <strong>Three seconds</strong> after becoming the first casualty of the evening, The Architect was back in business. Dad gave him another 58 minutes before putting him out of business again.</p><p>In between those two family outings, the Commish showed A.I. Dave the door at 10:19 p.m. Dave was the first one out for good, a distinction he’d managed to avoid since <em>ALL-E-IN</em> on October 17. Mike’s first three knockouts went Billy, Dave, Billy. <strong>Talk about getting caught in the middle of a family dispute.</strong></p><p>Ahmed brought samosas and <strong>quad aces</strong>. BostnMike’s flush earned him an excellent view of all four. Better still, Ahmed finally broke the bubble curse and finished third. For once, he got to enjoy a four of something without having to finish there.</p><p>Just before midnight, Liam and BostnMike agreed to a <strong>two-way ICM chop</strong>. That’s seven straight cashes for the Commish. The app worked beautifully, though it’s getting a little tiresome watching Mike reach for his phone every time there’s money to split.</p>",
+  "spotlight": {
+    "player": "Ahmed / Billy / A.I. Dave",
+    "fallback": "ABD",
+    "pills": [
+      "**Ahmed** brought the samosas and left with third place.",
+      "**Billy** gave Dad three seconds to miss him.",
+      "**A.I. Dave** was first out for good for the first time since October."
+    ],
+    "avatars": [
+      {
+        "src": "images/players/ahmed.jpg",
+        "slug": "ahmed",
+        "alt": "Ahmed",
+        "fallback": "A"
+      },
+      {
+        "src": "images/players/the-architect.jpg",
+        "slug": "the-architect",
+        "alt": "Billy",
+        "fallback": "B"
+      },
+      {
+        "src": "images/players/ai-dave.jpg",
+        "slug": "ai-dave",
+        "alt": "A.I. Dave",
+        "fallback": "AD"
+      }
+    ]
+  },
+  "numbersThatMatter": [
+    "**9 players, 5 rebuys, 14 total entries.** Four of the rebuys came before anybody busted.",
+    "**4 hours, 35 minutes** of poker, from 7:18 to 11:52 p.m.",
+    "**8 knockouts.** BostnMike collected five, Liam O two and Hiro one.",
+    "**4 coffees served.** Ahmed had two, Hiro and A.I. Dave one apiece. Dave’s was apparently to go."
+  ],
+  "roastHtml": "<p>Most fathers slip their kid a few bucks for gas before the long drive home. Mike, you took the gas money, the tolls and the change out of the cup holder. <strong>Then you asked Liam if he wanted to chop it.... That's kind of a dick move, Dad!</strong></p>"
+},
+{
   "id": "week-12-18-2026",
   "date": "12/18/2026",
   "eventName": "My Cousin Vish",
   "title": "My Cousin Vish",
-  "featured": true,
+  "featured": false,
   "dek": "The Defense Calls the River",
   "summaryCards": [
     {
