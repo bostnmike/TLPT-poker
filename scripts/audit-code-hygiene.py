@@ -54,6 +54,7 @@ EXPECTED_SITEMAP_URLS = [
     "https://tlpt.org/schedule.html",
     "https://tlpt.org/standings.html",
     "https://tlpt.org/streaks.html",
+    "https://tlpt.org/through-history.html",
     "https://tlpt.org/trophy-room.html",
     "https://tlpt.org/voice-of-god.html",
 ]
@@ -61,6 +62,7 @@ EXPECTED_PAGES = {
     "ecosystem.html",
     "rsvp-app.html",
     "rebuy-hard.html",
+    "through-history.html",
     "404.html",
     "champions.html",
     "dashboard.html",
@@ -177,6 +179,7 @@ EXPECTED_PAGE_TITLES = {
     "ecosystem.html": "Behind the Cards | TLPT Poker League",
     "rsvp-app.html": "RSVP App | TLPT.org",
     "rebuy-hard.html": "’Twas the Night Before Re-Buy Hard | TLPT.org",
+    "through-history.html": "TLPT Through History | TLPT.org",
     "404.html": "This Hand Went Missing | TLPT.org",
     "champions.html": "Hall of In-FAM[E]-Y | TLPT.org",
     "dashboard.html": "The Dashboard | TLPT.org",
@@ -204,6 +207,7 @@ UNIFIED_TITLE_PAGES = {
     "ecosystem.html": "Behind the Cards",
     "rsvp-app.html": "RSVP App",
     "rebuy-hard.html": "’Twas the Night Before Re-Buy Hard",
+    "through-history.html": "TLPT Through History",
     "404.html": "This Hand Went Missing",
     "dashboard.html": "The Dashboard",
     "form-lab.html": "The Form Lab",
@@ -228,6 +232,7 @@ TROPHY_INSPIRED_HERO_PAGES = {
     "ecosystem.html",
     "rsvp-app.html",
     "rebuy-hard.html",
+    "through-history.html",
     "404.html",
     "dashboard.html",
     "form-lab.html",
@@ -250,6 +255,7 @@ EXPECTED_META_DESCRIPTIONS = {
     "ecosystem.html": "Explore how TLPT member registration, avatars, RSVPs, payments, official results and league stories stay connected.",
     "rsvp-app.html": "Install the TLPT RSVP app on your phone with our quick video, QR code, and simple iPhone and Android instructions.",
     "rebuy-hard.html": "Read the complete TLPT Re-Buy Hard poem, explore the room and custom chips, and download the illustrated one-page poem.",
+    "through-history.html": "Celebrate 20 years of the Twin Lakes Poker Tour with a royal flush, Greg Raymer at the table and the stories behind the league’s chips, artwork and rink designs.",
     "404.html": "The requested TLPT Poker League page could not be found. Return home or view the upcoming schedule.",
     "champions.html": "Explore TLPT Poker League champions, honors, streaks, milestones, and the Hall of In-FAM[E]-Y.",
     "dashboard.html": "Explore TLPT Poker League standings, player performance, rankings, trends, and league-wide metrics.",
@@ -278,6 +284,7 @@ EXPECTED_CANONICAL_URLS = {
     "ecosystem.html": f"{SITE_ORIGIN}/ecosystem.html",
     "rsvp-app.html": f"{SITE_ORIGIN}/rsvp-app.html",
     "rebuy-hard.html": f"{SITE_ORIGIN}/rebuy-hard.html",
+    "through-history.html": f"{SITE_ORIGIN}/through-history.html",
     "champions.html": f"{SITE_ORIGIN}/champions.html",
     "dashboard.html": f"{SITE_ORIGIN}/dashboard.html",
     "form-lab.html": f"{SITE_ORIGIN}/form-lab.html",
@@ -302,6 +309,7 @@ EXPECTED_SOCIAL_IMAGES = {
     "ecosystem.html": f"{SITE_ORIGIN}/images/site/chip-T-100.png",
     "rsvp-app.html": f"{SITE_ORIGIN}/images/site/chip-T-1000.png",
     "rebuy-hard.html": f"{SITE_ORIGIN}/images/rebuy-hard/the-felt.jpg",
+    "through-history.html": f"{SITE_ORIGIN}/images/rebuy-hard/the-felt.jpg",
     "champions.html": f"{SITE_ORIGIN}/images/site/chip-T-25000.png",
     "dashboard.html": f"{SITE_ORIGIN}/images/site/chip-T-10000.png",
     "form-lab.html": f"{SITE_ORIGIN}/images/site/chip-T-500.png",
@@ -327,6 +335,7 @@ EXPECTED_SOCIAL_IMAGE_ALT = {
     "ecosystem.html": "TLPT 100 tournament poker chip",
     "rsvp-app.html": "TLPT 1,000 tournament poker chip",
     "rebuy-hard.html": "Bruins hockey poker felt in the TLPT card room",
+    "through-history.html": "Bruins hockey poker felt in the TLPT card room",
     "champions.html": "TLPT 25,000 tournament poker chip",
     "dashboard.html": "TLPT 10,000 tournament poker chip",
     "form-lab.html": "TLPT 500 tournament poker chip",
@@ -352,6 +361,7 @@ EXPECTED_BREADCRUMB_LABELS = {
     "ecosystem.html": "Behind the Cards",
     "rsvp-app.html": "RSVP App",
     "rebuy-hard.html": "Re-Buy Hard",
+    "through-history.html": "TLPT Through History",
     "champions.html": "Hall of Fame",
     "dashboard.html": "Dashboard",
     "form-lab.html": "Form Lab",
@@ -3054,7 +3064,7 @@ def main() -> int:
 
         expected_twitter_metadata = {} if page.name in {"404.html", "register.html"} else {
             "twitter:card": (
-                "summary_large_image" if page.name in {"marchand.html", "rebuy-hard.html"} else "summary"
+                "summary_large_image" if page.name in {"marchand.html", "rebuy-hard.html", "through-history.html"} else "summary"
             ),
             "twitter:title": expected_social_title,
             "twitter:description": expected_description,

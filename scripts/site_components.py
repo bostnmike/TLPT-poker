@@ -17,7 +17,7 @@ PAGES = tuple(sorted((
     'index.html', 'knockouts.html', 'media.html', 'news.html', 'player-movement.html',
     'player.html', 'players.html', 'rebuy-hard.html', 'register.html', 'rsvp-app.html',
     'rules.html', 'schedule.html', 'standings.html', 'streaks.html', 'structures.html',
-    'trophy-room.html', 'voice-of-god.html',
+    'through-history.html', 'trophy-room.html', 'voice-of-god.html',
 )))
 
 

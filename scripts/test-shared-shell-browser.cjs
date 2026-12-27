@@ -10,7 +10,7 @@ const visualPages=process.argv[5]?.split(',');
 const menu=JSON.parse(fs.readFileSync(path.join(__dirname,'../templates/site/navigation.json'),'utf8'));
 const pages=['index','dashboard','ecosystem','form-lab','gallery','knockouts','media','news','player-movement',
  'player','players','rebuy-hard','register','rsvp-app','rules','schedule','standings','streaks','structures',
- 'trophy-room','voice-of-god','champions','404'];
+ 'through-history','trophy-room','voice-of-god','champions','404'];
 const expected=menu.flatMap(item=>[item,...item.children||[]]);
 (async()=>{
  const browser=await chromium.launch({...(process.env.CI?{}:{channel:'chrome'}),headless:true});
