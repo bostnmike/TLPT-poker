@@ -80,7 +80,7 @@ export const format = "hu16-bo3-v1";
 function showBracket() {
   const board = document.getElementById("hu-board");
   const status = document.getElementById("hu-status");
-  const groups = ["Coffee Grinders", "Donkey Derby", "River Rats", "Rebuy Refugees"];
+  const groups = ["Coffee Grinders", "Felt Whisperers", "River Rats", "Norm’s Nits"];
   const el = (tag, cls, label) => {
     const node = document.createElement(tag);
     node.className = cls;
