@@ -1,0 +1,72 @@
+02:29:04 pm 12/25/2026: Ai-Dave bought-in (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+02:29:04 pm 12/25/2026: Bostnmike bought-in (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+02:29:04 pm 12/25/2026: ButtonMan bought-in (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+02:29:04 pm 12/25/2026: Hiro bought-in (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+02:29:04 pm 12/25/2026: Liam O bought-in (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+02:29:04 pm 12/25/2026: Red bought-in (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+02:29:04 pm 12/25/2026: The Architect bought-in (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+02:34:36 pm 12/25/2026: Start of pre-tournament countdown
+07:41:16 am 12/26/2026: Chris F bought-in (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+07:42:05 am 12/26/2026: Start of pre-tournament countdown
+01:26:10 pm 12/26/2026: Vish bought-in (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+06:22:18 pm 12/26/2026: Undo buy-in for ButtonMan (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+06:22:24 pm 12/26/2026: Ahmed bought-in (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+06:34:25 pm 12/26/2026: Start of pre-tournament countdown
+07:18:09 pm 12/26/2026: End of pre-tournament countdown
+07:18:13 pm 12/26/2026: Featured, Seat 1: Liam O
+07:18:13 pm 12/26/2026: Tournament started
+07:18:13 pm 12/26/2026: Featured, Seat 2: Ahmed
+07:18:13 pm 12/26/2026: Featured, Seat 4: Red
+07:18:13 pm 12/26/2026: Featured, Seat 5: Bostnmike
+07:18:13 pm 12/26/2026: Featured, Seat 6: The Architect
+07:18:13 pm 12/26/2026: Featured, Seat 7: Ai-Dave
+07:18:13 pm 12/26/2026: Start of round 1
+07:18:13 pm 12/26/2026: Featured, Seat 8: Hiro
+07:18:13 pm 12/26/2026: Featured, Seat 9: Chris F
+07:18:13 pm 12/26/2026: Featured, Seat 10: Vish
+07:38:13 pm 12/26/2026: End of round 1
+07:38:17 pm 12/26/2026: Start of round 2
+07:58:17 pm 12/26/2026: End of round 2
+07:58:21 pm 12/26/2026: Start of round 3
+08:02:04 pm 12/26/2026: Hiro rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL REBUY)
+08:02:23 pm 12/26/2026: Undo of latest rebuy for Hiro (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL REBUY)
+08:02:43 pm 12/26/2026: Hiro rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Profile: TLPT FINAL REBUY)
+08:02:57 pm 12/26/2026: Ai-Dave rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Profile: TLPT FINAL REBUY)
+08:18:21 pm 12/26/2026: End of round 3
+08:18:25 pm 12/26/2026: Start of round 4
+08:29:46 pm 12/26/2026: Vish rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Profile: TLPT FINAL REBUY)
+08:38:25 pm 12/26/2026: End of round 4
+08:38:29 pm 12/26/2026: Start of break 1
+08:48:29 pm 12/26/2026: End of break 1
+08:48:33 pm 12/26/2026: Start of round 5
+09:08:33 pm 12/26/2026: End of round 5
+09:08:37 pm 12/26/2026: Start of round 6
+09:28:37 pm 12/26/2026: End of round 6
+09:28:41 pm 12/26/2026: Start of round 7
+09:31:42 pm 12/26/2026: Chris F rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Profile: TLPT FINAL REBUY)
+09:33:37 pm 12/26/2026: The Architect busted out of the tournament (Featured, Seat 6) by Bostnmike (Featured, Seat 5)
+09:33:40 pm 12/26/2026: The Architect rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 500,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL REBUY)
+09:48:41 pm 12/26/2026: End of round 7
+09:48:45 pm 12/26/2026: Start of break 2
+09:58:45 pm 12/26/2026: End of break 2
+09:58:49 pm 12/26/2026: Start of round 8
+10:19:34 pm 12/26/2026: Ai-Dave busted out of the tournament (Featured, Seat 7) by Bostnmike (Featured, Seat 5)
+10:20:56 pm 12/26/2026: End of round 8
+10:21:00 pm 12/26/2026: Start of round 9
+10:27:23 pm 12/26/2026: Chris F busted out of the tournament (Featured, Seat 9) by Hiro (Featured, Seat 8)
+10:32:07 pm 12/26/2026: The Architect busted out of the tournament (Featured, Seat 6) by Bostnmike (Featured, Seat 5)
+10:41:00 pm 12/26/2026: End of round 9
+10:41:04 pm 12/26/2026: Start of round 10
+10:58:23 pm 12/26/2026: Red busted out of the tournament (Featured, Seat 4) by Liam O (Featured, Seat 1)
+11:01:48 pm 12/26/2026: End of round 10
+11:01:52 pm 12/26/2026: Start of break 3
+11:11:52 pm 12/26/2026: End of break 3
+11:11:56 pm 12/26/2026: Start of round 11
+11:26:48 pm 12/26/2026: Vish busted out of the tournament (Featured, Seat 10) by Bostnmike (Featured, Seat 5)
+11:26:58 pm 12/26/2026: Hiro busted out of the tournament (Featured, Seat 8) by Bostnmike (Featured, Seat 5)
+11:33:52 pm 12/26/2026: End of round 11
+11:33:56 pm 12/26/2026: Start of round 12
+11:49:10 pm 12/26/2026: Ahmed busted out of the tournament (Featured, Seat 2) by Liam O (Featured, Seat 1)
+11:52:51 pm 12/26/2026: Bostnmike chopped for 1st place
+11:52:51 pm 12/26/2026: Liam O chopped for 1st place
+11:52:51 pm 12/26/2026: Tournament ended

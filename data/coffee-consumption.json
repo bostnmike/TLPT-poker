@@ -107,6 +107,16 @@
         "ai-dave": 1,
         "bostnmike": 1
       }
+    },
+    {
+      "id": "weekly-tally-2026-12-26",
+      "date": "2026-12-26",
+      "source": "owner-tally",
+      "counts": {
+        "hiro": 1,
+        "ahmed": 2,
+        "ai-dave": 1
+      }
     }
   ]
 }
