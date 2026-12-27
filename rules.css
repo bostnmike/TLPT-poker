@@ -918,6 +918,16 @@
   color:#eef3f8;
 }
 
+#format-content[data-rules-format="heads-up"] .blind-table tbody tr:last-child td:nth-child(2){
+  white-space:normal;
+  text-wrap:balance;
+}
+
+@media (max-width:700px){
+  #format-content[data-rules-format="heads-up"] .blind-table :is(th,td):nth-child(2){ width:30%; }
+  #format-content[data-rules-format="heads-up"] .blind-table :is(th,td):nth-child(5){ width:18%; }
+}
+
 .blind-row-dark{
   background:rgba(255,255,255,.02);
 }
