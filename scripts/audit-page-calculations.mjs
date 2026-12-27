@@ -321,14 +321,17 @@ const huRail = app.get("buildRulesTimerRail")(headsUp);
 check(!/runtime|payout|prize pool/i.test(huRail) && huRail.includes("Breaks:</strong> None") && headsUp.levelMinutes===15,
   "Heads-Up has no projected runtime, scheduled breaks or prize estimate");
 const huRules = houseRules.split('id="rules-heads-up-grid"')[1] || "";
+check(!/<table|\b(?:150|300|15|25K|25,000)\b|\d+ minutes/i.test(huRules)
+  && huRules.includes('href="structures.html?format=heads-up"')
+  && ["fresh, equal stack","No antes","No rebuys","Restart the blind clock","next hand","No scheduled breaks"].every(t=>huRules.includes(t)),
+  "Heads-Up house rules retain the playing procedures and link to the dedicated structure");
 const huSmallBlinds = [150,200,300,400,500,750,1000,1500,2500,4000,6000,10000,15000,25000,50000];
 check(headsUp.levels.length===15 && huSmallBlinds.every((sb,i)=>{
   const row=headsUp.levels[i];
   const small=sb.toLocaleString("en-US"), big=(sb*2).toLocaleString("en-US");
   return row.level===i+1 && row.type==="level" && row.sb===small && row.bb===big && row.ante==="0"
-    && (i===14 ? row.duration==="Until game ends" : !row.duration)
-    && huRules.includes('scope="row">'+(i+1)+'</th><td>'+i*15+' min</td><td>'+small+' / '+big+'</td>');
-}), "Heads-Up Structures and Rules must match all 15 levels and the hold at minute 210");
+    && (i===14 ? row.duration==="Until game ends" : !row.duration);
+}), "Heads-Up structure must keep the entire blind ladder and hold the final level");
 const mttFinancials = readJson("data/event-financials.json").events["2026-10-24"];
 const projectedMttPrizes = [38, 24, 16, 12, 10].map(percent => (1040 - 40) * percent / 100).concat(40);
 check(JSON.stringify(projectedMttPrizes) === JSON.stringify([380, 240, 160, 120, 100, 40])
