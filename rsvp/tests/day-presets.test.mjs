@@ -62,7 +62,8 @@ test('Heads-Up starts as an undated, closed championship without inherited price
  assert.deepEqual(['date','time','endTime','buyInAmount','rebuyAmount','bountyAmount'].map(key=>controls[key].value),Array(6).fill(''));
  assert.equal(controls.bountyMode.value,'off');
  assert.equal(controls.rebuyBounty.value,'off');
- assert.match(controls.structure.value,/25K per match.*150\/300.*10-minute levels.*no antes.*no rebuys/);
+ assert.equal(controls.format.value,'16-player double elimination · Best of three');
+ assert.equal(controls.structure.value,'25K per game · 150/300 opening blinds · 15-minute levels · no antes · no rebuys');
  controls.slot.value='mtt';
  applyPreset(controls);
  assert.equal(controls.capacity.value,18);

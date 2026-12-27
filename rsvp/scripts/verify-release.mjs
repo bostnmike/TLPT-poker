@@ -20,6 +20,9 @@ const invalidCommishNotification=await fetch(base+'/api/commish-notifications',{
 for(const file of ['/heads-up.mjs','/install.mjs','/commish.mjs','/notifications.mjs','/broadcasts.mjs','/player-adoption.mjs','/coffee.mjs','/coffee-menu.mjs','/closeout.mjs','/icm.mjs','/icm-math.mjs','/icm-sound.mjs','/sw.js']){const r=await fetch(base+file,{cache:'no-store'});assert.equal(r.status,200);assert.match(r.headers.get('Content-Type'),/javascript/);}
 const ui=await (await fetch(base+'/app.js',{cache:'no-store'})).text();
 assert.ok(ui.includes('value="heads-up">Heads-Up</option>'));
+const preset=await (await fetch(base+'/heads-up.mjs?v=20261227-2',{cache:'no-store'})).text();
+assert.ok(preset.includes('16-player double elimination · Best of three'));
+assert.ok(preset.includes('25K per game · 150/300 opening blinds · 15-minute levels · no antes · no rebuys'));
 const polls=await fetch(base+'/api/public/polls',{cache:'no-store'});assert.equal(polls.status,200);assert.ok(Array.isArray((await polls.json()).polls));
 assert.equal((await fetch(base+'/')).status,200);
 

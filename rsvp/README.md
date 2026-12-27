@@ -415,9 +415,11 @@ first waiting entrant when a seat opens. Individual match outcomes never
 change the event roster.
 
 The stable slot is `heads-up` and the dated identity is `heads-up:YYYY-MM-DD`.
-The title is TLPT Heads-Up Championship, with 16-player double elimination,
-25K per match, 150/300 opening blinds, 10-minute levels, no antes and no
-rebuys. The slot has no table count. Capacity is the entrant count, independent
+The title is TLPT Heads-Up Championship. The format is 16-player double
+elimination · Best of three. Each match ends at two game wins, including GF1
+and a full best-of-three GF2 reset if required. Each game starts with fresh
+25K stacks, 150/300 opening blinds and a new 15-minute clock. There are no
+antes or rebuys. The slot has no table count. Capacity is the entrant count, independent
 of physical stations. The model sets startingStack to 25000, both buy-in and
 rebuy cents to null, bounty cents to zero and both bounty flags to false.
 There is no per-match payment, ICM calculator or regular game close-out.
