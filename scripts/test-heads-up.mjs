@@ -2,9 +2,9 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 const code = readFileSync(new URL("../heads-up.js", import.meta.url));
-const {graph,resolve,validateDraw,format} = await import("data:text/javascript;base64," + code.toString("base64"));
+const {graph,resolve,validateDraw,format,portraitLookup} = await import("data:text/javascript;base64," + code.toString("base64"));
 const reader = code.toString();
-assert.deepEqual([...reader.matchAll(/fetch\("([^"]+)"/g)].map(m=>m[1]), ["https://tlpt-heads-up.tlpt-bostnmike.workers.dev/public"]);
+assert.deepEqual([...reader.matchAll(/fetch\("([^"]+)"/g)].map(m=>m[1]), ["https://tlpt-heads-up.tlpt-bostnmike.workers.dev/public", "data/player-metadata.json"]);
 assert.match(reader,/credentials:\s*"omit"/);
 assert.doesNotMatch(reader,/localStorage|\/(owner|change|login|state|logout)\b/);
 assert.equal(graph.length,31);
@@ -59,6 +59,14 @@ assert.match(bracket, /id="hu-all" aria-controls="hu-board"/);
 const chapter = load("rules.html").split('<section id="rules-heads-up"')[1].split("</section>")[0];
 assert.match(chapter, /href="structures.html\?format=heads-up"/);
 const people = JSON.parse(load("data/player-metadata.json")).players;
+const lookup = portraitLookup(people);
+assert.equal(lookup("A.I. Dave"), "images/players/ai-dave.jpg");
+assert.equal(lookup("Chris"), null);
+assert.equal(lookup("Chris O"), "images/players/chris-o.jpg");
+assert.equal(portraitLookup([...people,{name:"CHRIS O",image:"images/players/other.jpg"}])("Chris O"),null);
+assert.equal(portraitLookup([{name:"Test",image:"https://invalid.example/test.jpg"}])("Test"),null);
+assert.doesNotMatch(bracket,/page-title-green/);
+assert.deepEqual(JSON.parse(reader.match(/const lossGroups = (\[.*\]);/)[1]), ["Caaahhd Room Casualties", "Cougar's Compliments, You Suck", "DeckMate Conspiracy Theorists", "Samosa Bandits"]);
 const cards = chapter.split('class="rule-card"').slice(1);
 assert.equal(cards.length,6);
 for (const [i, slug] of ["alex-c","liam-o","p","chris-f","pittsburghbill","griffin"].entries()) {
