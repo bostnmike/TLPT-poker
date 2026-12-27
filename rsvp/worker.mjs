@@ -12,6 +12,11 @@ export const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(32))).m
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; img-src 'self' https://tlpt.org; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"};
 function json(value,status=200,extra={}){return new Response(JSON.stringify(value),{status,headers:{...headers,'Content-Type':'application/json',...extra}});}
 async function read(db){const row=await db.prepare('SELECT body FROM rsvp_state WHERE id=1').first();requireValue(row,'RSVP service awaiting setup.',503);return JSON.parse(row.body);}
+// Older consumers reject an unknown slot, even on a closed event.
+function externalState(state, env) {
+ if (env.HEADS_UP_PUBLIC === '1') return state;
+ return {...state, events:state.events.filter(event => event.metadata.slot !== 'heads-up')};
+}
 async function update(db,actor,op){
  for(let i=0;i<10;i++){
   const state=await read(db),revision=state.revision;requireValue(actor.role==='shared'?state.players.some(p=>p.slug===actor.slug):actor.role==='admin'?actor.generation===state.adminGeneration:state.players.some(p=>p.slug===actor.slug&&p.generation===actor.generation),'Your private link was replaced. Ask The Commish for the new link.',401);
@@ -41,7 +46,7 @@ export default {async fetch(req,env,ctx){
   if(path==='/api/public/polls'&&req.method==='GET')return json(await publicPolls(env.DB,await read(env.DB)));
   if(path==='/api/public/events'&&req.method==='GET'){
    const [state,{posters},avatars]=await Promise.all([read(env.DB),galleryCatalog(env.GALLERY_FETCH||fetch),playerAvatars(env.PLAYER_DIRECTORY_FETCH||fetch)]);
-   const response=json(publicFeed(withPlayerAvatars(state,avatars),new Date(),posters),200,{'Access-Control-Allow-Origin':'*','Cache-Control':'public, max-age=0, must-revalidate'});return response;
+   const response=json(publicFeed(withPlayerAvatars(externalState(state,env),avatars),new Date(),posters),200,{'Access-Control-Allow-Origin':'*','Cache-Control':'public, max-age=0, must-revalidate'});return response;
   }
   if(path==='/api/public/posters'&&req.method==='GET'){
    const catalog=await galleryCatalog(env.GALLERY_FETCH||fetch);return json(catalog,200,{'Cache-Control':'public, max-age='+ (catalog.unavailable?30:300)});
@@ -134,13 +139,16 @@ export default {async fetch(req,env,ctx){
    requireValue(pushConfiguration(env),'Notifications are not available right now.',503);
    const result=await sendBroadcast(env.DB,state,b);scheduleNotifications(ctx,env);return json(result);
   }
-  if(path==='/api/me'&&req.method==='GET'){const [{posters},avatars]=await Promise.all([galleryCatalog(env.GALLERY_FETCH||fetch),playerAvatars(env.PLAYER_DIRECTORY_FETCH||fetch)]);const view=withPlayerAvatars(state,avatars);return json(actor.role==='admin'?{role:'admin',players:view.players.map(publicPlayer),events:publicFeed(view,new Date(),posters).events,allEvents:[...state.events].sort(compareEvents).map(e=>({id:e.id,archived:e.archived,closeoutAvailable:canCloseOutEvent(e),closeoutPending:!!e.closeoutPending,cancelled:!!e.cancelled,deletedAt:e.deletedAt||null,metadata:e.metadata,capacity:e.capacity,open:e.open})),revision:state.revision}:{role:'player',...playerView(view,actor.slug,posters)});}
+  if(path==='/api/me'&&req.method==='GET'){const [{posters},avatars]=await Promise.all([galleryCatalog(env.GALLERY_FETCH||fetch),playerAvatars(env.PLAYER_DIRECTORY_FETCH||fetch)]);const view=withPlayerAvatars(state,avatars);return json(actor.role==='admin'?{role:'admin',headsUpPublic:env.HEADS_UP_PUBLIC==='1',players:view.players.map(publicPlayer),events:publicFeed(view,new Date(),posters).events,allEvents:[...state.events].sort(compareEvents).map(e=>({id:e.id,archived:e.archived,closeoutAvailable:canCloseOutEvent(e),closeoutPending:!!e.closeoutPending,cancelled:!!e.cancelled,deletedAt:e.deletedAt||null,metadata:e.metadata,capacity:e.capacity,open:e.open})),revision:state.revision}:{role:'player',...playerView(externalState(view,env),actor.slug,posters)});}
   if(path==='/api/logout'&&req.method==='POST'){
    await env.DB.prepare('DELETE FROM sessions WHERE hash=?').bind(actor.hash).run();return json({ok:true},200,{'Set-Cookie':'tlpt_rsvp=; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'});
   }
   if(path==='/api/backup'&&req.method==='GET'){requireValue(actor.role==='admin','Commish only.',403);return json({...state,adminHash:undefined,players:state.players.map(publicPlayer)},200,{'Content-Disposition':'attachment; filename="tlpt-rsvp-backup.json"'});}
   if(path==='/api/action'&&req.method==='POST'){
    const b=await body(req);requireValue(!String(b?.type||'').startsWith('closeout-'),'Use the verified Commish close-out flow.',403);requireValue(b.type!=='link'||actor.role==='admin','Commish only.',403);
+   if (b.type==='event' && b.metadata?.slot==='heads-up' && b.open) {
+    requireValue(env.HEADS_UP_PUBLIC==='1','Heads-Up RSVPs are closed until the website and Cashier support this format.',409);
+   }
    const key=b.type==='link'&&!b.revoke?random():null;
    // These values can only be generated server-side, never from caller input.
    const op={...b,newId:crypto.randomUUID(),hash:key?await hash(key):null};

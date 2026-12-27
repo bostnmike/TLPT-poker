@@ -144,3 +144,68 @@ test('public feed, private view and catalog resolve actual PNG filenames; galler
  env.GALLERY_FETCH=async()=>{throw Error('Offline');};result=await call(env,'public/events');assert.equal(result.r.status,200);assert.equal(result.body.events[0].poster,null);assert.equal(result.body.revision,1);assert.equal((await call(env,'public/posters')).body.unavailable,true);
  state.events[0].metadata.poster='fw26-11-01.png';db.sql.prepare('UPDATE rsvp_state SET body=?').run(JSON.stringify(state));assert.equal((await call(env,'public/events')).body.events[0].poster.file,'fw26-11-01.png');
 });
+
+test('Heads-Up drafts stay private until consumers are ready, and cannot inherit game charges',async()=>{
+ const {env,db}=await fixture();
+ const admin=await login(env,adminKey);
+ const metadata={slot:'heads-up',day:'Heads-Up',title:'TLPT Heads-Up Championship',
+  format:'16-player double elimination',structure:'25K per match · 150/300 opening blinds · 10-minute levels · no antes · no rebuys',
+  date:'Date TBD',time:'',endTime:'',location:'Room',address:'Cary',poster:'none'};
+ const create={type:'event',metadata,capacity:16,open:false};
+ env.HEADS_UP_PUBLIC='1';
+ for(const bad of [{capacity:15},{capacity:17},{open:true},...[
+  {rsvpBuyInCents:3000},{rsvpRebuyCents:3000},{rsvpBountyCents:1000},{rsvpBountyOnRebuy:true},
+  {rsvpMatchFeeCents:1000},{structure:'Regular blinds'},{date:'2030-02-30'}
+ ].map(fields=>({metadata:{...metadata,...fields}}))]){
+  assert.equal((await call(env,'action',{...create,...bad},admin)).r.status,400,JSON.stringify(bad));
+ }
+ env.HEADS_UP_PUBLIC='0';
+ assert.equal((await call(env,'action',create,admin)).r.status,200);
+ const me=(await call(env,'me',null,admin)).body;
+ const draft=me.events.find(e=>e.slot==='heads-up');
+ assert.equal(draft.rsvpOpen,false);
+ assert.equal(draft.startingStack,25000);
+ assert.equal(draft.tables,undefined);
+ assert.deepEqual([draft.rsvpBuyInCents,draft.rsvpRebuyCents,draft.rsvpBountyCents,draft.rsvpBountyOnRebuy,draft.rsvpBountyOptional],[null,null,0,false,false]);
+ const publicView=(await call(env,'public/events')).body;
+ assert.deepEqual(publicView.events.map(e=>e.id),['stable-1']);
+ assert.equal((await call(env,'action',{...create,eventId:draft.id,open:true},admin)).r.status,409);
+ env.HEADS_UP_PUBLIC='1';
+ const edit={...create,eventId:draft.id,metadata:{...metadata,date:'2030-01-05'}};
+ assert.equal((await call(env,'action',{...edit,open:true},admin)).r.status,400);
+ assert.equal((await call(env,'action',{...edit,metadata:{...edit.metadata,time:'1:00 PM'},open:true},admin)).r.status,200);
+ const live=(await call(env,'public/events')).body.events.find(e=>e.id===draft.id);
+ assert.equal(live.startingStack,25000);
+ assert.equal(live.rsvpOpen,true);
+ assert.equal(live.date,'2030-01-05');
+ assert.equal(live.rsvpBuyInCents,null);
+ assert.equal(live.rsvpRebuyCents,null);
+ assert.equal(live.rsvpBountyCents,0);
+ assert.equal((await call(env,'action',{...edit,metadata:{...edit.metadata,slot:'mtt',time:'1:00 PM',endTime:'11:00 PM'}},admin)).r.status,409);
+ db.sql.close();
+});
+
+test('Heads-Up counts the host in 16 seats and promotes the next entrant without changing a same-day game',()=>{
+ const players=['bostnmike',...Array.from({length:17},(_,i)=>'p'+i)].map(slug=>({slug,name:slug}));
+ const state={revision:1,sequence:0,players,events:[],audit:[]};
+ const admin={role:'admin'};
+ const metadata={slot:'heads-up',day:'Heads-Up',title:'TLPT Heads-Up Championship',
+  format:'16-player double elimination',structure:'25K per match · 150/300 opening blinds · 10-minute levels · no antes · no rebuys',
+  date:'2030-01-05',time:'1:00 PM',endTime:'',location:'Room',address:'Cary',poster:'none'};
+ const create={type:'event',newId:'hu',capacity:16,metadata,open:false};
+ applyOperation(state,admin,create);
+ assert.throws(()=>applyOperation(state,admin,{...create,newId:'duplicate'}),/already exist/);
+ applyOperation(state,admin,{...create,newId:'regular',capacity:9,metadata:{...metadata,slot:'saturday',title:'Saturday',day:'Saturday',format:'500K',structure:'Regular',endTime:'11:30 PM'}});
+ const other=structuredClone(state.events[1]);
+ applyOperation(state,admin,{...create,eventId:'hu',open:true});
+ const answer=(slug,answer)=>applyOperation(state,{role:'shared',slug},{type:'respond',eventId:'hu',answer});
+ for(const player of players.slice(1))answer(player.slug,'yes');
+ const event=()=>publicFeed(state).events.find(e=>e.id==='hu');
+ assert.equal(Object.values(event().rsvps).filter(value=>value==='yes').length,16);
+ assert.equal(event().rsvps.bostnmike,'yes');
+ assert.deepEqual(event().waitlist,[{slug:'p15',position:1},{slug:'p16',position:2}]);
+ answer('p0','no');
+ assert.equal(event().rsvps.p15,'yes');
+ assert.deepEqual(event().waitlist,[{slug:'p16',position:1}]);
+ assert.deepEqual(state.events[1],other);
+});

@@ -2,7 +2,7 @@ import {dateKey} from './date-key.mjs';
 
 // Actual finish time and canonical evidence are independently checked by Cashier.
 export function canCloseOutEvent(event, now = new Date()) {
-  if (!event || event.archived || event.cancelled || event.deletedAt) return false;
+  if (!event || event.metadata.slot === 'heads-up' || event.archived || event.cancelled || event.deletedAt) return false;
   try {
     const today = new Intl.DateTimeFormat('en-CA', {
       timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit'

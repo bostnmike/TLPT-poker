@@ -1,3 +1,4 @@
+import {HEADS_UP} from '../public/heads-up.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -5,8 +6,8 @@ import vm from 'node:vm';
 const source=readFileSync(new URL('../public/app.js',import.meta.url),'utf8');
 const presetSource=source.match(/^function dayPreset\(slot\)\{[^\n]+/m)[0];
 const applySource=source.match(/^function applyDayPreset\(\)\{[\s\S]*?^\}/m)[0];
-function preset(slot,allEvents=[]){const ctx={me:{allEvents}};vm.createContext(ctx);return vm.runInContext(presetSource+`;dayPreset(${JSON.stringify(slot)})`,ctx);}
-function applyPreset(controls){return vm.runInNewContext(presetSource+';'+applySource+';applyDayPreset()', {me:{allEvents:[]},$:()=>({elements:controls})});}
+function preset(slot,allEvents=[]){const ctx={HEADS_UP,me:{allEvents}};vm.createContext(ctx);return vm.runInContext(presetSource+`;dayPreset(${JSON.stringify(slot)})`,ctx);}
+function applyPreset(controls){return vm.runInNewContext(presetSource+';'+applySource+';applyDayPreset()', {HEADS_UP,me:{allEvents:[]},$:()=>({elements:controls})});}
 test('Friday defaults start at 50/100, matching the canonical 40K first level',()=>{
  const config=readFileSync(new URL('../../site-src/app/03-blind-format-configuration.js',import.meta.url),'utf8');
  const levels=vm.runInNewContext(config+';RULES_FORMATS["40k"].levels');
@@ -48,4 +49,23 @@ test('the event form selects first-entry-only bounty for 9-max and keeps MTT pri
    [base,base,'on','10',rebuyBounty]
   );
  }
+});
+
+test('Heads-Up starts as an undated, closed championship without inherited prices',()=>{
+ const controls=Object.fromEntries(['title','date','format','structure','time','endTime','capacity','location','address','day','buyInAmount','rebuyAmount','bountyMode','bountyAmount','rebuyBounty'].map(key=>[key,{value:'old'}]));
+ Object.assign(controls,{slot:{value:'heads-up'},open:{checked:true},_pending:{checked:false}});
+ applyPreset(controls);
+ assert.equal(controls.title.value,'TLPT Heads-Up Championship');
+ assert.equal(controls.capacity.value,16);
+ assert.equal(controls.open.checked,false);
+ assert.equal(controls._pending.checked,true);
+ assert.deepEqual(['date','time','endTime','buyInAmount','rebuyAmount','bountyAmount'].map(key=>controls[key].value),Array(6).fill(''));
+ assert.equal(controls.bountyMode.value,'off');
+ assert.equal(controls.rebuyBounty.value,'off');
+ assert.match(controls.structure.value,/25K per match.*150\/300.*10-minute levels.*no antes.*no rebuys/);
+ controls.slot.value='mtt';
+ applyPreset(controls);
+ assert.equal(controls.capacity.value,18);
+ assert.equal(controls.buyInAmount.value,'40');
+ assert.equal(controls.rebuyBounty.value,'on');
 });

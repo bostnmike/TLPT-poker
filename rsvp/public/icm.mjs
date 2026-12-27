@@ -14,7 +14,7 @@ const steps = [
 ];
 
 export function availableIcmGames(feed, admin = false) {
-  return (feed?.events || []).filter(event => event.rsvpOpen === true || admin === true);
+  return (feed?.events || []).filter(event => event.slot !== 'heads-up' && (event.rsvpOpen === true || admin === true));
 }
 export function icmGamePlayers(feed, event) {
   return (feed?.players || []).filter(player => event?.rsvps?.[player.slug] === 'yes')

@@ -403,6 +403,36 @@ Pricing references:
 - https://developers.cloudflare.com/d1/platform/pricing/
 - https://developers.cloudflare.com/d1/platform/limits/
 
+## Heads-Up · private championship preset
+
+In Commish, choose Create / edit event, Create a new event, then Heads-Up.
+Selecting the preset does not create a game. The default is closed with Date
+TBD and empty Eastern start and end times. Saving a draft uses the usual
+authenticated event operation. A dated start is required before opening.
+The championship is a distinct event type, not a conversion of an existing
+game. The 16 seats include the host. The regular RSVP queue promotes the
+first waiting entrant when a seat opens. Individual match outcomes never
+change the event roster.
+
+The stable slot is `heads-up` and the dated identity is `heads-up:YYYY-MM-DD`.
+The title is TLPT Heads-Up Championship, with 16-player double elimination,
+25K per match, 150/300 opening blinds, 10-minute levels, no antes and no
+rebuys. The slot has no table count. Capacity is the entrant count, independent
+of physical stations. The model sets startingStack to 25000, both buy-in and
+rebuy cents to null, bounty cents to zero and both bounty flags to false.
+There is no per-match payment, ICM calculator or regular game close-out.
+The proposed fee and prizes require separate approval.
+
+The RSVP Worker ships with HEADS_UP_PUBLIC set to 0. It keeps these drafts
+in the authenticated Commish view, rejects attempts to open them and leaves
+the public v1 feed and player views compatible with current consumers.
+Before enabling public access, Website Changes must handle the explicit slot,
+all 16 entrants, independent scheduling and bracket display. Cashier must
+accept the slot in feed validation while excluding it from payment schedules,
+imports and price defaults. Verify a mixed feed with both consumers before
+enabling HEADS_UP_PUBLIC=1 in a separately approved release. A later payment
+or results workflow requires its own approved contract.
+
 ## Checks and release
 
 Run from the repository root with Node 24 for the SQLite unit test adapter:
