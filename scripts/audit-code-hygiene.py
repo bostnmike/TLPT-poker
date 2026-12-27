@@ -41,6 +41,7 @@ EXPECTED_SITEMAP_URLS = [
     "https://tlpt.org/ecosystem.html",
     "https://tlpt.org/form-lab.html",
     "https://tlpt.org/gallery.html",
+    "https://tlpt.org/heads-up.html",
     "https://tlpt.org/knockouts.html",
     "https://tlpt.org/media.html",
     "https://tlpt.org/news.html",
@@ -76,6 +77,7 @@ EXPECTED_PAGES = {
     "register.html",
     "rules.html",
     "structures.html",
+    "heads-up.html",
     "schedule.html",
     "standings.html",
     "streaks.html",
@@ -191,6 +193,7 @@ EXPECTED_PAGE_TITLES = {
     "register.html": "Register | TLPT.org",
     "rules.html": "House Rules | TLPT.org",
     "structures.html": "Blind Structures | TLPT.org",
+    "heads-up.html": "Heads-Up | TLPT.org",
     "schedule.html": "Next @ the Caahhd Room | TLPT.org",
     "standings.html": "The Standings | TLPT.org",
     "streaks.html": "The Streak Tracker | TLPT.org",
@@ -215,6 +218,7 @@ UNIFIED_TITLE_PAGES = {
     "register.html": "Register",
     "rules.html": "House Rules",
     "structures.html": "Blind Structures",
+    "heads-up.html": "Heads-Up",
     "schedule.html": "Next @ the Caahhd Room",
     "standings.html": "The Standings",
     "streaks.html": "The Streak Tracker",
@@ -236,6 +240,7 @@ TROPHY_INSPIRED_HERO_PAGES = {
     "register.html",
     "rules.html",
     "structures.html",
+    "heads-up.html",
     "schedule.html",
     "standings.html",
     "streaks.html",
@@ -261,6 +266,7 @@ EXPECTED_META_DESCRIPTIONS = {
     "register.html": "Complete the private TLPT Poker League player-registration and avatar-intake form.",
     "rules.html": "Review the TLPT Poker League house rules, betting procedures, table etiquette, and floor rulings.",
     "structures.html": "Compare TLPT Poker League blind structures, level lengths, rebuy windows, chip sets, and projected payouts.",
+    "heads-up.html": "Follow the 16-player TLPT Heads-Up Championship from the opening draw through the one-loss bracket and championship reset.",
     "schedule.html": "View upcoming TLPT Poker League events, formats, dates, and RSVP information.",
     "standings.html": "Sort and compare TLPT Poker League standings, profits, results, entries, and performance statistics.",
     "streaks.html": "Track TLPT Poker League cashing, appearance, and performance streaks.",
@@ -285,6 +291,7 @@ EXPECTED_CANONICAL_URLS = {
     "players.html": f"{SITE_ORIGIN}/players.html",
     "rules.html": f"{SITE_ORIGIN}/rules.html",
     "structures.html": f"{SITE_ORIGIN}/structures.html",
+    "heads-up.html": f"{SITE_ORIGIN}/heads-up.html",
     "schedule.html": f"{SITE_ORIGIN}/schedule.html",
     "standings.html": f"{SITE_ORIGIN}/standings.html",
     "streaks.html": f"{SITE_ORIGIN}/streaks.html",
@@ -309,6 +316,7 @@ EXPECTED_SOCIAL_IMAGES = {
     "players.html": f"{SITE_ORIGIN}/images/site/chip-T-25000.png",
     "rules.html": f"{SITE_ORIGIN}/images/site/chip-T-25.png",
     "structures.html": f"{SITE_ORIGIN}/images/site/chip-T-100000.png",
+    "heads-up.html": f"{SITE_ORIGIN}/images/site/chip-T-100000.png",
     "schedule.html": f"{SITE_ORIGIN}/images/site/chip-T-100000.png",
     "standings.html": f"{SITE_ORIGIN}/images/site/chip-T-5000.png",
     "streaks.html": f"{SITE_ORIGIN}/images/site/chip-T-1000.png",
@@ -333,6 +341,7 @@ EXPECTED_SOCIAL_IMAGE_ALT = {
     "players.html": "TLPT 25,000 tournament poker chip",
     "rules.html": "TLPT 25 tournament poker chip",
     "structures.html": "TLPT 100,000 tournament poker chip",
+    "heads-up.html": "TLPT 100,000 tournament poker chip",
     "schedule.html": "TLPT 100,000 tournament poker chip",
     "standings.html": "TLPT 5,000 tournament poker chip",
     "streaks.html": "TLPT 1,000 tournament poker chip",
@@ -354,6 +363,7 @@ EXPECTED_BREADCRUMB_LABELS = {
     "players.html": "TLPT Crew",
     "rules.html": "House Rules",
     "structures.html": "Blind Structures",
+    "heads-up.html": "Heads-Up",
     "schedule.html": "The Schedule",
     "standings.html": "Standings",
     "streaks.html": "Streak Tracker",
@@ -2726,7 +2736,7 @@ def audit_search_discovery() -> list[str]:
 
     if sitemap_urls != EXPECTED_SITEMAP_URLS:
         errors.append(
-            "sitemap.xml: stable-page URL inventory differs from the approved 15-page order"
+            "sitemap.xml: stable-page URL inventory differs from the approved page order"
         )
     if len(sitemap_urls) != len(set(sitemap_urls)):
         errors.append("sitemap.xml: duplicate URL found")
