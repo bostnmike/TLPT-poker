@@ -3,12 +3,12 @@
   "thumbnailFolder": "images/fw/thumbs",
   "files": [
     "fw27-02-27.jpg",
-    "fw27-01-30.png",
     "fw27-01-29.jpg",
     "fw27-01-23.jpg",
     "fw27-01-22.jpg",
     "fw27-01-08.jpg",
     "fw27-01-02.png",
+    "fw27-01-01.png",
     "fw26-12-26.jpg",
     "fw26-12-18.png",
     "fw26-12-11.jpg",
@@ -80,10 +80,6 @@
       "image": "6f679b3d6670a6e3",
       "thumbnail": "737df03cc5ccbf8e"
     },
-    "fw27-01-30.png": {
-      "image": "6585e1674a5d9e2e",
-      "thumbnail": "c8ade877d59e727e"
-    },
     "fw27-01-29.jpg": {
       "image": "ad4a156a9f9fb283",
       "thumbnail": "a1616c22f307cb51"
@@ -103,6 +99,10 @@
     "fw27-01-02.png": {
       "image": "d5d17f871f7a9321",
       "thumbnail": "d97aea2b36a3546a"
+    },
+    "fw27-01-01.png": {
+      "image": "6585e1674a5d9e2e",
+      "thumbnail": "c8ade877d59e727e"
     },
     "fw26-12-26.jpg": {
       "image": "2afde7e4d58363da",
