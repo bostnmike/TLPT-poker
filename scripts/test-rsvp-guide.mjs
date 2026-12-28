@@ -68,6 +68,7 @@ assert.doesNotMatch(filmRoom, /WnWQ9UaJ4LY/, 'Superseded Elusive RSVP upload mus
 assert.doesNotMatch(filmRoom, /9Cmli_tTMSg/, 'Superseded Roadshow upload must not return');
 assert.doesNotMatch(read('data/gallery-norm.json'), /9Cmli_tTMSg/, 'Gallery must reference the revised Roadshow upload');
 for (const [file, expected] of Object.entries({
+  'the-normies-thumbnail.jpg':'746edfe1a9cd8f30dbfba039ac1e9e784834956518a58287f049b8970d96c905',
   'the-returns-department-thumbnail.jpg':'cfc5a3bf4d6732286fe8dbfa41d8ba6ad68640e94f7b95dcf45b87631e7f2715',
   'two-christmas-miracles-thumbnail.jpg':'cbed1f3717af1e3e776a3a9be8097a0ecaa042048e6f4a6e521c01c36d48d7be',
   'river-rats-thumbnail.jpg':'975aded5dc33c231e2414b892e185f5509060ad87efc779a30a7de2c43588e9f',
@@ -199,6 +200,7 @@ for (const [slug, duration] of [['the-games-afoot',36],['bad-beat-hotline',30],[
   }
 }
 const youtubeFilms = [
+  ['the-normies-2026','YV3yjGCaRXU'],
   ['the-returns-department','2pyuPBDk9Hw'],
   ['two-christmas-miracles','987bKNvNgUw'],
   ['river-rats','2fIINtRsU24'],
@@ -263,7 +265,7 @@ for (const [id, youtubeId] of youtubeFilms) {
   assert.match(card, /loading="lazy"/);
   assert.match(card, /referrerpolicy="strict-origin-when-cross-origin"/);
   assert.match(card, /allowfullscreen/);
-  const cover = ({'rsvp-notifications':'notifications','rsvp-commercial':'commercial','rsvp-installation':'install'})[id] || id;
+  const cover = ({'the-normies-2026':'the-normies','rsvp-notifications':'notifications','rsvp-commercial':'commercial','rsvp-installation':'install'})[id] || id;
   const thumbnail = 'media/rsvp-film-room/'+cover+'-thumbnail.jpg';
   const version = hash(thumbnail).slice(0,16);
   assert.ok(card.includes('data-thumbnail="'+thumbnail+'?v='+version+'"'), 'Approved wide cover: '+id);
