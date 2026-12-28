@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T22:08:18.040866Z",
+  "generatedAt": "2026-12-28T02:19:43.284719Z",
   "status": "PASS",
   "scope": {
     "rawEvents": 64,
@@ -8,9 +8,9 @@
     "publicPages": 28,
     "collectibleCards": 108
   },
-  "checksRun": 72210,
+  "checksRun": 72219,
   "checksBySection": {
-    "assets": 1201,
+    "assets": 1210,
     "cardForm": 76,
     "cards": 852,
     "eventFinancials": 64,
