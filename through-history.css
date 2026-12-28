@@ -56,13 +56,19 @@
 }
 .history-journal #chips > figure { max-width: 775px; margin-inline: auto; text-align: center }
 .history-journal #chips h2 { margin-top: clamp(26px, 3.5vw, 42px) }
-/* Each circle frames a chip in the same 1612 × 1209 photograph. */
-.original-chip-frame {
+.original-chip-frame, .centennial-chips {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(8px, 2vw, 22px);
   padding: 1% 2% 2%;
 }
+.history-journal #chips > .centennial-set {
+  max-width: 580px;
+  margin-top: 26px;
+}
+.centennial-chips { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.centennial-chips img { filter: drop-shadow(0 4px 6px rgb(0 0 0 / 35%)) }
+/* Each circle frames a chip in the same 1612 × 1209 photograph. */
 .original-chip-frame span {
   position: relative;
   aspect-ratio: 1;
