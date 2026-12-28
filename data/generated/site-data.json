@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T21:13:03.258360Z",
+  "generatedAt": "2026-12-28T21:22:37.746682Z",
   "sourceMode": "event_reports",
   "events": [
     {
@@ -10112,7 +10112,7 @@
       "name": "Liam O",
       "slug": "liam-o",
       "image": "images/players/liam-o.jpg",
-      "notes": "",
+      "notes": "You have a full house... Which one?",
       "entries": 6,
       "buyIns": 4,
       "rebuys": 2,
@@ -10163,7 +10163,7 @@
             "name": "Liam O",
             "slug": "liam-o",
             "image": "images/players/liam-o.jpg",
-            "notes": "",
+            "notes": "You have a full house... Which one?",
             "entries": 6,
             "buyIns": 4,
             "rebuys": 2,
@@ -10302,7 +10302,7 @@
             "name": "Liam O",
             "slug": "liam-o",
             "image": "images/players/liam-o.jpg",
-            "notes": "",
+            "notes": "You have a full house... Which one?",
             "entries": 0,
             "buyIns": 0,
             "rebuys": 0,
