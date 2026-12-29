@@ -579,8 +579,8 @@ INDEPENDENT_LOADER_TECHNICAL_COPY = {
     ),
 }
 EXPECTED_ICON_LINKS = [
-    ("icon", "images/site/favicon-32.png", "image/png", "32x32"),
-    ("icon", "images/site/favicon-16.png", "image/png", "16x16"),
+    ("icon", asset_reference("images/site/favicon-32.png"), "image/png", "32x32"),
+    ("icon", asset_reference("images/site/favicon-16.png"), "image/png", "16x16"),
     ("apple-touch-icon", "images/site/apple-touch-icon.png", "", "180x180"),
 ]
 
