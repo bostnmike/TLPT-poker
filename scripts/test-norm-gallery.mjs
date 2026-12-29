@@ -9,6 +9,7 @@ const code = read('gallery.js').toString();
 assert.doesNotMatch(code,/data[.]banner|gallery-norm-banner/,'The gallery renders portraits without the original group picture');
 assert.ok(!manifest.posters.some(art=>art.id==='many-faces-of-norm'));
 const all=manifest.posters;
+assert.equal(all.find(art=>art.id==='shop-tlpt-anniversary').sha256,'f6e44f5d8e1ee0c2abf04dd8761810a1cfa741f9869b27fcea33cddfb1cf1761','Use the approved Shop TLPT portrait');
 assert.equal(all.find(art=>art.id==='now-serving-decaf').sha256,'7a3a006aa70213e2a349c422374434474315c213d8defcd1ebaba88cabf11e4f','Use the approved Now Serving DeCaf portrait');
 assert.equal(all.find(art=>art.id==='coffee-preorders').sha256,'da5907a9f923b628a8d71099ab9d64df78079b543853aa234d5893ecb38cb7fe','Use the approved coffee pre-order portrait');
 assert.equal(all.find(art=>art.id==='two-seats-remain').sha256,'8c39bf6e93a73cee50f96d17340243ca95ecf2807b78328a9956cf2fc6f6090d','Use the exact approved Two Seats Remain portrait');

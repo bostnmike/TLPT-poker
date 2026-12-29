@@ -2,6 +2,14 @@
   "note": "Paths relative to the TLPT Site Design workspace. Supplied production stills are copied byte-for-byte. Entries with frameSeconds identify uncropped frames extracted from approved video masters.",
   "assets": [
     {
+      "id": "shop-tlpt-anniversary",
+      "source": "output/video/tlpt-shop-2027/release/shop-tlpt-portrait.jpg",
+      "src": "images/norm-gallery/shop-tlpt-anniversary.jpg",
+      "sha256": "f6e44f5d8e1ee0c2abf04dd8761810a1cfa741f9869b27fcea33cddfb1cf1761",
+      "width": 1080,
+      "height": 1920
+    },
+    {
       "id": "the-returns-department",
       "source": "output/video/tlpt-boxing-day-2026-12-26/release/boxing-day-portrait.jpg",
       "src": "images/norm-gallery/the-returns-department.jpg",
