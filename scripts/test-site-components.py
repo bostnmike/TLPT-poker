@@ -105,6 +105,21 @@ class ComponentsTests(unittest.TestCase):
         self.assertIn('href="/index.html"', navigation('404.html', self.root))
         self.assertIn('class="is-active" aria-current="page">Player Profiles', navigation('player.html', self.root))
 
+    def test_shop_is_last_in_media_and_opens_separately(self):
+        store = 'https://www.bonfire.com/store/twin-lakes-poker-tour/'
+        link = f'<a href="{store}" target="_blank" rel="noopener noreferrer">Shop TLPT</a>'
+        for page in PAGES:
+            nav = navigation(page, self.root)
+            self.assertEqual(nav.count(link), 1)
+            media = nav.split('>Media</a>')[1].split('</div>')[0].strip()
+            self.assertTrue(media.endswith(link))
+            self.assertIn('>Art Gallery</a>', media)
+
+        file = self.root / 'templates/site/navigation.json'
+        file.write_text(file.read_text().replace(store, 'https://example.com/'))
+        with self.assertRaises(ValueError):
+            navigation('index.html', self.root)
+
     def test_published_inputs_are_generated_and_current(self):
         self.assertEqual(synchronize(ROOT, check=True), [])
 
