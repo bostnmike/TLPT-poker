@@ -253,10 +253,10 @@
   width: 88px;
   height: 46px;
   margin: 0 auto 12px;
-  mix-blend-mode: screen;
   background: url("images/site/MutedLogo.png") center / contain no-repeat;
 }
 .history-journal .history-motto {
+  mix-blend-mode: screen;
   margin: var(--exhibit-space) auto 0;
   text-align: center;
   text-wrap: balance;
