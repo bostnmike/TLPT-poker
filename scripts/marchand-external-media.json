@@ -3546,5 +3546,37 @@
   "images/pucks/9/front.webp": {
     "bytes": 666862,
     "sha256": "49d52c15fc3d9a25be8072267f5c5314a6cecb996b02acbe7a701b7603c5e02f"
+  },
+  "images/pucks/78-20170315/front.png": {
+    "sha256": "687d949c32ffc870872912d68047cef20948b50e330f4b9e573c2e97ae8202b7",
+    "bytes": 4094170
+  },
+  "images/pucks/78-20170315/back.png": {
+    "sha256": "50d701bdb245e0b925cbdc5d8846bf4cd91af4a7a47d863e79caecd85b0d6f75",
+    "bytes": 4437321
+  },
+  "images/pucks/78-20170315/edge-01.png": {
+    "sha256": "3f2937a2ab3ca591af3854652c1d9171ea97e5cd21013db4621ba4bcf5af83af",
+    "bytes": 4915195
+  },
+  "images/pucks/78-20170315/edge-02.png": {
+    "sha256": "6ddbff7cdc19dc2d10c9d253a55700c9e0a4d68d0f07eba100b5689267f4f530",
+    "bytes": 4881252
+  },
+  "images/pucks/78-20170315/edge-03.png": {
+    "sha256": "bb4b69a20ecea17e0ce2f3e67cbd9667a3afd195496ffe9d6189c63a55966df0",
+    "bytes": 4774381
+  },
+  "images/pucks/78-20170315/edge-04.png": {
+    "sha256": "bca0ff01104aaefc6158ac061f5422273d1793a3ec8f690c49dba2402e8534d0",
+    "bytes": 5117459
+  },
+  "images/pucks/78-20170315/edge-05.png": {
+    "sha256": "5b958b3bcfebd1320a8b75c0ad9f540913368139ac99dd3f730f3f6410c190b7",
+    "bytes": 4899577
+  },
+  "images/pucks/78-20170315/coa.png": {
+    "sha256": "316c2b700848796a4e865b11b0443690d01edcfebff249df6b37e3802e00222a",
+    "bytes": 3537695
   }
 }
