@@ -16,5 +16,6 @@ for(const record of site.records){const approved=by.get(record.inventoryId);asse
 assert.equal(site.meta.videos,by.size);
 const preserved=site.records.filter(r=>!Object.hasOwn(source.priorVideoFieldsByKey,r.key)).map(r=>Object.fromEntries(['inventoryId','key',...fields].map(k=>[k,r[k]])));
 assert.equal(preserved.length,source.preservedVideoSelections);assert.equal(hash(stable(preserved)),source.preservedVideoSelectionsSha256);
-for(const [p,sha]of Object.entries(source.unchangedMediaFiles))assert.equal(hash(bytes(p)),sha,p);
+const physicalRelease=read('docs/marchand-physical78-20261229.json');
+for(const [p,sha]of Object.entries(source.unchangedMediaFiles))assert.equal(hash(bytes(p)),p==='data/marchand-photos.json'?physicalRelease.currentPhotosSha256:sha,p);
 console.log(`PASS: all ${by.size} canonical public video bindings/labels and active IDs match; ${preserved.length} previous selections and all approved media/source copy preserved.`);

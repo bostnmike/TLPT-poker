@@ -1,0 +1,101 @@
+{
+  "artifactId": 78,
+  "assets": [
+    {
+      "label": "Front",
+      "path": "images/pucks/78-20170315/front.png",
+      "sha256": "687d949c32ffc870872912d68047cef20948b50e330f4b9e573c2e97ae8202b7",
+      "bytes": 4094170,
+      "dimensions": [
+        2139,
+        2139
+      ]
+    },
+    {
+      "label": "Back",
+      "path": "images/pucks/78-20170315/back.png",
+      "sha256": "50d701bdb245e0b925cbdc5d8846bf4cd91af4a7a47d863e79caecd85b0d6f75",
+      "bytes": 4437321,
+      "dimensions": [
+        2153,
+        2149
+      ]
+    },
+    {
+      "label": "Edge 1",
+      "path": "images/pucks/78-20170315/edge-01.png",
+      "sha256": "3f2937a2ab3ca591af3854652c1d9171ea97e5cd21013db4621ba4bcf5af83af",
+      "bytes": 4915195,
+      "dimensions": [
+        2683,
+        1383
+      ]
+    },
+    {
+      "label": "Edge 2",
+      "path": "images/pucks/78-20170315/edge-02.png",
+      "sha256": "6ddbff7cdc19dc2d10c9d253a55700c9e0a4d68d0f07eba100b5689267f4f530",
+      "bytes": 4881252,
+      "dimensions": [
+        2669,
+        1397
+      ]
+    },
+    {
+      "label": "Edge 3",
+      "path": "images/pucks/78-20170315/edge-03.png",
+      "sha256": "bb4b69a20ecea17e0ce2f3e67cbd9667a3afd195496ffe9d6189c63a55966df0",
+      "bytes": 4774381,
+      "dimensions": [
+        2671,
+        1380
+      ]
+    },
+    {
+      "label": "Edge 4",
+      "path": "images/pucks/78-20170315/edge-04.png",
+      "sha256": "bca0ff01104aaefc6158ac061f5422273d1793a3ec8f690c49dba2402e8534d0",
+      "bytes": 5117459,
+      "dimensions": [
+        2665,
+        1390
+      ]
+    },
+    {
+      "label": "Edge 5",
+      "path": "images/pucks/78-20170315/edge-05.png",
+      "sha256": "5b958b3bcfebd1320a8b75c0ad9f540913368139ac99dd3f730f3f6410c190b7",
+      "bytes": 4899577,
+      "dimensions": [
+        2657,
+        1381
+      ]
+    },
+    {
+      "label": "COA",
+      "path": "images/pucks/78-20170315/coa.png",
+      "sha256": "316c2b700848796a4e865b11b0443690d01edcfebff249df6b37e3802e00222a",
+      "bytes": 3537695,
+      "dimensions": [
+        1835,
+        1836
+      ]
+    }
+  ],
+  "publicPhysicalArtifacts": 175,
+  "documentViews": 137,
+  "artifactsWithDocuments": 131,
+  "priorPhotosSha256": "99689c8a0ba8d8bfb4db003c2ead4aa4dfb24298624bf765a2ae9c4a220c55ac",
+  "currentPhotosSha256": "0aa40f4ce4029191beeca9832dbcfa0d881d7ee2d04e54cfcfbe096f25be5fcc",
+  "preservedDataFileHashes": {
+    "data/marchand-public-authentication.json": "0035094695223a191e53cc5744c21f0ee08f20458ae44c7eb430da4435e5c625",
+    "data/marchand-pucks.json": "d1224f5e548f9d68a697b04c59504c6dfc4e5b08f57e922de969c806d8a83a2a",
+    "data/marchand-game-stats.json": "ed8257ede4c3a2e2ec53c8a3a3a266cc5307a142cd80334ec39c76135ef6538b",
+    "data/marchand-game-photos.json": "33ff36e8238db446dbd1f270bcfd2a8b3c04a5024a39dd92b9de8f12d6d4a49e",
+    "data/marchand-public-collection.json": "6b0eeb0f5435150ca541deedbf08d02b146f84120766ffae752e8c8cf437656c",
+    "data/marchand-stories.json": "4f28e0a81eb2d9ca270226fe0f7ed6169dcb22f889401a5236cb87a5da1a294c",
+    "data/marchand-public-videos.json": "aa40f578df73f4b988ef606eb47661930ce8874dad9e26240ad2b0b166abd2ea"
+  },
+  "priorExternalInventorySha256": "f9a1621d35cd020c07701b7463f34615244300af06605726c4be5eb148f568f5",
+  "priorPhysicalStableSha256": "8fe78f7a1c27c3e45477d85ea4ef0cbf2929b0a5fa2691617e7e83f2b7d521c2"
+}
