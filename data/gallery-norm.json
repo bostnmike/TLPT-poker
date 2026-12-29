@@ -10,6 +10,16 @@
   },
   "posters": [
     {
+      "id": "shop-tlpt-anniversary",
+      "src": "images/norm-gallery/shop-tlpt-anniversary.jpg",
+      "sha256": "f6e44f5d8e1ee0c2abf04dd8761810a1cfa741f9869b27fcea33cddfb1cf1761",
+      "width": 1080,
+      "height": 1920,
+      "title": "Shop TLPT | 20th Anniversary",
+      "filmHref": "media.html#shop-tlpt-anniversary",
+      "youtubeId": "-TpRCi8dBrw"
+    },
+    {
       "id": "the-returns-department",
       "src": "images/norm-gallery/the-returns-department.jpg",
       "sha256": "cfa17465be0b77f1f8863faf6cbb18080af2b81f894c2e50511cb65bf0c18e0b",
