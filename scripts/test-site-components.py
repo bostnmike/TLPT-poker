@@ -29,6 +29,19 @@ class ComponentsTests(unittest.TestCase):
             self.assertIn('<main>Keep this body.</main>', text)
             self.assertEqual(text.count('<!-- TLPT GENERATED HEADER:'), 1)
 
+    def test_favicon_cache_refresh_is_scoped(self):
+        name = 'images/site/favicon-16.png'
+        icon = self.root / name
+        icon.parent.mkdir(parents=True)
+        icon.write_bytes(b'first')
+        untouched = '<link rel="apple-touch-icon" href="images/site/apple-touch-icon.png">'
+        source = f'<link rel="icon" href="/{name}?v=old">' + untouched
+        first = version_assets(source, self.root)
+        self.assertEqual(first, f'<link rel="icon" href="/{name}?v={asset_version(name, self.root)}">' + untouched)
+        self.assertEqual(version_assets(first, self.root), first)
+        icon.write_bytes(b'second')
+        self.assertNotEqual(version_assets(first, self.root), first)
+
     def test_automatic_versions_follow_bytes_not_time(self):
         synchronize(self.root)
         first = asset_version('unit.js', self.root)

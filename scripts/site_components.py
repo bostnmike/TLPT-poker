@@ -42,9 +42,10 @@ def version_assets(source, root=ROOT):
         def attribute(attr):
             raw = unescape(attr['url'])
             url = urlsplit(raw)
-            if url.scheme or url.netloc or not url.path.endswith(('.css', '.js', '.mjs')):
-                return attr.group()
             name = url.path.lstrip('/')
+            favicon = name in ('images/site/favicon-16.png', 'images/site/favicon-32.png')
+            if url.scheme or url.netloc or not (favicon or name.endswith(('.css', '.js', '.mjs'))):
+                return attr.group()
             query = [('v', asset_version(name, root))]
             query += [(k, v) for k, v in parse_qsl(url.query, keep_blank_values=True) if k != 'v']
             updated = urlunsplit(('', '', url.path, urlencode(query), url.fragment))
