@@ -7,7 +7,7 @@
 }
 .history-page .site-page-hero {
   --site-page-hero-secondary-rgb: 215,38,61;
-  --badge-size: clamp(174px, 20vw, 216px);
+  --badge-size: clamp(154px, 17.75vw, 192px);
   grid-template-columns: minmax(0, 1fr) var(--badge-size);
   padding-block: 20px;
 }
@@ -23,7 +23,7 @@
 }
 @media (max-width: 680px) {
   .history-page .site-page-hero {
-    --badge-size: min(42vw, 174px);
+    --badge-size: clamp(122px, 37vw, 154px);
     gap: 10px;
     padding: 14px;
   }
