@@ -43,7 +43,10 @@
 }
 .history-page .history-journal {
   padding: clamp(16px, 4vw, 52px);
-  background: var(--surface-raised);
+  background: radial-gradient(ellipse 70% 520px at 50% 0, #242326, transparent),
+    linear-gradient(105deg, #10151b, #0c1015 48%, #11161c);
+  --exhibit-space: clamp(36px, 5vw, 68px);
+  --case-line: rgb(255 202 100 / 32%);
   border-color: rgba(255,184,28,.21);
 }
 .history-journal::after { display: none }
@@ -53,14 +56,14 @@
   scroll-margin-top: 112px;
 }
 .history-journal section + section {
-  border-top: 1px solid var(--line);
-  margin-top: clamp(28px, 4vw, 48px);
-  padding-top: clamp(26px, 3.5vw, 42px);
+  border-top: 1px solid var(--case-line);
+  margin-top: var(--exhibit-space);
+  padding-top: var(--exhibit-space);
 }
 .history-journal h2 {
   margin: 0 0 14px;
-  color: var(--history-gold);
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  color: #fffaf0;
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
   line-height: 1.12;
   letter-spacing: -.03em;
   text-wrap: balance;
@@ -75,10 +78,12 @@
 .history-journal p + p { margin-top: 12px }
 .history-journal figure { margin: 0; min-width: 0 }
 .history-journal figcaption {
-  color: #c4d2e0;
-  font-size: .96rem;
+  color: #f4e6c9;
+  text-align: center;
+  font-size: .92rem;
+  font-weight: 650;
   line-height: 1.4;
-  margin-top: 8px;
+  margin-top: 16px;
 }
 .history-journal img {
   display: block;
@@ -89,16 +94,16 @@
 }
 .history-journal #chips > figure { max-width: 775px; margin-inline: auto; text-align: center }
 .history-journal .history-neighborhood {
-  margin: 12px auto 0;
+  margin: 26px auto 0;
   text-align: center;
   text-wrap: balance;
 }
-.history-journal #chips h2 { margin-top: clamp(26px, 3.5vw, 42px) }
+#chips .history-exhibit { margin-top: var(--exhibit-space) }
+.history-journal #chips h2 { margin-bottom: 26px }
 .original-chip-frame, .centennial-chips {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(8px, 2vw, 22px);
-  padding: 1% 2% 2%;
+  gap: clamp(7px, 1.5vw, 20px);
 }
 .history-journal #chips > .centennial-set {
   max-width: 580px;
@@ -154,13 +159,13 @@
 .history-photos, .history-stills, .chip-lineup, .table-lineup {
   display: grid;
   grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: 22px;
-  margin-top: 22px;
+  gap: 30px;
+  margin-top: 32px;
 }
 .history-photos { max-width: 832px; margin-inline: auto }
 .history-photos img { aspect-ratio: 3/2 }
 .history-journal .history-hand { margin: 20px auto 0; text-align: center; font-style: italic }
-.history-stills { grid-template-columns: repeat(3,minmax(0,1fr)) }
+.history-stills { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px }
 .history-journal #crew, .history-comeback {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 28%;
@@ -173,14 +178,86 @@
 .history-comeback {
   grid-template-columns: minmax(0, 28%) minmax(0, 1fr);
   scroll-margin-top: 165px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: clamp(26px, 3.5vw, 42px);
-  margin-bottom: clamp(26px, 3.5vw, 42px);
+  border-bottom: 1px solid var(--case-line);
+  padding-bottom: var(--exhibit-space);
+  margin-bottom: var(--exhibit-space);
 }
-.history-comeback p { max-width: 46ch; text-wrap: balance }
+.history-journal .history-comeback p { max-width: 46ch; text-wrap: balance }
 .history-comeback span, .history-comeback time { white-space: nowrap }
+/* Numbered exhibition labels and recessed chip trays. */
+.history-exhibit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  font-size: .72rem;
+  line-height: 1.25;
+  font-weight: 850;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.history-exhibit::after {
+  content: "";
+  width: 55px;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+.history-journal #chips > :is(.original-set, .centennial-set) {
+  display: grid;
+  align-items: center;
+  grid-template-rows: 1fr auto;
+  padding: clamp(9px, 2.2vw, 32px);
+  padding-block: clamp(16px, 2.4vw, 32px) 16px;
+  border: 1px solid var(--case-line);
+  border-radius: 8px;
+  background: radial-gradient(ellipse at 50% 0, #252932, #101318 74%);
+  box-shadow: inset 0 0 0 4px #0a0c10, inset 0 0 24px #000b, 0 8px 24px #0004;
+}
+.history-journal #chips figcaption {
+  justify-self: center;
+  margin-top: 22px;
+  padding: 6px 16px;
+  border-radius: 2px;
+  background: linear-gradient(110deg, #be9042, #ffe39e 42%, #d6a854);
+  box-shadow: inset 0 1px #fff6, 0 2px 4px #000a;
+  color: #180f03;
+  font-size: clamp(.73rem, 1.1vw, .9rem);
+  font-weight: 800;
+  letter-spacing: .025em;
+}
+@media (min-width: 980px) {
+  .history-journal #chips {
+    display: grid;
+    grid-template-columns: minmax(0, 1.53fr) minmax(0, 1fr);
+    column-gap: 24px;
+  }
+  .history-journal #chips > :not(.original-set, .centennial-set) { grid-column: 1 / -1 }
+  .history-journal #chips > figure:first-child { width: 100% }
+  .history-journal #chips > :is(.original-set, .centennial-set) { margin: 0 }
+}
+
+/* A narrow gold edge and dark mat keep the full artwork visible. */
+.history-journal :is(#chips > figure:first-child, .history-photos, .history-stills,
+  .chip-lineup, .table-lineup, .history-king, #royal, .history-comeback) img {
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #ffe5b03b, 0 0 0 6px #080b0e, 0 0 0 7px var(--case-line), 0 12px 20px #0008;
+}
+.history-journal .history-king img, .history-journal .history-comeback img {
+  outline: 1px solid #f9cf7944;
+  outline-offset: 10px;
+}
+.history-journal .history-motto::before {
+  display: block;
+  content: "";
+  width: 88px;
+  height: 46px;
+  margin: 0 auto 12px;
+  mix-blend-mode: screen;
+  background: url("images/site/MutedLogo.png") center / contain no-repeat;
+}
 .history-journal .history-motto {
-  margin: clamp(28px, 4vw, 48px) auto 0;
+  margin: var(--exhibit-space) auto 0;
   text-align: center;
   text-wrap: balance;
   font-size: clamp(1.16rem, 2.2vw, 1.65rem);
@@ -208,7 +285,7 @@
 }
 @media (max-width: 620px) {
   .history-stills, .history-photos, .history-comeback { grid-template-columns: 1fr }
-  .history-comeback { gap: 18px; scroll-margin-top: 98px }
+  .history-comeback { gap: 30px; scroll-margin-top: 98px }
   .history-comeback img { grid-row: 2; max-width: 320px; margin-inline: auto }
   .history-journal p { font-size: 1rem }
   .history-journal section { scroll-margin-top: 98px }
