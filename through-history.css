@@ -7,6 +7,39 @@
 }
 .history-page .site-page-hero {
   --site-page-hero-secondary-rgb: 215,38,61;
+  --badge-size: clamp(174px, 20vw, 216px);
+  grid-template-columns: minmax(0, 1fr) var(--badge-size);
+  padding-block: 20px;
+}
+.history-page .site-page-hero .site-page-hero-brand,
+.history-page .site-page-hero .site-page-hero-brand > .site-page-hero-chip {
+  width: var(--badge-size);
+  height: var(--badge-size);
+  flex-basis: var(--badge-size);
+  opacity: 1;
+}
+@media (max-width: 1024px) {
+  .history-page .site-page-hero-watermark { display: none }
+}
+@media (max-width: 680px) {
+  .history-page .site-page-hero {
+    --badge-size: min(42vw, 174px);
+    gap: 10px;
+    padding: 14px;
+  }
+  .history-page .site-page-hero-copy { padding-right: 0 }
+  .history-page .site-page-hero .site-page-hero-title {
+    font-size: clamp(1.45rem, 7.5vw, 2.5rem);
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .history-page .site-page-hero-kicker { font-size: clamp(.52rem, 2.4vw, .72rem); letter-spacing: .1em }
+  .history-page .site-page-hero .site-page-hero-brand::before {
+    inset: -10px;
+    width: auto;
+    height: auto;
+    transform: none;
+  }
 }
 .history-page .history-journal {
   padding: clamp(16px, 4vw, 52px);
@@ -55,6 +88,11 @@
   border-radius: var(--radius-control);
 }
 .history-journal #chips > figure { max-width: 775px; margin-inline: auto; text-align: center }
+.history-journal .history-neighborhood {
+  margin: 12px auto 0;
+  text-align: center;
+  text-wrap: balance;
+}
 .history-journal #chips h2 { margin-top: clamp(26px, 3.5vw, 42px) }
 .original-chip-frame, .centennial-chips {
   display: grid;
@@ -123,6 +161,33 @@
 .history-photos img { aspect-ratio: 3/2 }
 .history-journal .history-hand { margin: 20px auto 0; text-align: center; font-style: italic }
 .history-stills { grid-template-columns: repeat(3,minmax(0,1fr)) }
+.history-journal #crew, .history-comeback {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28%;
+  gap: clamp(24px, 3.5vw, 44px);
+  align-items: center;
+}
+.history-crew { min-width: 0 }
+.history-journal .history-king { max-width: 320px; margin-inline: auto; text-align: center }
+.history-king time { white-space: nowrap }
+.history-comeback {
+  grid-template-columns: minmax(0, 28%) minmax(0, 1fr);
+  scroll-margin-top: 165px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: clamp(26px, 3.5vw, 42px);
+  margin-bottom: clamp(26px, 3.5vw, 42px);
+}
+.history-comeback p { max-width: 46ch; text-wrap: balance }
+.history-comeback span, .history-comeback time { white-space: nowrap }
+.history-journal .history-motto {
+  margin: clamp(28px, 4vw, 48px) auto 0;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(1.16rem, 2.2vw, 1.65rem);
+  color: var(--history-gold);
+  font-style: italic;
+  font-weight: 750;
+}
 .table-lineup img { aspect-ratio: 3/2; object-fit: cover }
 .table-lineup figure:nth-child(n+3) img { object-position: center 70% }
 @media (min-width: 901px) and (max-width: 1100px) {
@@ -134,6 +199,7 @@
   .history-page, .history-journal section { scroll-margin-top: 116px }
 }
 @media (max-width: 900px) {
+  .history-journal #crew { grid-template-columns: 1fr }
   .history-stills { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .history-formats, .history-journal #royal, .chip-lineup, .table-lineup { grid-template-columns: 1fr }
   .history-logo { margin: 0 auto; width: 100% }
@@ -141,7 +207,9 @@
   .table-lineup img { aspect-ratio: auto; object-fit: contain }
 }
 @media (max-width: 620px) {
-  .history-stills, .history-photos { grid-template-columns: 1fr }
+  .history-stills, .history-photos, .history-comeback { grid-template-columns: 1fr }
+  .history-comeback { gap: 18px; scroll-margin-top: 98px }
+  .history-comeback img { grid-row: 2; max-width: 320px; margin-inline: auto }
   .history-journal p { font-size: 1rem }
   .history-journal section { scroll-margin-top: 98px }
   .history-journal .history-hand { text-align: left }
