@@ -61,6 +61,9 @@ def navigation(page, root=ROOT):
         return urlsplit(item['href']).path
     def anchor(item, classes=(), current=False):
         href = item['href']
+        # The public TLPT store is the only off-site menu destination.
+        if href == 'https://www.bonfire.com/store/twin-lakes-poker-tour/':
+            return f'<a href="{href}" target="_blank" rel="noopener noreferrer">{escape(item["label"])}</a>'
         if urlsplit(href).scheme or href.startswith('/') or '..' in Path(path(item)).parts:
             raise ValueError(f'Navigation must link to owned relative pages: {href}')
         if path(item) not in PAGES or not (root / path(item)).is_file():
