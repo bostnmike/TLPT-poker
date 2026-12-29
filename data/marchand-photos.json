@@ -4915,6 +4915,56 @@
         "rotation": 0,
         "thumbnailUrl": "images/pucks/77-20160214/coa-rectangular-v3.png?v=adf8daed9833"
       }
+    ],
+    "78": [
+      {
+        "label": "Front",
+        "url": "images/pucks/78-20170315/front.png?v=687d949c32ff",
+        "thumbnailUrl": "images/pucks/78-20170315/front.png?v=687d949c32ff",
+        "rotation": 0
+      },
+      {
+        "label": "Back",
+        "url": "images/pucks/78-20170315/back.png?v=50d701bdb245",
+        "thumbnailUrl": "images/pucks/78-20170315/back.png?v=50d701bdb245",
+        "rotation": 0
+      },
+      {
+        "label": "Edge 1",
+        "url": "images/pucks/78-20170315/edge-01.png?v=3f2937a2ab3c",
+        "thumbnailUrl": "images/pucks/78-20170315/edge-01.png?v=3f2937a2ab3c",
+        "rotation": 0
+      },
+      {
+        "label": "Edge 2",
+        "url": "images/pucks/78-20170315/edge-02.png?v=6ddbff7cdc19",
+        "thumbnailUrl": "images/pucks/78-20170315/edge-02.png?v=6ddbff7cdc19",
+        "rotation": 0
+      },
+      {
+        "label": "Edge 3",
+        "url": "images/pucks/78-20170315/edge-03.png?v=bb4b69a20ece",
+        "thumbnailUrl": "images/pucks/78-20170315/edge-03.png?v=bb4b69a20ece",
+        "rotation": 0
+      },
+      {
+        "label": "Edge 4",
+        "url": "images/pucks/78-20170315/edge-04.png?v=bca0ff01104a",
+        "thumbnailUrl": "images/pucks/78-20170315/edge-04.png?v=bca0ff01104a",
+        "rotation": 0
+      },
+      {
+        "label": "Edge 5",
+        "url": "images/pucks/78-20170315/edge-05.png?v=5b958b3bcfeb",
+        "thumbnailUrl": "images/pucks/78-20170315/edge-05.png?v=5b958b3bcfeb",
+        "rotation": 0
+      },
+      {
+        "label": "COA",
+        "url": "images/pucks/78-20170315/coa.png?v=316c2b700848",
+        "thumbnailUrl": "images/pucks/78-20170315/coa.png?v=316c2b700848",
+        "rotation": 0
+      }
     ]
   },
   "stableAssetFolders": {
@@ -4929,6 +4979,7 @@
     "500": "images/pucks/510/",
     "709": "images/pucks/717/",
     "76": "images/pucks/76-20171218/",
-    "77": "images/pucks/77-20160214/"
+    "77": "images/pucks/77-20160214/",
+    "78": "images/pucks/78-20170315/"
   }
 }
