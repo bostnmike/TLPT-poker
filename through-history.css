@@ -7,7 +7,7 @@
 }
 .history-page .site-page-hero {
   --site-page-hero-secondary-rgb: 215,38,61;
-  --badge-size: clamp(154px, 17.75vw, 192px);
+  --badge-size: clamp(142px, 16.25vw, 176px);
   grid-template-columns: minmax(0, 1fr) var(--badge-size);
   padding-block: 20px;
 }
@@ -23,7 +23,7 @@
 }
 @media (max-width: 680px) {
   .history-page .site-page-hero {
-    --badge-size: clamp(122px, 37vw, 154px);
+    --badge-size: clamp(114px, 34vw, 142px);
     gap: 10px;
     padding: 14px;
   }
@@ -185,23 +185,22 @@
 .history-journal .history-comeback p { max-width: 46ch; text-wrap: balance }
 .history-comeback span, .history-comeback time { white-space: nowrap }
 /* Numbered exhibition labels and recessed chip trays. */
-.history-exhibit {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--gold);
-  font-size: .72rem;
-  line-height: 1.25;
-  font-weight: 850;
-  letter-spacing: .19em;
-  text-transform: uppercase;
-  margin-bottom: 10px;
+.history-exhibit,
+.history-journal #chips figcaption {
+  padding: 6px 16px;
+  border-radius: 2px;
+  background: linear-gradient(110deg, #be9042, #ffe39e 42%, #d6a854);
+  box-shadow: inset 0 1px #fff6, 0 2px 4px #000a;
+  color: #180f03;
+  font-size: clamp(.73rem, 1.1vw, .9rem);
+  font-weight: 800;
+  letter-spacing: .025em;
 }
-.history-exhibit::after {
-  content: "";
-  width: 55px;
-  height: 1px;
-  background: linear-gradient(to right, var(--gold), transparent);
+.history-exhibit {
+  display: block;
+  width: fit-content;
+  margin-bottom: 14px;
+  line-height: 1.4;
 }
 .history-journal #chips > :is(.original-set, .centennial-set) {
   display: grid;
@@ -217,14 +216,6 @@
 .history-journal #chips figcaption {
   justify-self: center;
   margin-top: 22px;
-  padding: 6px 16px;
-  border-radius: 2px;
-  background: linear-gradient(110deg, #be9042, #ffe39e 42%, #d6a854);
-  box-shadow: inset 0 1px #fff6, 0 2px 4px #000a;
-  color: #180f03;
-  font-size: clamp(.73rem, 1.1vw, .9rem);
-  font-weight: 800;
-  letter-spacing: .025em;
 }
 @media (min-width: 980px) {
   .history-journal #chips {
