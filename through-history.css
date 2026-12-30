@@ -112,17 +112,41 @@
 }
 #chips .history-exhibit { margin-top: var(--exhibit-space) }
 .history-journal #chips h2 { margin-bottom: 26px }
-.original-chip-frame, .centennial-chips {
+#chips { container-type: inline-size }
+.chip-eras {
+  --chip-size: min(96px, (100cqi - 51px) / 3);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(7px, 1.5vw, 20px);
+  justify-items: center;
+  gap: 18px;
 }
-.history-journal #chips > .centennial-set {
-  max-width: 580px;
-  margin-top: 26px;
+.chip-eras figure > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  /* Allow a pixel for rounding when three fractional diameters share a row. */
+  width: calc(3 * var(--chip-size) + 21px);
 }
-.centennial-chips { grid-template-columns: repeat(3, minmax(0, 1fr)) }
-.centennial-chips img { filter: drop-shadow(0 4px 6px rgb(0 0 0 / 35%)) }
+.chip-eras figure > div > * {
+  width: var(--chip-size);
+  height: var(--chip-size);
+  border-radius: 50%;
+}
+.chip-eras img { filter: drop-shadow(0 4px 6px rgb(0 0 0 / 35%)) }
+/* The Centennial art has 12px transparent edges, except the slightly larger pink chip. */
+.centennial-chips img { transform: scale(1.042) }
+.centennial-chips img[src$="chip-T-100000.png"] { transform: scale(1.038, 1.035) }
+@media (min-width: 520px) {
+  .chip-eras { --chip-size: min(100px, (100cqi - 61px) / 4) }
+  .chip-eras .original-chip-frame { width: calc(4 * var(--chip-size) + 31px) }
+}
+@media (min-width: 980px) {
+  .chip-eras {
+    --chip-size: min(82px, (100cqi - 200px) / 10);
+    grid-template-columns: 3fr 4fr 3fr;
+    gap: 14px;
+  }
+}
 /* Each circle frames a chip in the same 1612 × 1209 photograph. */
 .original-chip-frame span {
   position: relative;
@@ -282,30 +306,23 @@
   height: 1px;
   background: linear-gradient(to right, var(--gold), transparent);
 }
-.history-journal #chips > :is(.original-set, .centennial-set) {
+.chip-eras figure {
   display: grid;
   align-items: center;
   grid-template-rows: 1fr auto;
-  padding: clamp(9px, 2.2vw, 32px);
-  padding-block: clamp(16px, 2.4vw, 32px) 16px;
+  justify-items: center;
+  width: min(100%, 500px);
+  padding: 20px 14px 16px;
   border: 1px solid var(--case-line);
   border-radius: 8px;
   background: radial-gradient(ellipse at 50% 0, #252932, #101318 74%);
   box-shadow: inset 0 0 0 4px #0a0c10, inset 0 0 24px #000b, 0 8px 24px #0004;
 }
-.history-journal #chips figcaption {
-  justify-self: center;
-  margin-top: 22px;
-}
-@media (min-width: 980px) {
-  .history-journal #chips {
-    display: grid;
-    grid-template-columns: minmax(0, 1.53fr) minmax(0, 1fr);
-    column-gap: 24px;
-  }
-  .history-journal #chips > :not(.original-set, .centennial-set) { grid-column: 1 / -1 }
-  .history-journal #chips > figure:first-child { width: 100% }
-  .history-journal #chips > :is(.original-set, .centennial-set) { margin: 0 }
+.chip-eras figcaption {
+  margin-top: 18px;
+  padding-inline: 8px;
+  font-size: clamp(.73rem, 1.35cqi, .85rem);
+  letter-spacing: .01em;
 }
 
 /* A narrow gold edge and dark mat keep the full artwork visible. */
