@@ -112,20 +112,31 @@
 }
 #chips .history-exhibit { margin-top: var(--exhibit-space) }
 .history-journal #chips h2 { margin-bottom: 26px }
-#chips { container-type: inline-size }
 .chip-eras {
-  --chip-size: min(96px, (100cqi - 51px) / 3);
   display: grid;
-  justify-items: center;
-  gap: 18px;
+  gap: clamp(20px, 3vw, 32px);
+  max-width: 775px;
+  margin-inline: auto;
 }
 .chip-eras figure > div {
+  /* Leave one pixel for rounding when fractional diameters share a row. */
+  --chip-size: min(160px, (100cqi - 55px) / 4);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  /* Allow a pixel for rounding when three fractional diameters share a row. */
-  width: calc(3 * var(--chip-size) + 21px);
+  gap: 18px;
+  width: calc(3 * var(--chip-size) + 37px);
+}
+@media (min-width: 621px) {
+  .chip-eras .original-chip-frame { width: calc(4 * var(--chip-size) + 55px) }
+}
+@media (max-width: 620px) {
+  .chip-eras { margin-inline: -10px }
+  .chip-eras figure > div {
+    --chip-size: min(160px, (100cqi - 17px) / 3);
+    gap: 8px;
+    width: calc(3 * var(--chip-size) + 17px);
+  }
 }
 .chip-eras figure > div > * {
   width: var(--chip-size);
@@ -136,17 +147,6 @@
 /* The Centennial art has 12px transparent edges, except the slightly larger pink chip. */
 .centennial-chips img { transform: scale(1.042) }
 .centennial-chips img[src$="chip-T-100000.png"] { transform: scale(1.038, 1.035) }
-@media (min-width: 520px) {
-  .chip-eras { --chip-size: min(100px, (100cqi - 61px) / 4) }
-  .chip-eras .original-chip-frame { width: calc(4 * var(--chip-size) + 31px) }
-}
-@media (min-width: 980px) {
-  .chip-eras {
-    --chip-size: min(82px, (100cqi - 200px) / 10);
-    grid-template-columns: 3fr 4fr 3fr;
-    gap: 14px;
-  }
-}
 /* Each circle frames a chip in the same 1612 × 1209 photograph. */
 .original-chip-frame span {
   position: relative;
@@ -311,8 +311,8 @@
   align-items: center;
   grid-template-rows: 1fr auto;
   justify-items: center;
-  width: min(100%, 500px);
-  padding: 20px 14px 16px;
+  container-type: inline-size;
+  padding: clamp(18px, 3vw, 30px) clamp(10px, 2.5vw, 26px) 20px;
   border: 1px solid var(--case-line);
   border-radius: 8px;
   background: radial-gradient(ellipse at 50% 0, #252932, #101318 74%);
@@ -321,7 +321,7 @@
 .chip-eras figcaption {
   margin-top: 18px;
   padding-inline: 8px;
-  font-size: clamp(.73rem, 1.35cqi, .85rem);
+  font-size: clamp(.73rem, 1.1vw, .85rem);
   letter-spacing: .01em;
 }
 
