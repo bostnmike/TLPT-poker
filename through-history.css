@@ -178,15 +178,14 @@
 .history-photos { max-width: 832px; margin-inline: auto }
 .history-photos img { aspect-ratio: 3/2 }
 .history-journal .history-hand { margin: 20px auto 0; text-align: center; font-style: italic }
-.history-stills { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px }
+.history-stills { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px }
 .history-journal #crew, .history-comeback {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 28%;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(24px, 3.5vw, 44px);
   align-items: center;
 }
 .history-films {
-  grid-column: 1 / -1;
   margin-top: 0;
   scroll-margin-top: 170px;
 }
@@ -204,7 +203,34 @@
 }
 .history-films :is(iframe, .media-video-facade, .media-video-facade img) { border-radius: 3px }
 .history-crew { min-width: 0 }
-.history-journal .history-king { max-width: 320px; margin-inline: auto; text-align: center }
+.history-journal .history-king { grid-column: 1 / -1; max-width: 280px; margin-inline: auto; text-align: center }
+/* Share the stills’ image and caption tracks so the card ends at the second image baseline. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 901px) {
+    .history-stills { grid-template-columns: repeat(3, minmax(0, 1fr)) 26% }
+    .history-stills figure {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 2;
+    }
+    .history-stills figcaption { margin-top: 0; align-self: start }
+    .history-stills .history-king {
+      grid-column: 4;
+      grid-row: 1 / 5;
+      width: 100%;
+      position: relative;
+    }
+    .history-stills .history-king img {
+      grid-row: 1 / 4;
+      position: absolute;
+      inset: 0;
+      margin-inline: auto;
+      width: auto;
+      height: 100%;
+    }
+    .history-king figcaption { grid-row: 4 }
+  }
+}
 .history-king figcaption span { display: block }
 .history-king time { white-space: nowrap }
 .history-comeback {
@@ -268,7 +294,7 @@
   border-radius: 3px;
   box-shadow: 0 0 0 1px #ffe5b03b, 0 0 0 6px #080b0e, 0 0 0 7px var(--case-line), 0 12px 20px #0008;
 }
-.history-journal .history-king img, .history-journal .history-comeback img {
+.history-journal .history-comeback img {
   outline: 1px solid #f9cf7944;
   outline-offset: 10px;
 }
@@ -301,7 +327,6 @@
   .history-page, .history-journal section { scroll-margin-top: 116px }
 }
 @media (max-width: 900px) {
-  .history-journal #crew { grid-template-columns: 1fr }
   .history-stills { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .history-formats, .history-journal #royal, .chip-lineup, .table-lineup { grid-template-columns: 1fr }
   .history-logo { margin: 0 auto; width: 100% }
