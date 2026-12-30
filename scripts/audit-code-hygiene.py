@@ -207,7 +207,7 @@ UNIFIED_TITLE_PAGES = {
     "ecosystem.html": "Behind the Cards",
     "rsvp-app.html": "RSVP App",
     "rebuy-hard.html": "’Twas the Night Before Re-Buy Hard",
-    "through-history.html": "20 Years of TLPT",
+    "through-history.html": "Celebrating 20 Years of TLPT",
     "404.html": "This Hand Went Missing",
     "dashboard.html": "The Dashboard",
     "form-lab.html": "The Form Lab",

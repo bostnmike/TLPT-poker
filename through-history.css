@@ -11,6 +11,9 @@
   grid-template-columns: minmax(0, 1fr) var(--badge-size);
   padding-block: 20px;
 }
+.history-page .site-page-hero-kicker { text-transform: none }
+.history-page #history-years { white-space: nowrap }
+.history-page .site-page-hero-title { font-size: clamp(2.35rem, 5vw, 4.4rem); text-wrap: balance }
 .history-page .site-page-hero .site-page-hero-brand,
 .history-page .site-page-hero .site-page-hero-brand > .site-page-hero-chip {
   width: var(--badge-size);
@@ -29,7 +32,7 @@
   }
   .history-page .site-page-hero-copy { padding-right: 0 }
   .history-page .site-page-hero .site-page-hero-title {
-    font-size: clamp(1.45rem, 7.5vw, 2.5rem);
+    font-size: clamp(1.25rem, min(7.5vw, 20vw - 43px), 2.5rem);
     line-height: 1;
     text-wrap: balance;
   }
