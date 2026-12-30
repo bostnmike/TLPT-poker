@@ -77,7 +77,7 @@
 }
 .history-journal p + p { margin-top: 12px }
 .history-journal figure { margin: 0; min-width: 0 }
-.history-journal figcaption {
+.history-journal figcaption, .tree-bottom a {
   box-sizing: border-box;
   width: fit-content;
   max-width: 100%;
@@ -325,3 +325,107 @@
   filter: url("#raymer-sharpen");
 }
 .history-page .bruins-rink { filter: url("#rink-sharpen") }
+
+/* Family tree, scoped to the journal. */
+@font-face {
+  font-family: "Source Sans 3";
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/source-sans-3/semibold.woff2") format("woff2");
+}
+.tree-header, .tree-bottom, .tree-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.tree-header { margin-bottom: 20px }
+.tree-header #tree-title { margin: 0 }
+.tree-controls:not([hidden]) { gap: 8px; max-width: 100% }
+.tree-controls :is(button, select) {
+  border-radius: 7px;
+  border: 1px solid rgb(243 196 96 / 48%);
+  background: #151b22;
+  color: #ffe1a0;
+  font: 700 .9rem Arial, sans-serif;
+  min-height: 44px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+#tree-picker { width: 188px; max-width: 100%; color-scheme: dark }
+#tree-zoom { min-width: 89px }
+.tree-case {
+  position: relative;
+  container-type: inline-size;
+  border: 1px solid var(--case-line);
+  border-radius: 8px;
+  background: radial-gradient(ellipse at 50% 0, #252932, #101318 74%);
+  box-shadow: inset 0 0 0 4px #0a0c10, inset 0 0 24px #000b, 0 8px 24px #0004;
+}
+.tree-ogs {
+  position: absolute;
+  top: 4%;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: none;
+  color: #f2ce80;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.tree-ogs::before, .tree-ogs::after {
+  content: "";
+  width: min(16%, 130px);
+  height: 1px;
+  background: linear-gradient(to right, transparent, #b38d4f);
+}
+.tree-ogs::after { transform: rotate(180deg) }
+#tree-canvas {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-color: #ad904e #101318;
+  min-height: 1px;
+}
+#tree-canvas::before { content: ""; display: block; height: 16px }
+#tree-canvas svg, #tree-canvas:has(template)::after {
+  display: block;
+  content: "";
+  width: 100%;
+  aspect-ratio: 2480 / 960;
+  user-select: none;
+}
+#tree-canvas.enlarged svg, #tree-canvas.enlarged:has(template)::after { width: clamp(950px, 380cqi, 1400px) }
+#tree-canvas [data-name] { cursor: pointer }
+#tree-canvas text {
+  font: 600 28px "Source Sans 3", Arial, sans-serif;
+  text-anchor: middle;
+  fill: #fffaf0;
+}
+#tree-canvas [data-parent=""] text { font-size: 38px; fill: #ffe09b }
+#tree-canvas .dim { opacity: .24 }
+#tree-canvas .tree-lines .dim { opacity: .12 }
+#tree-canvas [aria-pressed="true"], #tree-canvas [data-name]:focus-visible {
+  filter: drop-shadow(0 0 10px #ffbd28);
+  opacity: 1;
+}
+#tree-canvas [aria-pressed="true"] text { fill: #ffce61 }
+.tree-bottom { margin-top: 14px; color: var(--history-copy); font-size: .94rem }
+.tree-bottom a { margin: 0; text-decoration: none; padding: 10px 16px }
+.tree-bottom a:hover { text-decoration: underline }
+.tree-controls :is(button, select):hover { border-color: var(--gold) }
+@media (max-width: 700px) {
+  .tree-controls:not([hidden]) { width: 100%; flex-wrap: nowrap }
+  #tree-picker { flex: 1; min-width: 0; font-size: 1rem }
+  .tree-bottom { flex-direction: column; text-align: center }
+  .tree-ogs { top: 3% }
+  #tree-canvas:not(.enlarged) + .tree-ogs { font-size: .55rem }
+}
+@media (max-width: 370px) {
+  .tree-controls:not([hidden]) { flex-wrap: wrap }
+  #tree-picker, #tree-zoom { width: 100%; flex: auto }
+}
