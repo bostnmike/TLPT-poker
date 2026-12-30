@@ -169,7 +169,7 @@
 .history-logo span { display: block; scroll-margin-top: 160px }
 .history-logo img { border-radius: 0 }
 .history-journal .history-roast { color: #fff0c7; font-weight: 750 }
-.history-photos, .history-stills, .chip-lineup, .table-lineup {
+.history-photos, .history-stills, .history-films, .chip-lineup, .table-lineup {
   display: grid;
   grid-template-columns: repeat(2, minmax(0,1fr));
   gap: 30px;
@@ -185,6 +185,24 @@
   gap: clamp(24px, 3.5vw, 44px);
   align-items: center;
 }
+.history-films {
+  grid-column: 1 / -1;
+  margin-top: 0;
+  scroll-margin-top: 170px;
+}
+.history-films .media-embed-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #05070a;
+}
+.history-films iframe, .history-films .media-video-facade img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+.history-films :is(iframe, .media-video-facade, .media-video-facade img) { border-radius: 3px }
 .history-crew { min-width: 0 }
 .history-journal .history-king { max-width: 320px; margin-inline: auto; text-align: center }
 .history-king figcaption span { display: block }
@@ -244,6 +262,7 @@
 }
 
 /* A narrow gold edge and dark mat keep the full artwork visible. */
+.history-films .media-embed-wrap,
 .history-journal :is(#chips > figure:first-child, .history-photos, .history-stills,
   .chip-lineup, .table-lineup, .history-king, #royal, .history-comeback) img {
   border-radius: 3px;
@@ -290,7 +309,7 @@
   .table-lineup img { aspect-ratio: auto; object-fit: contain }
 }
 @media (max-width: 620px) {
-  .history-stills, .history-photos, .history-comeback { grid-template-columns: 1fr }
+  .history-stills, .history-photos, .history-films, .history-comeback { grid-template-columns: 1fr }
   .history-comeback { gap: 30px; scroll-margin-top: 98px }
   .history-comeback figure { grid-row: 2; width: min(100%, 320px); margin-inline: auto }
   .history-journal p { font-size: 1rem }
