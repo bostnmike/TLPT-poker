@@ -119,24 +119,17 @@
   margin-inline: auto;
 }
 .chip-eras figure > div {
-  /* Leave one pixel for rounding when fractional diameters share a row. */
-  --chip-size: min(160px, (100cqi - 55px) / 4);
+  --chip-gap: clamp(8px, 2.5cqi, 18px);
+  /* Center incomplete rows a half-step in from the full rows above. */
+  --chip-size: min(160px, (100cqi - 2 * var(--chip-gap) - 1px) / 3);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 18px;
-  width: calc(3 * var(--chip-size) + 37px);
-}
-@media (min-width: 621px) {
-  .chip-eras .original-chip-frame { width: calc(4 * var(--chip-size) + 55px) }
+  gap: var(--chip-gap);
+  width: calc(3 * var(--chip-size) + 2 * var(--chip-gap) + 1px);
 }
 @media (max-width: 620px) {
   .chip-eras { margin-inline: -10px }
-  .chip-eras figure > div {
-    --chip-size: min(160px, (100cqi - 17px) / 3);
-    gap: 8px;
-    width: calc(3 * var(--chip-size) + 17px);
-  }
 }
 .chip-eras figure > div > * {
   width: var(--chip-size);
