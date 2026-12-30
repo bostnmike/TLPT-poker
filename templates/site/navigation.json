@@ -19,8 +19,8 @@
   {"label":"Roast Zone","href":"champions.html","children":[
     {"label":"Hall of Fame","href":"champions.html"},
     {"label":"Felt Whispers","href":"news.html"},
-    {"label":"20 Years of TLPT","href":"through-history.html"},
-    {"label":"Re-Buy Hard","href":"rebuy-hard.html"}
+    {"label":"Re-Buy Hard","href":"rebuy-hard.html"},
+    {"label":"20 Years of TLPT","href":"through-history.html"}
   ]},
   {"label":"Rules","href":"rules.html","children":[
     {"label":"House Rules","href":"rules.html"},
