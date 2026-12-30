@@ -189,7 +189,25 @@
   .history-aces { grid-template-columns: minmax(0, 63fr) minmax(0, 80fr) }
 }
 #aces-title span { display: inline-block }
-.history-aces figcaption span { white-space: nowrap }
+.history-aces figure:first-child { container-type: inline-size }
+.history-aces blockquote {
+  margin: 20px 0 0;
+  color: #fffaf0;
+  font: italic 1.125rem/1.35 Georgia, serif;
+  font-size: clamp(.75rem, 5.25cqi, 1.25rem);
+  letter-spacing: -.01em;
+  text-align: center;
+  text-wrap: balance;
+}
+.history-aces blockquote + figcaption {
+  margin-top: 4px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--history-gold);
+  font-size: .85rem;
+  font-weight: 650;
+}
 .history-films .media-embed-wrap {
   position: relative;
   aspect-ratio: 16 / 9;
