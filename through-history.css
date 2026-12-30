@@ -181,6 +181,12 @@
 .history-stills { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px }
 #nitro-title > span { white-space: nowrap }
 .nitro-diamond { color: #ff555f }
+/* Match the full 7:5 portrait to the height of the 16:9 player. */
+@media (min-width: 621px) {
+  .history-aces { grid-template-columns: minmax(0, 63fr) minmax(0, 80fr) }
+}
+#aces-title span { display: inline-block }
+.history-aces figcaption span { white-space: nowrap }
 .history-films .media-embed-wrap {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -282,6 +288,7 @@
 }
 
 /* A narrow gold edge and dark mat keep the full artwork visible. */
+.history-aces figure > img,
 .history-films .media-embed-wrap,
 .history-journal :is(#chips > figure:first-child, .history-photos, .history-stills,
   .chip-lineup, .table-lineup, .history-king, #royal, .history-comeback) img {
