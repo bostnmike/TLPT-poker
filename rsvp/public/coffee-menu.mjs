@@ -1,4 +1,4 @@
-export const coffeeDrinks = {coffee: 'Coffee', latte: 'Latte', cappuccino: 'Cappuccino', macchiato: 'Macchiato'};
+export const coffeeDrinks = {coffee: 'Coffee', latte: 'Latte', cappuccino: 'Cappuccino', macchiato: 'Macchiato', 'flat-white': 'Flat White'};
 export const coffeeCaffeine = {decaf: 'DeCaf', 'high-octane': 'Regular'};
 export const steviaPacketCount = order => order?.steviaPackets ?? (order?.stevia ? 1 : 0);
 export const espressoShotCount = order => order?.extraShots ?? (order?.extraShot ? 1 : 0);

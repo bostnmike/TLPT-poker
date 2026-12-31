@@ -24,7 +24,7 @@ function commit(db, before, after, jobs) {
 }
 
 test('coffee menu normalizes milk for espresso drinks without changing seats or the waitlist', () => {
-  for (const drink of ['coffee','latte','cappuccino','macchiato']) for (const temperature of ['hot','iced']) {
+  for (const drink of ['coffee','latte','cappuccino','macchiato','flat-white']) for (const temperature of ['hot','iced']) {
     const before = fixture(), {after} = change(before, operation({order: {...options, drink, temperature, extraShot: true}}));
     const order = after.events[0].coffeeOrders.red[orderId];
     assert.equal(order.drink, drink); assert.equal(order.temperature, temperature); assert.equal(order.milk, drink !== 'coffee');
@@ -225,10 +225,14 @@ test('a player has one editable pre-order; a stale second form cannot create an 
 
 
 test('caffeine choice survives reads, edits and cancellation and appears in Commish alerts', () => {
-  for (const drink of ['coffee','latte','cappuccino','macchiato']) for (const caffeine of ['decaf','high-octane']) {
+  for (const drink of ['coffee','latte','cappuccino','macchiato','flat-white']) for (const caffeine of ['decaf','high-octane']) {
     const first = change(fixture(),operation({order:{...options,drink,caffeine}}));
     const row = coffeeQueue(first.after,new Date(now)).orders[0];
     assert.equal(row.caffeine,caffeine);
+    if (drink === 'flat-white') {
+      assert.match(coffeeDescription(row), /Iced · Flat White · (DeCaf|Regular) · Oat Milk/);
+      assert.match(first.jobs[0].body, /Flat White/);
+    }
     assert.match(first.jobs[0].body,caffeine==='decaf'?/DeCaf/:/Regular/);
     const changed = change(first.after,operation({expectedVersion:1,order:{...options,drink,caffeine:caffeine==='decaf'?'high-octane':'decaf'}}));
     assert.equal(changed.jobs.length,1);
