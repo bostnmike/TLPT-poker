@@ -1096,8 +1096,12 @@ Do not load this stylesheet in Lily, Marchand, registration, Cashier, or the RSV
   live metric names and calculation definitions from `app.js`; keep explanatory
   copy aligned with those rules. Modal tests cover all four views, Escape, focus
   containment/return, backdrop dismissal, and narrow screens.
-  “Norm Narrates” uses the user-supplied MP3s in `media/norm-narrates/`, one per
-  Dashboard view. Keep recordings unchanged, use `preload="none"`, never autoplay,
+  “Norm Narrates” uses one MP3 per Dashboard metric in `media/norm-narrates/`.
+  The four tabs cover four Performance, two Bounties, six Player DNA and one
+  Caffeination recording. Match each metric key in `dashboard-help.js` to its
+  approved clip and use the first 16 SHA-256 digits for its version.
+  Changing a metric within a tab stops the previous clip and resets the player.
+  Returning to a tab restores its selected metric. Use `preload="none"`, never autoplay,
   and keep the player on the actual page. Every page with narration starts with
   the portrait and player hidden. The Norm Narrates switch uses the red TLPT chip
   for Off and the green TLPT chip for On. Turning it off pauses the recording.
@@ -1108,7 +1112,6 @@ Do not load this stylesheet in Lily, Marchand, registration, Cashier, or the RSV
   view-to-file mapping, pause/resume behavior, and mobile layout.
   Future scripts may include occasional player-specific barbs grounded in league
   write-ups or user direction; spread them around and do not force the joke.
-  The supplied Player DNA recording includes the user's Cougar/loud-raises jab.
   Shared inline players and read-me links live in `stats-help.js/css`. Portraits
   are 96px on desktop/tablet and 80px on phones. The written guide remains beside
   the switch in both states.

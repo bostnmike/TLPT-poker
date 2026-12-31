@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {assertAssetReference} from './asset-reference-test.mjs';
 
@@ -125,10 +126,20 @@ for (const guide of Object.values(guideContext.window.TLPTStatsGuides)) {
     assert.equal(recording.subarray(0,3).toString(),'ID3','Enabled narration is an MP3');
   }
 }
-for (const category of ['performance', 'bounties', 'player-dna', 'coffee']) {
-  const recording = fs.readFileSync(new URL(`../media/norm-narrates/norm-dashboard-${category}-analytics.mp3`, import.meta.url));
-  assert.ok(recording.length > 1000, `${category}: narration asset is present`);
-  assert.equal(recording.subarray(0, 3).toString(), 'ID3', `${category}: narration is an MP3`);
+const dashboardHelp = fs.readFileSync(new URL('../dashboard-help.js', import.meta.url), 'utf8');
+const metricAudio = [...dashboardHelp.matchAll(/^\s+(\w+): '(media\/norm-narrates\/norm-dashboard-[\w-]+\.mp3)\?v=([0-9a-f]{16})'/gm)];
+const dashboardConfig = fs.readFileSync(new URL('../site-src/app/02-state-and-configuration.js', import.meta.url), 'utf8');
+const metricKeys = vm.runInNewContext(dashboardConfig + '\nObject.values(DASHBOARD_METRICS_BY_CATEGORY).flat().map(m => m.key)', {coffeeIconMarkup: () => ''});
+assert.deepEqual(metricAudio.map(match => match[1]).sort(), Array.from(metricKeys).sort(), 'Every Dashboard option has one guide');
+const clipHashes = new Set();
+for (const [, key, path, version] of metricAudio) {
+  const recording = fs.readFileSync(new URL('../' + path, import.meta.url));
+  assert.ok(recording.length > 1000, `${key}: narration asset is present`);
+  assert.equal(recording.subarray(0, 3).toString(), 'ID3', `${key}: narration is an MP3`);
+  const hash = createHash('sha256').update(recording).digest('hex');
+  assert.equal(hash.slice(0, 16), version, `${key}: recording has the correct cache version`);
+  assert.ok(!clipHashes.has(hash), `${key}: recording is specific to this metric`);
+  clipHashes.add(hash);
 }
 for (const page of ['dashboard','standings','player','knockouts','form-lab','streaks','player-movement','players','trophy-room','gallery','voice-of-god','structures']) {
   const html = fs.readFileSync(new URL(`../${page}.html`, import.meta.url), 'utf8');

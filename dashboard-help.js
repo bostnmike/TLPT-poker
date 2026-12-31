@@ -45,14 +45,43 @@
       metrics: { coffeeConsumed: 'Cups served from the league’s dated coffee tallies.' }
     }
   };
-  const currentCategory = () => document.getElementById('dashboard-metric-panel')?.dataset.dashboardMetricGroup || 'performance';
-  const versions = {"performance": "e3c2e845381eb97b", "bounties": "3aa7a68392644119", "player-dna": "0142dfc0db19d862", "coffee": "c0dd7683ed42a793"};
-  const syncNarration = window.TLPTGuide.mount(opener, () => {
-    const category = currentCategory();
-    const view = views[category] || views.performance;
-    return {title:view.title, portrait:view.portrait, description:view.description, audio:'media/norm-narrates/norm-dashboard-' + category + '-analytics.mp3?v=' + versions[category]};
-  });
   const panel = document.getElementById('dashboard-metric-panel');
+  const select = document.getElementById('dashboard-metric-select');
+  // The written guide and the audio player must resolve the same selected metric.
+  function currentSelection() {
+    const category = panel?.dataset.dashboardMetricGroup || 'performance';
+    const view = views[category] || views.performance;
+    const metrics = DASHBOARD_METRICS_BY_CATEGORY[category] || DASHBOARD_METRICS_BY_CATEGORY.performance;
+    const selected = metrics.find(metric => metric.key === select?.value) || metrics[0];
+    return {category, view, metrics, selected};
+  }
+
+  const recordings = {
+    roi: 'media/norm-narrates/norm-dashboard-roi.mp3?v=ceee01629edcef08',
+    cashRate: 'media/norm-narrates/norm-dashboard-cash-rate.mp3?v=a20a6fb6aa74c5a4',
+    hitRate: 'media/norm-narrates/norm-dashboard-knockouts-per-entry.mp3?v=8192878073cd4666',
+    bubbleRate: 'media/norm-narrates/norm-dashboard-bubble-rate.mp3?v=aaa34e0a01c18838',
+    bountiesWon: 'media/norm-narrates/norm-dashboard-bounties-won.mp3?v=28650781c7a9deb3',
+    bountyNet: 'media/norm-narrates/norm-dashboard-bounty-profit-loss.mp3?v=0229539b16253fcf',
+    trueSkillScore: 'media/norm-narrates/norm-dashboard-power.mp3?v=8ad6675a43063ee3',
+    luckIndex: 'media/norm-narrates/norm-dashboard-luck.mp3?v=5c44497a19b73582',
+    clutchIndex: 'media/norm-narrates/norm-dashboard-clutch.mp3?v=abc2ae421511f9c5',
+    aggressionIndex: 'media/norm-narrates/norm-dashboard-aggression.mp3?v=a94c4db18c38c0e5',
+    survivorIndex: 'media/norm-narrates/norm-dashboard-survivor.mp3?v=ca260812bf68a4b4',
+    tiltIndex: 'media/norm-narrates/norm-dashboard-composure.mp3?v=343bf28d22a0dfde',
+    coffeeConsumed: 'media/norm-narrates/norm-dashboard-coffee-analytics.mp3?v=c0dd7683ed42a793'
+  };
+  const syncNarration = window.TLPTGuide.mount(opener, () => {
+    const {view, selected} = currentSelection();
+    return {
+      title: selected.label,
+      portrait: view.portrait,
+      description: view.description || 'Norm’s take on ' + view.title + '.',
+      audio: recordings[selected.key]
+    };
+  });
+  select?.addEventListener('change', syncNarration);
+  // Switching tabs restores the last metric without firing a select change.
   if (panel) new MutationObserver(syncNarration).observe(panel, {attributes:true,attributeFilter:['data-dashboard-metric-group']});
   const add = (tag, text, parent = content) => {
     const element = document.createElement(tag);
@@ -62,11 +91,7 @@
   };
   let priorOverflow = '';
   opener.addEventListener('click', () => {
-    const select = document.getElementById('dashboard-metric-select');
-    const category = document.getElementById('dashboard-metric-panel')?.dataset.dashboardMetricGroup || 'performance';
-    const view = views[category] || views.performance;
-    const metrics = DASHBOARD_METRICS_BY_CATEGORY[category] || DASHBOARD_METRICS_BY_CATEGORY.performance;
-    const selected = metrics.find(metric => metric.key === select?.value) || metrics[0];
+    const {category, view, metrics, selected} = currentSelection();
     document.getElementById('dashboard-help-title').textContent = view.title + ' · How to use this view';
     content.replaceChildren();
     add('p', view.intro).className = 'dashboard-help-intro';
