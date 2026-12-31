@@ -589,10 +589,11 @@ include these, while the existing sanitized RSVP-only backup format stays unchan
 ## Coffee pre-orders
 
 Players pick their existing roster name, then **Coffee pre-order** on an open,
-dated upcoming game. The menu lists Americano, Cappuccino, Coffee, Doppio, Double Espresso,
+dated upcoming game. The menu lists Americano, Cappuccino, Coffee, Double Espresso (Doppio),
 Espresso, Flat White, Latte and Macchiato alphabetically, with Coffee selected by default.
-Cappuccino, Flat White, Latte and Macchiato include oat milk. Other drinks can be black or
-with oat milk. Players can choose Hot/Iced, DeCaf/Regular, Stevia in the Raw packets and
+Creamer follows Drink and offers None, Splash of oat milk or Oat milk foam. Cappuccino,
+Flat White, Latte and Macchiato include oat milk before any extra creamer. Saved Doppio orders
+display as Double Espresso (Doppio). Players can choose Hot/Iced, DeCaf/Regular, Stevia in the Raw packets and
 extra espresso shots. Orders can be edited or cancelled;
 each player has one editable pre-order per game. Ordering does not change an RSVP or reserve a seat. The shared-name trust model
 also applies to coffee orders.

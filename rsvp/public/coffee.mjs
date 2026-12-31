@@ -1,10 +1,13 @@
-import {coffeeDrinks, includesOatMilk, coffeeDescription, steviaPacketCount, espressoShotCount} from './coffee-menu.mjs?v=20261231-2';
+import {coffeeDrinks, canonicalDrink, includesOatMilk, creamers, creamerFor, coffeeDescription, steviaPacketCount, espressoShotCount} from './coffee-menu.mjs?v=20261231-3';
 
 const $ = selector => document.querySelector(selector);
 const dialog = $('#coffee-dialog'), form = $('#coffee-form'), fields = $('#coffee-fields');
 const drinks = Object.entries(coffeeDrinks).sort(([, a], [, b]) => a.localeCompare(b, 'en'));
 for (const [value, label] of drinks) {
   form.elements.drink.add(new Option(label, value, value === 'coffee'));
+}
+for (const [value, label] of Object.entries(creamers)) {
+  form.elements.creamer.add(new Option(label, value));
 }
 const status = $('#coffee-status'), cancel = $('#coffee-cancel');
 const filter = $('#coffee-filter'), queue = $('#coffee-queue'), queueStatus = $('#coffee-queue-status');
@@ -28,8 +31,8 @@ async function request(path, body) {
 }
 function milkChoice() {
   const included = includesOatMilk(form.elements.drink.value);
-  $('#coffee-milk-choice').hidden = included;
   $('#coffee-milk-note').hidden = !included;
+  form.elements.creamer.options[0].textContent = included ? 'None' : 'None (black)';
 }
 function currentPlayer() {
   // Covers a very fast first render that completed before this module loaded.
@@ -58,10 +61,10 @@ async function openOrder(button) {
     }
     if (order) {
       target.orderId = order.orderId; target.version = order.version;
-      form.elements.drink.value = order.drink;
+      form.elements.drink.value = canonicalDrink(order.drink);
       form.elements.temperature.value = order.temperature;
       form.elements.caffeine.value = order.caffeine || 'high-octane';
-      form.elements.milk.value = order.milk ? 'milk' : 'black';
+      form.elements.creamer.value = creamerFor(order);
       form.elements.steviaPackets.value = steviaPacketCount(order);
       form.elements.extraShots.value = espressoShotCount(order);
     }
@@ -79,7 +82,8 @@ async function saveOrder(action) {
   const data = {slug: target.slug, eventId: target.eventId, orderId: target.orderId, action, expectedVersion: target.version};
   if (action === 'save') data.order = {
     drink: form.elements.drink.value, temperature: form.elements.temperature.value, caffeine: form.elements.caffeine.value,
-    milk: includesOatMilk(form.elements.drink.value) || form.elements.milk.value === 'milk',
+    creamer: form.elements.creamer.value,
+    milk: includesOatMilk(form.elements.drink.value) || form.elements.creamer.value !== 'none',
     steviaPackets: form.elements.steviaPackets.valueAsNumber, extraShots: form.elements.extraShots.valueAsNumber
   };
   const fingerprint = JSON.stringify(data);
