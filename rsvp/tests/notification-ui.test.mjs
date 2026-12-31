@@ -27,7 +27,7 @@ test('switching player names pauses the old subscription and requires an explici
 test('notifications never display in Commish/preview or before choosing a player',async()=>{
  const f=fixture();await tick();assert.equal(f.elements.notifications.hidden,true);f.choose('red');await tick();assert.equal(f.elements.notifications.hidden,false);f.choose('');await tick();assert.equal(f.elements.notifications.hidden,true);
 });
-test('service-worker push displays a yellow-chip notification and opens only the player event page',async()=>{
+test('service-worker push displays the app icon and opens only the player event page',async()=>{
  const handlers={},shown=[],opened=[],focused=[];let windows=[];
  const self={location:{origin:'https://rsvp.test'},addEventListener:(t,fn)=>handlers[t]=fn,registration:{async showNotification(...args){shown.push(args);}},clients:{async matchAll(){return windows;},async openWindow(url){opened.push(url);}}};
  vm.runInNewContext(readFileSync(new URL('../public/sw.js',import.meta.url),'utf8'),{self,URL,Response});
