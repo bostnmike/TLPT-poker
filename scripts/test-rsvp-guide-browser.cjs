@@ -145,7 +145,7 @@ const expectedYouTubeCovers = 70;
       assert.ok((await mttRsvp.boundingBox()).height >= 44, 'RSVP link keeps a usable touch target');
       for (const [id, youtubeId] of [
         ['double-the-prize-pool','gblhgAUMO7o'],
-        ['shop-tlpt-anniversary','-TpRCi8dBrw'],
+        ['shop-tlpt-anniversary','znREqf_5dug'],
         ['the-normies-2026','YV3yjGCaRXU'],
         ['the-returns-department','2pyuPBDk9Hw'],
         ['two-christmas-miracles','987bKNvNgUw'],
