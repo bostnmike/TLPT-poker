@@ -300,14 +300,14 @@ input:disabled,select:disabled { opacity:.65; }
 .coffee-invite small { color:#c5baa5; margin-top:5px; line-height:1.5; }
 .coffee-invite button { flex-shrink:0; }
 #coffee-dialog { max-height:90dvh; overflow:auto; }
-.coffee-dialog-heading { display:flex; align-items:center; gap:12px; }
-.coffee-dialog-heading h2 { flex:1; font-size:clamp(19px, 5vw, 27px); text-wrap:balance; }
-.coffee-dialog-heading img { width:clamp(40px, 13vw, 56px); height:auto; }
+.coffee-heading { display:flex; align-items:center; gap:12px; }
+.coffee-heading h2 { flex:1; font-size:clamp(19px, 5vw, 27px); text-wrap:balance; }
+.coffee-heading img { width:clamp(40px, 13vw, 56px); height:auto; }
 @media (max-width:380px) {
   #coffee-dialog { padding:16px; }
-  .coffee-dialog-heading { gap:8px; }
+  .coffee-heading { gap:8px; }
 }
-.coffee-dialog-heading h2, .coffee-dialog-heading button { margin:0; }
+.coffee-heading h2, .coffee-heading button { margin:0; }
 #coffee-fields { border:0; padding:0; margin:0; min-width:0; }
 #coffee-fields > label { display:block; margin:16px 0; }
 #coffee-fields fieldset { display:flex; gap:28px; border:1px solid var(--line); border-radius:10px; padding:14px; margin:18px 0; }

@@ -103,7 +103,11 @@
   </section>
   <section id="results-panel" class="admin-panel" role="tabpanel" aria-labelledby="tab-results" hidden><h2>Results & sent</h2><p>Recent announcements and polls. Open a poll’s voter list to see who picked what.</p><p id="results-status" role="status" aria-live="polite"></p><div id="broadcast-history"></div></section>
   <section id="coffee-panel" class="admin-panel" role="tabpanel" aria-labelledby="tab-coffee" hidden>
-    <h2>Coffee orders</h2><p>The table runs on questionable reads and decent coffee.</p>
+    <div class="coffee-heading">
+      <img src="/assets/tlpt-20th-anniversary.png?v=8eaabb595859f0cf" alt="TLPT 20th Anniversary, 2007–2027" width="56" height="56">
+      <h2>Coffee orders</h2>
+    </div>
+    <p>The table runs on questionable reads and decent coffee.</p>
     <label>Game<select id="coffee-filter"><option value="">All games</option></select></label>
     <div class="toolbar"><button id="coffee-refresh" type="button">Refresh orders</button><button id="coffee-clear" type="button" hidden>Clear pending orders</button></div>
     <p id="coffee-queue-status" role="status" aria-live="polite"></p><div id="coffee-queue"></div>
@@ -135,7 +139,7 @@
 </dialog>
 <dialog id="coffee-dialog" aria-labelledby="coffee-title">
   <form method="dialog">
-    <div class="coffee-dialog-heading">
+    <div class="coffee-heading">
       <img src="/assets/tlpt-20th-anniversary.png?v=8eaabb595859f0cf" alt="TLPT 20th Anniversary, 2007–2027" width="56" height="56">
       <h2 id="coffee-title">Coffee pre-order</h2>
       <button type="submit" aria-label="Close coffee order">Close</button>
