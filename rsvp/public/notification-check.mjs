@@ -18,7 +18,7 @@ export function initNotificationCheck(win,doc){
  out('check-refresh').addEventListener('click',refresh);
  test.addEventListener('click',async()=>{
   test.disabled=true;
-  try{await win.navigator.setAppBadge(6);out('check-result').textContent='A test badge of 6 was requested. Check the yellow TLPT RSVP icon. This does not change the saved unread count.';}
+  try{await win.navigator.setAppBadge(6);out('check-result').textContent='A test badge of 6 was requested. Check the TLPT RSVP icon. This does not change the saved unread count.';}
   catch{out('check-result').textContent='This browser could not show the test badge.';}
   finally{test.disabled=typeof win.navigator.setAppBadge!=='function'||win.Notification?.permission!=='granted';}
  });
