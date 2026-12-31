@@ -2,6 +2,14 @@
   "note": "Paths relative to the TLPT Site Design workspace. Supplied production stills are copied byte-for-byte. Entries with frameSeconds identify uncropped frames extracted from approved video masters.",
   "assets": [
     {
+      "id": "double-the-prize-pool",
+      "source": "output/video/tlpt-coffee-20th-2027/commercial-v2/release/tlpt-coffee-portrait.jpg",
+      "src": "images/norm-gallery/double-the-prize-pool.jpg",
+      "sha256": "89a2bf709effcfd194de6fc2c34b72f3eb5790a71d46113df4fc9ee327a06a19",
+      "width": 1080,
+      "height": 1920
+    },
+    {
       "id": "shop-tlpt-anniversary",
       "source": "output/video/tlpt-shop-2027/release/shop-tlpt-portrait.jpg",
       "src": "images/norm-gallery/shop-tlpt-anniversary.jpg",

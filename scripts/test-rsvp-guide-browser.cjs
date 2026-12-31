@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const {mockRsvpFeed} = require('./browser-rsvp-fixture.cjs');
 const assert = require('node:assert/strict');
 const base = process.argv[2] || 'http://127.0.0.1:8767';
-const expectedYouTubeCovers = 69;
+const expectedYouTubeCovers = 70;
 (async () => {
   const browser = await chromium.launch({ ...(process.env.CI ? {} : {channel:'chrome'}), headless:true });
   try {
@@ -122,8 +122,10 @@ const expectedYouTubeCovers = 69;
       await page.goto(base + '/media.html');
       await page.evaluate(() => document.fonts.ready);
       assert.equal(filmRequests.length, 0, 'Film Room videos must not download before playback');
-      assert.equal(await page.locator('.media-card').count(), 70, 'Retain the existing catalog alongside Shop TLPT');
-      assert.equal(await page.locator('.media-grid .media-card').first().getAttribute('id'), 'shop-tlpt-anniversary');
+      assert.equal(await page.locator('.media-card').count(), 71, 'Retain the existing catalog alongside Double the Prize Pool');
+      assert.equal(await page.locator('.media-grid .media-card').first().getAttribute('id'), 'double-the-prize-pool');
+      assert.equal(await page.locator('.media-grid .media-card').nth(1).getAttribute('id'), 'shop-tlpt-anniversary');
+      assert.equal(await page.locator('#double-the-prize-pool h2').textContent(), 'Double the Prize Pool? | TLPT 20th Anniversary');
       assert.equal(await page.locator('#shop-tlpt-anniversary h2').textContent(), 'Shop TLPT | 20th Anniversary');
       assert.equal(await page.locator('#the-normies-2026 h2').textContent(), 'The Normies 2026');
       assert.equal(await page.locator('#the-returns-department h2').textContent(), 'The Returns Department | TLPT Boxing Day');
@@ -142,6 +144,7 @@ const expectedYouTubeCovers = 69;
       assert.equal(await mttRsvp.getAttribute('href'), 'https://tlpt-rsvp.tlpt-bostnmike.workers.dev/?event=mtt-pending-2026');
       assert.ok((await mttRsvp.boundingBox()).height >= 44, 'RSVP link keeps a usable touch target');
       for (const [id, youtubeId] of [
+        ['double-the-prize-pool','gblhgAUMO7o'],
         ['shop-tlpt-anniversary','-TpRCi8dBrw'],
         ['the-normies-2026','YV3yjGCaRXU'],
         ['the-returns-department','2pyuPBDk9Hw'],
@@ -190,7 +193,7 @@ const expectedYouTubeCovers = 69;
         ['rsvp-roadshow','MvwsaPIq9-8'],
         ['final-boarding-call','elGvMvI4z98'],['rsvp-main-event','inTd_p7otyE'],['the-kids','AYTCCtyBTqQ'],['call-your-play','GY4uQaUwsbU'],['day-to-day','rzKNK2yiu-I'],['the-elusive-rsvp','iYLibq-VvcQ'],['rsvp-referee','sPBNdswB3Xw'],['the-games-afoot','sr4AU3WoRTA'],['bad-beat-hotline','iugKsWyLU5Y'],['weather-forecast','kFF9RmDW5sk'],['no-empty-chairs','RyPECQqsayY'],['calling-the-clock','ipI7E9GUVnQ'],['rsvp-notifications','ANC2iebFFDc'],['rsvp-commercial','I0EmodtWMV0'],['rsvp-installation','KUArnlk48KQ']]) {
         const card = page.locator('#' + id), cover = card.locator('.media-video-facade'), player = card.locator('iframe');
-        if (['shop-tlpt-anniversary','the-normies-2026','the-returns-department','two-christmas-miracles','river-rats','angel-shooting','a-little-thin','architect-and-red-are-in','the-call-up','rail-birds','donk-fish-redux','membership-drive','norm-the-magnificent','date-derby','amazing-discoveries','happy-thanksgiving','the-red-zone','help-getting-better','the-camel-is-in','calendar-holdem','sports-desk-friday-no-go','going-once','the-big-board','decision-desk','out-of-office','good-will-chopping','now-serving-decaf','coffee-preorders'].includes(id)) {
+        if (['double-the-prize-pool','shop-tlpt-anniversary','the-normies-2026','the-returns-department','two-christmas-miracles','river-rats','angel-shooting','a-little-thin','architect-and-red-are-in','the-call-up','rail-birds','donk-fish-redux','membership-drive','norm-the-magnificent','date-derby','amazing-discoveries','happy-thanksgiving','the-red-zone','help-getting-better','the-camel-is-in','calendar-holdem','sports-desk-friday-no-go','going-once','the-big-board','decision-desk','out-of-office','good-will-chopping','now-serving-decaf','coffee-preorders'].includes(id)) {
           const fallback = card.getByRole('link', {name:'Watch on YouTube ↗'});
           assert.equal(await fallback.getAttribute('href'),'https://www.youtube.com/watch?v='+youtubeId);
           assert.equal(await fallback.getAttribute('target'),'_blank');
@@ -202,7 +205,7 @@ const expectedYouTubeCovers = 69;
         const thumbnailSlug = ({'the-normies-2026':'the-normies','rsvp-notifications':'notifications','rsvp-commercial':'commercial','rsvp-installation':'install'})[id] || id;
         assert.match(await cover.locator('img').getAttribute('src'), new RegExp('^media/rsvp-film-room/'+thumbnailSlug+'-thumbnail[.]jpg[?]v=[a-f0-9]{16}$'), 'Matching approved landscape thumbnail');
         await cover.locator('img').evaluate(img => img.decode());
-        const expectedDimensions = ['shop-tlpt-anniversary','the-normies-2026','the-returns-department','two-christmas-miracles','river-rats','angel-shooting','donk-fish-redux','membership-drive','norm-the-magnificent','out-of-office','good-will-chopping','now-serving-decaf','coffee-preorders','two-seats-remain'].includes(id) ? [1920, 1080] : [1280, 720];
+        const expectedDimensions = ['double-the-prize-pool','shop-tlpt-anniversary','the-normies-2026','the-returns-department','two-christmas-miracles','river-rats','angel-shooting','donk-fish-redux','membership-drive','norm-the-magnificent','out-of-office','good-will-chopping','now-serving-decaf','coffee-preorders','two-seats-remain'].includes(id) ? [1920, 1080] : [1280, 720];
         assert.deepEqual(await cover.locator('img').evaluate(img => [img.naturalWidth, img.naturalHeight]), expectedDimensions, 'Approved wide cover loads without Shorts cropping');
         assert.ok(await cover.getAttribute('aria-label'), 'Accessible play button');
         const coverBox = await cover.boundingBox();

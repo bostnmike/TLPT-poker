@@ -68,6 +68,7 @@ assert.doesNotMatch(filmRoom, /WnWQ9UaJ4LY/, 'Superseded Elusive RSVP upload mus
 assert.doesNotMatch(filmRoom, /9Cmli_tTMSg/, 'Superseded Roadshow upload must not return');
 assert.doesNotMatch(read('data/gallery-norm.json'), /9Cmli_tTMSg/, 'Gallery must reference the revised Roadshow upload');
 for (const [file, expected] of Object.entries({
+  'double-the-prize-pool-thumbnail.jpg':'ac4f4f23e292476d9bc78a07a9feb823ae610bd72fc87bd356f398f8aca5e09e',
   'shop-tlpt-anniversary-thumbnail.jpg':'c57d37fcfbfa91813be4856f39a973a714daac792248a6a099c3eceaef22349c',
   'the-normies-thumbnail.jpg':'746edfe1a9cd8f30dbfba039ac1e9e784834956518a58287f049b8970d96c905',
   'the-returns-department-thumbnail.jpg':'cfc5a3bf4d6732286fe8dbfa41d8ba6ad68640e94f7b95dcf45b87631e7f2715',
@@ -201,6 +202,7 @@ for (const [slug, duration] of [['the-games-afoot',36],['bad-beat-hotline',30],[
   }
 }
 const youtubeFilms = [
+  ['double-the-prize-pool','gblhgAUMO7o'],
   ['shop-tlpt-anniversary','-TpRCi8dBrw'],
   ['the-normies-2026','YV3yjGCaRXU'],
   ['the-returns-department','2pyuPBDk9Hw'],
