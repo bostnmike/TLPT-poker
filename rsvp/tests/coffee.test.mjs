@@ -36,18 +36,46 @@ test('coffee menu respects milk choices without changing seats or the waitlist',
     assert.match(coffeeDescription(order), /Stevia in the Raw/); assert.match(coffeeDescription(order), /\+1 espresso shot/);
   }
 });
-test('new drinks keep their distinct names and optional oat milk in the queue and alerts', () => {
+test('plain drinks show the selected creamer in the queue and alerts', () => {
   for (const [drink, label] of Object.entries({
-    americano: 'Americano', doppio: 'Doppio', 'double-espresso': 'Double Espresso', espresso: 'Espresso'
+    americano: 'Americano', coffee: 'Coffee', 'double-espresso': 'Double Espresso (Doppio)', espresso: 'Espresso'
   })) {
-    for (const milk of [false, true]) {
-      const {after, jobs} = change(fixture(), operation({order: {...options, drink, milk}}));
+    for (const [creamer, text] of Object.entries({none: 'Black', splash: 'Splash of oat milk', foam: 'Oat milk foam'})) {
+      const {after, jobs} = change(fixture(), operation({order: {...options, drink, creamer, milk: creamer !== 'none'}}));
       const row = coffeeQueue(after, new Date(now)).orders[0];
-      assert.equal(row.milk, milk);
-      const description = `Iced · ${label} · Regular · ${milk ? 'Oat Milk' : 'Black'}`;
+      assert.equal(row.creamer, creamer);
+      assert.equal(row.milk, creamer !== 'none');
+      const description = `Iced · ${label} · Regular · ${text}`;
       assert.ok(coffeeDescription(row).startsWith(description));
       assert.ok(jobs[0].body.includes(description));
     }
+  }
+});
+test('saved Doppio orders reopen under the combined name without a duplicate alert', () => {
+  assert.ok(!Object.hasOwn(coffeeDrinks, 'doppio'));
+  const order = {...options, drink: 'doppio', milk: true};
+  const saved = change(fixture(), operation({order})).after;
+  const legacy = saved.events[0].coffeeOrders.red[orderId];
+  legacy.drink = 'doppio';
+  delete legacy.creamer;
+  const row = coffeeQueue(saved, new Date(now)).orders[0];
+  assert.equal(row.drink, 'double-espresso');
+  assert.equal(row.creamer, 'splash');
+  const reopened = change(saved, operation({expectedVersion: 1, order: {...order, drink: row.drink, creamer: row.creamer}}));
+  assert.equal(reopened.after.revision, saved.revision);
+  assert.equal(reopened.jobs.length, 0);
+});
+test('foam survives older form edits and cancellation, including on drinks with oat milk', () => {
+  for (const drink of ['latte', 'coffee']) {
+    const order = {...options, drink, milk: true, creamer: 'foam'};
+    const saved = change(fixture(), operation({order})).after;
+    const edited = change(saved, operation({expectedVersion: 1, order: {...options, drink, milk: true, temperature: 'hot'}}));
+    assert.equal(edited.after.events[0].coffeeOrders.red[orderId].creamer, 'foam');
+    const cancelled = change(edited.after, operation({expectedVersion: 2, action: 'cancel'}));
+    assert.match(cancelled.jobs[0].body, /Oat milk foam/);
+  }
+  for (const creamer of [null, 'cream', ['foam'], 'constructor']) {
+    assert.throws(() => change(fixture(), operation({order: {...options, creamer}})), /creamer/);
   }
 });
 test('orders reject invalid identities, menu fields and unavailable events', () => {
