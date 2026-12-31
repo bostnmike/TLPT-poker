@@ -7,29 +7,21 @@
 }
 .history-page .site-page-hero {
   --site-page-hero-secondary-rgb: 215,38,61;
-  --badge-size: clamp(142px, 16.25vw, 176px);
-  grid-template-columns: minmax(0, 1fr) var(--badge-size);
   padding-block: 20px;
 }
 .history-page .site-page-hero-kicker { text-transform: none }
 .history-page #history-years { white-space: nowrap }
 .history-page .site-page-hero-title { font-size: clamp(2.35rem, 5vw, 4.4rem); text-wrap: balance }
-.history-page .site-page-hero .site-page-hero-brand,
-.history-page .site-page-hero .site-page-hero-brand > .site-page-hero-chip {
-  width: var(--badge-size);
-  height: var(--badge-size);
-  flex-basis: var(--badge-size);
-  opacity: 1;
-}
 @media (max-width: 1024px) {
   .history-page .site-page-hero-watermark { display: none }
 }
 @media (max-width: 680px) {
   .history-page .site-page-hero {
-    --badge-size: clamp(114px, 34vw, 142px);
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 10px;
     padding: 14px;
   }
+  .history-page .site-page-hero .site-page-hero-brand { width: auto }
   .history-page .site-page-hero-copy { padding-right: 0 }
   .history-page .site-page-hero .site-page-hero-title {
     font-size: clamp(1.25rem, min(7.5vw, 20vw - 43px), 2.5rem);
@@ -37,12 +29,6 @@
     text-wrap: balance;
   }
   .history-page .site-page-hero-kicker { font-size: clamp(.52rem, 2.4vw, .72rem); letter-spacing: .1em }
-  .history-page .site-page-hero .site-page-hero-brand::before {
-    inset: -10px;
-    width: auto;
-    height: auto;
-    transform: none;
-  }
 }
 .history-page .history-journal {
   padding: clamp(16px, 4vw, 52px);
