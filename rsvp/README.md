@@ -18,7 +18,7 @@ and backups still require the separate private Commish session.
 
 The RSVP app uses TLPT.org’s Arial typography, navy palette, `#ffb81c` gold,
 league wordmark, 2007–2027 anniversary header and Friday purple / Saturday
-green / MTT blue event accents. The player, coffee and ICM views use the approved
+green / MTT blue event accents. The player, Commish, coffee and ICM views use the approved
 yellow anniversary chip with a matching gold rim in `public/assets/tlpt-20th-anniversary.png`.
 Favicons and Home Screen icons use the same artwork at their advertised sizes
 on the app's navy background.
