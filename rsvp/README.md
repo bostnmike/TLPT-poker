@@ -589,9 +589,9 @@ include these, while the existing sanitized RSVP-only backup format stays unchan
 ## Coffee pre-orders
 
 Players pick their existing roster name, then **Coffee pre-order** on an open,
-dated upcoming game. The preorder form offers Hot/Iced Coffee, Latte, Cappuccino or
-Macchiato, DeCaf/Regular, Black/With Oat Milk for coffee, and counts for Stevia in the Raw packets and
-extra espresso shots. Latte, Cappuccino and Macchiato include oat milk. Orders can be edited or cancelled;
+dated upcoming game. The preorder form offers Hot/Iced Coffee, Latte, Cappuccino,
+Macchiato or Flat White, DeCaf/Regular, Black/With Oat Milk for coffee, and counts for Stevia in the Raw packets and
+extra espresso shots. Espresso drinks include oat milk. Orders can be edited or cancelled;
 each player has one editable pre-order per game. Ordering does not change an RSVP or reserve a seat. The shared-name trust model
 also applies to coffee orders.
 
