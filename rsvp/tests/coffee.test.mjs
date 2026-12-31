@@ -4,7 +4,7 @@ import {database} from './sqlite.mjs';
 import worker, {hash} from '../worker.mjs';
 import {applyOperation, publicFeed} from '../model.mjs';
 import {coffeeQueue} from '../coffee.mjs';
-import {coffeeDescription} from '../public/coffee-menu.mjs';
+import {coffeeDrinks, coffeeDescription} from '../public/coffee-menu.mjs';
 import {notificationTransitions, notificationStillRelevant, enqueueStatement, drainNotifications} from '../notifications.mjs';
 import {b64url} from '../web-push.mjs';
 
@@ -23,16 +23,31 @@ function commit(db, before, after, jobs) {
   return db.batch([db.prepare('UPDATE rsvp_state SET revision=?,body=? WHERE revision=?').bind(after.revision, JSON.stringify(after), before.revision), enqueueStatement(db, jobs, after.revision, Date.parse(now))]);
 }
 
-test('coffee menu normalizes milk for espresso drinks without changing seats or the waitlist', () => {
-  for (const drink of ['coffee','latte','cappuccino','macchiato','flat-white']) for (const temperature of ['hot','iced']) {
+test('coffee menu respects milk choices without changing seats or the waitlist', () => {
+  for (const drink of Object.keys(coffeeDrinks)) for (const temperature of ['hot','iced']) {
     const before = fixture(), {after} = change(before, operation({order: {...options, drink, temperature, extraShot: true}}));
     const order = after.events[0].coffeeOrders.red[orderId];
-    assert.equal(order.drink, drink); assert.equal(order.temperature, temperature); assert.equal(order.milk, drink !== 'coffee');
+    assert.equal(order.drink, drink); assert.equal(order.temperature, temperature);
+    assert.equal(order.milk, ['cappuccino','flat-white','latte','macchiato'].includes(drink));
     assert.equal(order.version, 1); assert.equal(order.status, 'active');
     assert.equal(after.sequence, before.sequence); assert.deepEqual(after.events[0].responses, before.events[0].responses);
     assert.deepEqual(publicFeed(after).events[0].waitlist, publicFeed(before).events[0].waitlist);
     assert.ok(!JSON.stringify(publicFeed(after)).includes('coffeeOrders'));
     assert.match(coffeeDescription(order), /Stevia in the Raw/); assert.match(coffeeDescription(order), /\+1 espresso shot/);
+  }
+});
+test('new drinks keep their distinct names and optional oat milk in the queue and alerts', () => {
+  for (const [drink, label] of Object.entries({
+    americano: 'Americano', doppio: 'Doppio', 'double-espresso': 'Double Espresso', espresso: 'Espresso'
+  })) {
+    for (const milk of [false, true]) {
+      const {after, jobs} = change(fixture(), operation({order: {...options, drink, milk}}));
+      const row = coffeeQueue(after, new Date(now)).orders[0];
+      assert.equal(row.milk, milk);
+      const description = `Iced · ${label} · Regular · ${milk ? 'Oat Milk' : 'Black'}`;
+      assert.ok(coffeeDescription(row).startsWith(description));
+      assert.ok(jobs[0].body.includes(description));
+    }
   }
 });
 test('orders reject invalid identities, menu fields and unavailable events', () => {
@@ -225,7 +240,7 @@ test('a player has one editable pre-order; a stale second form cannot create an 
 
 
 test('caffeine choice survives reads, edits and cancellation and appears in Commish alerts', () => {
-  for (const drink of ['coffee','latte','cappuccino','macchiato','flat-white']) for (const caffeine of ['decaf','high-octane']) {
+  for (const drink of Object.keys(coffeeDrinks)) for (const caffeine of ['decaf','high-octane']) {
     const first = change(fixture(),operation({order:{...options,drink,caffeine}}));
     const row = coffeeQueue(first.after,new Date(now)).orders[0];
     assert.equal(row.caffeine,caffeine);
