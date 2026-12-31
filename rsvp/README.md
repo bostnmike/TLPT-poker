@@ -17,9 +17,10 @@ and backups still require the separate private Commish session.
 ## TLPT visual identity
 
 The RSVP app uses TLPT.org’s Arial typography, navy palette, `#ffb81c` gold,
-league wordmark/tagline, Bruins Centennial poker chip and Friday purple /
-Saturday green / MTT blue event accents. The local 16/32 pixel favicons,
-original Apple touch icon and chip image are exact copies of the canonical
+league wordmark, 2007–2027 anniversary header and Friday purple / Saturday
+green / MTT blue event accents. The player and ICM views use a local copy
+of `images/history/tlpt-20th-anniversary.png`. The local 16/32 pixel favicons
+and original Apple touch icon are copies of the canonical
 `images/site/` assets. Refresh these copies deliberately when those originals
 change. The app keeps its own stylesheet rather than importing the full site
 shell into the authenticated forms. Its theme is self-contained on workers.dev.
