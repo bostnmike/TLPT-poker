@@ -20,7 +20,8 @@ The RSVP app uses TLPT.org’s Arial typography, navy palette, `#ffb81c` gold,
 league wordmark, 2007–2027 anniversary header and Friday purple / Saturday
 green / MTT blue event accents. The player, coffee and ICM views use a local
 copy of `images/history/tlpt-20th-anniversary.png`. Favicons and Home Screen
-icons use the same artwork at their advertised sizes on the app's navy background.
+icons use the approved yellow anniversary chip with a matching gold rim at
+their advertised sizes on the app's navy background.
 The app keeps its own stylesheet rather than importing the full site
 shell into the authenticated forms. Its theme is self-contained on workers.dev.
 
@@ -48,7 +49,7 @@ The root page offers **Add to Home Screen**, with an **Installation** link in
 both player and Commish footers. The Player manifest launches the public root.
 The Commish entry serves a distinct manifest identity and start URL at
 `/?commish=1`, so installing that page launches Commish view. Both are named
-**TLPT RSVP** and use the 20th anniversary chip on a navy background. No private
+**TLPT RSVP** and use the yellow 20th anniversary chip on a navy background. No private
 key or event-specific URL enters either manifest.
 
 An installed app may have a separate session from the browser. If it shows
