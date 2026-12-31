@@ -1,7 +1,11 @@
-import {coffeeDescription, steviaPacketCount, espressoShotCount} from './coffee-menu.mjs?v=20261231-1';
+import {coffeeDrinks, includesOatMilk, coffeeDescription, steviaPacketCount, espressoShotCount} from './coffee-menu.mjs?v=20261231-2';
 
 const $ = selector => document.querySelector(selector);
 const dialog = $('#coffee-dialog'), form = $('#coffee-form'), fields = $('#coffee-fields');
+const drinks = Object.entries(coffeeDrinks).sort(([, a], [, b]) => a.localeCompare(b, 'en'));
+for (const [value, label] of drinks) {
+  form.elements.drink.add(new Option(label, value, value === 'coffee'));
+}
 const status = $('#coffee-status'), cancel = $('#coffee-cancel');
 const filter = $('#coffee-filter'), queue = $('#coffee-queue'), queueStatus = $('#coffee-queue-status');
 const clearOrders = $('#coffee-clear'), refreshOrders = $('#coffee-refresh');
@@ -23,9 +27,9 @@ async function request(path, body) {
   return data;
 }
 function milkChoice() {
-  const coffee = form.elements.drink.value === 'coffee';
-  $('#coffee-milk-choice').hidden = !coffee;
-  $('#coffee-milk-note').hidden = coffee;
+  const included = includesOatMilk(form.elements.drink.value);
+  $('#coffee-milk-choice').hidden = included;
+  $('#coffee-milk-note').hidden = !included;
 }
 function currentPlayer() {
   // Covers a very fast first render that completed before this module loaded.
@@ -75,7 +79,7 @@ async function saveOrder(action) {
   const data = {slug: target.slug, eventId: target.eventId, orderId: target.orderId, action, expectedVersion: target.version};
   if (action === 'save') data.order = {
     drink: form.elements.drink.value, temperature: form.elements.temperature.value, caffeine: form.elements.caffeine.value,
-    milk: form.elements.drink.value !== 'coffee' || form.elements.milk.value === 'milk',
+    milk: includesOatMilk(form.elements.drink.value) || form.elements.milk.value === 'milk',
     steviaPackets: form.elements.steviaPackets.valueAsNumber, extraShots: form.elements.extraShots.valueAsNumber
   };
   const fingerprint = JSON.stringify(data);

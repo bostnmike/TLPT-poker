@@ -1,5 +1,5 @@
 import {canCloseOutEvent, validCloseoutRequestId} from './lib/event-closeout.mjs';
-import {coffeeDrinks, coffeeCaffeine, steviaPacketCount, espressoShotCount} from './public/coffee-menu.mjs';
+import {coffeeDrinks, coffeeCaffeine, includesOatMilk, steviaPacketCount, espressoShotCount} from './public/coffee-menu.mjs';
 import {eventPoster,validPosterFile} from './posters.mjs';
 export {eventPoster} from './posters.mjs';
 import {HEADS_UP} from './public/heads-up.mjs';
@@ -138,7 +138,7 @@ function applyCoffeeOrder(state, actor, op, now) {
    typeof raw.extraShot === 'boolean' ? (raw.extraShot ? Math.max(1, espressoShotCount(old)) : 0) : NaN;
   requireValue(Number.isSafeInteger(shots) && shots >= 0, 'Enter a whole number of extra espresso shots, or 0 for none.');
   requireValue(raw.caffeine === undefined || Object.hasOwn(coffeeCaffeine, raw.caffeine), 'Choose DeCaf or Regular.');
-  options = {drink: raw.drink, temperature: raw.temperature, caffeine: raw.caffeine ?? old?.caffeine ?? 'high-octane', milk: raw.drink === 'coffee' ? raw.milk : true, stevia: packets > 0, steviaPackets: packets, extraShot: shots > 0, extraShots: shots};
+  options = {drink: raw.drink, temperature: raw.temperature, caffeine: raw.caffeine ?? old?.caffeine ?? 'high-octane', milk: includesOatMilk(raw.drink) || raw.milk, stevia: packets > 0, steviaPackets: packets, extraShot: shots > 0, extraShots: shots};
  } else {
   requireValue(old, 'There is no coffee order to cancel.', 409);
   const packets = steviaPacketCount(old);
