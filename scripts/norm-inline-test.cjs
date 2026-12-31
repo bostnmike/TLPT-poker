@@ -1,7 +1,21 @@
 const {chromium}=require('playwright');
 const {mockRsvpFeed} = require('./browser-rsvp-fixture.cjs');
 const assert=require('node:assert/strict');
-const dashboard=[['performance',18.29],['bounties',17.79],['player-dna',18.44],['coffee',16.51]];
+const dashboard = [
+  {category:'performance', key:'roi', file:'dashboard-roi', duration:16.20},
+  {category:'performance', key:'cashRate', file:'dashboard-cash-rate', duration:16.04},
+  {category:'performance', key:'hitRate', file:'dashboard-knockouts-per-entry', duration:17.16},
+  {category:'performance', key:'bubbleRate', file:'dashboard-bubble-rate', duration:16.27},
+  {category:'bounties', key:'bountiesWon', file:'dashboard-bounties-won', duration:18.36},
+  {category:'bounties', key:'bountyNet', file:'dashboard-bounty-profit-loss', duration:17.95},
+  {category:'player-dna', key:'trueSkillScore', file:'dashboard-power', duration:20.19},
+  {category:'player-dna', key:'luckIndex', file:'dashboard-luck', duration:19.49},
+  {category:'player-dna', key:'clutchIndex', file:'dashboard-clutch', duration:14.37},
+  {category:'player-dna', key:'aggressionIndex', file:'dashboard-aggression', duration:15.96},
+  {category:'player-dna', key:'survivorIndex', file:'dashboard-survivor', duration:16.59},
+  {category:'player-dna', key:'tiltIndex', file:'dashboard-composure', duration:17.71},
+  {category:'coffee', key:'coffeeConsumed', file:'dashboard-coffee-analytics', duration:16.51}
+];
 function guideAudioPath(file, isDashboard) {
  const path='media/norm-narrates/norm-'+file+'.mp3';
  if (!isDashboard) return path;
@@ -111,17 +125,26 @@ module.exports=async function run(kind,base){
     await checkWrittenGuide(page,opener,dialog,width,height,0);
     assert.equal(await toggle.getAttribute('aria-checked'),'false','Using the written guide leaves narration off');
     assert.equal(await audio.getAttribute('src'),null);
-    const views=isDashboard?dashboard.map(x=>x[0]):name==='knockouts'?['knockouts','bounties','knockouts']:[name];
+    const views=isDashboard?dashboard.map(x=>x.category):name==='knockouts'?['knockouts','bounties','knockouts']:[name];
     const selectView=async view=>{
      if(isDashboard)await page.locator('[data-dashboard-category="'+view+'"]').click();
      if(name==='knockouts')await page.locator('[data-knockouts-view="'+view+'"]').click();
     };
     await toggle.press('Space');
     for(const [index,view] of views.entries()){
-     await selectView(view);
-     const [file,duration]=isDashboard?['dashboard-'+view+'-analytics',dashboard.find(x=>x[0]===view)[1]]:guides[view];
+     const metric = isDashboard && dashboard[index];
+     if (!isDashboard || view !== views[index - 1]) await selectView(view);
+     if (metric && view !== 'coffee') {
+      await page.locator('[data-metric-choice="' + metric.key + '"]').click();
+     }
+     if (metric) assert.equal(await page.locator('#dashboard-metric-select').inputValue(), metric.key);
+     const [file,duration]=isDashboard?[metric.file,metric.duration]:guides[view];
      const src=guideAudioPath(file,isDashboard);
      await page.waitForFunction(src=>document.querySelector('.norm-page-guide audio').getAttribute('src')===src,src);
+     if (metric) {
+      const label = await page.locator('#dashboard-metric-select option:checked').textContent();
+      assert.equal(await audio.getAttribute('aria-label'), 'Listen to Norm explain ' + label);
+     }
      await assertSwitch(page,card,opener,true,width);
      assert.equal(await audio.evaluate(e=>e.paused),true,'Changing view stops the previous audio');
      assert.equal(await audio.evaluate(e=>e.currentTime),0,'New recordings start at the beginning');
@@ -174,11 +197,11 @@ module.exports=async function run(kind,base){
      await card.scrollIntoViewIfNeeded();if(width===390||width===1440){await page.screenshot({path:'/tmp/norm-inline-'+view+'-'+width+'.png'});await card.screenshot({path:'/tmp/norm-character-'+view+'-'+width+'.png'});}
      // Leave audio playing before the next view so its stop/reset behavior is exercised.
      await audio.evaluate(async e=>{e.muted=true;await e.play();});
-     console.log(`PASS ${view} ${width}: narration switch, written guide, portrait, playback and layout`);
+     console.log(`PASS ${metric ? metric.key : view} ${width}: narration switch, written guide, portrait, playback and layout`);
     }
     if(views.length>1){
      const nextView=views.find(view=>view!==views.at(-1));
-     const nextFile=isDashboard?'dashboard-'+nextView+'-analytics':guides[nextView][0];
+     const nextFile=isDashboard?dashboard.findLast(item=>item.category===nextView).file:guides[nextView][0];
      const nextSrc=guideAudioPath(nextFile,isDashboard);
      await toggle.click();
      await selectView(nextView);
