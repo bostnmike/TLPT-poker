@@ -13,11 +13,159 @@
   },
   "weeks": [
 {
+  "id": "week-01-01-2027",
+  "date": "01/01/2027",
+  "eventName": "Trading Stacks",
+  "title": "Trading Stacks",
+  "featured": true,
+  "dek": "Groupon Poker. The Commish Gets Half.",
+  "summaryCards": [
+    {
+      "tone": "green",
+      "label": "🏆 The Big Winner",
+      "player": "Ahmed / BostnMike",
+      "value": "Shared first",
+      "copy": "An even split of the remaining prizes.",
+      "avatars": [
+        {
+          "src": "images/players/ahmed.jpg",
+          "slug": "ahmed",
+          "alt": "Ahmed",
+          "fallback": "A"
+        },
+        {
+          "src": "images/players/bostnmike.jpg",
+          "slug": "bostnmike",
+          "alt": "BostnMike",
+          "fallback": "BM"
+        }
+      ]
+    },
+    {
+      "tone": "purple",
+      "label": "🥉 Third Place",
+      "player": "ProvidenceMike",
+      "value": "$66 regular prize",
+      "copy": "The value bet that inspired “Groupon Poker.”",
+      "avatars": [
+        {
+          "src": "images/players/providencemike.jpg",
+          "slug": "providencemike",
+          "alt": "ProvidenceMike",
+          "fallback": "PM"
+        }
+      ]
+    },
+    {
+      "tone": "blue",
+      "label": "🔥 Cash Streak",
+      "player": "BostnMike",
+      "value": "Eight straight cashes",
+      "copy": "One shy of his personal best.",
+      "avatars": [
+        {
+          "src": "images/players/bostnmike.jpg",
+          "slug": "bostnmike",
+          "alt": "BostnMike",
+          "fallback": "BM"
+        }
+      ]
+    },
+    {
+      "tone": "red",
+      "label": "🃏 Table Report",
+      "player": "The Architect",
+      "value": "3♥",
+      "copy": "The only heart in hand on a five-heart board.",
+      "avatars": [
+        {
+          "src": "images/players/the-architect.jpg",
+          "slug": "the-architect",
+          "alt": "Billy (The Architect)",
+          "fallback": "B"
+        }
+      ]
+    }
+  ],
+  "statPills": [
+    {
+      "icon": "🎟️",
+      "label": "Total Entries",
+      "value": "11"
+    },
+    {
+      "icon": "♻️",
+      "label": "Rebuys",
+      "value": "4"
+    },
+    {
+      "icon": "💰",
+      "label": "Prize Pool",
+      "value": "$330"
+    },
+    {
+      "icon": "⏱️",
+      "label": "Play Time",
+      "value": "4h 45m"
+    }
+  ],
+  "summary": {
+    "startTime": "7:06:54 pm 01/01/2027",
+    "endTime": "11:51:44 pm 01/01/2027",
+    "durationLabel": "4h 45m",
+    "buyIns": 7,
+    "rebuys": 4,
+    "entries": 11,
+    "totalPot": 330,
+    "paidSpots": 3,
+    "winner": "Ahmed, BostnMike",
+    "firstOut": "Hiro",
+    "firstPermanentOut": "A.I. Dave"
+  },
+  "mainStoryHtml": "<div class=\"news-story-poster-wrap\"><img src=\"images/fw/fw27-01-01.png\" alt=\"Poster for the 01/01/2027 game\" class=\"news-story-poster\" loading=\"lazy\" decoding=\"async\"></div><p>Ahmed took one look at ProvidenceMike’s painfully obvious value bet and gave it a name. <strong>“Groupon Poker.”</strong> By the end of the Season 3 opener, Ahmed was the one handing out deals. And wouldn’t you know it, the Commissioner had a coupon.</p><p>It took six hands for BostnMike and ButtonMan to resume the league’s bloodiest rivalry. The flop came K-10-7. Tony had King 10 (we think) - he never showed. He jammed. Mike had pocket tens. The set held, and since Tony had Mike covered, he got to keep his bounty chip. <strong>Six hands into the new season and Tony was already shopping for chips.</strong> Good thing he’d saved the receipt.</p><p>Billy, meanwhile, gave us the <strong>dirtiest of flushes</strong>. The board was 9♥–7♥–8♥–5♥–2♥ and nobody else had a heart. The Architect had the 3♥. He’d improved the board by exactly one pip. You have to admire a man who can build a winning hand that close to the property line.</p><p>Then there was the matter of the missing sevens. BostnMike and A.I. Dave both had pocket sevens on a 6-6-10 flop against what they found out to be Hiro’s Q-10. Both folded to his all-in shove. When they found out where the other two sevens had been all along, they dapped each other up. <strong>Each guy had been sitting there holding the other guy’s outs.</strong></p><p>Later in the evening, AI Dave did the Vish... IYKYK</p><p>Tony raised with Q♦ Q♣, Hiro jammed with J♥ J♣ and Ahmed came over the top with A♠ K♠. The flop came K♦ Q♠ J♠. Tony flopped a set. Hiro flopped a set. Ahmed flopped top pair and a draw to a royal flush. And here’s the part I’d like Hiro to sit down for. <strong>He flopped a set and watched his share of the main pot drop from 17.31% to 4.76%.</strong> Congratulations on hitting your hand, Hiro.</p><div class=\"news-story-photo-wrap\"><figure class=\"news-story-photo\" style=\"width:100%;float:none;margin:12px 0 18px\"><a href=\"images/fw/story/2027-01-01-three-way-all-in.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"images/fw/story/2027-01-01-three-way-all-in.jpg\" alt=\"Tony’s pocket queens, Hiro’s pocket jacks and Ahmed’s ace-king of spades above the king, queen, jack, deuce and ten board\" width=\"5711\" height=\"2938\" loading=\"lazy\" decoding=\"async\"></a><figcaption>The 2♦ on the turn left Tony a 71.43% favorite. The 10♥ on the river gave Ahmed Broadway. Apparently the 10♠ would’ve been showing off.</figcaption></figure></div><p>ProvidenceMike took third, leaving Ahmed and BostnMike to settle up. Ahmed overruled the ICM chop and <strong>“made the math easier for the commish.”</strong> They split the remaining $264 down the middle. After the bounties, Ahmed took home $172, and Mike took home $152. That’s eight straight cashes for the Commish. At this point, the league would like a word with the DeckMate.</p>",
+  "spotlight": {
+    "player": "Ahmed / Billy (The Architect) / ProvidenceMike",
+    "fallback": "ABP",
+    "pills": [
+      "**Ahmed** made Broadway and earned his **50-Appearance Milestone Edition Ultimate Player Card**.",
+      "**Billy** beat the board by a single pip.",
+      "**ProvidenceMike** got third and a name for his value bets."
+    ],
+    "avatars": [
+      {
+        "src": "images/players/ahmed.jpg",
+        "slug": "ahmed",
+        "alt": "Ahmed",
+        "fallback": "A"
+      },
+      {
+        "src": "images/players/the-architect.jpg",
+        "slug": "the-architect",
+        "alt": "Billy (The Architect)",
+        "fallback": "B"
+      },
+      {
+        "src": "images/players/providencemike.jpg",
+        "slug": "providencemike",
+        "alt": "ProvidenceMike",
+        "fallback": "PM"
+      }
+    ]
+  },
+  "numbersThatMatter": [
+    "**7 players, 4 rebuys, 11 total entries.** Hiro accounted for half the rebuys.",
+    "**4 hours, 45 minutes** of poker, from 7:06 to 11:51 p.m.",
+    "**Three-way preflop equity** with the exact suits pictured. Tony **43.18%**, Ahmed **39.51%**, Hiro **17.31%**.",
+    "**6 coffees served.** One apiece for Ahmed, Billy, BostnMike, ButtonMan, A.I. Dave and Hiro. ProvidenceMike was the only guy who could say he’d seen that flop without the aid of a stimulant."
+  ],
+  "roastHtml": "<p>Mike built an ICM calculator that can settle a poker tournament to the penny. Ahmed got him to split the pot in half. <strong>Commish, you could’ve done that on the little calculator that came with your phone.</strong></p>"
+},
+{
   "id": "week-12-26-2026",
   "date": "12/26/2026",
   "eventName": "All-In Street | 9-Max",
   "title": "All-In Street | 9-Max",
-  "featured": true,
+  "featured": false,
   "dek": "Vish, You Can Check.",
   "summaryCards": [
     {
