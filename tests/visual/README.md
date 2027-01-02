@@ -379,3 +379,9 @@ empty cell beside MTT Bounties. Only these five references change. At 320px
 the shortcut wrapped and shifted the first chapter and footer. The narrower
 link padding keeps it on one line. Both original comparisons remain required,
 including every independent footer capture. Fixtures and tolerances unchanged.
+
+On January 2, 2027 the Behind the Cards guide added six journeys. The four
+Linux comparisons from run 53308065539 at 84e7f3a6 show only the updated
+Guide history date. At 320px the date still wraps to a second line. All four
+image dimensions and all pixels outside the date match. The other 56 views
+passed. Fixtures, masks and thresholds are unchanged.
