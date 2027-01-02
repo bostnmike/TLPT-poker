@@ -8,8 +8,8 @@ const html=read('ecosystem.html'), js=read('ecosystem.js');
 const blocks=[...html.matchAll(/<script id="ecosystem-data" type="application\/json">([\s\S]*?)<\/script>/g)];
 assert.equal(blocks.length,1);
 const data=JSON.parse(blocks[0][1]);
-assert.equal(data.nodes.length,9);assert.equal(data.edges.length,13);assert.equal(data.journeys.length,15);
-assert.equal(data.journeys.reduce((n,j)=>n+j.steps.length,0),76);
+assert.equal(data.nodes.length,9);assert.equal(data.edges.length,13);assert.equal(data.journeys.length,21);
+assert.equal(data.journeys.reduce((n,j)=>n+j.steps.length,0),96);
 const nodes=new Set(data.nodes.map(n=>n.id)), edges=new Map(data.edges.map(e=>[e.id,e]));
 assert.equal(nodes.size,9);assert.equal(edges.size,13);
 for(const edge of edges.values()){assert.ok(nodes.has(edge.from));assert.ok(nodes.has(edge.to));}
@@ -21,7 +21,7 @@ assert.ok(edges.has('registration-avatars'));assert.ok(edges.has('registration-d
 const flow=id=>data.journeys.find(j=>j.id===id);
 const text=value=>JSON.stringify(value);
 const modes=['input','approval','request','automatic','reference','review'];
-assert.equal(new Set(data.journeys.map(j=>j.id)).size,15);
+assert.equal(new Set(data.journeys.map(j=>j.id)).size,21);
 for(const station of data.nodes){
  assert.ok(station.related.length&&station.related.every(flow));
  if(station.link)assert.ok(['https://register.tlpt.org/','players.html','schedule.html','standings.html','news.html','index.html'].includes(station.link[1]));
@@ -63,7 +63,23 @@ assert.match(text(flow('video')), /YouTube upload.*cover.*playback.*gallery/);
 assert.match(text(flow('publish')), /One specific approval.*GitHub.*privacy.*browser.*Linux screenshot.*protected main.*Cloudflare Pages.*verifies the release/);
 assert.match(text(flow('cashier-change')), /Cashier’s own workflow publishes and verifies/);
 assert.match(text(flow('rsvp-change')), /RSVP owner performs the guarded deployment/);
-assert.doesNotMatch(html+js,/GitHub Pages|next live validation|schemaVersion 3|private-ops|TLPT-Operations|@gmail\.com|workers\.dev|\/api\//i);
+const destinations={
+ coffee:'https://tlpt-rsvp.tlpt-bostnmike.workers.dev/',
+ shop:'https://www.bonfire.com/store/twin-lakes-poker-tour/',
+ story:'news.html#week-01-01-2027',history:'through-history.html',
+ 'heads-up':'heads-up.html',video:'media.html#the-normies-2026'
+};
+assert.deepEqual(Object.fromEntries(data.journeys.filter(j=>j.action).map(j=>[j.id,j.action[1]])),destinations);
+assert.equal(data.meta.asOf,'January 2, 2027');
+assert.match(text(flow('coffee')),/roster name.*Coffee pre-order.*change or cancel.*opt in.*served.*unknown.*no seat.*no Cashier payment/);
+assert.match(text(flow('shop')),/Bonfire.*on-demand.*Cashier.*milestone.*automatic purchase or shipment/);
+assert.match(text(flow('doors')),/current RSVPs.*Open the Doors.*approved template/);
+assert.match(text(flow('format')),/blinds.*Mike approves.*Windows/);
+assert.match(text(flow('heads-up')),/eligible.*first recorded game locks.*alternate order/);
+assert.match(text(story),/Mac Results.*Tournament Director.*three Spotlight picks.*comments.*requests the draft/);
+assert.match(text(flow('video')),/The Normies.*approved avatars.*Audio and Video/);
+// Exempt only the single public app entry link. No app services are called from the guide.
+assert.doesNotMatch(html.replace(JSON.stringify(destinations.coffee),'')+js,/GitHub Pages|next live validation|schemaVersion 3|private-ops|TLPT-Operations|@gmail\.com|workers\.dev|\/api\//i);
 
 assert.doesNotMatch(text(data),/\/Users\/|[A-Z]:\\|https?:\/\/(?:localhost|127[.]0[.]0[.]1)|[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}|OneDrive Personal.*TLPT Results Exchange/i,'Private paths, queue locations and chat identifiers stay off the public page');
 assert.doesNotMatch(js,/\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(/,'Explanatory page makes no operational reads or writes');
@@ -74,4 +90,4 @@ const feltHash=createHash('sha256').update(fs.readFileSync(root+'images/site/win
 assert.ok(html.includes('images/site/winter-classic.png?v='+feltHash));
 assert.match(html,/<symbol id="art-website" viewBox="110 75 700 350">/);
 assert.match(html,/preserveAspectRatio="xMidYMid meet"/);
-console.log('PASS: Behind the Cards inventory, 76 journey steps, registration branches, canonical felt and footer-only entry.');
+console.log('PASS: Behind the Cards inventory, 96 journey steps, registration branches, canonical felt and footer-only entry.');

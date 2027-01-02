@@ -307,6 +307,13 @@
 }
 .ecosystem-page .ecosystem-app .route-link svg{width:18px;height:18px;flex:none;color:var(--gold)}
 .ecosystem-page .ecosystem-app .route-link:hover{color:var(--gold)}
+.ecosystem-page .ecosystem-app .inspector .journey-action{
+  grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  margin:.25rem 0 .5rem;padding:.7rem 1rem;min-height:44px;
+  background:var(--gold);color:var(--panel);font-size:.94rem;font-weight:800;
+  line-height:1.35;text-decoration:none;border-radius:10px;overflow-wrap:anywhere;
+}
+.ecosystem-page .ecosystem-app .journey-action:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
 .ecosystem-page .ecosystem-app .reading-tools{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.875rem;color:var(--muted)}
 .ecosystem-page .ecosystem-app .read-all{background:none;border:0;padding:0;min-height:44px;color:var(--gold);font-size:.875rem;text-decoration:underline;text-underline-offset:4px}
 .ecosystem-page .ecosystem-app .journey-steps{display:grid;gap:8px}
