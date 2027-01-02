@@ -29,7 +29,7 @@
       "nitro": 1,
       "phattedcalf": 1,
       "red": 3,
-      "the-architect": 2,
+      "the-architect": 3,
       "vic": 1,
       "vish": 1,
       "wild-bill": 1,
@@ -125,19 +125,19 @@
       "red": 1
     },
     "hiro": {
-      "ahmed": 9,
+      "ahmed": 10,
       "ai-dave": 4,
       "bostnmike": 11,
       "brad-r": 1,
       "chris-f": 1,
       "cougar": 3,
       "gilmore": 1,
-      "li-fo": 10,
+      "li-fo": 11,
       "liam-o": 1,
       "nasa-al": 7,
       "nitro": 1,
       "phattedcalf": 2,
-      "providencemike": 10,
+      "providencemike": 11,
       "red": 5,
       "the-architect": 2,
       "vish": 2,
@@ -160,7 +160,7 @@
       "red": 1
     },
     "li-fo": {
-      "ahmed": 12,
+      "ahmed": 13,
       "ai-dave": 1,
       "big-tim": 1,
       "bostnmike": 13,
@@ -238,7 +238,7 @@
       "red": 1
     },
     "providencemike": {
-      "ahmed": 4,
+      "ahmed": 5,
       "ai-dave": 4,
       "bostnmike": 11,
       "buffalomike": 1,
@@ -288,7 +288,7 @@
     "the-architect": {
       "ahmed": 1,
       "ai-dave": 2,
-      "bostnmike": 3,
+      "bostnmike": 4,
       "chris-o": 2,
       "hiro": 3,
       "li-fo": 1,
@@ -337,13 +337,13 @@
       "cougar": 5,
       "david-k": 1,
       "griffin": 1,
-      "hiro": 9,
+      "hiro": 10,
       "kishan": 1,
-      "li-fo": 12,
+      "li-fo": 13,
       "liam-o": 1,
       "nasa-al": 3,
       "phattedcalf": 1,
-      "providencemike": 4,
+      "providencemike": 5,
       "red": 4,
       "the-architect": 1
     },
@@ -391,7 +391,7 @@
       "providencemike": 11,
       "red": 4,
       "rob-f": 1,
-      "the-architect": 3,
+      "the-architect": 4,
       "tim-s": 1,
       "vic": 2,
       "vish": 7,
@@ -506,7 +506,7 @@
       "cougar": 4,
       "gilmore": 1,
       "griffin": 1,
-      "hiro": 10,
+      "hiro": 11,
       "jeff-t": 3,
       "nasa-al": 4,
       "nitro": 2,
@@ -572,7 +572,7 @@
       "alex-c": 1,
       "bostnmike": 3,
       "cougar": 3,
-      "hiro": 10,
+      "hiro": 11,
       "li-fo": 7,
       "phattedcalf": 1,
       "red": 5,
@@ -602,7 +602,7 @@
       "jeff-t": 1
     },
     "the-architect": {
-      "ai-dave": 2,
+      "ai-dave": 3,
       "bostnmike": 2,
       "hiro": 2,
       "li-fo": 1,
@@ -711,7 +711,8 @@
     "2026-12-05",
     "2026-12-11",
     "2026-12-18",
-    "2026-12-26"
+    "2026-12-26",
+    "2027-01-01"
   ],
   "bounties": {
     "claims": [
@@ -1400,6 +1401,54 @@
         "amount": 10,
         "victimEntry": 1,
         "killerEntry": 1
+      },
+      {
+        "eventId": "2027-01-01",
+        "killer": "li-fo",
+        "victim": "hiro",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2027-01-01",
+        "killer": "ahmed",
+        "victim": "hiro",
+        "amount": 10,
+        "victimEntry": 2,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2027-01-01",
+        "killer": "the-architect",
+        "victim": "ai-dave",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2027-01-01",
+        "killer": "ahmed",
+        "victim": "li-fo",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2027-01-01",
+        "killer": "bostnmike",
+        "victim": "the-architect",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
+      },
+      {
+        "eventId": "2027-01-01",
+        "killer": "ahmed",
+        "victim": "providencemike",
+        "amount": 10,
+        "victimEntry": 1,
+        "killerEntry": 1
       }
     ],
     "eventsProcessed": [
@@ -1412,7 +1461,8 @@
       "2026-12-05",
       "2026-12-11",
       "2026-12-18",
-      "2026-12-26"
+      "2026-12-26",
+      "2027-01-01"
     ]
   }
 }

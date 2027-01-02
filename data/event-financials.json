@@ -421,6 +421,40 @@
         "winnerOnlyRollover": true,
         "retainIfUnbusted": true
       }
+    },
+    "2027-01-01": {
+      "entryAmount": 30,
+      "detailedHistoryFile": "Event History 2027-01-01.txt",
+      "regularPayoutsByPlayer": {
+        "ahmed": 132,
+        "ai-dave": 0,
+        "bostnmike": 132,
+        "li-fo": 0,
+        "hiro": 0,
+        "providencemike": 66,
+        "the-architect": 0
+      },
+      "chopFinalists": [
+        "ahmed",
+        "bostnmike"
+      ],
+      "reloads": [
+        {
+          "slug": "li-fo",
+          "time": "2027-01-01T19:21:33"
+        },
+        {
+          "slug": "the-architect",
+          "time": "2027-01-01T20:50:47"
+        }
+      ],
+      "allowOmittedZeroReceipts": true,
+      "bounty": {
+        "amount": 10,
+        "mode": "optional-rebuy",
+        "winnerOnlyRollover": true,
+        "retainIfUnbusted": true
+      }
     }
   }
 }

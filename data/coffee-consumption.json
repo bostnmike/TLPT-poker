@@ -118,6 +118,19 @@
         "ai-dave": 1,
         "chris-f": 1
       }
+    },
+    {
+      "id": "weekly-tally-2027-01-01",
+      "date": "2027-01-01",
+      "source": "owner-tally",
+      "counts": {
+        "hiro": 1,
+        "the-architect": 1,
+        "li-fo": 1,
+        "ahmed": 1,
+        "ai-dave": 1,
+        "bostnmike": 1
+      }
     }
   ]
 }
