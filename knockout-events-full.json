@@ -3909,5 +3909,69 @@
       "killerEntry": 1,
       "bountyAmount": 10
     }
+  ],
+  "2027-01-01": [
+    {
+      "victim": "hiro",
+      "killer": "li-fo",
+      "sourceVictim": "Hiro",
+      "sourceKiller": "ButtonMan",
+      "victimEntry": 1,
+      "killerEntry": 1,
+      "bountyAmount": 10
+    },
+    {
+      "victim": "hiro",
+      "killer": "ahmed",
+      "sourceVictim": "Hiro",
+      "sourceKiller": "Ahmed",
+      "victimEntry": 2,
+      "killerEntry": 1,
+      "bountyAmount": 10
+    },
+    {
+      "victim": "ai-dave",
+      "killer": "the-architect",
+      "sourceVictim": "A.I. Dave",
+      "sourceKiller": "The Architect",
+      "victimEntry": 1,
+      "killerEntry": 1,
+      "bountyAmount": 10
+    },
+    {
+      "victim": "hiro",
+      "killer": "providencemike",
+      "sourceVictim": "Hiro",
+      "sourceKiller": "ProvidenceMike",
+      "victimEntry": 3,
+      "killerEntry": 1
+    },
+    {
+      "victim": "li-fo",
+      "killer": "ahmed",
+      "sourceVictim": "ButtonMan",
+      "sourceKiller": "Ahmed",
+      "victimEntry": 1,
+      "killerEntry": 1,
+      "bountyAmount": 10
+    },
+    {
+      "victim": "the-architect",
+      "killer": "bostnmike",
+      "sourceVictim": "The Architect",
+      "sourceKiller": "BostnMike",
+      "victimEntry": 1,
+      "killerEntry": 1,
+      "bountyAmount": 10
+    },
+    {
+      "victim": "providencemike",
+      "killer": "ahmed",
+      "sourceVictim": "ProvidenceMike",
+      "sourceKiller": "Ahmed",
+      "victimEntry": 1,
+      "killerEntry": 1,
+      "bountyAmount": 10
+    }
   ]
 }

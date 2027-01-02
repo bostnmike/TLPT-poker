@@ -1,0 +1,62 @@
+01:59:49 pm 01/01/2027: Ahmed bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+01:59:49 pm 01/01/2027: Ai-Dave bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+01:59:49 pm 01/01/2027: Bostnmike bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+01:59:49 pm 01/01/2027: ButtonMan bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+01:59:49 pm 01/01/2027: Providencemike bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+01:59:49 pm 01/01/2027: The Architect bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+02:03:54 pm 01/01/2027: Start of pre-tournament countdown
+02:30:18 pm 01/01/2027: Start of pre-tournament countdown
+04:04:52 pm 01/01/2027: Hiro bought-in (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL Buy-In)
+05:52:41 pm 01/01/2027: Start of pre-tournament countdown
+07:06:50 pm 01/01/2027: End of pre-tournament countdown
+07:06:54 pm 01/01/2027: Featured, Seat 1: Ai-Dave
+07:06:54 pm 01/01/2027: Tournament started
+07:06:54 pm 01/01/2027: Featured, Seat 2: ButtonMan
+07:06:54 pm 01/01/2027: Featured, Seat 3: Hiro
+07:06:54 pm 01/01/2027: Featured, Seat 4: Ahmed
+07:06:54 pm 01/01/2027: Start of round 1
+07:06:54 pm 01/01/2027: Featured, Seat 5: Bostnmike
+07:06:54 pm 01/01/2027: Featured, Seat 6: Providencemike
+07:06:54 pm 01/01/2027: Featured, Seat 8: The Architect
+07:21:33 pm 01/01/2027: ButtonMan rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Profile: TLPT FINAL REBUY)
+07:27:19 pm 01/01/2027: End of round 1
+07:27:23 pm 01/01/2027: Start of round 2
+07:47:23 pm 01/01/2027: End of round 2
+07:47:27 pm 01/01/2027: Start of round 3
+08:07:27 pm 01/01/2027: End of round 3
+08:07:31 pm 01/01/2027: Start of round 4
+08:17:01 pm 01/01/2027: Hiro busted out of the tournament (Featured, Seat 3) by ButtonMan (Featured, Seat 2)
+08:17:07 pm 01/01/2027: Hiro rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Bounty Chip: $10.00, Profile: TLPT FINAL REBUY)
+08:28:11 pm 01/01/2027: End of round 4
+08:28:15 pm 01/01/2027: Start of break 1
+08:47:54 pm 01/01/2027: End of break 1
+08:47:58 pm 01/01/2027: Start of round 5
+08:50:47 pm 01/01/2027: The Architect rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Profile: TLPT FINAL REBUY)
+09:07:58 pm 01/01/2027: End of round 5
+09:08:02 pm 01/01/2027: Start of round 6
+09:28:02 pm 01/01/2027: End of round 6
+09:28:06 pm 01/01/2027: Start of round 7
+09:35:02 pm 01/01/2027: Hiro busted out of the tournament (Featured, Seat 3) by Ahmed (Featured, Seat 4)
+09:35:07 pm 01/01/2027: Hiro rebought into tournament (Fee: $30.00, Rake: $0.00, Chips: 40,000, Points: 0.00, Profile: TLPT FINAL REBUY)
+09:54:27 pm 01/01/2027: End of round 7
+09:54:31 pm 01/01/2027: Start of break 2
+10:04:31 pm 01/01/2027: End of break 2
+10:04:35 pm 01/01/2027: Start of round 8
+10:18:27 pm 01/01/2027: Ai-Dave busted out of the tournament (Featured, Seat 1) by The Architect (Featured, Seat 8)
+10:24:35 pm 01/01/2027: End of round 8
+10:24:39 pm 01/01/2027: Start of round 9
+10:44:39 pm 01/01/2027: End of round 9
+10:44:43 pm 01/01/2027: Start of round 10
+11:01:50 pm 01/01/2027: Hiro busted out of the tournament (Featured, Seat 3) by Providencemike (Featured, Seat 6)
+11:04:43 pm 01/01/2027: End of round 10
+11:04:47 pm 01/01/2027: Start of break 3
+11:14:47 pm 01/01/2027: End of break 3
+11:16:01 pm 01/01/2027: Start of round 11
+11:36:01 pm 01/01/2027: End of round 11
+11:36:05 pm 01/01/2027: Start of round 12
+11:37:07 pm 01/01/2027: ButtonMan busted out of the tournament (Featured, Seat 2) by Ahmed (Featured, Seat 4)
+11:44:22 pm 01/01/2027: The Architect busted out of the tournament (Featured, Seat 8) by Bostnmike (Featured, Seat 5)
+11:50:38 pm 01/01/2027: Providencemike busted out of the tournament (Featured, Seat 6) by Ahmed (Featured, Seat 4)
+11:51:44 pm 01/01/2027: Ahmed chopped for 1st place
+11:51:44 pm 01/01/2027: Bostnmike chopped for 1st place
+11:51:44 pm 01/01/2027: Tournament ended
