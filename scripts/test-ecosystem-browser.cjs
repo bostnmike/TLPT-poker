@@ -26,7 +26,7 @@ async function bounds(page){
    const layout=await bounds(page);
    if(out){fs.mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/overview-'+width+'.png',fullPage:true});}
    const choose=async id=>{await page.locator('#journey-picker-trigger').click();await page.locator('#journey-picker-menu [data-value="'+id+'"]').click();};
-   assert.equal(await page.locator('.route-link').count(),15);
+   assert.equal(await page.locator('.route-link').count(),21);
    await page.locator('.route-link[data-journey="results"]').click();
    assert.equal(await page.locator('#journey-picker').inputValue(),'results');
    await page.locator('.read-all').click();
@@ -42,9 +42,23 @@ async function bounds(page){
     await bounds(page);
    }
    await page.locator('#full-map').click();
+   assert.deepEqual(await page.locator('.legend span').allTextContents(),['Automatic','Human review','Reference']);
    for(const j of data.journeys){
     await choose(j.id);
     await page.waitForTimeout(100);await bounds(page);
+    const action=page.locator('#inspector .journey-action');
+    assert.equal(await action.count(),j.action?1:0);
+    if(j.action){
+     assert.equal(await action.getAttribute('href'),j.action[1]);
+     assert.equal(await action.isVisible(),true);
+     if(j.action[1].startsWith('https://')){
+      assert.equal(await action.getAttribute('target'),'_blank');
+      assert.equal(await action.getAttribute('rel'),'noopener noreferrer');
+      await action.focus();
+      assert.ok(await action.evaluate(a=>a===document.activeElement && a.scrollWidth<=a.clientWidth+1));
+      if(out)await page.locator('#inspector').screenshot({path:out+'/'+j.id+'-'+width+'.png'});
+     }
+    }
     const controlRows=await page.locator('#previous,#step-count,#next').evaluateAll(els=>els.map(el=>{
      const rect=el.getBoundingClientRect();
      return Math.round(rect.top+rect.height/2);

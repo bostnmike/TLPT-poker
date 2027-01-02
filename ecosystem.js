@@ -113,12 +113,21 @@ function overview(){
   setCaption('Explore the map.','Pick a station for its role or follow a journey to see each handoff.','Overview');
   paint();
 }
+function journeyAction(action){
+  if(!action)return '';
+  const [label,url]=action;
+  const external=url.startsWith('https://');
+  const attrs=external?' target="_blank" rel="noopener noreferrer"':'';
+  const arrow=external?'↗':'→';
+  return `<a class="journey-action" href="${escape(url)}"${attrs}>${escape(label)} <span aria-hidden="true">${arrow}</span></a>`;
+}
 function showJourney(){
   const j=journey;
   app.dataset.view='journey';
   inspector.style.setProperty('--detail-color','var(--gold)');
   inspector.innerHTML=heading(j.icon,j.group,j.title)
     +`<p class="description">${escape(j.summary)}</p>
+       ${journeyAction(j.action)}
        <div class="reading-tools"><span>${j.steps.length} steps</span><button class="read-all" type="button" aria-pressed="false">Show all details</button></div>
        <ol class="journey-steps">${j.steps.map((s,i)=>`<li><button type="button" class="journey-step" data-step="${i}">
         <span class="ordinal">${i+1}</span><span><span class="mode" data-mode="${s.mode}">${modeLabel[s.mode]}</span>

@@ -24,7 +24,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="images/site/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css?v=c987e0ecc25ddcb2">
   <link rel="stylesheet" href="site-tail.css?v=f8719564073af1ab">
-  <link rel="stylesheet" href="ecosystem.css?v=5390009407b4ace4">
+  <link rel="stylesheet" href="ecosystem.css?v=743856e9f5703af5">
   <link rel="stylesheet" href="ux-convergence.css?v=6638a46c06139cb3">
 </head>
 <body class="ecosystem-page">
@@ -162,9 +162,10 @@
           <div class="boundary"><svg aria-hidden="true"><use href="#icon-lock"/></svg><div><b>Separate records</b><p>RSVP tracks seats. Cashier reviews payments. Completed Tournament Director results determine official stats.</p></div></div>
           <div class="boundary"><svg aria-hidden="true"><use href="#icon-shield"/></svg><div><b>Who hands off to whom?</b><p>The workflow coordinator maintains this guide with each team. Website publishes approved changes and verifies them live.</p></div></div>
         </section>
-        <details class="guide-history"><summary>Guide history · Updated December 15, 2026</summary>
-          <p>November’s original map introduced nine stations and seven journeys. The December update keeps those routes and adds scheduling, creative and release walkthroughs.</p>
+        <details class="guide-history"><summary>Guide history · Updated January 2, 2027</summary>
+          <p>November’s original map introduced nine stations and seven journeys. The December update kept those routes and added scheduling, creative and release walkthroughs.</p>
           <p>The December 11 game went through official results processing and live verification. The December 15 handoff rehearsal checked private delivery between the PC and Mac without importing a game.</p>
+          <p>On January 1, 2027, verified results and table notes came together in <a href="news.html#week-01-01-2027">Trading Stacks</a>. The January 2 guide adds coffee orders, the store, new formats, Heads-Up, game setup and the anniversary journal.</p>
         </details>
         <p class="ecosystem-tagline">REAL DATA, REAL PLAYERS, REAL HUMOR, FUELED WITH AUTOMATION</p>
       </section>
@@ -185,7 +186,7 @@
 <script id="ecosystem-data" type="application/json">
 {
   "meta": {
-    "asOf": "December 15, 2026",
+    "asOf": "January 2, 2027",
     "title": "Behind the Cards"
   },
   "nodes": [
@@ -217,8 +218,8 @@
       "handoff": "Website publishes a versioned portrait. A printed tent, a video appearance and an in-game portrait each have their own handoff.",
       "note": "An updated portrait keeps the same player history.",
       "related": [
-        "avatar",
         "join",
+        "avatar",
         "video"
       ],
       "link": [
@@ -256,9 +257,12 @@
       "note": "Closing sign-ups preserves the game. Closing out a finished event requires a separate review.",
       "related": [
         "seats",
+        "coffee",
         "schedule",
         "postpone",
         "mtt",
+        "heads-up",
+        "doors",
         "closeout",
         "rsvp-change"
       ],
@@ -277,8 +281,8 @@
       "handoff": "Cashier checks receipt matches and manual entries. Prices can change for new payments without rewriting confirmed ones.",
       "note": "An RSVP does not prove payment. Cashier neither sends payouts nor calculates official standings.",
       "related": [
-        "payments",
         "postpone",
+        "payments",
         "closeout",
         "cashier-change"
       ]
@@ -293,9 +297,13 @@
       "handoff": "The processor rebuilds finishes, rebuys, knockouts, payouts, bounties, rankings and player cards. Website verifies the published results and totals.",
       "note": "Neither a staged transfer nor an entry in the queue proves the event is live.",
       "related": [
+        "coffee",
+        "shop",
+        "format",
+        "doors",
         "results",
-        "story",
-        "closeout"
+        "closeout",
+        "story"
       ],
       "link": [
         "Standings",
@@ -312,10 +320,13 @@
       "handoff": "The creator supplies the approved work for its intended destination. Website verifies public stories and media. Tournament Director verifies game-only audio privately.",
       "note": "Approving a story does not authorize another recording or a video.",
       "related": [
+        "shop",
+        "mtt",
+        "format",
         "story",
         "video",
-        "audio",
-        "mtt"
+        "history",
+        "audio"
       ],
       "link": [
         "Felt Whispers",
@@ -348,8 +359,11 @@
       "note": "The workflow guide explains these connections. It never reads your app records or changes a game.",
       "related": [
         "seats",
+        "shop",
+        "heads-up",
         "results",
         "story",
+        "history",
         "publish"
       ],
       "link": [
@@ -594,7 +608,7 @@
         "directory-rsvp",
         "directory-cashier"
       ],
-      "note": "An image refresh leaves rosters, responses and payments alone. Printed tents, old posters and finished videos keep their own artwork."
+      "note": "For a new name tent, the artist uses the approved avatar and requested print name. Updating a portrait leaves rosters, payments, existing prints and films alone."
     },
     {
       "id": "seats",
@@ -637,7 +651,94 @@
         "rsvp-website",
         "rsvp-cashier"
       ],
-      "note": "Maybe and waitlisted are different from a confirmed seat. Tournament Director records who actually plays."
+      "note": "Maybe and waitlisted are different from a confirmed seat. A poster or link can point to a game. Only the Commish opens it."
+    },
+    {
+      "id": "coffee",
+      "title": "Order Coffee",
+      "group": "Players",
+      "icon": "rsvp",
+      "summary": "Pick your game in the RSVP app, then open Coffee pre-order. The Commish brings the coffee. You bring the tells.",
+      "action": [
+        "Open the RSVP app",
+        "https://tlpt-rsvp.tlpt-bostnmike.workers.dev/"
+      ],
+      "steps": [
+        {
+          "nodeId": "rsvp",
+          "mode": "input",
+          "title": "Find your game",
+          "detail": "Select your roster name and choose an open upcoming game with a date."
+        },
+        {
+          "nodeId": "rsvp",
+          "mode": "input",
+          "title": "Send your drink order",
+          "detail": "Open Coffee pre-order, customize your drink and send it privately to the Commish. You can change or cancel your one order per game until it’s ready."
+        },
+        {
+          "nodeId": "rsvp",
+          "mode": "review",
+          "title": "Watch for the ready signal",
+          "detail": "The Commish marks your drink complete when it’s ready. Check the status in the app or opt in to ready alerts on your device."
+        },
+        {
+          "nodeId": "results",
+          "mode": "review",
+          "title": "Count cups served",
+          "detail": "Coffee stats use the tally submitted with that game’s results. Only cups actually served count. If the tally is missing, the count stays unknown."
+        }
+      ],
+      "nodeIds": [
+        "rsvp",
+        "results"
+      ],
+      "edgeIds": [],
+      "note": "A coffee order reserves no seat and creates no Cashier payment. If the game moves, the Commish can clear pending orders so you can order again."
+    },
+    {
+      "id": "shop",
+      "title": "Shop TLPT",
+      "group": "Players",
+      "icon": "website",
+      "summary": "Take the yellow chip home on a shirt. Shop anniversary apparel, caps and drinkware in the official Bonfire store.",
+      "action": [
+        "Shop TLPT",
+        "https://www.bonfire.com/store/twin-lakes-poker-tour/"
+      ],
+      "steps": [
+        {
+          "nodeId": "website",
+          "mode": "input",
+          "title": "Find the store",
+          "detail": "Choose Shop TLPT under Media or in the RSVP app header. Both open Bonfire. The Film Room commercial plays the video."
+        },
+        {
+          "nodeId": "content",
+          "mode": "review",
+          "title": "Pick your gear",
+          "detail": "The Merch team designs the artwork and manages the listings. Pick an item and check its options on Bonfire."
+        },
+        {
+          "nodeId": "website",
+          "mode": "input",
+          "title": "Check out on Bonfire",
+          "detail": "Bonfire handles payment, on-demand production and shipping. Purchases bypass league Cashier."
+        },
+        {
+          "nodeId": "results",
+          "mode": "reference",
+          "title": "Earn a milestone gift",
+          "detail": "Merch runs the separate gift program using tournament appearances verified by Results. Qualifying never triggers an automatic purchase or shipment."
+        }
+      ],
+      "nodeIds": [
+        "website",
+        "content",
+        "results"
+      ],
+      "edgeIds": [],
+      "note": "You can shop without hitting a milestone. You can hit a milestone without buying a thing."
     },
     {
       "id": "schedule",
@@ -668,7 +769,7 @@
           "edgeId": "rsvp-cashier",
           "mode": "review",
           "title": "Check the payment setup",
-          "detail": "Cashier checks the selected games and prices. The organizer chooses separately whether to announce them and to whom."
+          "detail": "Cashier checks the selected games and prices. The organizer chooses who gets the announcement. Device alerts require opt-in."
         }
       ],
       "nodeIds": [
@@ -680,7 +781,7 @@
         "rsvp-website",
         "rsvp-cashier"
       ],
-      "note": "The queue never invents future dates. Schedule can show several open games while Home and Cashier show the next available game of each type."
+      "note": "The schedule never invents dates. A private one-to-one Apple Message needs a specific request. The league manages group contacts separately."
     },
     {
       "id": "postpone",
@@ -705,7 +806,7 @@
           "edgeId": "rsvp-website",
           "mode": "automatic",
           "title": "Refresh the schedule",
-          "detail": "Home and Schedule update from RSVP. Date-specific posters and guides need a separate check."
+          "detail": "Home and Schedule refresh from RSVP. Request date changes to the poster and guide separately. Check the date in the artwork and the published guide."
         },
         {
           "edgeId": "rsvp-cashier",
@@ -723,7 +824,7 @@
         "rsvp-website",
         "rsvp-cashier"
       ],
-      "note": "Closing sign-ups preserves the event. A date change never transfers money, refunds players or sends a new-game announcement by itself."
+      "note": "The Commish can clear pending coffee orders for this game so players can order again. Moving the date never transfers money, refunds players or sends an announcement by itself."
     },
     {
       "id": "mtt",
@@ -760,7 +861,7 @@
           "edgeId": "content-publishing",
           "mode": "review",
           "title": "Check the public details",
-          "detail": "The poster and player guide use the agreed details. Website checks and publishes the approved versions."
+          "detail": "The organizer requests a poster and guide for the agreed date. Website checks and publishes the approved versions."
         },
         {
           "edgeId": "rsvp-website",
@@ -780,7 +881,110 @@
         "content-publishing",
         "rsvp-website"
       ],
-      "note": "A survey vote helps choose a date. Only an RSVP for the open game requests a seat."
+      "note": "A survey helps choose a date. Only an RSVP for the open game requests a seat. A meal preference counts as neither a seat request nor a coffee order."
+    },
+    {
+      "id": "format",
+      "title": "Design a new format",
+      "group": "Game planning",
+      "icon": "content",
+      "summary": "Before anyone buys in, the team tests how the game will play.",
+      "steps": [
+        {
+          "nodeId": "content",
+          "mode": "review",
+          "title": "Run the numbers",
+          "detail": "Format Design researches the rules and checks the starting stacks, blinds and expected playing time."
+        },
+        {
+          "nodeId": "content",
+          "mode": "approval",
+          "title": "Set the structure",
+          "detail": "Mike approves the exact rules and structure for the requested game."
+        },
+        {
+          "nodeId": "results",
+          "mode": "request",
+          "title": "Try it on the tournament clock",
+          "detail": "The Tournament Director team builds and tests the approved format on Windows."
+        }
+      ],
+      "nodeIds": [
+        "content",
+        "results"
+      ],
+      "edgeIds": [],
+      "note": "The Commish opens seats separately in RSVP."
+    },
+    {
+      "id": "heads-up",
+      "title": "Follow the Heads-Up draw",
+      "group": "Game planning",
+      "icon": "website",
+      "summary": "See who drew whom and when the bracket locks.",
+      "action": [
+        "View the Heads-Up bracket",
+        "heads-up.html"
+      ],
+      "steps": [
+        {
+          "nodeId": "rsvp",
+          "mode": "review",
+          "title": "Set the field",
+          "detail": "The Commish chooses who is eligible to play."
+        },
+        {
+          "nodeId": "website",
+          "mode": "approval",
+          "title": "Save the draw",
+          "detail": "The Commish saves the draw."
+        },
+        {
+          "nodeId": "website",
+          "mode": "automatic",
+          "title": "Follow the bracket",
+          "detail": "The projected bracket updates automatically. The first recorded game locks the field, the draw and the alternate order."
+        }
+      ],
+      "nodeIds": [
+        "rsvp",
+        "website"
+      ],
+      "edgeIds": [],
+      "note": "Check the bracket for your matchup."
+    },
+    {
+      "id": "doors",
+      "title": "Open the Doors",
+      "group": "Game night",
+      "icon": "rsvp",
+      "summary": "Turn the current lineup into a game on the tournament clock.",
+      "steps": [
+        {
+          "nodeId": "rsvp",
+          "mode": "reference",
+          "title": "Check the lineup",
+          "detail": "Start with the current RSVPs for the right date and game."
+        },
+        {
+          "nodeId": "results",
+          "mode": "request",
+          "title": "Set up on Windows",
+          "detail": "When Mike requests Open the Doors, the Tournament Director team uses the approved template and lineup to set up that game."
+        },
+        {
+          "nodeId": "results",
+          "mode": "review",
+          "title": "Check the table",
+          "detail": "Confirm who actually plays. Configured audio cues play as the corresponding tournament events happen."
+        }
+      ],
+      "nodeIds": [
+        "rsvp",
+        "results"
+      ],
+      "edgeIds": [],
+      "note": "Setup starts the night. Run the Results waits for a saved, completed tournament."
     },
     {
       "id": "payments",
@@ -876,7 +1080,7 @@
           "edgeId": "publishing-website",
           "mode": "review",
           "title": "Verify the live result",
-          "detail": "Website checks the live event and aggregate stats. Verified facts go to Felt Whispers. Qualifying milestones are flagged for Registration and Audio review."
+          "detail": "Website checks the live event and aggregate stats. Mac Results then gives verified facts to Felt Whispers. Qualifying milestones are flagged for Registration and Audio review."
         }
       ],
       "nodeIds": [
@@ -948,7 +1152,7 @@
           "edgeId": "results-content",
           "mode": "reference",
           "title": "Start with verified results",
-          "detail": "Felt Whispers checks the event details and any earned cards or milestones."
+          "detail": "After Website verifies the live results, Mac Results sends Felt Whispers the official facts, including earned cards and milestones."
         },
         {
           "edgeId": "directory-content",
@@ -960,19 +1164,19 @@
           "nodeId": "content",
           "mode": "review",
           "title": "Gather Mike’s highlights",
-          "detail": "Reuse Mike’s same-event notes. If none have arrived, wait for his highlights or an explicit answer that there are none."
+          "detail": "Tournament Director sends Mike’s same-event notes straight to Felt Whispers when supplied. Mike can also send them directly. If none arrive, wait for his highlights or an explicit answer that he has none."
         },
         {
           "nodeId": "content",
           "mode": "request",
-          "title": "Offer three angles",
-          "detail": "With Mike’s answer in hand, Felt Whispers prepares three options."
+          "title": "Pitch three headlines",
+          "detail": "With Mike’s answer in hand, Felt Whispers offers three options for the headline, up to three Spotlight picks and space for optional comments."
         },
         {
           "nodeId": "content",
           "mode": "approval",
-          "title": "Choose the lead",
-          "detail": "Mike selects the angle. The writer develops the full story."
+          "title": "Request the draft",
+          "detail": "Mike selects the angle, chooses the Spotlight and adds any comments. Submitting those choices requests the draft."
         },
         {
           "edgeId": "content-publishing",
@@ -1000,26 +1204,30 @@
         "content-publishing",
         "publishing-website"
       ],
-      "note": "Editorial work can wait without delaying official results. A finish never triggers automatic writing, recording or publication."
+      "note": "Editorial work can wait without delaying official results. A finish never triggers automatic writing, recording or publication.",
+      "action": [
+        "Read Trading Stacks",
+        "news.html#week-01-01-2027"
+      ]
     },
     {
       "id": "video",
       "title": "Add a film",
       "group": "Stories & media",
       "icon": "content",
-      "summary": "Video Production handles the cut and upload. Website handles the Film Room.",
+      "summary": "Follow a film from the first pitch to the Film Room. Take The Normies, TLPT’s year-end awards show.",
       "steps": [
         {
           "edgeId": "directory-content",
           "mode": "reference",
           "title": "Check the source material",
-          "detail": "Video Production checks approved artwork, titles and player details."
+          "detail": "For The Normies, the team draws on verified results, Felt Whispers and approved avatars. Mike reviews the awards and creative direction."
         },
         {
           "nodeId": "content",
           "mode": "approval",
           "title": "Approve the cut and covers",
-          "detail": "Mike reviews the finished video, cover art and intended destinations."
+          "detail": "Audio and Video produce the approved show. Mike reviews the finished cut, cover art and destinations."
         },
         {
           "edgeId": "content-publishing",
@@ -1045,7 +1253,52 @@
         "content-publishing",
         "publishing-website"
       ],
-      "note": "An existing video gets a linked card. A gallery portrait is included only when requested."
+      "note": "An existing video gets a linked card. A gallery portrait is included only when requested.",
+      "action": [
+        "Watch The Normies 2026",
+        "media.html#the-normies-2026"
+      ]
+    },
+    {
+      "id": "history",
+      "title": "Visit 20 Years of TLPT",
+      "group": "Stories & media",
+      "icon": "content",
+      "summary": "From the original chips to the family tree, follow a piece of league history into the anniversary journal.",
+      "action": [
+        "Explore 20 Years of TLPT",
+        "through-history.html"
+      ],
+      "steps": [
+        {
+          "nodeId": "content",
+          "mode": "review",
+          "title": "Check the story",
+          "detail": "The anniversary team finds the original material and checks the dates, artwork and stories."
+        },
+        {
+          "edgeId": "content-publishing",
+          "mode": "approval",
+          "title": "Choose the exhibit",
+          "detail": "Mike approves the material. Website fits the exhibit into the journal."
+        },
+        {
+          "edgeId": "publishing-website",
+          "mode": "review",
+          "title": "Visit the collection",
+          "detail": "Website publishes and checks 20 Years of TLPT under Roast Zone on desktop and phone."
+        }
+      ],
+      "nodeIds": [
+        "content",
+        "publishing",
+        "website"
+      ],
+      "edgeIds": [
+        "content-publishing",
+        "publishing-website"
+      ],
+      "note": "Look for the King of Clubs beside Meet the Crew."
     },
     {
       "id": "audio",
@@ -1076,7 +1329,7 @@
           "nodeId": "content",
           "mode": "review",
           "title": "Verify the intended destination",
-          "detail": "Tournament Director checks installation and offline playback. Private cues stay off the website. Only separately approved public clips go to Website."
+          "detail": "Tournament Director checks offline playback of configured cues during game events. Private cues stay off the website. Website needs separate approval to publish Voice of God or dashboard narration."
         }
       ],
       "nodeIds": [
@@ -1203,6 +1456,6 @@
 }
 </script>
 <script src="site-shell.js?v=b3d8fa495a53dd44"></script>
-<script src="ecosystem.js?v=fa116158d1dbdff3"></script>
+<script src="ecosystem.js?v=6872a8f21ade7ea2"></script>
 </body>
 </html>

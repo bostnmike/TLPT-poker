@@ -1324,7 +1324,7 @@ primary-navigation item. Keep the rest of the attribution sentence and TD link.
 The 404 footer uses `/ecosystem.html` so nested recovery URLs reach the root page.
 
 `ecosystem.css` and `ecosystem.js` own the page presentation and behavior. The
-nine stations, thirteen connections, fifteen journeys and 76 steps are explanatory
+nine stations, thirteen connections, 21 journeys and 96 steps are explanatory
 content, with no operational API reads or private database access. Use the exact
 Winter Classic felt asset in its proportional center frame. Journey markers
 retain repeated station steps, highlight only the current step, and clear in
