@@ -64,6 +64,7 @@
         email:valueOf("registration-email"),
         phone:valueOf("registration-phone"),
         hostNotes:valueOf("host-notes"),
+        ...(valueOf("tshirt-size") ? {tshirtSize:valueOf("tshirt-size")} : {}),
       },
       avatar:{
         referenceFiles:Array.from(fileInput?.files || []).map(file => ({
@@ -274,6 +275,7 @@
       ["Email", valueOf("registration-email")],
       ["Phone", valueOf("registration-phone")],
       ["Host notes", valueOf("host-notes")],
+      ["T-shirt size", valueOf("tshirt-size")],
     ]);
     addReviewGroup("Avatar brief", [
       ["Reference photos", photoNames],
